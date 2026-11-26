@@ -29,6 +29,32 @@ Uncertainty is calibrated afterwards with quantile recalibration.
 - Quantile recalibration gives near-exact coverage at every confidence level on held-out simulator and VR-Folding data.
 - It does not transfer across DOT sequences.
 
+## Harness package (`perception/`), Phase 0
+
+This is a clean, switchable re-implementation of the winning system and its baselines. It is the foundation of the SDK.
+
+```
+perception/
+  data/        episode schema + adapters: sim.py, vr.py, dot.py
+  models/      particleformer.py (PFS, PF2), wrm.py (Hu et al. interpolation)
+  filters/     enkf.py (localised EnKF), hu_kf.py (Hu et al. KF), transitions.py
+  graphs.py    kNN / CČC / radius graphs, geodesics, GMRF covariance, Gaspari–Cohn taper
+  metrics.py   per-frame metrics + hidden-particle event log (for calibration)
+  harness/
+    config.py  one switch per factor + validity rules (IMPLEMENTATION_PLAN.md §2)
+    seeds.py   legacy (exact replay of the 26 Nov runs) | crn (common random numbers)
+    runner.py  run a config -> per-episode rows + event logs
+    store.py   harness_results/<run_id>/ {config, rows.jsonl, events.npz, meta}; index.jsonl
+    analysis.py paired tests, 2x2 interaction classifier (S+/R/A-/none), BH/Holm, sample size
+    design.py  full / fractional factorial designs (+ resolution), config generation
+tests/acceptance.py   reproduces the 26 Nov numbers within ±1% (legacy mode)
+harness.py            CLI launcher
+```
+
+**Usage:**
+- `python -I harness.py my_configs.json` runs one or more configurations (a JSON list of `Config` fields). Identical configurations are cached.
+- `python -I tests/acceptance.py` re-checks that the harness reproduces the reference results.
+
 ## Code (`experiments/`)
 
 | Script | Purpose |
@@ -53,7 +79,8 @@ Results (JSON plus logs) are in `experiments/results/` and `experiments/results_
 | Data | How to get it |
 |---|---|
 | **DOT** cloth C01–C30 (CC0) | GMU Dataverse doi:10.13021/orc2020/XXLVXM. Put C01–C10 in `C01-10/` and C11–C30 in `data_dl/`, then run `python -I experiments/prep_dot.py experiments/data/dot_clean.npz C01-10 data_dl/C11-20 data_dl/C21-30` |
-| **Simulator** | `python -I experiments/cloth_sim.py experiments/sim/train.npz 800 1` (val: 100 episodes, seed 2; test: 100 episodes, seed 3) |
+| **Simulator** | `python -I experiments/cloth_sim.py experiments/sim/train.npz 800 1` (val: 100 episodes, seed 2; test: 100 episodes, seed 3; test_big: 400 episodes, seed 4) |
+| **VR-Folding extra test** | `vrf_fetch.py <index> data_dl/vrfolding/videos_extra Tshirt 240 1`, then `vrf_convert_extra.py data_dl/vrfolding/videos_extra experiments/vr` (gives `test_extra.npz` and `test_all.npz`; garments disjoint from train/val) |
 | **VR-Folding** (MIT) | `vrf_index.py` (needs archive parts z265–z268 and .zip), then `vrf_fetch.py <index> data_dl/vrfolding/videos Tshirt 200 0`, then `vrf_convert.py data_dl/vrfolding/videos experiments/vr` |
 | **Coltraro et al.** mocap (CC BY-SA 4.0) | https://zenodo.org/records/14644526 |
 

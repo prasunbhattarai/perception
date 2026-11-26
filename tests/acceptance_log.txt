@@ -1,0 +1,10 @@
+PASS  sim_ccc_pf_enkf          expected 0.4383  got 0.4383  rel.diff 0.000%  (157s, n=50)
+PASS  sim_knn_pf_enkf          expected 0.5009  got 0.5009  rel.diff 0.000%  (124s, n=50)
+PASS  sim_hu_ccc               expected 0.5669  got 0.5669  rel.diff 0.000%  (32s, n=50)
+PASS  sim_pf_alone             expected 0.5586  got 0.5586  rel.diff 0.000%  (28s, n=50)
+PASS  vr_start_knn_pf_enkf     expected 0.7121  got 0.7121  rel.diff 0.000%  (21s, n=20)
+PASS  vr_mid_ccc_pf_enkf       expected 0.8672  got 0.8672  rel.diff 0.000%  (8s, n=20)
+PASS  dot_knn_pf_enkf          expected 0.4690  got 0.4690  rel.diff 0.000%  (88s, n=4)
+PASS  dot_ccc_inext            expected 0.3617  got 0.3617  rel.diff 0.000%  (185s, n=4)
+PASS  dot_hu_p1                expected 0.2475  got 0.2475  rel.diff 0.000%  (23s, n=4)
+ACCEPTANCE PASSED

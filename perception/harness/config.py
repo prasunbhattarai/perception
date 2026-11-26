@@ -1,0 +1,86 @@
+"""Run configuration: one switch per factor, plus validity rules (IMPLEMENTATION_PLAN.md §2).
+
+The fields cover what Phase 0 implements. The later factors (F1, F2, F4–F12) appear as fields
+already, so that configurations and stored results keep a stable schema. Until a factor is
+implemented, any value other than its baseline is rejected by `validate`.
+"""
+from dataclasses import dataclass, field, asdict
+import json
+
+IMPLEMENTED = {
+    "free_space": ["off"], "depth_order": ["off"], "noise_model": ["scalar"], "update": ["enkf"],
+    "backbone": ["learned"], "param_aug": ["off"], "obs_model": ["oracle"], "mixture_k": [1],
+    "topology_mode": ["static"],
+}
+
+
+@dataclass
+class Config:
+    name: str = "run"
+    dataset: str = "sim"                 # sim | vr | dot
+    protocol: str = "B"                  # sim: A|B ; vr: start|mid ; dot: p1
+    split: str = "test"
+    episodes: object = "all"             # "all" | int n (first n) | list of indices
+    filter: str = "enkf"                 # enkf | model_only | hu_kf
+    model_kind: str = "pfs"              # pfs | pf2 | damped
+    model_path: str = ""
+    model_use_vel: bool = False
+    damp: float = 0.8
+    graph: str = "knn"                   # none | knn | ccc | radius
+    graph_params: dict = field(default_factory=dict)
+    q: float = 0.06
+    loc_c: float = 3.0
+    infl: float = 1.05
+    ne: int = 48
+    corr_noise: bool = True              # process noise correlated over the graph
+    inext: bool = False                  # F12 inextensibility pseudo-observations
+    sig_l: float = 0.15
+    r_obs: float = 0.1
+    hu_R: float = 2.0
+    hu_kappa: float = 0.5
+    hu_gripper_mode: str = "extra"       # extra | node
+    rng_mode: str = "crn"                # legacy | crn
+    seed: int = 1
+    log_events: bool = True
+    # ---- future factors (baseline values only, until implemented) ----
+    free_space: str = "off"              # F1
+    depth_order: str = "off"             # F2
+    noise_model: str = "scalar"          # F4
+    update: str = "enkf"                 # F5
+    backbone: str = "learned"            # F6
+    param_aug: str = "off"               # F7
+    action_source: str = "gt"            # F8
+    obs_model: str = "oracle"            # F9
+    topology_mode: str = "static"        # F10
+    mixture_k: int = 1                   # F11
+
+    def to_json(self):
+        return json.dumps(asdict(self), indent=1)
+
+    @staticmethod
+    def from_dict(d):
+        return Config(**d)
+
+
+def validate(c: Config):
+    """Return a list of problems; an empty list means the configuration is valid."""
+    p = []
+    ok_proto = {"sim": {"A", "B"}, "vr": {"start", "mid"}, "dot": {"p1"}}
+    if c.dataset not in ok_proto: p.append(f"unknown dataset {c.dataset}")
+    elif c.protocol not in ok_proto[c.dataset]: p.append(f"protocol {c.protocol} invalid for {c.dataset}")
+    if c.filter not in ("enkf", "model_only", "hu_kf"): p.append(f"unknown filter {c.filter}")
+    if c.filter != "hu_kf" and c.model_kind in ("pfs", "pf2") and not c.model_path: p.append("model_path required")
+    if c.dataset == "dot" and c.model_kind == "pfs": p.append("DOT models are pf2 (held corners, no grasp flag)")
+    if c.dataset in ("sim", "vr") and c.model_kind == "pf2": p.append("sim/vr models are pfs")
+    if c.filter == "hu_kf" and c.hu_gripper_mode == "node" and c.dataset != "dot": p.append("gripper_mode node only for DOT")
+    if c.inext and c.graph == "none": p.append("inext requires a graph")
+    if c.filter == "model_only" and c.inext: p.append("inext needs a filter update")
+    # ---- structural rules from the plan (Section 2.1) ----
+    if c.depth_order != "off" and c.free_space == "off": p.append("F2 depth_order requires F1 free_space")
+    if c.param_aug != "off" and c.backbone == "learned": p.append("F7 param_aug requires a physics backbone (F6)")
+    if c.mixture_k > 1 and c.free_space == "off" and c.obs_model == "oracle":
+        p.append("F11 mixture needs discriminating evidence (F1 or non-oracle F9)")
+    if c.action_source == "estimated" and c.dataset == "sim": p.append("F8 estimated actions need video (not in sim)")
+    for k, allowed in IMPLEMENTED.items():
+        if getattr(c, k) not in allowed: p.append(f"factor {k}={getattr(c, k)} not implemented yet")
+    return p

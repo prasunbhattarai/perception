@@ -15,3 +15,6 @@ papers/
 
 # Regenerable caches
 experiments/results/calib_cache/
+
+# Harness run outputs (regenerable; can be large because of event logs)
+harness_results/
