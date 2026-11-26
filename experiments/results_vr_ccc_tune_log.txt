@@ -1,0 +1,40 @@
+
+=== start: filter params (0.06, 3.0); tuning graph on 20 val garments ===
+  val CCC r=0.6 h=0.15   hidden err 0.892 (22s)
+  val CCC r=0.6 h=0.25   hidden err 0.871 (42s)
+  val CCC r=0.6 h=0.35   hidden err 0.862 (27s)
+  val CCC r=0.6 h=0.5    hidden err 0.852 (34s)
+  val CCC r=0.8 h=0.15   hidden err 0.864 (155s)
+  val CCC r=0.8 h=0.25   hidden err 0.828 (272s)
+  val CCC r=0.8 h=0.35   hidden err 0.815 (462s)
+  val CCC r=0.8 h=0.5    hidden err 0.804 (60s)
+  val CCC r=1.0 h=0.15   hidden err 0.851 (19s)
+  val CCC r=1.0 h=0.25   hidden err 0.813 (20s)
+  val CCC r=1.0 h=0.35   hidden err 0.803 (19s)
+  val CCC r=1.0 h=0.5    hidden err 0.791 (20s)
+  val kNN k=4            hidden err 0.777 (18s)
+  val kNN k=6            hidden err 0.769 (19s)
+  val kNN k=8            hidden err 0.764 (19s)
+  TEST CCC r=1.0 h=0.5    hidden err 0.732  NEES/3 6.87  cov95 0.63
+  TEST kNN k=8            hidden err 0.709  NEES/3 7.40  cov95 0.60
+  tuned CCC vs tuned kNN: CCC better in 5% of 20 garments; mean 0.732 vs 0.709; Wilcoxon p=3.8e-06
+
+=== mid: filter params (0.12, 3.0); tuning graph on 20 val garments ===
+  val CCC r=0.6 h=0.15   hidden err 0.992 (6s)
+  val CCC r=0.6 h=0.25   hidden err 0.975 (7s)
+  val CCC r=0.6 h=0.35   hidden err 0.965 (7s)
+  val CCC r=0.6 h=0.5    hidden err 0.952 (7s)
+  val CCC r=0.8 h=0.15   hidden err 0.965 (6s)
+  val CCC r=0.8 h=0.25   hidden err 0.935 (6s)
+  val CCC r=0.8 h=0.35   hidden err 0.918 (6s)
+  val CCC r=0.8 h=0.5    hidden err 0.898 (6s)
+  val CCC r=1.0 h=0.15   hidden err 0.951 (7s)
+  val CCC r=1.0 h=0.25   hidden err 0.921 (7s)
+  val CCC r=1.0 h=0.35   hidden err 0.900 (6s)
+  val CCC r=1.0 h=0.5    hidden err 0.885 (7s)
+  val kNN k=4            hidden err 0.864 (7s)
+  val kNN k=6            hidden err 0.857 (7s)
+  val kNN k=8            hidden err 0.849 (7s)
+  TEST CCC r=1.0 h=0.5    hidden err 0.849  NEES/3 3.36  cov95 0.72
+  TEST kNN k=8            hidden err 0.819  NEES/3 3.73  cov95 0.69
+  tuned CCC vs tuned kNN: CCC better in 15% of 20 garments; mean 0.849 vs 0.819; Wilcoxon p=6.3e-05

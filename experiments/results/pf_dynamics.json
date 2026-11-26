@@ -1,0 +1,26 @@
+{
+ "hold (zero-vel)": [
+  0.11144384555518627,
+  0.4898947849869728
+ ],
+ "const-vel": [
+  0.06425526831299067,
+  0.38933921605348587
+ ],
+ "damped-vel 0.9": [
+  0.0621701218187809,
+  0.34157900512218475
+ ],
+ "PFLite (no ID, faithful)": [
+  0.05890821758657694,
+  0.3784325532615185
+ ],
+ "PFLite (no ID, faithful) | train 1-step resid std": 0.032133303582668304,
+ "PFLite + vertex-ID emb": [
+  0.058078025467693806,
+  0.36465049162507057
+ ],
+ "PFLite + vertex-ID emb | train 1-step resid std": 0.032109249383211136,
+ "damped-vel | train 1-step resid std": 0.04625292122364044,
+ "best_damp": 0.9
+}

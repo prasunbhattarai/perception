@@ -1,0 +1,24 @@
+windows train 10470 val 642 test 1345 (folded test 1345)
+hold {'err1': 0.2583, 'err5': 1.057, 'hid_err1': 0.29, 'hid_err5': 1.1376, 'fold_err5': 1.057, 'n': 1345}
+damped velocity (0.5) {'err1': 0.1969, 'err5': 0.9802, 'hid_err1': 0.2172, 'hid_err5': 1.0583, 'fold_err5': 0.9802, 'n': 1345}
+  ep  0 loss 1.1639 val_err(5-step mean) 0.7039  28s
+  ep  1 loss 0.5131 val_err(5-step mean) 0.5074  27s
+  ep  2 loss 0.4504 val_err(5-step mean) 0.4169  28s
+  ep  3 loss 0.2794 val_err(5-step mean) 0.3764  28s
+  ep  4 loss 0.2182 val_err(5-step mean) 0.3592  28s
+  ep  5 loss 0.2087 val_err(5-step mean) 0.3512  28s
+  ep  6 loss 0.2895 val_err(5-step mean) 0.3435  28s
+  ep  7 loss 0.2079 val_err(5-step mean) 0.3430  28s
+  ep  8 loss 0.1829 val_err(5-step mean) 0.3377  28s
+  ep  9 loss 0.1874 val_err(5-step mean) 0.3277  28s
+  ep 10 loss 0.1563 val_err(5-step mean) 0.3334  28s
+  ep 11 loss 0.1935 val_err(5-step mean) 0.3300  28s
+  ep 12 loss 0.1346 val_err(5-step mean) 0.3343  28s
+  ep 13 loss 0.1602 val_err(5-step mean) 0.3340  28s
+  ep 14 loss 0.1284 val_err(5-step mean) 0.3345  28s
+  ep 15 loss 0.1380 val_err(5-step mean) 0.3320  28s
+  ep 16 loss 0.1070 val_err(5-step mean) 0.3278  28s
+  ep 17 loss 0.1476 val_err(5-step mean) 0.3292  28s
+  ep 18 loss 0.1423 val_err(5-step mean) 0.3288  28s
+  ep 19 loss 0.1302 val_err(5-step mean) 0.3288  28s
+PF faithful (MSE) {'err1': 0.1468, 'err5': 0.4321, 'hid_err1': 0.1558, 'hid_err5': 0.4515, 'fold_err5': 0.4321, 'n': 1345}

@@ -1,0 +1,14 @@
+  1/201 Tshirt_00016_000002 T=87 vis=0.29
+  21/201 Tshirt_00533_000072 T=97 vis=0.24
+  41/201 Tshirt_01538_000212 T=31 vis=0.37
+  61/201 Tshirt_02618_000333 T=57 vis=0.31
+  81/201 Tshirt_03402_000423 T=72 vis=0.33
+  101/201 Tshirt_04128_000525 T=126 vis=0.28
+  121/201 Tshirt_04941_000633 T=75 vis=0.36
+  141/201 Tshirt_05600_000726 T=66 vis=0.36
+  161/201 Tshirt_06492_000832 T=60 vis=0.31
+  181/201 Tshirt_06972_000903 T=94 vis=0.31
+  201/201 Tshirt_07581_000987 T=71 vis=0.22
+train: 161 videos, frames 11436, mean visible 0.31, min visible/frame 0.06, folded (far pair<1.0) 1.00, median closest far pair 0.16
+val: 20 videos, frames 1395, mean visible 0.29, min visible/frame 0.08, folded (far pair<1.0) 1.00, median closest far pair 0.15
+test: 20 videos, frames 1465, mean visible 0.31, min visible/frame 0.08, folded (far pair<1.0) 1.00, median closest far pair 0.16

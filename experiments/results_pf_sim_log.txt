@@ -1,0 +1,23 @@
+windows: train 23567 val 1486 test 2917 (folded test 1643)
+hold {'err1': 0.1418, 'err5': 0.6314, 'hid_err1': 0.1479, 'hid_err5': 0.608, 'fold_err5': 0.641, 'n': 2917} 0s
+damped velocity (0.8) {'err1': 0.072, 'err5': 0.4948, 'hid_err1': 0.0785, 'hid_err5': 0.465, 'fold_err5': 0.4915, 'n': 2917} 0s
+Hu WRM, Euclidean (R=1.5) {'err1': 0.0764, 'err5': 0.608, 'hid_err1': 0.0912, 'hid_err5': 0.6566, 'fold_err5': 0.6182, 'n': 1500} 37s
+Hu WRM, mesh geodesic (R=2.5) {'err1': 0.0742, 'err5': 0.5705, 'hid_err1': 0.0836, 'hid_err5': 0.5606, 'fold_err5': 0.5677, 'n': 1500} 29s
+PF faithful (MSE)
+  ep  0 loss 0.7547 val_err(5-step mean) 0.4723  64s
+  ep  1 loss 0.1669 val_err(5-step mean) 0.3366  64s
+  ep  2 loss 0.1324 val_err(5-step mean) 0.3190  64s
+  ep  3 loss 0.1610 val_err(5-step mean) 0.2833  64s
+  ep  4 loss 0.1465 val_err(5-step mean) 0.2761  64s
+  ep  5 loss 0.1009 val_err(5-step mean) 0.2661  64s
+  ep  6 loss 0.2876 val_err(5-step mean) 0.2547  64s
+  ep  7 loss 0.3836 val_err(5-step mean) 0.2499  63s
+  ep  8 loss 0.1096 val_err(5-step mean) 0.2415  64s
+  ep  9 loss 0.1677 val_err(5-step mean) 0.2443  64s
+  ep 10 loss 0.0690 val_err(5-step mean) 0.2362  64s
+  ep 11 loss 0.1175 val_err(5-step mean) 0.2359  64s
+  ep 12 loss 0.1106 val_err(5-step mean) 0.2302  64s
+  ep 13 loss 0.1561 val_err(5-step mean) 0.2306  64s
+  ep 14 loss 0.0428 val_err(5-step mean) 0.2303  63s
+  {'err1': 0.083, 'err5': 0.2998, 'hid_err1': 0.0905, 'hid_err5': 0.3093, 'fold_err5': 0.3562, 'n': 2917}
+PF + velocity (MSE)

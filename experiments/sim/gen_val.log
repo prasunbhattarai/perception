@@ -1,0 +1,3 @@
+saved 100 episodes to experiments/sim/val.npz; T_max=104; mean len=63.9
+visible fraction: mean 0.81  min 0.59
+final closest far-pair distance: median 0.89  fraction folded(<1.0) 0.92

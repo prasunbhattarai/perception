@@ -1,0 +1,51 @@
+indep {'q': 0.02, 'alpha': None, 'r': 0.1} 4.022
+indep {'q': 0.05, 'alpha': None, 'r': 0.1} 4.232
+indep {'q': 0.1, 'alpha': None, 'r': 0.1} 4.857
+indep {'q': 0.2, 'alpha': None, 'r': 0.1} 6.132
+graph {'q': 0.05, 'alpha': 0.01, 'r': 0.1} 1.233
+graph {'q': 0.05, 'alpha': 0.1, 'r': 0.1} 1.611
+graph {'q': 0.05, 'alpha': 1.0, 'r': 0.1} 2.978
+graph {'q': 0.1, 'alpha': 0.01, 'r': 0.1} 1.873
+graph {'q': 0.1, 'alpha': 0.1, 'r': 0.1} 2.463
+graph {'q': 0.1, 'alpha': 1.0, 'r': 0.1} 3.751
+graph {'q': 0.2, 'alpha': 0.01, 'r': 0.1} 3.072
+graph {'q': 0.2, 'alpha': 0.1, 'r': 0.1} 3.991
+graph {'q': 0.2, 'alpha': 1.0, 'r': 0.1} 5.235
+graph {'q': 0.4, 'alpha': 0.01, 'r': 0.1} 4.976
+graph {'q': 0.4, 'alpha': 0.1, 'r': 0.1} 6.241
+graph {'q': 0.4, 'alpha': 1.0, 'r': 0.1} 7.568
+best {'indep': {'q': 0.02, 'alpha': None, 'r': 0.1}, 'graph': {'q': 0.05, 'alpha': 0.01, 'r': 0.1}}
+hold C06 {'err_hidden': 1.909, 'err_vis': 0.159, 'nees_hidden': nan, 'cover95': nan, 'err_reobs': 0.134} 0s
+hold C07 {'err_hidden': 0.831, 'err_vis': 0.159, 'nees_hidden': nan, 'cover95': nan, 'err_reobs': 0.134} 0s
+hold C08 {'err_hidden': 0.582, 'err_vis': 0.159, 'nees_hidden': nan, 'cover95': nan, 'err_reobs': 0.134} 0s
+hold C10 {'err_hidden': 1.242, 'err_vis': 0.159, 'nees_hidden': nan, 'cover95': nan, 'err_reobs': 0.134} 0s
+indep C06 {'err_hidden': 2.454, 'err_vis': 0.117, 'nees_hidden': 0.975, 'cover95': 0.919, 'err_reobs': 0.134} 5s
+indep C07 {'err_hidden': 2.41, 'err_vis': 0.128, 'nees_hidden': 1.599, 'cover95': 0.858, 'err_reobs': 0.134} 5s
+indep C08 {'err_hidden': 4.333, 'err_vis': 0.118, 'nees_hidden': 2.693, 'cover95': 0.637, 'err_reobs': 0.134} 5s
+indep C10 {'err_hidden': 2.329, 'err_vis': 0.136, 'nees_hidden': 1.073, 'cover95': 0.875, 'err_reobs': 0.134} 5s
+graph C06 {'err_hidden': 1.135, 'err_vis': 0.107, 'nees_hidden': 0.121, 'cover95': 0.999, 'err_reobs': 0.134} 5s
+graph C07 {'err_hidden': 1.389, 'err_vis': 0.108, 'nees_hidden': 0.155, 'cover95': 1.0, 'err_reobs': 0.134} 5s
+graph C08 {'err_hidden': 1.185, 'err_vis': 0.107, 'nees_hidden': 0.122, 'cover95': 0.999, 'err_reobs': 0.134} 5s
+graph C10 {'err_hidden': 1.293, 'err_vis': 0.107, 'nees_hidden': 0.141, 'cover95': 0.999, 'err_reobs': 0.134} 5s
+graph+inext C06 {'err_hidden': 0.276, 'err_vis': 0.128, 'nees_hidden': 2.138, 'cover95': 0.749, 'err_reobs': 0.16} 83s
+graph+inext C07 {'err_hidden': 0.24, 'err_vis': 0.132, 'nees_hidden': 2.084, 'cover95': 0.745, 'err_reobs': 0.154} 84s
+graph+inext C08 {'err_hidden': 0.246, 'err_vis': 0.13, 'nees_hidden': 2.259, 'cover95': 0.726, 'err_reobs': 0.159} 81s
+graph+inext C10 {'err_hidden': 0.284, 'err_vis': 0.128, 'nees_hidden': 2.09, 'cover95': 0.732, 'err_reobs': 0.154} 81s
+wronggraph C06 {'err_hidden': 1.363, 'err_vis': 0.107, 'nees_hidden': 0.291, 'cover95': 0.986, 'err_reobs': 0.134} 5s
+wronggraph C07 {'err_hidden': 1.52, 'err_vis': 0.109, 'nees_hidden': 0.252, 'cover95': 0.994, 'err_reobs': 0.134} 5s
+wronggraph C08 {'err_hidden': 1.884, 'err_vis': 0.108, 'nees_hidden': 0.323, 'cover95': 0.999, 'err_reobs': 0.134} 6s
+wronggraph C10 {'err_hidden': 1.7, 'err_vis': 0.109, 'nees_hidden': 0.543, 'cover95': 0.955, 'err_reobs': 0.134} 8s
+wronggraph+inext C06 {'err_hidden': 0.248, 'err_vis': 0.131, 'nees_hidden': 3.241, 'cover95': 0.6, 'err_reobs': 0.161} 96s
+wronggraph+inext C07 {'err_hidden': 0.242, 'err_vis': 0.136, 'nees_hidden': 3.433, 'cover95': 0.582, 'err_reobs': 0.151} 97s
+wronggraph+inext C08 {'err_hidden': 0.247, 'err_vis': 0.134, 'nees_hidden': 3.802, 'cover95': 0.598, 'err_reobs': 0.146} 93s
+wronggraph+inext C10 {'err_hidden': 0.281, 'err_vis': 0.131, 'nees_hidden': 4.043, 'cover95': 0.545, 'err_reobs': 0.14} 94s
+D:\Perception\experiments\pilot_filter.py:212: RuntimeWarning: Mean of empty slice
+  g = lambda k: np.nanmean([x[k] for x in res])
+
+method              hidden_err  vis_err  NEES/3  cover95  reobs_err
+hold                    1.141    0.159     nan      nan     0.134
+indep                   2.882    0.125    1.58     0.82     0.134
+graph                   1.251    0.107    0.13     1.00     0.134
+graph+inext             0.262    0.129    2.14     0.74     0.157
+wronggraph              1.617    0.109    0.35     0.98     0.134
+wronggraph+inext        0.255    0.133    3.63     0.58     0.149

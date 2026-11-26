@@ -1,0 +1,583 @@
+# Research Plan: ParticleFormer × CČC-EKF for Hidden-State Estimation of Cloth
+
+*Written 2026-11-26 after reading both papers in full and running the pilot experiments in `experiments/`.*
+
+**Sources read**
+- **ParticleFormer.** Huang, Chen, Zhang, Sun, Schwager, *ParticleFormer: A 3D Point Cloud World Model for Multi-Object, Multi-Material Robotic Manipulation*, CoRL 2025, [arXiv:2506.23126](https://arxiv.org/abs/2506.23126). PDF: `papers/dl/particleformer.pdf`.
+- **CČC.** Hu, Jones, Loza Galindo, Huang, Valdastri, *Autonomous robotic exploration of unknown soft objects*, IJRR 2026, [doi:10.1177/02783649251415415](https://doi.org/10.1177/02783649251415415). It is read here as Chapter 4 + Appendix C of J. Hu's PhD thesis (Leeds 2025): `papers/dl/hu_thesis.pdf`, extracted to `papers/hu_thesis.txt`.
+
+In this document, "Hu et al." refers to the CČC paper.
+
+---
+
+## 1. What each paper actually is
+
+### 1.1 Hu et al.: a full perception pipeline, not just "CČC"
+
+CČC is one module inside a pipeline for exploring soft objects. The pipeline steps are as follows. Section and equation numbers refer to the thesis.
+
+| # | Module | What it does | Section |
+|---|---|---|---|
+| H1 | Observation | A top-down RGB-D view of the object, assumed to be a **depth map**: the observed surface is the graph of an injective function over the image plane (Def. 4.1). | 4.5.2 |
+| H2 | Nodes | A maximal ε-separated subset of the point cloud, using Chebyshev distance in the image plane. | 4.6.1 |
+| H3 | **CČC** | Cylinders of radius r and height h, with their axis along the camera's optical axis. A simplex exists when its cylinders intersect. With r and h scaled to ε, the complex contains only simplices of dimension ≤ 3. | Def. 4.4, Prop. 4.1, Lemma 4.1 |
+| H4 | **EGD** | Estimated geodesic distance: the shortest path along CČC edges. | Def. 4.2, App. C.1 |
+| H5 | **WRM deformation field** | A moving-least-squares-style displacement field U(x) = Φ(x)·U, interpolated from node displacements. The weights use a compact kernel on **EGD**, not on Euclidean distance. | Eq. 4.1 |
+| H6 | Frame-to-frame registration | Landmarks are gripper positions (from forward kinematics) and SURF features, filtered with a confidence score (Eq. 4.6). This is followed by closest-point refinement regularised by the WRM field. | Alg. 4.1, Eq. 4.6–4.10 |
+| H7 | **EKF for invisible deformation** | **State** ξ = [node positions; node displacements] ∈ R^{6Q}. **Control** g = [gripper positions; gripper displacements]. **Transition** Φ(ξ, g): WRM interpolation of all node displacements from the *visible* nodes plus the gripper displacements. **Observation** h(ξ) = (I₂ ⊗ Γ ⊗ I₃)ξ, where Γ is the "observability matrix" that selects visible nodes. | Eq. 4.11–4.13, 4.15 |
+| H8 | Physical constraints in the EKF | Inequality constraints Cξ ≤ d: the table plane, and no self-intersection between nearby nodes whose normals face opposite ways. They are applied through a constrained Kalman gain (Simon). | Eq. 4.14, App. C.4 |
+| H9 | Non-manifold (NM) / false-edge detection | A node is flagged when the displacements of its neighbours show a large *gap* (Euclidean or cosine). The simplices of flagged nodes are removed. This is how false edges across folds are found, and it works **from motion**. | Eq. 4.17, Cor. 4.2.1 |
+| H10 | Canonical-model merge | Combines the new observation with the canonical model (MLS smoothing plus a topology merge). | Eq. 4.18–4.19 |
+| H11 | Grip-point and motion planning | Plans exploration moves (not relevant to us). | 4.7–4.8 |
+| — | Evaluation | Directed Hausdorff distance, relative to object size, for both reconstruction and **prediction of invisible points**. Simulation uses SOFA. | 4.9 |
+
+Stated limits relevant to cloth:
+- It assumes a top-down fixed camera, one object on a table, and an object homeomorphic to a 3-ball.
+- It "may fail" for objects homeomorphic to a 2-disk, which includes cloth.
+- Invisible parts were predicted *below the table* for floppy objects (glove, beanie).
+- Its process noise Q is hand-set, and no calibration is reported.
+
+### 1.2 ParticleFormer: an action-conditioned, quasi-static particle world model
+
+- **Model:** x_{t+1} = f(x_t, u_t, M) (Eq. 1).
+  - Inputs: the particle positions x_t (object particles plus end-effector particles), a one-hot material code m, and the motion u.
+  - u = 0 for object particles; u = x^{ee}_t − x^{ee}_{t−1} for end-effector particles.
+- **No velocity and no history.** The model is driven entirely by the gripper's motion.
+- **Architecture:**
+  - projector f_proj([x, m, u]);
+  - L = 3 full self-attention layers, with no positional encoding and no graph;
+  - a shared decoder that outputs Δx;
+  - x̂_{t+1} = x_t + Δx (Eq. 2–5).
+- **Loss:** α·Chamfer + (1−α)·Hausdorff (differentiable approximation), over a k = 5 autoregressive rollout (Eq. 6). **No correspondences are needed for training.** Note, however, that the model *does* move its own input particles, so particle identity is preserved within a rollout.
+- **Data:**
+  - Simulation: FleX, 1000 episodes per task. One cloth task: a gripper grasps a corner and moves it.
+  - Real: one ZED-2i stereo camera, 10 Hz, 500 s of random interaction per task.
+- **Gaps:**
+  - No uncertainty, no observation model and no occlusion handling.
+  - Trained per scene.
+  - **No code or weights released**, so we must reimplement it.
+
+---
+
+## 2. Compatibility analysis
+
+### 2.1 The key match: both are gripper-driven transition models
+
+| | Hu et al. transition Φ (Eq. 4.13) | ParticleFormer f (Eq. 1) |
+|---|---|---|
+| Input state | node positions + displacements | particle positions |
+| Driving input | **gripper positions and displacements g** | **end-effector particles with motion u** |
+| Output | displacement of *all* nodes, hidden ones included | displacement Δx of *all* particles |
+| How the effect spreads | fixed WRM kernel on **CČC geodesic distance** | **learned** attention |
+| Needs material parameters | no | no (learned) |
+
+So **ParticleFormer can replace the WRM interpolation as the transition function of Hu et al.'s EKF.** The signatures match: state plus gripper motion in, per-node displacement out. This is a principled integration, not a forced one.
+
+What each side supplies:
+- **Hu et al.:** the probabilistic shell. That is the state definition, the observability matrix Γ for visible/hidden nodes, the physical inequality constraints, and false-edge detection.
+- **ParticleFormer:** a more expressive transition model than geometric interpolation, which knows nothing about physics.
+
+### 2.2 Where CČC connects to ParticleFormer
+
+In Hu et al., topology enters the dynamics **only through EGD in the WRM kernel**. ParticleFormer's attention carries no geometry, so the natural interface is:
+
+> **Geodesic attention bias.** Add −λ·EGD_ij (or a mask EGD_ij > R → −∞) to the attention logits.
+
+Both ParticleFormer (Fig. 3 heatmaps) and Hu et al. motivate this. The paper shows that learned attention already finds structure, for example the rope's diagonal band. A geodesic bias imposes that structure up front, and in particular blocks attention across a fold, where Euclidean proximity is misleading (Hu Fig. 4.4).
+
+**This is the only place where CČC can add value over "no graph".** It is therefore our test of CČC: biased vs unbiased attention, with the bias built from CČC, kNN, a radius graph, or the true mesh.
+
+### 2.3 Incompatibilities and how we handle them
+
+| Issue | Severity | Resolution |
+|---|---|---|
+| ParticleFormer has **no velocity input**. On DOT, with no actions, it has nothing to work from. | High | **Pseudo-actions:** the held top corners act as grippers. Verified on DOT: a *linear* map from the displacements of corner vertices 0 and 14 explains R² = 0.45–0.91 of whole-cloth motion. In the simulator, real gripper actions are available. |
+| ParticleFormer is trained correspondence-free; the EKF needs node IDs. | Low | The EKF state lives on fixed nodes (as in Hu et al.), and ParticleFormer moves those same nodes. We train with MSE when IDs exist (DOT, simulation) and Chamfer+HD otherwise, and report both. |
+| CČC assumes a depth map. | Medium | DOT cam001 looks at the cloth roughly front-on, so the assumption mostly holds (no layer overlap). The test that matters, folded cloth seen top-down, is done in simulation. |
+| CČC drops edges on surfaces steep to the camera (pilot: recall fell to 0.44 on a tilted C06 frame). | Medium | Report it as a measured weakness; tune r and h on training data only. |
+| Cloth is a 2-disk, not the 3-ball Hu et al. assume. | Low for us | The 3-ball assumption serves "closed canonical model" exploration, which we do not do. The EKF and CČC parts do not need it. |
+| Hu et al.'s Q is hand-set: they give invisible nodes a *smaller* covariance (Eq. 4.11 text). | High (scientific) | **Our main contribution target:** a calibrated Q for the learned transition, using training residuals, NEES-matched scaling, and optionally a small ensemble. Our pilot already showed the plain EKF is overconfident (NEES/3 ≈ 2.1). |
+| A full-attention Jacobian costs 1–2 s per frame on an RTX 4050. | Medium | Batch the Jacobian; also implement an **EnKF** (no Jacobian needed) as an alternative filter and compare. |
+| Hu et al.'s registration (H6) needs SURF on textured objects; DOT cloth has no texture. | — | Out of scope. DOT's ground truth gives the visible-node observations (we simulate noise plus occlusion). Stated as a limitation. |
+
+### 2.4 Not compatible or not needed (dropped)
+
+- H10/H11 (canonical merge, exploration planning) and ParticleFormer's MPPI planning: different goals from ours.
+- Betti numbers: we have a single disk, so topology counting tells us nothing.
+- ParticleFormer's multi-material code: a single material, so the code is constant.
+
+---
+
+## 3. Theoretical formulation of the integrated system
+
+**Nodes and state.** There are Q nodes (DOT: Q = 225; simulation: same grid). The state is the node positions:
+
+  x_t ∈ R^{3Q}, with visible set V_t and hidden set H_t.
+
+**Control** (gripper / held-corner motion):
+
+  u_t = x^{ee}_t − x^{ee}_{t−1} ∈ R^{3G}
+
+It is observed directly, through forward kinematics or tracking.
+
+**Transition** (ParticleFormer, faithful form):
+
+  x_{t+1} = x_t + f_θ(x_t, u_t; B) + w_t,   w_t ~ N(0, Q_t)
+
+where B is the optional attention bias, B_ij = −λ·EGD_CČC(i, j).
+
+Velocity can optionally be added to the state, ξ = [x; ẋ], as in Hu et al.'s [n; u] state. This is an ablation, because the faithful ParticleFormer has no velocity.
+
+**Linearisation:** F_t = I + ∂f_θ/∂x, obtained by autodiff. EnKF alternative: an ensemble of 32 copies, so no Jacobian is needed.
+
+**Observation:** z_t = Γ_t x_t + v_t, v_t ~ N(0, R), where Γ_t selects the visible nodes (Hu et al.'s observability matrix).
+
+**Constraints:**
+- Equality pseudo-measurements: ‖x_i − x_j‖ = l_ij on edges. This is inextensibility; in the pilot it was the strongest single component.
+- Inequality constraints (Hu et al. Eq. 4.14): a plane (in simulation) and no self-intersection. Applied by projection, i.e. a constrained Kalman gain.
+
+**Process noise model** (the research question):
+
+  Q_t = σ²(K_graph ⊗ I₃) + diag(per-node learned variance)
+
+Fit on training residuals, then scaled by a single factor so that NEES/3 ≈ 1 on training sequences. The covariance of hidden nodes grows from step to step, and must shrink honestly when they are re-observed.
+
+**Falsifiable hypotheses:**
+- **H-PF.** ParticleFormer with corner/gripper actions inside the EKF lowers hidden-node error compared with (a) Hu et al.'s WRM transition and (b) damped velocity, under the same EKF and constraints.
+- **H-CČC.** A CČC geodesic attention bias lowers error compared with no bias *and* with kNN/radius bias, specifically on **folded** cloth. On unfolded cloth (DOT) we expect no difference.
+- **H-CAL.** Residual-fitted and NEES-scaled Q gives NEES/3 ∈ [0.7, 1.4] and 95% coverage ≥ 0.9 on held-out data, where hand-set Q (Hu et al. style) does not.
+
+---
+
+## 4. Implementation plan
+
+The code stays in `experiments/`, uses plain PyTorch, NumPy and SciPy, and runs on the RTX 4050.
+
+| Phase | Deliverable | Data | Cost |
+|---|---|---|---|
+| **P1** Hu et al. baseline | `hu_ekf.py`: WRM field (Eq. 4.1) with EGD over CČC edges; EKF with state [x; u] and gripper control (Eq. 4.11–4.15); visible/hidden selection Γ; inextensibility + inequality constraints. Uses the same occlusion protocol as the pilot. | DOT C01–C10, corners 0 and 14 as grippers | ~1 day |
+| **P2** Faithful ParticleFormer | Change `pf_dynamics.py`: inputs [x, m, u] with corner particles carrying u; **no velocity**; Chamfer+HD loss *and* an MSE variant; k = 5 rollout. Compare with WRM transition and damped velocity, open loop. | DOT train C01–C05 / test C06–C08, C10 | ~1 day |
+| **P3** ParticleFormer in the EKF | Replace Φ with f_θ in the Hu et al. EKF; Jacobian by autodiff (batched) **and** an EnKF variant; calibrated Q. | DOT | ~1–2 days |
+| **P4** Cloth simulator | `cloth_sim.py`: position-based-dynamics cloth on a 15×15 grid, with gripper pick-and-drag, table, gravity and self-collision (simple sphere particles). Renders a top-down depth map (z-buffer) to get the visible set. Scripted **folds**. Generates about 1000 episodes. | synthetic | ~1–2 days |
+| **P5** CČC test | CČC, kNN, radius and true-mesh graphs: edge precision/recall and *far-edge rate across folds*; NM gap detection (Eq. 4.17) on top. Then the geodesic attention bias inside ParticleFormer. | simulation folds + DOT | ~1 day |
+| **P6** Full comparison | Configurations A–E (below) on DOT and simulation; metrics as listed. Written report. | all | ~1 day |
+
+**Configurations.** The filter always includes the inextensibility constraints unless the ablation says otherwise.
+- **A.** ParticleFormer alone (open-loop rollout; visible nodes reset to observations).
+- **B.** ParticleFormer + EKF.
+- **C.** CČC + ParticleFormer (geodesic bias, no filter).
+- **D.** CČC + ParticleFormer + EKF.
+- **E1.** Hu et al. original (WRM-on-CČC transition + EKF).
+- **E2.** Damped velocity + graph + inextensibility EKF (best pilot).
+- **E3.** "Hold last".
+
+**Metrics.**
+- Hidden-node mean error and **directed Hausdorff on hidden nodes** (Hu et al.'s metric), both relative to grid spacing.
+- Visible-node error.
+- NEES/3 and 95% coverage on hidden nodes.
+- Error-growth curve over occlusion duration.
+- Error 1–5 frames after re-observation.
+- Far-edge rate (topology).
+- Runtime per frame.
+
+**Known risks and decision points.**
+- **After P2:** if ParticleFormer with corner actions cannot beat the WRM transition open-loop on DOT, then P3 on DOT is expected to fail. In that case we move the ParticleFormer question to simulation only.
+- **After P5:** if the CČC bias ≤ kNN bias on folds, recommend dropping CČC (a measured negative result).
+- DOT ground truth comes from the dataset authors' own reconstruction. C09 has outlier frames and is excluded. Template `.ply` files are exactly 2× the `coordinates/3d` scale.
+
+## 5a. P1 results (`experiments/hu_ekf.py`, `results/hu_ekf.json`)
+
+Test set: DOT C06, C07, C08, C10, 300 frames each. Same seeds, noise and occlusion as the pilot. All errors in grid spacings.
+
+| Method | Hidden error | Hidden Hausdorff | NEES/3 | 95% coverage |
+|---|---|---|---|---|
+| hold (pilot) | 1.141 | – | – | – |
+| CV + graph + inextensibility (pilot best) | 0.262 | – | 2.14 | 0.74 |
+| **Hu faithful** (CČC-EGD, hidden Q ×0.5) | **0.247** | 0.470 | **0.96** | **0.91** |
+| Hu, uniform Q | 0.247 | 0.470 | 0.57 | 0.96 |
+| Hu, Euclidean distance (no topology) | 0.248 | 0.462 | 0.57 | 0.96 |
+| Hu, true-mesh EGD (oracle) | 0.249 | 0.477 | 0.58 | 0.96 |
+| Hu + inextensibility (σ_l = 0.05) | 0.237 | 0.443 | 8.74 | 0.22 |
+
+Findings:
+- **The Hu et al. EKF with corner "grippers" is the best and best-calibrated method so far.**
+- **Topology adds nothing on unfolded DOT:** CČC, Euclidean distance and the true mesh are all within 0.002.
+- **Correction:** Hu et al.'s smaller Q for hidden nodes *improves* calibration here, because uniform Q is under-confident. My earlier claim that this choice was "backwards" was wrong.
+- **Inextensibility as specified is badly over-confident.** Rest lengths are measured from a noisy first frame (noise ≈ 0.14), and DOT's ground-truth edge strain has a standard deviation of ≈ 5%, yet σ_l was set to 0.05. This must be fixed in P3, e.g. σ_l ≈ 0.15 or rest-length states.
+- The tuned support radius R = 5 sits at the edge of the search grid; widen the grid in P3.
+
+## 5b. P2 results (`experiments/pf2_dynamics.py`, `results/pf2_dynamics.json`)
+
+Open-loop prediction on DOT test windows (C06, C07, C08, C10), with corner motion as the action. Errors are per-vertex ID errors in grid spacings.
+
+| Model | 1-step | 5-step |
+|---|---|---|
+| hold | 0.111 | 0.488 |
+| damped velocity (0.9) | 0.062 | 0.342 |
+| **linear corner model** (least squares) | 0.081 | **0.278** |
+| **Hu WRM transition** | **0.048** | 0.310 |
+| PF faithful (CD+HD, no velocity) | 0.127 | 0.478 |
+| PF faithful (MSE, no velocity) | 0.130 | 0.436 |
+| PF + velocity (MSE) | 0.071 | 0.331 |
+
+**Decision point reached: ParticleFormer does not beat the Hu transition on DOT.**
+- The faithful model, quasi-static with no velocity input, is roughly as good as "hold". DOT cloth swings, so the state needs velocity, which the paper's formulation leaves out.
+- Adding velocity helps, but the model still loses to Hu WRM at 1 step (what the EKF uses) and to a linear model at 5 steps.
+- Likely contributors: only 5 training sequences (≈2,400 windows, against 1,000 episodes per task in the paper); hand-held swinging instead of slow robot pushes.
+
+Next steps:
+- Per the plan, the ParticleFormer question moves to **simulation** (P4), where data is unlimited and actions are exact.
+- P3 on DOT goes ahead with the Hu transition, focused on **calibration**.
+- One extra cheap config: PF+velocity inside the EKF.
+
+## 5c. P4 simulator (`experiments/cloth_sim.py`, data in `experiments/sim/`)
+
+**Simulator:**
+- Position-based-dynamics cloth on a 15×15 grid with structural, shear and bending constraints, gravity, a table with friction, and self-collision (radius 0.45).
+- One gripper performs pick-place (folds) or drag; 10 Hz, 10 substeps per frame.
+- Top-down pinhole camera with z-buffer visibility and robot-arm occlusion.
+- Measured strain: mean ≈ 1%, 99th percentile ≈ 7%, comparable to DOT's ≈ 5% standard deviation.
+
+**Data:**
+- Train: 800 episodes (seed 1). Val: 100 (seed 2). Test: 100 (seed 3).
+- Mean episode length ≈ 64 frames.
+- About 17% of particles are hidden on average.
+- About 90% of episodes end folded (closest far pair < 1 grid spacing).
+
+**First CČC signal** (final frames of the 100 test episodes, *all* particles, noise 0.05):
+
+| Graph | Edges | False cross-layer edges | Mesh recall |
+|---|---|---|---|
+| kNN, k = 6 | 755 | 84.7 | 0.85 |
+| radius 1.6 | 981 | 166.9 | 1.00 |
+| CČC r = 0.8, h = 1.0 | 986 | 187.6 | 0.99 |
+| **CČC r = 0.8, h = 0.5** | 731 | **7.3** | 0.90 |
+
+- With h smaller than the layer gap (≈ 0.9), CČC removes about 90% of the false edges kNN creates, at similar recall. The anisotropy (generous in x and y, strict in depth) is exactly what an isotropic radius cannot do when the layer gap is smaller than the grid spacing.
+- **Caveat:** this used all particles. P5 must repeat it on *visible* points only, with matched-recall sweeps, and must check that the advantage holds when folds are not parallel to the image plane.
+
+## 5d. P5 results (`experiments/p5_ccc.py`, `results/p5*.json`, `results_p5_log.txt`)
+
+### (a) Edge quality on visible points
+
+Simulated test set: 1312 frames, noise 0.1. Figures are false cross-layer edges (hop ≥ 3) per frame, using the best setting of each family that reaches recall ≥ 0.80.
+
+| Camera tilt | kNN | Radius | **CČC** |
+|---|---|---|---|
+| 0° (top-down) | 16.0 | 14.5 | **1.9** (h = 0.5) |
+| 30° | 15.8 | 13.6 | **7.9** (h = 0.7) |
+| 60° | 13.0 | 14.2 | cannot reach 0.80 recall |
+
+The advantage holds only near top-down viewing. This matches the depth-map assumption in Hu et al.
+
+### (b) Hu et al.'s motion-based false-edge detection (Eq. 4.17) on kNN k = 6
+
+| Variant | Setting | True edges kept | False edges kept |
+|---|---|---|---|
+| Node-level | a₁ = 0.3 | 73% | 31% |
+| Node-level | a₁ = 0.5 | 94% | 55% |
+| Edge-level | a₁ = 0.5 | 84% | 28% |
+
+The detection helps, but trades away true edges. It needs motion. Top-down CČC is better without any motion.
+
+### (c) Hu-style EKF from a folded start
+
+50 test episodes that have 2 actions. Graph built from the visible points at the start. q and R tuned on validation episodes.
+
+| Graph | Hidden error | Hidden Hausdorff | NEES/3 | 95% coverage |
+|---|---|---|---|---|
+| No graph (Euclidean) | 0.671 | 1.965 | 9.9 | 0.55 |
+| kNN, k = 6 | 0.656 | 1.942 | 9.4 | 0.55 |
+| Radius 1.45 | 0.639 | 1.932 | 9.1 | 0.56 |
+| CČC, h = 1.0 | 0.645 | 1.899 | 9.3 | 0.56 |
+| **CČC, h = 0.5** | **0.567** | **1.836** | **7.1** | **0.62** |
+
+Paired per-episode comparisons:
+
+| CČC (h = 0.5) vs | CČC better in | Wilcoxon p |
+|---|---|---|
+| kNN | 74% of episodes | < 1e-4 |
+| Radius | 70% | 4e-4 |
+| No graph | 72% | < 1e-4 |
+
+### Verdict on CČC
+
+**Supported, with conditions.** On folded cloth viewed roughly top-down, CČC with h below the layer gap gives:
+- ≈ 8× fewer false cross-layer edges;
+- ≈ 14% lower hidden-node error in the Hu EKF.
+
+It gives no benefit on unfolded cloth (DOT) and fails under steep camera tilt.
+
+### Caveats and next steps
+
+- All filters are badly over-confident on folds (NEES/3 ≈ 7–10). This is the calibration problem, to be addressed in P3.
+- Single noise seed. The simulation's layer gap (≈ 0.9) comes from the collision radius, so the h setting depends on it.
+- The tuned R = 2 lies at the edge of the grid.
+
+## 5e. Extra DOT data (`data_dl/`, downloaded 2026-11-26)
+
+**Source.** DOT on GMU Dataverse, doi:10.13021/orc2020/XXLVXM, CC0. Downloaded `C11-20.zip` and `C21-30.zip`; extracted only `coordinates/3d` and `cam_info`.
+
+**Data-quality findings across all 30 cloth sequences:**
+- **Glitched ground truth** (edge strain up to about 48×): C09, C18, C19, C28, C29.
+- **Exact duplicates:** C09 = C29, C16 = C30, C19 = C28.
+
+**Clean set.** 24 sequences: C01–C08, C10–C17, C20–C27. C30 is dropped because it duplicates C16.
+
+**Proposed split.** Keep the test set at C06, C07, C08 and C10, for comparability with P1 and P2. Train on the other 20 clean sequences (C01–C05, C11–C17, C20–C27).
+
+## 5f. ParticleFormer on simulation (`experiments/pf_sim.py`, `results/pfsim_faith_mse.pt`)
+
+**Training.** 23,567 windows from 800 training episodes; real gripper actions plus a grasp flag; faithful model (no velocity input) trained with MSE for 15 epochs. The velocity and CD+HD variants were stopped and not trained (to save time).
+
+**Test results.** 2,917 windows; errors in grid units.
+
+| Model | 1-step | 5-step | Hidden @5 | Folded @5 |
+|---|---|---|---|---|
+| hold | 0.142 | 0.631 | 0.608 | 0.641 |
+| damped velocity (0.8) | **0.072** | 0.495 | 0.465 | 0.492 |
+| Hu WRM, Euclidean | 0.076 | 0.608 | 0.657 | 0.618 |
+| Hu WRM, mesh geodesic | 0.074 | 0.571 | 0.561 | 0.568 |
+| **PF faithful (MSE)** | 0.083 | **0.300** | **0.309** | **0.356** |
+
+- ParticleFormer cuts 5-step error by about 40% compared with the best baseline. At 1 step it is slightly worse.
+- The Hu WRM model has no gravity, so it is weak in simulation.
+
+## 5g. P6: combined system on folded cloth (`experiments/p6_combined.py`, protocol B)
+
+**Setup.** 50 test episodes, starting after the first fold. q and the localisation radius were tuned on validation data.
+
+| Configuration | Hidden error | Hidden Hausdorff | NEES/3 | 95% coverage |
+|---|---|---|---|---|
+| E1 Hu-WRM + KF [kNN] | 0.656 | 1.94 | 9.4 | 0.55 |
+| E1 Hu-WRM + KF [CČC] | 0.567 | 1.84 | 7.1 | 0.61 |
+| E2 damped + EnKF [CČC] | 1.632 | 8.65 | 33.8 | 0.35 |
+| A PF alone (no filter) | 0.559 | 1.52 | – | – |
+| B PF + EnKF (no topology, Euclidean localisation) | 0.596 | 1.68 | 6.6 | 0.60 |
+| D kNN + PF + EnKF | 0.501 | 1.44 | 15.4 | 0.38 |
+| **D CČC + PF + EnKF** | **0.438** | **1.23** | 8.7 | 0.50 |
+| D+ CČC + PF + EnKF + inextensibility | 0.417 | 1.16 | 25.0 | 0.36 |
+
+**How CČC enters the EnKF:**
+- **Covariance localisation** (Gaspari–Cohn) on the CČC geodesic distance. This is where topology helps an ensemble filter.
+- **Process-noise correlation** over the CČC graph.
+- **Why localisation matters:** without it the EnKF diverged (hidden error 1.4) because of spurious long-range correlations.
+
+**Findings:**
+- **The full combination is the most accurate:** about 23% below the Hu et al. CČC + KF. Every ablation is worse.
+- **The graph is essential.** With no topology, PF + EnKF ≤ PF alone.
+- **Calibration is still the open problem.** The inextensibility constraint improves accuracy but worsens calibration.
+- **The damped-velocity EnKF diverges.** Velocity computed from noisy members blows up; this is a known pitfall.
+- **Protocol A** (track from a flat start) was stopped and is deferred.
+- **Significance:** `p6_significance.py`, seeds 1 and 2, is running.
+
+## 5h. Data inventory and external datasets (2026-11-26)
+
+### In use
+
+**DOT clean.** `experiments/data/dot_clean.npz`: 24 sequences, 14,230 frames; train 20, test 4. Real cloth with no actions and no folds.
+
+**Own simulation.** `experiments/sim/`: 1000 episodes with folds, gripper actions and hidden-part ground truth.
+
+### Downloaded
+
+**Coltraro et al., IJRR 2025.** [doi:10.1177/02783649251317617](https://doi.org/10.1177/02783649251317617), zenodo 14644526, CC BY-SA 4.0. Saved in `data_dl/coltraro/`.
+- **What it is:** *real* motion capture (120 Hz) of cotton and denim cloth (sizes A2, A3).
+- **Scenarios:** free-hanging shake and twist; self-collisions (two- and four-corner grasps); hitting; tablecloth full lay and half lay.
+- **Coverage:** only about 20–22 markers per cloth. Motion capture fills most gaps (missing 0.1–2%).
+- **Use:** a small real check of folding and laying dynamics, with held corners as actions. It is too sparse for dense hidden-part evaluation.
+
+**VR-Folding example.** `data_dl/vrfolding_example/`, 8 MB: a handful of frames from one T-shirt sample. Useful only for writing a loader. The full folding subset is 138 GB, more than the 105 GB of free disk.
+
+### Partial VR-Folding download (byte ranges)
+
+**How it works.** The folding archive is a 138 GB split zip with 269 parts.
+- Its central directory (1.8 GB, in parts z265–z268 plus .zip) was downloaded and parsed with `experiments/vrf_index.py`. This gives the byte offset of every file (10.28 M entries) and is saved as `data_dl/vrfolding/index.pkl`.
+- `experiments/vrf_fetch.py` then downloads, through HTTP Range requests, only `mesh/cloth_verts`, `grip_vertex_id` and `.zattrs` for each frame, plus the faces once per video.
+- Cost is about 3 MB and about 15 s per video. Point clouds are skipped.
+
+**Archive contents.**
+
+| Garment | Videos | Frames per video (median) | Size |
+|---|---|---|---|
+| Trousers | 1540 | 49 | 47.8 GB |
+| Skirt | 463 | 49 | 14.3 GB |
+| T-shirt | 992 | 67 | 39.2 GB |
+| Top | 892 | 41 | 22.9 GB |
+
+Frames are stored every 5th simulation step. Frames of one video are scattered across about 35 parts, so only the range approach is practical.
+
+**In progress.** 200 T-shirt videos → `data_dl/vrfolding/videos/*.npz`, each holding verts (T, V ≈ 4–7 k, 3), faces, grip (T, 2) with −1 meaning not gripping, and frame_ids.
+
+**Cleanup.** The parts z01, z265–z268 and .zip (about 2.6 GB) are only needed to rebuild the index and can be deleted later.
+
+### Considered, not downloaded
+
+| Dataset | Status |
+|---|---|
+| ClothTransformer dataset (sim, ≥ 8.6 GB) | Kept as an option |
+| PhysTwin (real, 8 GB) | No ground truth |
+| Cloth-Splatting, AdaptiGraph (Google Drive, sim, no folds) | Not downloaded |
+| Flat'n'Fold | 2 TB, available on request only |
+| ClothCastBench | No release yet; worth watching |
+
+### Conclusion
+
+**No public real dataset has folds, actions and hidden-part ground truth.**
+
+**Second simulator for cross-checking.** NVIDIA Newton (`pip install "newton[examples]"`): runs on Windows, has VBD cloth with self-contact, and includes a Franka cloth-folding example.
+
+## 5i. VR-Folding results (201 T-shirt videos; `experiments/vr/`, `results/p6_vr.json`)
+
+### Data
+
+| Split | Garments | Frames |
+|---|---|---|
+| Train | 161 | 11,436 |
+| Val | 20 | 1,395 |
+| Test | 20 | 1,465 |
+
+- Splits are by garment instance.
+- 225 FPS particles per garment; two hands act as grippers.
+- **Only 31% of particles are visible on average.** T-shirts have two layers from frame 0.
+- **The closest gap between layers is about 0.16 particle spacings** (own simulation: about 0.9).
+
+### ParticleFormer prediction (test)
+
+| Model | 1-step | 5-step |
+|---|---|---|
+| hold | 0.258 | 1.057 |
+| damped velocity | 0.197 | 0.980 |
+| **PF** | **0.147** | **0.432** |
+
+### Combined system (hidden-part error / 95% coverage)
+
+| Configuration | Start | Mid |
+|---|---|---|
+| Hu-WRM + KF [kNN] | 2.164 / 0.54 | 2.101 / 0.50 |
+| PF alone | 0.863 / – | 0.988 / – |
+| PF + EnKF (no topology) | 0.852 / 0.66 | 0.966 / 0.75 |
+| **kNN + PF + EnKF** | **0.712** / 0.61 | **0.824** / 0.70 |
+| CČC + PF + EnKF | 0.757 / 0.64 | 0.867 / 0.73 |
+| CČC + PF + EnKF + inextensibility | 0.732 / 0.66 | 0.864 / 0.59 |
+
+kNN + PF + EnKF wins against every alternative in 90–100% of garments (Wilcoxon p ≤ 4e-5):
+
+| vs | Error reduction |
+|---|---|
+| no topology | 15–16% |
+| PF alone | 17% |
+| Hu | 61–67% |
+| CČC | 5–6% |
+
+### Interpretation
+
+- **PF + EnKF + a surface graph generalises** to independent, more realistic data with human folding.
+- **CČC's advantage disappears when the gap between layers (≈ 0.16) is smaller than its depth tolerance** (h = 0.5) and close to the depth noise (0.1). kNN is then better. The CČC benefit is conditional on layer separation ≳ h > noise.
+- **Untested so far:** tuning h for VR, e.g. h = 0.2–0.3.
+- **Calibration is better than in our own simulation** (coverage 0.6–0.75) but still well below 0.95.
+
+## 5j. Fair CČC retune on VR-Folding (`experiments/vrf_ccc_tune.py`, `results/vr_ccc_tune.json`)
+
+**Setup.** Tuned on 20 validation garments:
+- CČC: r ∈ {0.6, 0.8, 1.0}, h ∈ {0.15, 0.25, 0.35, 0.5}
+- kNN: k ∈ {4, 6, 8}
+
+Each method's best setting was then evaluated once on the 20 test garments.
+
+**Results.** Hidden error is in grid spacings; p is the paired Wilcoxon test.
+
+| Protocol | Best CČC | Best kNN | CČC better in | p |
+|---|---|---|---|---|
+| start | r = 1.0, h = 0.5: **0.732** | k = 8: **0.709** | 5% of garments | 4e-6 |
+| mid | r = 1.0, h = 0.5: **0.849** | k = 8: **0.819** | 15% of garments | 6e-5 |
+
+**Findings:**
+- **Even when tuned fairly, CČC loses to kNN by 3–4% on VR T-shirts.**
+- **A smaller h makes CČC worse** (h = 0.15 is the worst setting). When layer gaps are about 0.16 and close to the noise level, CČC cannot separate the layers, and dropping true edges costs more than removing false ones.
+
+**Verdict.** CČC is beneficial only when the layer gap is clearly larger than the depth noise (own simulation: gap ≈ 0.9). For thin, closely stacked garment layers, use kNN.
+
+## 5k. Real cloth (DOT) with 20 training sequences (`experiments/dot_combined.py`, `results/dot20_*.json`)
+
+### Open-loop prediction (test)
+
+| Model | 1-step | 5-step |
+|---|---|---|
+| Hu WRM | **0.048** | 0.310 |
+| damped velocity | 0.062 | 0.342 |
+| linear corner model | 0.081 | **0.293** |
+| PF faithful | 0.118 | 0.408 |
+| PF + velocity | 0.066 | 0.300 |
+
+- More data helped: 5 → 20 sequences improved PF + velocity from 0.331 to 0.300 at 5 steps.
+- PF still does not clearly beat the simple models on DOT.
+
+### Combined system
+
+Protocol and observations are identical to P1. Values are hidden error / 95% coverage.
+
+| Configuration | Hidden error / 95% coverage |
+|---|---|
+| **Hu faithful + KF (P1)** | **0.247** / 0.91 |
+| Hu + inextensibility (P1) | 0.237 / 0.22 |
+| PF alone | 0.827 / – |
+| PF + EnKF (no topology) | 0.693 / 0.42 |
+| kNN + PF + EnKF | 0.469 / 0.54 |
+| CČC + PF + EnKF | 0.456 / 0.54 |
+| CČC + PF + EnKF + inextensibility | 0.362 / 0.24 |
+
+### Findings
+
+- **The ranking of components holds:** filter > none, graph > none, inextensibility helps.
+- **On hanging cloth without real actions, the Hu WRM corner-interpolation model is better.** DOT motion is almost exactly corner-driven, so the Hu model fits it well.
+- The PF + velocity model inside the EnKF likely suffers from velocity computed on noisy members, the same failure as the damped EnKF.
+
+### Scope statement
+
+| Dataset | Result |
+|---|---|
+| Own simulation | Our system is +24% better than the prior method |
+| VR-Folding | Our system is +61–67% better |
+| DOT (no folds, no actions) | The prior method is better |
+
+## 5l. Calibration (`experiments/calibrate.py`, `results/calibration.json`)
+
+**Method.** Post-hoc covariance scaling, fitted on validation data and evaluated on test, in two forms:
+- one global factor;
+- one factor per bin of occlusion duration τ.
+
+**95% coverage on test:**
+
+| Setting | Before | After (global) | After (τ-bins) | Factor |
+|---|---|---|---|---|
+| SIM CČC + PF + EnKF | 0.52 | **0.96** | 0.96 | 16.8 |
+| SIM kNN + PF + EnKF | 0.42 | **0.95** | 0.95 | 23.5 |
+| VR-start kNN | 0.60 | **0.95** | 0.95 | 10.5 |
+| VR-start CČC | 0.64 | **0.95** | 0.95 | 9.5 |
+| VR-mid kNN | 0.70 | **0.95** | 0.95 | 5.1 |
+| VR-mid CČC | 0.74 | **0.95** | 0.94 | 4.3 |
+| DOT CČC + PF + EnKF + inextensibility | 0.24 | 0.69 ✗ | 0.68 ✗ | 6.6 |
+
+**Findings:**
+- **The 95% level is matched on held-out test data in SIM and VR.**
+- **Lower levels over-cover**, e.g. 50% → about 0.8. The errors are heavy-tailed, so a single variance scale cannot match every level.
+- **Cost:** the median predicted standard deviation grows about 2–4×.
+- **τ-bins help a little on VR** (calibration error 0.117 → 0.101) and not at all on SIM.
+- **On VR the fitted factor decreases with τ.** The filter's covariance grows too fast for long occlusions and too slowly for short ones.
+- **DOT failed.** The validation sequences (C25–C27) were part of PF's training data, so the errors there were optimistic and the factor came out too small. Calibration needs validation data the dynamics model has not seen. Fix: hold out 2–3 training sequences entirely.
+
+**Next.** Quantile (non-parametric) recalibration (Kuleshov et al., ICML 2018) to match all levels, and a proper DOT held-out split.
+
+**Update — both done.** Results: `results_calibration2_log.txt`. Raw arrays are cached in `results/calib_cache/`.
+- **Quantile recalibration** gives near-exact coverage at all levels:
+  - VR: calibration error 0.003–0.008, down from 0.16–0.30;
+  - SIM: 0.035–0.040, down from 0.36–0.45.
+- **DOT with held-out calibration sequences** (C25–C27 excluded from PF training via `dot_combined.py train17`, giving `pfdot17_vel.pt`) still fails: 95% → 0.74. The likely cause is distribution shift between sequences plus the collapsed covariance of the inextensibility variant.
+
+## 5. Already done (pilot, `experiments/`)
+
+- `pilot_filter.py`: constant-velocity / graph / inextensibility KF and EKF under synthetic patch occlusion. Inextensibility gives a 4× lower hidden error; the filter is over-confident.
+- `pf_dynamics.py` (velocity-based, **not faithful**): barely beats damped velocity, because there was no action input. This motivates P2's corner-action design.
+- `ccc.py`: CČC ≈ radius graph on DOT; no folds in DOT. This motivates P4.
+- `pf_ekf.py`: EKF with an autodiff Jacobian of the learned model. It works but takes 1–2 s/frame. It will be reused in P3.

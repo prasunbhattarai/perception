@@ -1,0 +1,12 @@
+
+=== protocol B ===
+  E1 Hu-WRM + KF [CCC]             q,c=(0.06,) hid=0.567 haus=1.836 vis=0.126 NEES/3=7.14 cov95=0.61  (50 eps, 40s)
+  E1 Hu-WRM + KF [kNN]             q,c=(0.06,) hid=0.656 haus=1.942 vis=0.127 NEES/3=9.35 cov95=0.55  (50 eps, 41s)
+  E2 damped + EnKF [CCC noise]     q,c=(0.03, 3.0) hid=1.632 haus=8.653 vis=0.163 NEES/3=33.81 cov95=0.35  (50 eps, 154s)
+  A  PF alone (no filter)          q,c=(0.0, 3.0) hid=0.559 haus=1.519 vis=0.160 NEES/3=nan cov95=nan  (50 eps, 27s)
+  B  PF + EnKF (no topology)       q,c=(0.06, 1.5) hid=0.596 haus=1.677 vis=0.165 NEES/3=6.60 cov95=0.60  (50 eps, 247s)
+  D  kNN + PF + EnKF               q,c=(0.06, 3.0) hid=0.501 haus=1.438 vis=0.139 NEES/3=15.37 cov95=0.38  (50 eps, 241s)
+  D  CCC + PF + EnKF               q,c=(0.06, 3.0) hid=0.438 haus=1.233 vis=0.130 NEES/3=8.68 cov95=0.50  (50 eps, 251s)
+  D+ CCC + PF + EnKF + inext       q,c=(0.06, 3.0) hid=0.417 haus=1.160 vis=0.147 NEES/3=25.04 cov95=0.36  (50 eps, 475s)
+
+=== protocol A ===

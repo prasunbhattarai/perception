@@ -1,0 +1,29 @@
+=== (a) edge quality ===
+
+--- camera tilt 0 deg  (1312 frames, visible points only) ---
+  recall >= 0.80: kNN:  16.04 false/frame [knn k=6, rec 0.88]   radius:  14.49 false/frame [radius 1.6, rec 0.95]   CCC:   1.91 false/frame [CCC r=0.8 h=0.5, rec 0.87]   
+  recall >= 0.90: kNN:  29.18 false/frame [knn k=8, rec 1.00]   radius:  14.49 false/frame [radius 1.6, rec 0.95]   CCC:   6.40 false/frame [CCC r=0.8 h=0.7, rec 0.91]   
+  recall >= 0.95: kNN:  29.18 false/frame [knn k=8, rec 1.00]   radius: (none reaches)   CCC: (none reaches)   
+
+--- camera tilt 30 deg  (1312 frames, visible points only) ---
+  recall >= 0.80: kNN:  15.77 false/frame [knn k=6, rec 0.88]   radius:  13.57 false/frame [radius 1.6, rec 0.95]   CCC:   7.91 false/frame [CCC r=0.8 h=0.7, rec 0.84]   
+  recall >= 0.90: kNN:  29.28 false/frame [knn k=8, rec 1.00]   radius:  13.57 false/frame [radius 1.6, rec 0.95]   CCC:  12.52 false/frame [CCC r=0.8 h=1.0, rec 0.96]   
+  recall >= 0.95: kNN:  29.28 false/frame [knn k=8, rec 1.00]   radius: (none reaches)   CCC:  12.52 false/frame [CCC r=0.8 h=1.0, rec 0.96]   
+
+--- camera tilt 60 deg  (1312 frames, visible points only) ---
+  recall >= 0.80: kNN:  13.02 false/frame [knn k=5, rec 0.82]   radius:  14.16 false/frame [radius 1.6, rec 0.95]   CCC: (none reaches)   
+  recall >= 0.90: kNN:  18.60 false/frame [knn k=6, rec 0.90]   radius:  14.16 false/frame [radius 1.6, rec 0.95]   CCC: (none reaches)   
+  recall >= 0.95: kNN:  35.32 false/frame [knn k=8, rec 1.00]   radius: (none reaches)   CCC: (none reaches)   
+
+=== (b) Hu motion-based false-edge detection on kNN k=6 ===
+  a1=0.3: Hu node-level -> keeps 0.73 of true, 0.31 of false edges | edge-level -> keeps 0.43 true, 0.11 false  (false edges before: 24150)
+  a1=0.5: Hu node-level -> keeps 0.94 of true, 0.55 of false edges | edge-level -> keeps 0.84 true, 0.28 false  (false edges before: 24260)
+  a1=0.8: Hu node-level -> keeps 0.97 of true, 0.68 of false edges | edge-level -> keeps 0.97 true, 0.44 false  (false edges before: 24287)
+  a1=1.2: Hu node-level -> keeps 0.99 of true, 0.80 of false edges | edge-level -> keeps 0.99 true, 0.59 false  (false edges before: 24232)
+
+=== (c) Hu-style EKF from a folded start ===
+  no graph (Euclidean)   q=0.06 R=2.0  err_hidden=0.671 haus_hidden=1.965 err_vis=0.126 nees_hidden=9.925 cover95=0.545  (50 eps, 67s)
+  kNN k=6                q=0.06 R=2.0  err_hidden=0.656 haus_hidden=1.942 err_vis=0.127 nees_hidden=9.355 cover95=0.550  (50 eps, 76s)
+  radius 1.45            q=0.06 R=2.0  err_hidden=0.639 haus_hidden=1.932 err_vis=0.127 nees_hidden=9.076 cover95=0.556  (50 eps, 36s)
+  CCC r=0.8 h=1.0        q=0.06 R=2.0  err_hidden=0.645 haus_hidden=1.899 err_vis=0.126 nees_hidden=9.306 cover95=0.556  (50 eps, 26s)
+  CCC r=0.8 h=0.5        q=0.06 R=2.0  err_hidden=0.567 haus_hidden=1.836 err_vis=0.126 nees_hidden=7.143 cover95=0.615  (50 eps, 29s)

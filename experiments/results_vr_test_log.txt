@@ -1,0 +1,18 @@
+
+=== VR-Folding protocol start ===
+  E1 Hu-WRM + KF [CCC]           params=(0.12,) hid=2.403 haus=10.219 vis=0.157 NEES/3=31.26 cov95=0.53 (20 eps, 9s)
+  E1 Hu-WRM + KF [kNN]           params=(0.12,) hid=2.164 haus=9.413 vis=0.156 NEES/3=24.86 cov95=0.54 (20 eps, 9s)
+  A  PF alone (no filter)        params=(0.0, 3.0) hid=0.863 haus=2.643 vis=0.160 NEES/3=nan cov95=nan (20 eps, 12s)
+  B  PF + EnKF (no topology)     params=(0.06, 1.5) hid=0.852 haus=2.598 vis=0.149 NEES/3=6.21 cov95=0.66 (20 eps, 94s)
+  D  kNN + PF + EnKF             params=(0.06, 3.0) hid=0.712 haus=2.197 vis=0.137 NEES/3=7.34 cov95=0.61 (20 eps, 95s)
+  D  CCC + PF + EnKF             params=(0.06, 3.0) hid=0.757 haus=2.420 vis=0.138 NEES/3=6.73 cov95=0.64 (20 eps, 93s)
+  D+ CCC + PF + EnKF + inext     params=(0.12, 3.0) hid=0.732 haus=2.280 vis=0.133 NEES/3=4.35 cov95=0.66 (20 eps, 164s)
+
+=== VR-Folding protocol mid ===
+  E1 Hu-WRM + KF [CCC]           params=(0.12,) hid=2.398 haus=9.614 vis=0.166 NEES/3=32.86 cov95=0.48 (20 eps, 2s)
+  E1 Hu-WRM + KF [kNN]           params=(0.12,) hid=2.101 haus=8.519 vis=0.163 NEES/3=24.78 cov95=0.50 (20 eps, 2s)
+  A  PF alone (no filter)        params=(0.0, 3.0) hid=0.988 haus=2.749 vis=0.160 NEES/3=nan cov95=nan (20 eps, 3s)
+  B  PF + EnKF (no topology)     params=(0.12, 1.5) hid=0.966 haus=2.746 vis=0.149 NEES/3=3.07 cov95=0.75 (20 eps, 32s)
+  D  kNN + PF + EnKF             params=(0.12, 3.0) hid=0.824 haus=2.346 vis=0.137 NEES/3=3.64 cov95=0.70 (20 eps, 38s)
+  D  CCC + PF + EnKF             params=(0.12, 3.0) hid=0.867 haus=2.486 vis=0.139 NEES/3=3.27 cov95=0.73 (20 eps, 35s)
+  D+ CCC + PF + EnKF + inext     params=(0.12, 3.0) hid=0.864 haus=2.530 vis=0.144 NEES/3=5.58 cov95=0.59 (20 eps, 64s)

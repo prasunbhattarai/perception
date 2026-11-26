@@ -1,0 +1,36 @@
+  tuned ccc kappa=0.5: q=0.05 R=5.0 train_hidden_err=0.282
+  tuned ccc kappa=1.0: q=0.05 R=5.0 train_hidden_err=0.282
+  tuned euclid kappa=1.0: q=0.05 R=5.0 train_hidden_err=0.280
+  tuned mesh kappa=1.0: q=0.05 R=5.0 train_hidden_err=0.285
+Hu faithful (CCC-EGD, hidden Q x0.5) C06 {'err_hidden': 0.359, 'err_vis': 0.087, 'nees_hidden': 1.676, 'cover95': 0.855, 'err_reobs': 0.133, 'haus_hidden': 0.732} 8s
+Hu faithful (CCC-EGD, hidden Q x0.5) C07 {'err_hidden': 0.173, 'err_vis': 0.09, 'nees_hidden': 0.518, 'cover95': 0.957, 'err_reobs': 0.127, 'haus_hidden': 0.33} 6s
+Hu faithful (CCC-EGD, hidden Q x0.5) C08 {'err_hidden': 0.198, 'err_vis': 0.088, 'nees_hidden': 0.735, 'cover95': 0.922, 'err_reobs': 0.123, 'haus_hidden': 0.311} 6s
+Hu faithful (CCC-EGD, hidden Q x0.5) C10 {'err_hidden': 0.26, 'err_vis': 0.092, 'nees_hidden': 0.901, 'cover95': 0.914, 'err_reobs': 0.122, 'haus_hidden': 0.506} 7s
+Hu uniform Q (CCC-EGD) C06 {'err_hidden': 0.359, 'err_vis': 0.087, 'nees_hidden': 0.952, 'cover95': 0.933, 'err_reobs': 0.131, 'haus_hidden': 0.732} 6s
+Hu uniform Q (CCC-EGD) C07 {'err_hidden': 0.173, 'err_vis': 0.09, 'nees_hidden': 0.332, 'cover95': 0.982, 'err_reobs': 0.129, 'haus_hidden': 0.33} 7s
+Hu uniform Q (CCC-EGD) C08 {'err_hidden': 0.198, 'err_vis': 0.088, 'nees_hidden': 0.454, 'cover95': 0.954, 'err_reobs': 0.127, 'haus_hidden': 0.311} 6s
+Hu uniform Q (CCC-EGD) C10 {'err_hidden': 0.26, 'err_vis': 0.092, 'nees_hidden': 0.529, 'cover95': 0.987, 'err_reobs': 0.127, 'haus_hidden': 0.506} 6s
+Hu, Euclidean dist (no topology) C06 {'err_hidden': 0.363, 'err_vis': 0.087, 'nees_hidden': 0.955, 'cover95': 0.933, 'err_reobs': 0.132, 'haus_hidden': 0.7} 6s
+Hu, Euclidean dist (no topology) C07 {'err_hidden': 0.172, 'err_vis': 0.09, 'nees_hidden': 0.329, 'cover95': 0.982, 'err_reobs': 0.129, 'haus_hidden': 0.329} 6s
+Hu, Euclidean dist (no topology) C08 {'err_hidden': 0.197, 'err_vis': 0.088, 'nees_hidden': 0.45, 'cover95': 0.954, 'err_reobs': 0.127, 'haus_hidden': 0.309} 6s
+Hu, Euclidean dist (no topology) C10 {'err_hidden': 0.261, 'err_vis': 0.092, 'nees_hidden': 0.534, 'cover95': 0.987, 'err_reobs': 0.127, 'haus_hidden': 0.507} 6s
+Hu, true-mesh EGD (oracle topology) C06 {'err_hidden': 0.363, 'err_vis': 0.087, 'nees_hidden': 0.984, 'cover95': 0.93, 'err_reobs': 0.132, 'haus_hidden': 0.736} 6s
+Hu, true-mesh EGD (oracle topology) C07 {'err_hidden': 0.174, 'err_vis': 0.091, 'nees_hidden': 0.335, 'cover95': 0.981, 'err_reobs': 0.129, 'haus_hidden': 0.334} 6s
+Hu, true-mesh EGD (oracle topology) C08 {'err_hidden': 0.199, 'err_vis': 0.088, 'nees_hidden': 0.451, 'cover95': 0.954, 'err_reobs': 0.127, 'haus_hidden': 0.311} 7s
+Hu, true-mesh EGD (oracle topology) C10 {'err_hidden': 0.261, 'err_vis': 0.092, 'nees_hidden': 0.539, 'cover95': 0.986, 'err_reobs': 0.127, 'haus_hidden': 0.53} 6s
+Hu uniform + inextensibility C06 {'err_hidden': 0.26, 'err_vis': 0.128, 'nees_hidden': 9.533, 'cover95': 0.181, 'err_reobs': 0.159, 'haus_hidden': 0.48} 92s
+Hu uniform + inextensibility C07 {'err_hidden': 0.214, 'err_vis': 0.134, 'nees_hidden': 8.077, 'cover95': 0.246, 'err_reobs': 0.161, 'haus_hidden': 0.396} 86s
+Hu uniform + inextensibility C08 {'err_hidden': 0.228, 'err_vis': 0.13, 'nees_hidden': 8.962, 'cover95': 0.253, 'err_reobs': 0.149, 'haus_hidden': 0.421} 83s
+Hu uniform + inextensibility C10 {'err_hidden': 0.244, 'err_vis': 0.13, 'nees_hidden': 8.394, 'cover95': 0.197, 'err_reobs': 0.149, 'haus_hidden': 0.475} 84s
+D:\Perception\experiments\hu_ekf.py:228: RuntimeWarning: Mean of empty slice
+  g = lambda k: np.nanmean([x.get(k, np.nan) for x in res])
+
+method                                    hidden_err  haus_hid  vis_err  NEES/3  cover95
+[pilot] hold                                  1.141       nan    0.159     nan      nan
+[pilot] graph                                 1.251       nan    0.107    0.13     1.00
+[pilot] graph+inext                           0.262       nan    0.129    2.14     0.74
+Hu faithful (CCC-EGD, hidden Q x0.5)          0.247     0.470    0.089    0.96     0.91
+Hu uniform Q (CCC-EGD)                        0.247     0.470    0.089    0.57     0.96
+Hu, Euclidean dist (no topology)              0.248     0.462    0.089    0.57     0.96
+Hu, true-mesh EGD (oracle topology)           0.249     0.477    0.090    0.58     0.96
+Hu uniform + inextensibility                  0.237     0.443    0.130    8.74     0.22

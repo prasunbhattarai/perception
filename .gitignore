@@ -1,0 +1,17 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+
+# Raw datasets (large, third-party; see README "Data" to obtain/regenerate)
+C01-10/
+data_dl/
+experiments/data/*.npz
+experiments/sim/*.npz
+experiments/vr/*.npz
+
+# Third-party papers (copyrighted; links are in REPORT.md)
+papers/
+
+# Regenerable caches
+experiments/results/calib_cache/

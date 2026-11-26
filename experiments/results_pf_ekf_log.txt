@@ -1,0 +1,8 @@
+D:\Perception\experiments\pf_dynamics.py:43: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+using id model
+dampvel 0.025 0.203
+dampvel 0.05 0.320
+dampvel 0.1 0.534
+D:\Perception\.venv\Lib\site-packages\torch\autograd\graph.py:1113: UserWarning: There is a performance drop because we have not yet implemented the batching rule for aten::_scaled_dot_product_efficient_attention_backward. Please file us an issue on GitHub so that we can prioritize its implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\functorch\BatchedFallback.cpp:85.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass

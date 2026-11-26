@@ -1,0 +1,34 @@
+[
+ {
+  "a1": 0.3,
+  "true_kept_node": 0.7313336657588891,
+  "false_kept_node": 0.31478260869565217,
+  "true_kept_edge": 0.42870951303309096,
+  "false_kept_edge": 0.11440993788819875,
+  "false_total": 24150
+ },
+ {
+  "a1": 0.5,
+  "true_kept_node": 0.9353172007131578,
+  "false_kept_node": 0.5548639736191261,
+  "true_kept_edge": 0.8362684795865701,
+  "false_kept_edge": 0.2758037922506183,
+  "false_total": 24260
+ },
+ {
+  "a1": 0.8,
+  "true_kept_node": 0.9706424894204454,
+  "false_kept_node": 0.6841520154815334,
+  "true_kept_edge": 0.9723961581502302,
+  "false_kept_edge": 0.44093547988635895,
+  "false_total": 24287
+ },
+ {
+  "a1": 1.2,
+  "true_kept_node": 0.9851205774653907,
+  "false_kept_node": 0.7974166391548366,
+  "true_kept_edge": 0.9923662950829734,
+  "false_kept_edge": 0.5904176295807197,
+  "false_total": 24232
+ }
+]

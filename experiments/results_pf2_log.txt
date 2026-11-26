@@ -1,0 +1,42 @@
+windows: train 2493  val 416  test 2252
+hold {'err1': 0.11121512204408646, 'err5': 0.4878123700618744, 'chamfer5': 0.47742441296577454} 0s
+damped velocity (0.9) {'err1': 0.062461622059345245, 'err5': 0.34211400151252747, 'chamfer5': 0.3378734588623047} 0s
+linear corner model {'err1': 0.0807899758219719, 'err5': 0.27798476815223694, 'chamfer5': 0.2742183804512024} 0s
+Hu WRM transition (R=5) {'err1': 0.04828633740544319, 'err5': 0.3101053833961487, 'chamfer5': 0.3061351478099823} 57s
+PF faithful (CD+HD)
+  ep   0 loss 0.7207 val_err(5-step mean) 0.4973
+  ep  10 loss 0.3202 val_err(5-step mean) 0.3176
+  ep  20 loss 0.2997 val_err(5-step mean) 0.2851
+  ep  30 loss 0.2947 val_err(5-step mean) 0.2657
+  ep  40 loss 0.2836 val_err(5-step mean) 0.2469
+  ep  50 loss 0.2407 val_err(5-step mean) 0.2373
+  ep  59 loss 0.2843 val_err(5-step mean) 0.2394
+  {'err1': 0.1270342320203781, 'err5': 0.4780297875404358, 'chamfer5': 0.4456002712249756} 405s
+PF faithful (MSE)
+  ep   0 loss 0.4155 val_err(5-step mean) 0.4950
+  ep  10 loss 0.0669 val_err(5-step mean) 0.2661
+  ep  20 loss 0.0483 val_err(5-step mean) 0.2356
+  ep  30 loss 0.0297 val_err(5-step mean) 0.2258
+  ep  40 loss 0.0240 val_err(5-step mean) 0.2224
+  ep  50 loss 0.0200 val_err(5-step mean) 0.2163
+  ep  59 loss 0.0269 val_err(5-step mean) 0.2153
+  {'err1': 0.1299128383398056, 'err5': 0.43599584698677063, 'chamfer5': 0.4081743061542511} 378s
+PF + velocity (MSE)
+  ep   0 loss 0.3337 val_err(5-step mean) 0.4125
+  ep  10 loss 0.0653 val_err(5-step mean) 0.2923
+  ep  20 loss 0.0451 val_err(5-step mean) 0.2126
+  ep  30 loss 0.0435 val_err(5-step mean) 0.1806
+  ep  40 loss 0.0271 val_err(5-step mean) 0.1665
+  ep  50 loss 0.0212 val_err(5-step mean) 0.1585
+  ep  59 loss 0.0230 val_err(5-step mean) 0.1608
+  {'err1': 0.07093580067157745, 'err5': 0.33068981766700745, 'chamfer5': 0.3137066960334778} 381s
+
+Open-loop prediction on DOT test (C06,C07,C08,C10), grid units
+model                              1-step   5-step  Chamfer@5
+hold                                0.111    0.488      0.477
+damped velocity (0.9)               0.062    0.342      0.338
+linear corner model                 0.081    0.278      0.274
+Hu WRM transition (R=5)             0.048    0.310      0.306
+PF faithful (CD+HD)                 0.127    0.478      0.446
+PF faithful (MSE)                   0.130    0.436      0.408
+PF + velocity (MSE)                 0.071    0.331      0.314

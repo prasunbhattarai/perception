@@ -1,0 +1,386 @@
+{
+ "0": {
+  "knn k=3": {
+   "family": "kNN",
+   "recall": 0.49233470331454243,
+   "false_per_frame": 5.2682926829268295,
+   "edges_per_frame": 326.4809451219512
+  },
+  "knn k=4": {
+   "family": "kNN",
+   "recall": 0.6344879202326587,
+   "false_per_frame": 8.065548780487806,
+   "edges_per_frame": 426.8292682926829
+  },
+  "knn k=5": {
+   "family": "kNN",
+   "recall": 0.7897100317059487,
+   "false_per_frame": 11.525914634146341,
+   "edges_per_frame": 541.1173780487804
+  },
+  "knn k=6": {
+   "family": "kNN",
+   "recall": 0.8779561082851263,
+   "false_per_frame": 16.038109756097562,
+   "edges_per_frame": 643.1326219512196
+  },
+  "knn k=8": {
+   "family": "kNN",
+   "recall": 0.9985546678722813,
+   "false_per_frame": 29.17530487804878,
+   "edges_per_frame": 829.0182926829268
+  },
+  "radius 1.1": {
+   "family": "radius",
+   "recall": 0.37500043922167575,
+   "false_per_frame": 3.481707317073171,
+   "edges_per_frame": 247.577743902439
+  },
+  "radius 1.25": {
+   "family": "radius",
+   "recall": 0.5451068948433033,
+   "false_per_frame": 5.719512195121951,
+   "edges_per_frame": 360.5586890243902
+  },
+  "radius 1.45": {
+   "family": "radius",
+   "recall": 0.7910932871701591,
+   "false_per_frame": 9.785823170731707,
+   "edges_per_frame": 524.9657012195122
+  },
+  "radius 1.6": {
+   "family": "radius",
+   "recall": 0.9466492071170309,
+   "false_per_frame": 14.488567073170731,
+   "edges_per_frame": 632.3826219512196
+  },
+  "CCC r=0.6 h=0.3": {
+   "family": "CCC",
+   "recall": 0.42680400054814865,
+   "false_per_frame": 0.2614329268292683,
+   "edges_per_frame": 278.0388719512195
+  },
+  "CCC r=0.6 h=0.5": {
+   "family": "CCC",
+   "recall": 0.4729808393936164,
+   "false_per_frame": 0.8734756097560976,
+   "edges_per_frame": 308.7309451219512
+  },
+  "CCC r=0.6 h=0.7": {
+   "family": "CCC",
+   "recall": 0.49955550766412543,
+   "false_per_frame": 2.961890243902439,
+   "edges_per_frame": 328.1265243902439
+  },
+  "CCC r=0.6 h=1.0": {
+   "family": "CCC",
+   "recall": 0.52337889135764,
+   "false_per_frame": 8.172256097560975,
+   "edges_per_frame": 348.9245426829268
+  },
+  "CCC r=0.7 h=0.3": {
+   "family": "CCC",
+   "recall": 0.6156201282995797,
+   "false_per_frame": 0.4054878048780488,
+   "edges_per_frame": 401.1211890243902
+  },
+  "CCC r=0.7 h=0.5": {
+   "family": "CCC",
+   "recall": 0.6808099950455795,
+   "false_per_frame": 1.2339939024390243,
+   "edges_per_frame": 444.4435975609756
+  },
+  "CCC r=0.7 h=0.7": {
+   "family": "CCC",
+   "recall": 0.7171939474081822,
+   "false_per_frame": 4.201981707317073,
+   "edges_per_frame": 471.1638719512195
+  },
+  "CCC r=0.7 h=1.0": {
+   "family": "CCC",
+   "recall": 0.7475974574335633,
+   "false_per_frame": 11.893292682926829,
+   "edges_per_frame": 499.0449695121951
+  },
+  "CCC r=0.8 h=0.3": {
+   "family": "CCC",
+   "recall": 0.7939113334418699,
+   "false_per_frame": 0.6028963414634146,
+   "edges_per_frame": 518.2309451219512
+  },
+  "CCC r=0.8 h=0.5": {
+   "family": "CCC",
+   "recall": 0.8731726914215907,
+   "false_per_frame": 1.9115853658536586,
+   "edges_per_frame": 571.5693597560976
+  },
+  "CCC r=0.8 h=0.7": {
+   "family": "CCC",
+   "recall": 0.9140659863220514,
+   "false_per_frame": 6.399390243902439,
+   "edges_per_frame": 603.374237804878
+  },
+  "CCC r=0.8 h=1.0": {
+   "family": "CCC",
+   "recall": 0.946308371096637,
+   "false_per_frame": 17.18673780487805,
+   "edges_per_frame": 637.5243902439024
+  }
+ },
+ "30": {
+  "knn k=3": {
+   "family": "kNN",
+   "recall": 0.4956990883097375,
+   "false_per_frame": 4.891768292682927,
+   "edges_per_frame": 321.4283536585366
+  },
+  "knn k=4": {
+   "family": "kNN",
+   "recall": 0.6381628201427129,
+   "false_per_frame": 7.628810975609756,
+   "edges_per_frame": 420.3147865853659
+  },
+  "knn k=5": {
+   "family": "kNN",
+   "recall": 0.7933526028870791,
+   "false_per_frame": 11.152439024390244,
+   "edges_per_frame": 532.9016768292682
+  },
+  "knn k=6": {
+   "family": "kNN",
+   "recall": 0.8805111981821296,
+   "false_per_frame": 15.768292682926829,
+   "edges_per_frame": 633.2149390243902
+  },
+  "knn k=8": {
+   "family": "kNN",
+   "recall": 0.9983900778967517,
+   "false_per_frame": 29.277439024390244,
+   "edges_per_frame": 817.0876524390244
+  },
+  "radius 1.1": {
+   "family": "radius",
+   "recall": 0.3748926419133158,
+   "false_per_frame": 3.1753048780487805,
+   "edges_per_frame": 241.7766768292683
+  },
+  "radius 1.25": {
+   "family": "radius",
+   "recall": 0.5456234435323416,
+   "false_per_frame": 5.223323170731708,
+   "edges_per_frame": 352.5236280487805
+  },
+  "radius 1.45": {
+   "family": "radius",
+   "recall": 0.7915198790641849,
+   "false_per_frame": 9.201219512195122,
+   "edges_per_frame": 513.2301829268292
+  },
+  "radius 1.6": {
+   "family": "radius",
+   "recall": 0.9466869024931033,
+   "false_per_frame": 13.570121951219512,
+   "edges_per_frame": 617.9657012195122
+  },
+  "CCC r=0.6 h=0.3": {
+   "family": "CCC",
+   "recall": 0.21858046555976537,
+   "false_per_frame": 0.7957317073170732,
+   "edges_per_frame": 139.9169207317073
+  },
+  "CCC r=0.6 h=0.5": {
+   "family": "CCC",
+   "recall": 0.4067425070943182,
+   "false_per_frame": 1.8856707317073171,
+   "edges_per_frame": 260.750762195122
+  },
+  "CCC r=0.6 h=0.7": {
+   "family": "CCC",
+   "recall": 0.5353038907648687,
+   "false_per_frame": 3.3201219512195124,
+   "edges_per_frame": 344.0259146341463
+  },
+  "CCC r=0.6 h=1.0": {
+   "family": "CCC",
+   "recall": 0.6004063136736769,
+   "false_per_frame": 5.907012195121951,
+   "edges_per_frame": 388.1539634146341
+  },
+  "CCC r=0.7 h=0.3": {
+   "family": "CCC",
+   "recall": 0.29413061211777825,
+   "false_per_frame": 1.4893292682926829,
+   "edges_per_frame": 188.71951219512195
+  },
+  "CCC r=0.7 h=0.5": {
+   "family": "CCC",
+   "recall": 0.5352919121777909,
+   "false_per_frame": 3.1798780487804876,
+   "edges_per_frame": 343.9192073170732
+  },
+  "CCC r=0.7 h=0.7": {
+   "family": "CCC",
+   "recall": 0.7247296732361231,
+   "false_per_frame": 5.185975609756097,
+   "edges_per_frame": 466.6196646341463
+  },
+  "CCC r=0.7 h=1.0": {
+   "family": "CCC",
+   "recall": 0.830287378282582,
+   "false_per_frame": 8.657774390243903,
+   "edges_per_frame": 538.0365853658536
+  },
+  "CCC r=0.8 h=0.3": {
+   "family": "CCC",
+   "recall": 0.3572721403219605,
+   "false_per_frame": 2.7934451219512195,
+   "edges_per_frame": 230.6935975609756
+  },
+  "CCC r=0.8 h=0.5": {
+   "family": "CCC",
+   "recall": 0.6305156901522838,
+   "false_per_frame": 5.192073170731708,
+   "edges_per_frame": 407.7134146341463
+  },
+  "CCC r=0.8 h=0.7": {
+   "family": "CCC",
+   "recall": 0.843510540557699,
+   "false_per_frame": 7.913109756097561,
+   "edges_per_frame": 547.9329268292682
+  },
+  "CCC r=0.8 h=1.0": {
+   "family": "CCC",
+   "recall": 0.9606731007650724,
+   "false_per_frame": 12.523628048780488,
+   "edges_per_frame": 636.6272865853658
+  }
+ },
+ "60": {
+  "knn k=3": {
+   "family": "kNN",
+   "recall": 0.5297738570369319,
+   "false_per_frame": 5.525914634146342,
+   "edges_per_frame": 285.5274390243902
+  },
+  "knn k=4": {
+   "family": "kNN",
+   "recall": 0.6768918248945919,
+   "false_per_frame": 8.644817073170731,
+   "edges_per_frame": 374.7782012195122
+  },
+  "knn k=5": {
+   "family": "kNN",
+   "recall": 0.8206577933255432,
+   "false_per_frame": 13.021341463414634,
+   "edges_per_frame": 472.047256097561
+  },
+  "knn k=6": {
+   "family": "kNN",
+   "recall": 0.901275427006995,
+   "false_per_frame": 18.604420731707318,
+   "edges_per_frame": 560.7705792682926
+  },
+  "knn k=8": {
+   "family": "kNN",
+   "recall": 0.9969039342118926,
+   "false_per_frame": 35.3155487804878,
+   "edges_per_frame": 731.1013719512196
+  },
+  "radius 1.1": {
+   "family": "radius",
+   "recall": 0.37568425686377455,
+   "false_per_frame": 3.6478658536585367,
+   "edges_per_frame": 199.5030487804878
+  },
+  "radius 1.25": {
+   "family": "radius",
+   "recall": 0.545932775739246,
+   "false_per_frame": 5.874237804878049,
+   "edges_per_frame": 290.5243902439024
+  },
+  "radius 1.45": {
+   "family": "radius",
+   "recall": 0.7918352781852404,
+   "false_per_frame": 9.887195121951219,
+   "edges_per_frame": 422.9885670731707
+  },
+  "radius 1.6": {
+   "family": "radius",
+   "recall": 0.9469208258320403,
+   "false_per_frame": 14.158536585365853,
+   "edges_per_frame": 509.6966463414634
+  },
+  "CCC r=0.6 h=0.3": {
+   "family": "CCC",
+   "recall": 0.11542168357534906,
+   "false_per_frame": 2.3094512195121952,
+   "edges_per_frame": 62.5
+  },
+  "CCC r=0.6 h=0.5": {
+   "family": "CCC",
+   "recall": 0.22488084461025695,
+   "false_per_frame": 3.5701219512195124,
+   "edges_per_frame": 120.83231707317073
+  },
+  "CCC r=0.6 h=0.7": {
+   "family": "CCC",
+   "recall": 0.3702847883282561,
+   "false_per_frame": 4.7751524390243905,
+   "edges_per_frame": 197.8528963414634
+  },
+  "CCC r=0.6 h=1.0": {
+   "family": "CCC",
+   "recall": 0.5938947396131161,
+   "false_per_frame": 6.433689024390244,
+   "edges_per_frame": 316.1692073170732
+  },
+  "CCC r=0.7 h=0.3": {
+   "family": "CCC",
+   "recall": 0.16186705783076497,
+   "false_per_frame": 3.4939024390243905,
+   "edges_per_frame": 87.96646341463415
+  },
+  "CCC r=0.7 h=0.5": {
+   "family": "CCC",
+   "recall": 0.30353729538105595,
+   "false_per_frame": 5.576219512195122,
+   "edges_per_frame": 163.9717987804878
+  },
+  "CCC r=0.7 h=0.7": {
+   "family": "CCC",
+   "recall": 0.4755861245943452,
+   "false_per_frame": 7.560213414634147,
+   "edges_per_frame": 255.7705792682927
+  },
+  "CCC r=0.7 h=1.0": {
+   "family": "CCC",
+   "recall": 0.7223076146838635,
+   "false_per_frame": 10.208841463414634,
+   "edges_per_frame": 387.7423780487805
+  },
+  "CCC r=0.8 h=0.3": {
+   "family": "CCC",
+   "recall": 0.20086841939772235,
+   "false_per_frame": 4.877286585365853,
+   "edges_per_frame": 110.17454268292683
+  },
+  "CCC r=0.8 h=0.5": {
+   "family": "CCC",
+   "recall": 0.3636305137246242,
+   "false_per_frame": 7.960365853658536,
+   "edges_per_frame": 198.6592987804878
+  },
+  "CCC r=0.8 h=0.7": {
+   "family": "CCC",
+   "recall": 0.5473791664168267,
+   "false_per_frame": 10.948932926829269,
+   "edges_per_frame": 298.561737804878
+  },
+  "CCC r=0.8 h=1.0": {
+   "family": "CCC",
+   "recall": 0.7991257306905382,
+   "false_per_frame": 15.026676829268293,
+   "edges_per_frame": 439.4390243902439
+  }
+ }
+}

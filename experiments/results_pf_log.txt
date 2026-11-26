@@ -1,0 +1,33 @@
+PFLite (no ID, faithful)
+D:\Perception\experiments\pf_dynamics.py:43: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+  ep   0 train_mse 0.1554 val_err5 0.2540
+  ep  10 train_mse 0.0706 val_err5 0.1863
+  ep  20 train_mse 0.0320 val_err5 0.1578
+  ep  30 train_mse 0.0195 val_err5 0.1490
+  ep  40 train_mse 0.0128 val_err5 0.1530
+  ep  50 train_mse 0.0121 val_err5 0.1589
+  ep  59 train_mse 0.0124 val_err5 0.1592
+  510s  params=432003
+PFLite + vertex-ID emb
+D:\Perception\experiments\pf_dynamics.py:43: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+  ep   0 train_mse 0.2032 val_err5 0.2286
+  ep  10 train_mse 0.0648 val_err5 0.1857
+  ep  20 train_mse 0.0467 val_err5 0.1693
+  ep  30 train_mse 0.0196 val_err5 0.1455
+  ep  40 train_mse 0.0148 val_err5 0.1458
+  ep  50 train_mse 0.0125 val_err5 0.1488
+  ep  59 train_mse 0.0154 val_err5 0.1499
+  632s  params=460803
+
+Open-loop prediction error on test seqs (grid units): [1-step, 5-step]
+  hold (zero-vel)                               (0.11144384555518627, 0.4898947849869728)
+  const-vel                                     (0.06425526831299067, 0.38933921605348587)
+  damped-vel 0.9                                (0.0621701218187809, 0.34157900512218475)
+  PFLite (no ID, faithful)                      (0.05890821758657694, 0.3784325532615185)
+  PFLite (no ID, faithful) | train 1-step resid std 0.032133303582668304
+  PFLite + vertex-ID emb                        (0.058078025467693806, 0.36465049162507057)
+  PFLite + vertex-ID emb | train 1-step resid std 0.032109249383211136
+  damped-vel | train 1-step resid std           0.04625292122364044
+  best_damp                                     0.9

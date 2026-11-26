@@ -1,0 +1,17 @@
+windows train 10038 val 1676 test 2252
+hold {'err1': 0.1112, 'err5': 0.4878, 'chamfer5': 0.4774}
+damped velocity (0.9) {'err1': 0.0625, 'err5': 0.3421, 'chamfer5': 0.3379}
+linear corner model {'err1': 0.0821, 'err5': 0.2929, 'chamfer5': 0.2884}
+Hu WRM transition (R=5) {'err1': 0.0483, 'err5': 0.3101, 'chamfer5': 0.3061}
+PF faith
+  ep   0 loss 0.1465 val_err(5-step mean) 0.2661
+  ep  10 loss 0.0747 val_err(5-step mean) 0.2006
+  ep  20 loss 0.0174 val_err(5-step mean) 0.1571
+  ep  24 loss 0.0202 val_err(5-step mean) 0.1549
+  {'err1': 0.1182, 'err5': 0.4084, 'chamfer5': 0.3887}
+PF vel
+  ep   0 loss 0.0995 val_err(5-step mean) 0.2180
+  ep  10 loss 0.0497 val_err(5-step mean) 0.1338
+  ep  20 loss 0.0116 val_err(5-step mean) 0.1015
+  ep  24 loss 0.0126 val_err(5-step mean) 0.1006
+  {'err1': 0.0655, 'err5': 0.3002, 'chamfer5': 0.2854}
