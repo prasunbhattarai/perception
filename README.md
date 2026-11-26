@@ -16,6 +16,7 @@ Uncertainty is calibrated afterwards with quantile recalibration.
 | [`REPORT.md`](REPORT.md) | Full investigation report: methods, results, novelty, recommendation |
 | [`PLAN.md`](PLAN.md) | Detailed experiment log: every phase, every number |
 | [`INNOVATION_ROADMAP.md`](INNOVATION_ROADMAP.md) | Research roadmap for the next generation of the system (not yet implemented) |
+| [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | Detailed experiment plan: factors, interaction hypotheses, factorial designs, sample sizes, compute budget |
 
 ## Headline results (26 Nov 2026)
 
