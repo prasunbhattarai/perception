@@ -63,6 +63,9 @@ def run(ep, D, rec, q, R=2.0, kappa=0.5, r_obs=0.1, gripper_mode="extra"):
         P = 0.5 * (P + P.T)
         vis = ep.V[t]
         idx = np.flatnonzero(vis)
+        new = np.flatnonzero(vis & ~ep.V[t - 1])
+        if len(new):
+            rec.reobs(t, new, Xs[new], np.diag(P)[new, None, None] * np.eye(3)[None], Z[t, new])
         if len(idx):
             HP = P[idx]
             Sm = HP[:, idx] + r_obs ** 2 * np.eye(len(idx))

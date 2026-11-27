@@ -1,0 +1,2 @@
+extra videos kept 188; skipped duplicates 41; skipped (garment in train/val) 0
+test_all: 208 garments-videos (original test 20 + extra 188)

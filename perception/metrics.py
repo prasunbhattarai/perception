@@ -21,7 +21,19 @@ class Recorder:
         self.frames = {"err_hidden": [], "haus_hidden": [], "err_vis": [], "nees_hidden": [], "cover95": []}
         self.log_events = log_events
         self.ev = {"t": [], "i": [], "d": [], "C": [], "tau": []}
+        # re-observation events: label available WITHOUT ground truth (innovation of a particle
+        # that was hidden at t-1 and is visible at t, w.r.t. the PRIOR (predicted) estimate)
+        self.re = {"t": [], "i": [], "nu": [], "Cp": [], "tau": []}
         self.tau = None
+
+    def reobs(self, t, idx, prior_mean, prior_cov, z):
+        """idx: particles hidden at t-1 and visible at t; prior_mean/cov: filter prediction for
+        them before the update at t; z: their observations at t."""
+        if not self.log_events or len(idx) == 0:
+            return
+        tau_prev = self.tau[idx] if self.tau is not None else np.zeros(len(idx))
+        self.re["t"].append(np.full(len(idx), t)); self.re["i"].append(np.asarray(idx))
+        self.re["nu"].append(z - prior_mean); self.re["Cp"].append(prior_cov); self.re["tau"].append(tau_prev)
 
     def frame(self, t, est, cov, truth, vis):
         e = np.linalg.norm(est - truth, axis=1)
@@ -51,4 +63,7 @@ class Recorder:
     def events(self):
         if not self.ev["t"]:
             return None
-        return {k: np.concatenate(v) for k, v in self.ev.items()}
+        out = {k: np.concatenate(v) for k, v in self.ev.items()}
+        if self.re["t"]:
+            out.update({f"r{k}": np.concatenate(v) for k, v in self.re.items()})
+        return out

@@ -31,6 +31,10 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         ens = m + infl * (ens - m)
         vis = ep.V[t]
         idx = np.flatnonzero(vis)
+        new = np.flatnonzero(vis & ~ep.V[t - 1])                 # re-observed now (no RNG used)
+        if len(new):
+            pm = ens[:, new].mean(0); pd = ens[:, new] - pm
+            rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Z[t, new])
         if not filt:                                     # model alone: visible nodes reset to observations
             ens[:, idx] = Z[t, idx]
         else:

@@ -1,0 +1,40 @@
+
+=== p1_vr_start_knn_pf_enkf ===
+    ran p1_vr_start_knn_pf_enkf_cal on val: n=20 (17s)
+    ran p1_vr_start_knn_pf_enkf_eval on test_all: n=208 (202s)
+  raw       cov 50/68/90/95/99 = 0.32/0.41/0.55/0.60/0.68  cal.err 0.295  95%: reappearing 0.58 / never 0.60  rolling95 first->last 0.26->0.66  s95 1.00
+  offline   cov 50/68/90/95/99 = 0.51/0.69/0.90/0.95/0.99  cal.err 0.004  95%: reappearing 0.92 / never 0.95  rolling95 first->last 0.79->1.00  s95 10.42
+  aci       cov 50/68/90/95/99 = 0.52/0.69/0.91/0.95/0.99  cal.err 0.008  95%: reappearing 0.93 / never 0.96  rolling95 first->last 0.31->1.00  s95 11.21
+  aci_warm  cov 50/68/90/95/99 = 0.52/0.69/0.91/0.96/0.99  cal.err 0.010  95%: reappearing 0.94 / never 0.96  rolling95 first->last 0.80->1.00  s95 11.26
+  aci_tau   cov 50/68/90/95/99 = 0.54/0.71/0.92/0.96/0.99  cal.err 0.019  95%: reappearing 0.94 / never 0.96  rolling95 first->last 0.35->1.00  s95 10.78
+  accuracy (CRN, test_all): hid=0.7416  n=208  gamma=0.1 gamma_tau=0.2
+
+=== p1_vr_start_ccc_pf_enkf ===
+    ran p1_vr_start_ccc_pf_enkf_cal on val: n=20 (18s)
+    ran p1_vr_start_ccc_pf_enkf_eval on test_all: n=208 (293s)
+  raw       cov 50/68/90/95/99 = 0.37/0.46/0.59/0.64/0.71  cal.err 0.249  95%: reappearing 0.61 / never 0.65  rolling95 first->last 0.26->0.76  s95 1.00
+  offline   cov 50/68/90/95/99 = 0.50/0.68/0.89/0.94/0.99  cal.err 0.004  95%: reappearing 0.92 / never 0.95  rolling95 first->last 0.75->1.00  s95 9.15
+  aci       cov 50/68/90/95/99 = 0.55/0.70/0.91/0.96/0.99  cal.err 0.017  95%: reappearing 0.94 / never 0.96  rolling95 first->last 0.31->1.00  s95 10.65
+  aci_warm  cov 50/68/90/95/99 = 0.55/0.70/0.91/0.96/0.99  cal.err 0.019  95%: reappearing 0.94 / never 0.96  rolling95 first->last 0.78->1.00  s95 10.65
+  aci_tau   cov 50/68/90/95/99 = 0.54/0.71/0.92/0.96/0.99  cal.err 0.019  95%: reappearing 0.94 / never 0.96  rolling95 first->last 0.36->0.99  s95 10.68
+  accuracy (CRN, test_all): hid=0.7904  n=208  gamma=0.1 gamma_tau=0.2
+
+=== p1_vr_mid_knn_pf_enkf ===
+    ran p1_vr_mid_knn_pf_enkf_cal on val: n=20 (9s)
+    ran p1_vr_mid_knn_pf_enkf_eval on test_all: n=208 (101s)
+  raw       cov 50/68/90/95/99 = 0.38/0.49/0.64/0.69/0.78  cal.err 0.208  95%: reappearing 0.71 / never 0.69  rolling95 first->last 0.74->0.89  s95 1.00
+  offline   cov 50/68/90/95/99 = 0.50/0.69/0.91/0.95/0.99  cal.err 0.004  95%: reappearing 0.95 / never 0.96  rolling95 first->last 0.96->1.00  s95 5.19
+  aci       cov 50/68/90/95/99 = 0.44/0.61/0.88/0.94/0.99  cal.err 0.032  95%: reappearing 0.94 / never 0.94  rolling95 first->last 0.74->1.00  s95 5.52
+  aci_warm  cov 50/68/90/95/99 = 0.44/0.61/0.88/0.94/0.99  cal.err 0.031  95%: reappearing 0.94 / never 0.94  rolling95 first->last 0.94->1.00  s95 5.53
+  aci_tau   cov 50/68/90/95/99 = 0.49/0.66/0.90/0.94/0.98  cal.err 0.009  95%: reappearing 0.94 / never 0.94  rolling95 first->last 0.73->1.00  s95 4.98
+  accuracy (CRN, test_all): hid=0.7811  n=208  gamma=0.2 gamma_tau=0.2
+
+=== p1_vr_mid_ccc_pf_enkf ===
+    ran p1_vr_mid_ccc_pf_enkf_cal on val: n=20 (6s)
+    ran p1_vr_mid_ccc_pf_enkf_eval on test_all: n=208 (75s)
+  raw       cov 50/68/90/95/99 = 0.44/0.55/0.69/0.74/0.81  cal.err 0.158  95%: reappearing 0.74 / never 0.74  rolling95 first->last 0.75->0.88  s95 1.00
+  offline   cov 50/68/90/95/99 = 0.50/0.69/0.90/0.95/0.99  cal.err 0.004  95%: reappearing 0.95 / never 0.96  rolling95 first->last 0.95->1.00  s95 4.55
+  aci       cov 50/68/90/95/99 = 0.47/0.64/0.89/0.94/0.99  cal.err 0.017  95%: reappearing 0.94 / never 0.95  rolling95 first->last 0.76->1.00  s95 4.76
+  aci_warm  cov 50/68/90/95/99 = 0.47/0.64/0.89/0.95/0.99  cal.err 0.015  95%: reappearing 0.94 / never 0.95  rolling95 first->last 0.95->1.00  s95 4.77
+  aci_tau   cov 50/68/90/95/99 = 0.49/0.67/0.90/0.95/0.99  cal.err 0.006  95%: reappearing 0.94 / never 0.95  rolling95 first->last 0.76->1.00  s95 4.98
+  accuracy (CRN, test_all): hid=0.8300  n=208  gamma=0.1 gamma_tau=0.2

@@ -9,9 +9,12 @@ G, N = 15, 225
 GRIP = np.array([0, 14])
 
 
+CALIB = ["C25", "C26", "C27"]          # excluded from pfdot17 training -> calibration split
+
+
 def load(split):
     d = np.load(DOT_FILE)
-    names = [str(s) for s in d[split]]
+    names = CALIB if split == "calib" else [str(s) for s in d[split]]
     return dict(names=names, X={s: d[f"X_{s}"] / float(d[f"spacing_{s}"]) for s in names})
 
 
@@ -29,6 +32,9 @@ def occlusion_masks(T, rng, H=60, period=120, patch=5):
 
 
 def build(d, e, protocol, rng, T=300):
+    """protocol 'p1': first 300 frames (as P1); 'full': the whole sequence (more occlusion events)."""
+    if protocol == "full":
+        T = None
     s = d["names"][e]
     X = d["X"][s][:T].astype(np.float64)
     M = occlusion_masks(len(X), rng)

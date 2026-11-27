@@ -65,7 +65,7 @@ class Config:
 def validate(c: Config):
     """Return a list of problems; an empty list means the configuration is valid."""
     p = []
-    ok_proto = {"sim": {"A", "B"}, "vr": {"start", "mid"}, "dot": {"p1"}}
+    ok_proto = {"sim": {"A", "B"}, "vr": {"start", "mid"}, "dot": {"p1", "full"}}
     if c.dataset not in ok_proto: p.append(f"unknown dataset {c.dataset}")
     elif c.protocol not in ok_proto[c.dataset]: p.append(f"protocol {c.protocol} invalid for {c.dataset}")
     if c.filter not in ("enkf", "model_only", "hu_kf"): p.append(f"unknown filter {c.filter}")

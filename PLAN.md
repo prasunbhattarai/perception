@@ -581,3 +581,60 @@ Protocol and observations are identical to P1. Values are hidden error / 95% cov
 - `pf_dynamics.py` (velocity-based, **not faithful**): barely beats damped velocity, because there was no action input. This motivates P2's corner-action design.
 - `ccc.py`: CČC ≈ radius graph on DOT; no folds in DOT. This motivates P4.
 - `pf_ekf.py`: EKF with an autodiff Jacobian of the learned model. It works but takes 1–2 s/frame. It will be reused in P3.
+
+## 6. Phase 1: calibration (F3) on the harness (27 Nov 2026)
+
+**Files:** `studies/phase1_calibration.py`, `perception/calibration.py`, `studies/results/phase1.json`, logs `studies/phase1_*log.txt`.
+
+**Setup:**
+- Runs use common random numbers (CRN) and the enlarged test sets:
+  - simulator `test_big`: 400 episodes, 217 usable folded starts;
+  - VR `test_all`: 208 garment-videos, garments disjoint from train/val;
+  - DOT `test`: 4 sequences, full length, model `pfdot17_vel`, calibration split C25–C27.
+- New in the filters: logging of re-observation innovations, i.e. the prior prediction versus the observation when a hidden particle reappears. This is the only label available online without ground truth.
+
+**Online ACI (adaptive conformal inference):**
+- Updates a per-level covariance scale from re-observation misses.
+- γ is tuned on the calibration split only.
+- Ground truth is used only for scoring.
+
+### 95% coverage of hidden ground truth (calibration error = mean |coverage − nominal| over 50/68/90/95/99%)
+
+| Setting | Raw | Offline quantile (needs GT) | **Online ACI (no GT)** | ACI warm-start | ACI-τ |
+|---|---|---|---|---|---|
+| SIM kNN | .44 (err .431) | .96 (.030) | **.94 (.021)** | .94 (.020) | .94 (.026) |
+| SIM CČC | .53 (.350) | .96 (.020) | **.96 (.035)** | .96 (.038) | .95 (.036) |
+| VR-start kNN | .60 (.295) | .95 (.004) | **.95 (.008)** | .96 (.010) | .96 (.019) |
+| VR-start CČC | .64 (.249) | .94 (.004) | **.96 (.017)** | .96 (.019) | .96 (.019) |
+| VR-mid kNN | .69 (.208) | .95 (.004) | .94 (.032) | .94 (.031) | **.94 (.009)** |
+| VR-mid CČC | .74 (.158) | .95 (.004) | .94 (.017) | .95 (.015) | **.95 (.006)** |
+| DOT kNN | .56 (.332) | .70 (.208) | .68 (.221) | .77 (.141) | .63 (.274) |
+| DOT CČC + inextensibility | .21 (.641) | .72 (.186) | .43 (.481) | .80 (.126) | .31 (.568) |
+| DOT Hu KF | .86 (.096) | .91 (.055) | .88 (.067) | .91 (.055) | .87 (.084) |
+
+### Findings
+
+**SIM and VR: H1 holds there.**
+- Online ACI driven only by re-observations reaches 94–96% coverage at 95%, with calibration error 0.006–0.035.
+- That is comparable to the offline method that needs ground truth.
+- It converges from a cold start: rolling 95% coverage goes from 0.26–0.36 at the start of the stream to ≈ 1.00.
+- **Bias check passed:** particles that never reappear are covered as well as (or better than) re-observed ones (e.g. VR-start kNN 0.96 vs 0.93).
+
+**DOT: H1 rejected.** The best is warm-started ACI at 0.77–0.80 (target 0.95 ± 0.03). Diagnosis from the logs:
+1. **Label starvation.** About 4 re-observation frames per sequence, about 20 updates in total, against thousands in SIM and VR.
+2. **Non-stationary drift.** Rolling coverage falls towards the END of every DOT sequence for every method, including Hu: 0.99 → 0.11–0.31. Filter error grows faster than its covariance over long hanging-cloth sequences. This is a model or process-noise problem (F4), not a calibration problem.
+
+**γ choice.** The tuned γ was often 0.2 (the edge of the grid). It should be widened in the next calibration run.
+
+### New CRN baseline accuracy (hidden error) for Phase 2
+
+| Dataset | kNN + PF + EnKF | CČC + PF + EnKF |
+|---|---|---|
+| SIM test_big | 0.504 | **0.466** |
+| VR-start test_all | **0.742** | 0.790 |
+| VR-mid test_all | **0.781** | 0.830 |
+
+**Decision.**
+- Adopt **online ACI (aci_tau on VR-mid, aci otherwise) as the default calibrator** for SIM and VR.
+- On DOT, report it as "not calibrated".
+- Prioritise F4 (heteroscedastic process noise) in Phase 2 to address the drift.
