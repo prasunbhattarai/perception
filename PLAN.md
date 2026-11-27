@@ -679,3 +679,12 @@ Protocol and observations are identical to P1. Values are hidden error / 95% cov
 - 2^(6−1) resolution-VI design (F2 nested in F1): 32 configurations × {sim test_big, VR-start test_all, VR-mid test_all} = 96 runs.
 - Measured cost: ≈ 1.9 s per simulator episode, ≈ 20–35 min per configuration, **≈ 12–14 h in total**.
 - Resumable at episode level: `python -I studies/phase2_screen.py run | status | analyze`.
+
+**Screening progress at pause (27 Nov):** 6/96 runs complete, 2 of 32 design rows. Resume with `python -I studies/phase2_screen.py run`.
+
+| Row | Sim | VR-start | VR-mid | Raw 95% coverage (sim / start / mid) |
+|---|---|---|---|---|
+| All off (baseline) | 0.5037 | 0.7416 | 0.7811 | 0.39 / 0.59 / 0.69 |
+| F10 + F12 (auto graph + inextensibility) | 0.4278 (−15%) | 0.6994 (−5.7%) | 0.8129 (+4.1%) | 0.36 / 0.23 / 0.30 |
+
+On VR, F10 = kNN, the same graph as the baseline, so the VR difference is due to F12 alone. These are single rows; no causal attribution is possible until the design is complete.
