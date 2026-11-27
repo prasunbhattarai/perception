@@ -8,9 +8,9 @@ from dataclasses import dataclass, field, asdict
 import json
 
 IMPLEMENTED = {
-    "free_space": ["off"], "depth_order": ["off"], "noise_model": ["scalar"], "update": ["enkf"],
-    "backbone": ["learned"], "param_aug": ["off"], "obs_model": ["oracle"], "mixture_k": [1],
-    "topology_mode": ["static"],
+    "free_space": ["off", "project", "depth", "silhouette", "both"], "depth_order": ["off", "on"], "noise_model": ["scalar", "hetero"],
+    "update": ["enkf", "robust"], "backbone": ["learned"], "param_aug": ["off"], "obs_model": ["oracle"],
+    "mixture_k": [1], "topology_mode": ["static", "auto"],
 }
 
 
@@ -51,8 +51,15 @@ class Config:
     param_aug: str = "off"               # F7
     action_source: str = "gt"            # F8
     obs_model: str = "oracle"            # F9
-    topology_mode: str = "static"        # F10
+    topology_mode: str = "static"        # F10 ("auto": graph chosen per dataset on validation; set graph accordingly)
     mixture_k: int = 1                   # F11
+    # ---- Phase-2 feature parameters ----
+    fs_margin: float = 0.25              # F1/F2 depth margin (grid units)
+    fs_splat_px: float = 2.5             # observed-surface splat radius (pixels)
+    hetero_b: float = 1.0                # F4
+    hetero_d0: float = 3.0
+    hetero_dmax: float = 6.0
+    robust_cap: float = 4.0              # F5
 
     def to_json(self):
         return json.dumps(asdict(self), indent=1)
@@ -81,6 +88,10 @@ def validate(c: Config):
     if c.mixture_k > 1 and c.free_space == "off" and c.obs_model == "oracle":
         p.append("F11 mixture needs discriminating evidence (F1 or non-oracle F9)")
     if c.action_source == "estimated" and c.dataset == "sim": p.append("F8 estimated actions need video (not in sim)")
+    if (c.free_space != "off" or c.depth_order != "off") and c.dataset == "dot":
+        p.append("F1/F2 need physical occlusion; DOT occlusions are synthetic patches")
+    if c.filter != "enkf" and (c.free_space != "off" or c.depth_order != "off" or c.noise_model != "scalar" or c.update != "enkf"):
+        p.append("Phase-2 features are implemented in the EnKF only")
     for k, allowed in IMPLEMENTED.items():
         if getattr(c, k) not in allowed: p.append(f"factor {k}={getattr(c, k)} not implemented yet")
     return p

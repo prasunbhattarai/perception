@@ -44,7 +44,24 @@ def episode_indices(cfg, n_total):
     return list(cfg.episodes)
 
 
-def run(cfg: Config, data=None, verbose=False):
+def feature_kwargs(cfg):
+    mode = "sparse" if cfg.free_space in ("off", "project") else cfg.free_space
+    fs = dict(margin=cfg.fs_margin, splat_px=cfg.fs_splat_px, mode=mode)
+    return dict(free_space=fs if cfg.free_space != "off" else None,
+                depth_order=fs if cfg.depth_order == "on" else None,
+                hetero=dict(b=cfg.hetero_b, d0=cfg.hetero_d0, dmax=cfg.hetero_dmax) if cfg.noise_model == "hetero" else None,
+                robust=dict(cap=cfg.robust_cap) if cfg.update == "robust" else None)
+
+
+def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
+    """Run cfg over its episodes.
+
+    resume_dir: per-episode results are written there as they finish (atomic writes), and
+                episodes already present are loaded instead of recomputed. This makes a run
+                resumable at episode granularity.
+    deadline  : time.time() value. Stop (cleanly, between episodes) once it is passed.
+                Returns (rows, events, complete_flag) when resume_dir is given.
+    """
     problems = validate(cfg)
     if problems:
         raise ValueError("invalid configuration: " + "; ".join(problems))
@@ -55,10 +72,27 @@ def run(cfg: Config, data=None, verbose=False):
     trans = (DampedTransition(cfg.damp) if cfg.model_kind == "damped" else
              PFTransition(model, cfg.model_kind) if cfg.filter != "hu_kf" else None)
     rows, events = [], {}
+    complete = True
+    if resume_dir is not None:
+        from . import store as _store
+    if cfg.rng_mode == "legacy" and resume_dir is not None:
+        raise ValueError("legacy RNG shares one stream across episodes; it is not resumable")
     for e in episode_indices(cfg, mod.n_episodes(d)):
+        if resume_dir is not None:
+            got = _store.load_episode(resume_dir, e)
+            if got is not None:
+                if got[0] is not None:
+                    rows.append(got[0])
+                    if got[1]: events[int(e)] = got[1]
+                continue
+            if deadline is not None and time.time() > deadline:
+                complete = False
+                break
         obs_rng, f_rng = streams.for_episode(e)
         ep = mod.build(d, e, cfg.protocol, obs_rng)
         if ep is None:
+            if resume_dir is not None:
+                _store.save_episode(resume_dir, e, None, None)       # mark "not applicable"
             continue
         t0 = time.time()
         P0 = ep.Z[ep.t0]
@@ -71,15 +105,21 @@ def run(cfg: Config, data=None, verbose=False):
             enkf.run(ep, trans, f_rng, rec, cfg.q,
                      E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
                      sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,
-                     loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs)
+                     loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs,
+                     **feature_kwargs(cfg))
         row = dict(config=cfg.name, dataset=cfg.dataset, protocol=cfg.protocol, split=cfg.split,
                    episode=int(e), episode_name=ep.name, Q=ep.Q, frames=ep.L - ep.t0 - 1,
                    runtime_s=time.time() - t0, **rec.summary())
         rows.append(row)
-        if cfg.log_events and rec.events() is not None:
-            events[int(e)] = rec.events()
+        ev = rec.events() if cfg.log_events else None
+        if ev is not None:
+            events[int(e)] = ev
+        if resume_dir is not None:
+            _store.save_episode(resume_dir, e, row, ev)
         if verbose:
             print(f"  [{cfg.name}] ep {e} hid={row['err_hidden']:.3f} ({row['runtime_s']:.1f}s)", flush=True)
+    if resume_dir is not None:
+        return rows, events, complete
     return rows, events
 
 

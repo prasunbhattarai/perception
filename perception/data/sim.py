@@ -29,5 +29,14 @@ def build(d, e, protocol, rng):
     nodes = np.arange(X.shape[1]) if protocol == "A" else np.flatnonzero(V[t0])
     Z = X[:L, nodes].astype(np.float64) + R_OBS * rng.standard_normal((L, len(nodes), 3))
     g = park(GR[:L], None, X[0])
+    from .depth import DepthCamera
+    tris = _tris()
+    cam = DepthCamera(lambda t, X=X: X[t].astype(np.float64), tris, f"sim{e}")
     return Episode(name=f"sim{e}", X=X[:L, nodes].astype(np.float64), V=V[:L, nodes], Z=Z, g=g,
-                   gf=(H[:L] >= 0)[:, None], t0=t0, meta=dict(nodes=nodes))
+                   gf=(H[:L] >= 0)[:, None], t0=t0, meta=dict(nodes=nodes, depth=cam))
+
+
+def _tris(G=15):
+    return np.array([t for i in range(G - 1) for j in range(G - 1)
+                     for t in ((i * G + j, i * G + j + 1, (i + 1) * G + j),
+                               (i * G + j + 1, (i + 1) * G + j + 1, (i + 1) * G + j))])

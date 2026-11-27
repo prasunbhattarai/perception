@@ -1,19 +1,46 @@
 """Stochastic ensemble Kalman filter.
 
-Components:
+Baseline components:
 - graph-correlated process noise;
 - Gaspari-Cohn covariance localisation on geodesic distance;
 - multiplicative inflation;
-- optional inextensibility pseudo-observations.
+- optional inextensibility pseudo-observations (F12).
 
-The random-number order is identical to the 26 Nov code (experiments/p6_combined.run_enkf).
+The random-number order is identical to the 26 Nov code (experiments/p6_combined.run_enkf). With
+every Phase-2 switch off, the filter reproduces the reference results exactly.
+
+Phase-2 switches (none of them consume random numbers):
+  F1 free_space : a hidden particle cannot be IN FRONT of the observed surface. The surface
+                  is the depth map of the visible observations, splatted. After the update,
+                  each member's hidden particles with z < D(u, v) - margin are moved back
+                  along their camera ray to depth D - margin. Particles under an active
+                  gripper or hand (arm occlusion) are exempt.
+  F2 depth_order: a hidden particle i lying behind visible particle j at the same pixel is on
+                  a different layer. Localisation rho[i, j] is set to 0 for that frame, so
+                  j's observation cannot "correct" i.
+  F4 hetero     : process noise grows with each particle's geodesic distance to the nearest
+                  visible particle: g_i = 1 + b * min(d_i, dmax) / d0. Visible particles get g = 1.
+  F5 robust     : innovation-driven adaptive inflation (Student-t style). If the mean
+                  normalised innovation s > 1, the prior anomalies are scaled by sqrt(min(s, cap)).
 """
 import numpy as np
 from ..graphs import laplacian_cov, gaspari_cohn
+from .. import camera
+
+
+def _arm_exempt(P, ep, t, arm_r=1.2):
+    """P (..., 3) -> bool mask of points under an active gripper/hand (arm occlusion region)."""
+    ex = np.zeros(P.shape[:-1], bool)
+    for h in range(ep.g.shape[1]):
+        if ep.gf[t, h]:
+            g = ep.g[t, h]
+            ex |= (np.linalg.norm(P[..., :2] - g[:2], axis=-1) < arm_r) & (P[..., 2] > g[2] - 0.5)
+    return ex
 
 
 def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.05, filt=True,
-        loc_D=None, loc_c=3.0, ne=48, r_obs=0.1):
+        loc_D=None, loc_c=3.0, ne=48, r_obs=0.1,
+        free_space=None, depth_order=None, hetero=None, robust=None):
     Q, Z, t0 = ep.Q, ep.Z, ep.t0
     Lc = np.linalg.cholesky(laplacian_cov(Q, E_noise) + 1e-9 * np.eye(Q))
     ens = Z[t0][None] + r_obs * rng.standard_normal((ne, Q, 3))
@@ -22,46 +49,105 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
     if E_inext is not None and len(E_inext):
         a, b = E_inext[:, 0], E_inext[:, 1]
         rest = np.linalg.norm(Z[t0, a] - Z[t0, b], axis=1)
-    rho = gaspari_cohn(np.where(np.isfinite(loc_D), loc_D, 1e9) / loc_c) if loc_D is not None else None
+    rho0 = gaspari_cohn(np.where(np.isfinite(loc_D), loc_D, 1e9) / loc_c) if loc_D is not None else None
+    Dgeo = None
+    if hetero is not None:
+        Dgeo = loc_D if loc_D is not None else np.linalg.norm(Z[t0][:, None] - Z[t0][None], axis=-1)
+        Dgeo = np.where(np.isfinite(Dgeo), Dgeo, 1e9)
     for t in range(t0 + 1, ep.L):
-        nxt = trans(ens, ensp, ep, t)
-        w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
-        ensp, ens = ens, nxt + w
-        m = ens.mean(0)
-        ens = m + infl * (ens - m)
         vis = ep.V[t]
         idx = np.flatnonzero(vis)
+        nxt = trans(ens, ensp, ep, t)
+        if hetero is not None and len(idx):
+            d = Dgeo[:, idx].min(1)                                   # distance to nearest visible
+            gmul = np.where(vis, 1.0, 1.0 + hetero["b"] * np.minimum(d, hetero["dmax"]) / hetero["d0"])
+            w = q * np.einsum("ij,njk->nik", gmul[:, None] * Lc, rng.standard_normal((ne, Q, 3)))
+        else:
+            w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
+        ensp, ens = ens, nxt + w
+        m = ens.mean(0); ens = m + infl * (ens - m)
         new = np.flatnonzero(vis & ~ep.V[t - 1])                 # re-observed now (no RNG used)
         if len(new):
             pm = ens[:, new].mean(0); pd = ens[:, new] - pm
             rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Z[t, new])
-        if not filt:                                     # model alone: visible nodes reset to observations
+        obs_buf = None                       # sparse buffer from visible tracked observations (+ owners)
+        dense = None                         # dense depth camera image: (D, nearest-cloth index)
+        if (free_space is not None or depth_order is not None) and len(idx):
+            obs_buf = camera.depth_buffer(Z[t, idx], (free_space or depth_order).get("splat_px", 2.5))
+            cam = ep.meta.get("depth")
+            if cam is not None and (free_space or depth_order).get("mode", "sparse") != "sparse":
+                dense = cam(t)
+        if not filt:
             ens[:, idx] = Z[t, idx]
         else:
-            Hx = [ens[:, idx].reshape(ne, -1)]
-            zz = [Z[t, idx].ravel()]
-            rr = [np.full(3 * len(idx), r_obs ** 2)]
+            rho = rho0
+            if depth_order is not None and obs_buf is not None and rho0 is not None:
+                hid = np.flatnonzero(~vis)
+                if len(hid):
+                    mh = ens[:, hid].mean(0)
+                    Dm, own, ins = camera.lookup(*obs_buf, mh)
+                    if dense is not None:                          # behind the REAL surface at that pixel
+                        Dm, _, _ = camera.lookup(dense[0], np.zeros(len(dense[0]), int), mh)
+                    behind = ins & (own >= 0) & (mh[:, 2] > Dm + depth_order["margin"]) & ~_arm_exempt(mh, ep, t)
+                    if behind.any():
+                        rho = rho0.copy()
+                        hi, vj = hid[behind], idx[own[behind]]
+                        rho[hi, vj] = 0.0; rho[vj, hi] = 0.0
+            if robust is not None and len(idx):
+                # adaptive inflation of the OBSERVED components only (hidden ones would compound
+                # frame after frame because nothing pulls them back): lambda = excess innovation
+                # variance / forecast variance, clipped to [1, cap]
+                Hv = ens[:, idx].reshape(ne, -1)
+                nu2 = (Z[t, idx].ravel() - Hv.mean(0)) ** 2
+                lam = (nu2.mean() - r_obs ** 2) / max(Hv.var(0, ddof=1).mean(), 1e-12)
+                lam = float(np.clip(lam, 1.0, robust["cap"]))
+                if lam > 1:
+                    mv = ens[:, idx].mean(0); ens[:, idx] = mv + np.sqrt(lam) * (ens[:, idx] - mv)
+            Hx = [ens[:, idx].reshape(ne, -1)]; zz = [Z[t, idx].ravel()]; rr = [np.full(3 * len(idx), r_obs ** 2)]
             if rest is not None:
-                Hx.append(np.linalg.norm(ens[:, a] - ens[:, b], axis=2))
-                zz.append(rest)
-                rr.append(np.full(len(rest), sig_l ** 2))
-            Hx, zz, rr = np.concatenate(Hx, 1), np.concatenate(zz), np.concatenate(rr)
+                Hx.append(np.linalg.norm(ens[:, a] - ens[:, b], axis=2)); zz.append(rest); rr.append(np.full(len(rest), sig_l ** 2))
+            Hx = np.concatenate(Hx, 1); zz = np.concatenate(zz); rr = np.concatenate(rr)
             if len(zz):
-                Xa = ens.reshape(ne, -1)
-                Xa_, Ha_ = Xa - Xa.mean(0), Hx - Hx.mean(0)
-                PHt = Xa_.T @ Ha_ / (ne - 1)
-                Sm = Ha_.T @ Ha_ / (ne - 1)
-                if rho is not None:                      # observations are located at their node
+                Xa = ens.reshape(ne, -1); Xa_ = Xa - Xa.mean(0); Ha_ = Hx - Hx.mean(0)
+                PHt = Xa_.T @ Ha_ / (ne - 1); Sm = Ha_.T @ Ha_ / (ne - 1)
+                if rho is not None:
                     oloc = np.concatenate([np.repeat(idx, 3)] + ([a] if rest is not None else []))
                     sloc = np.repeat(np.arange(Q), 3)
-                    PHt = PHt * rho[np.ix_(sloc, oloc)]
-                    Sm = Sm * rho[np.ix_(oloc, oloc)]
+                    PHt = PHt * rho[np.ix_(sloc, oloc)]; Sm = Sm * rho[np.ix_(oloc, oloc)]
                 Sm = Sm + np.diag(rr)
                 K = np.linalg.solve(Sm, PHt.T).T
                 pert = zz[None] + np.sqrt(rr)[None] * rng.standard_normal((ne, len(zz)))
                 ens = (Xa + (pert - Hx) @ K.T).reshape(ne, Q, 3)
-        m = ens.mean(0)
-        d = ens - m
+            if free_space is not None and obs_buf is not None:
+                hid = np.flatnonzero(~vis)
+                mode = free_space.get("mode", "sparse")
+                if len(hid):
+                    P = ens[:, hid]                                    # (ne, h, 3)
+                    ex = _arm_exempt(P, ep, t)
+                    if mode in ("silhouette", "both") and dense is not None and dense[1] is not None:
+                        # a hidden particle cannot lie over EMPTY background (it would be visible):
+                        # move it sideways, at its current depth, to the nearest pixel showing cloth
+                        D, near = dense
+                        px = np.floor(camera.project(P)).astype(int)
+                        ins = (px >= 0).all(-1) & (px < camera.IMG).all(-1)
+                        lin = np.where(ins, px[..., 1] * camera.IMG + px[..., 0], 0)
+                        out = ins & ~np.isfinite(D[lin]) & ~ex
+                        if out.any():
+                            tgt = near[lin[out]]
+                            u, v = tgt % camera.IMG + 0.5, tgt // camera.IMG + 0.5
+                            z = P[..., 2][out]
+                            P[..., 0][out] = (u - camera.IMG / 2) * z / camera.FOCAL
+                            P[..., 1][out] = (v - camera.IMG / 2) * z / camera.FOCAL
+                    if mode in ("depth", "both", "sparse"):
+                        buf = (dense[0], np.zeros(len(dense[0]), int)) if (dense is not None and mode != "sparse") else obs_buf
+                        Dm, _, ins = camera.lookup(*buf, P)
+                        lim = Dm - free_space["margin"]
+                        viol = ins & np.isfinite(Dm) & (P[..., 2] < lim) & ~ex
+                        if viol.any():
+                            f = np.where(viol, lim / P[..., 2], 1.0)          # move along the camera ray
+                            P = P * f[..., None]
+                    ens[:, hid] = P
+        m = ens.mean(0); d = ens - m
         cov = np.einsum("nqi,nqj->qij", d, d) / (ne - 1) if filt else None
         rec.frame(t, m, cov, ep.X[t], vis)
     return rec

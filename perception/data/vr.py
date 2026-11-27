@@ -22,5 +22,25 @@ def build(d, e, protocol, rng):
     nodes = np.flatnonzero(d["vis"][e, t0])
     if len(nodes) < 10 or L - t0 < 6: return None
     Z = X[:L, nodes] + R_OBS * rng.standard_normal((L, len(nodes), 3))
-    return Episode(name=str(d["names"][e]), X=X[:L, nodes], V=d["vis"][e, :L][:, nodes], Z=Z,
-                   g=park(d["gpos"][e], None, X[0])[:L], gf=d["gflag"][e, :L], t0=t0, meta=dict(nodes=nodes))
+    name = str(d["names"][e])
+    return Episode(name=name, X=X[:L, nodes], V=d["vis"][e, :L][:, nodes], Z=Z,
+                   g=park(d["gpos"][e], None, X[0])[:L], gf=d["gflag"][e, :L], t0=t0,
+                   meta=dict(nodes=nodes, depth=_depth_camera(name, float(d["spacing"][e]))))
+
+
+def _depth_camera(name, spacing):
+    """Dense depth from the FULL garment mesh of the raw video, with the same normalisation as
+    experiments/vrf_convert.py (divide by particle spacing; camera frame z = 30 - height)."""
+    from ..paths import ROOT
+    from .depth import DepthCamera
+    for sub in ("videos", "videos_extra"):
+        f = ROOT / "data_dl" / "vrfolding" / sub / f"{name}.npz"
+        if f.exists():
+            break
+    else:
+        return None
+    raw = np.load(f)
+    V = raw["verts"].astype(np.float64)
+    y_tab = V[..., 1].min(); cx, cz = V[0, :, 0].mean(), V[0, :, 2].mean()
+    Vc = np.stack([(V[..., 0] - cx) / spacing, (V[..., 2] - cz) / spacing, 30.0 - (V[..., 1] - y_tab) / spacing], -1)
+    return DepthCamera(lambda t: Vc[t], raw["faces"], name, samples=4)
