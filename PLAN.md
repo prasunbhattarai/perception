@@ -688,3 +688,25 @@ Protocol and observations are identical to P1. Values are hidden error / 95% cov
 | F10 + F12 (auto graph + inextensibility) | 0.4278 (−15%) | 0.6994 (−5.7%) | 0.8129 (+4.1%) | 0.36 / 0.23 / 0.30 |
 
 On VR, F10 = kNN, the same graph as the baseline, so the VR difference is due to F12 alone. These are single rows; no causal attribution is possible until the design is complete.
+
+**Screening progress at second pause (27 Nov):** 24/96 runs complete, 8 of 32 design rows. All of them are rows with F1 = off.
+
+Cells give the MEDIAN per-episode hidden error, the change vs baseline (median, same episodes) and the raw 95% coverage.
+
+| Features on | Sim | VR-start | VR-mid |
+|---|---|---|---|
+| baseline | 0.461 / – / 39% | 0.714 / – / 59% | 0.741 / – / 69% |
+| F10 + F12 | 0.380 / −17.7% / 36% | 0.680 / −4.7% / 23% | 0.771 / +3.9% / 30% |
+| F5 + F12 | 0.604 / +30.9% / 18% | 0.687 / −3.7% / 23% | 0.782 / +5.5% / 30% |
+| F5 + F10 | 0.409 / −11.2% / 49% | 0.738 / +3.4% / 57% | 0.752 / +1.4% / 68% |
+| F4 + F12 | 0.650 / +41.0% / 22% | 0.681 / −4.6% / 28% | 0.797 / +7.6% / 37% |
+| **F4 + F10** | 0.420 / −8.8% / **57%** | 0.699 / −2.0% / **71%** | 0.726 / −2.1% / **83%** |
+| F4 + F5 | 0.446 / −3.4% / 43% (one diverged episode, mean 2.315) | 0.722 / +1.2% / 70% | 0.733 / −1.1% / 82% |
+| **F4 + F5 + F10 + F12** | **0.368 / −20.1%** / 41% | 0.681 / −4.6% / 28% | 0.801 / +8.1% / 37% |
+
+### Hints (not conclusions: the design is incomplete and no row has F1 on yet)
+
+- F12 helps on the sim only together with F10 (CČC); with kNN it gives +31% to +41%.
+- F12 helps VR-start but hurts VR-mid, and always lowers coverage.
+- F4 + F10 is the only row that is better on all three sets, and the most honest.
+- F4 × F5 can diverge (one episode reached an error of 395). **Report medians and divergence counts in the final analysis.**
