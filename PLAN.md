@@ -638,3 +638,44 @@ Protocol and observations are identical to P1. Values are hidden error / 95% cov
 - Adopt **online ACI (aci_tau on VR-mid, aci otherwise) as the default calibrator** for SIM and VR.
 - On DOT, report it as "not calibrated".
 - Prioritise F4 (heteroscedastic process noise) in Phase 2 to address the drift.
+
+## 7. Phase 2: measurement and uncertainty features (in progress, 27 Nov 2026)
+
+**Files:** `perception/filters/enkf.py`, `perception/camera.py`, `perception/data/depth.py`, `studies/phase2_tune.py` (results: `studies/results/phase2_tune.json`, logs `studies/phase2_tune_log*.txt`), `studies/phase2_screen.py`.
+
+### Features implemented (switches on the winner; all off reproduces the reference exactly)
+
+| Factor | Feature |
+|---|---|
+| F1 | Free space. **depth**: hidden particle behind the observed surface at its pixel. **silhouette**: hidden particle cannot lie over empty background, so it is moved sideways to the nearest cloth pixel. **both**. |
+| F2 | Depth-order cut: localisation between a hidden particle and the visible particle covering it is set to 0 |
+| F4 | Heteroscedastic process noise, growing with geodesic distance to the nearest visible particle |
+| F5 | Robust adaptive inflation of the observed components |
+| F10 | Auto graph: chosen per dataset on validation (sim: CČC, VR: kNN) |
+| F12 | Inextensibility (existing) |
+
+### Key diagnostic (simulator, validation)
+
+- **81% of the hidden-particle squared error is lateral (xy); only 19% is in depth.**
+- The first F1 implementation used only the sparse visible TRACKED points as the "camera" (a holed silhouette; on VR, 94% of hidden estimates fell in holes). That is unrealistic.
+- It was replaced by a **dense depth camera**: the full visible cloth surface, rendered from the true mesh (full VR garment meshes), with per-pixel noise 0.1 and noise identical across configurations.
+- **Truth checks:** the rules hold for 100% of true hidden particles (behind the surface 99.9–100%; over empty background 0.0%). Any gain is therefore legitimate.
+
+### Validation tuning (hidden error; baseline sim 0.484, VR-mid 0.850)
+
+| Setting | Sim | VR-mid | Verdict |
+|---|---|---|---|
+| F1 sparse depth push (best) | 0.492 | 0.860 | worse |
+| F1 dense depth, m = 0.6 | 0.533 | 0.861 | worse (+10% / +1%) |
+| **F1 dense silhouette** | **0.468 (−3.4%)** | **0.824 (−3.0%)** | **selected** |
+| F1 dense both, m = 0.6 | 0.527 | 0.837 | worse on sim |
+| F4 b = 0.5 | 0.491 | 0.833 | accuracy ≈ neutral; **raw 95% coverage 49% → 56% / 67% → 82%**; selected |
+| F5 cap = 2 | 0.492 | 0.866 | slightly worse; kept to test for interactions |
+
+**Conclusion so far.** "Occlusion is information" works in its **silhouette** form: it corrects lateral error. The depth-push form hurts, because it corrects the wrong direction.
+
+### Screening (running)
+
+- 2^(6−1) resolution-VI design (F2 nested in F1): 32 configurations × {sim test_big, VR-start test_all, VR-mid test_all} = 96 runs.
+- Measured cost: ≈ 1.9 s per simulator episode, ≈ 20–35 min per configuration, **≈ 12–14 h in total**.
+- Resumable at episode level: `python -I studies/phase2_screen.py run | status | analyze`.

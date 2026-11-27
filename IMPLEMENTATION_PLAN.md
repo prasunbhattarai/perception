@@ -444,6 +444,15 @@ perception/
 
 ---
 
+## Status (27 Nov 2026)
+
+| Phase | Status |
+|---|---|
+| 0 Harness | ✅ done; acceptance exact (0.000%) |
+| 1 Calibration | ✅ done; online ACI calibrates SIM and VR without ground truth; fails on DOT (label starvation + drift) |
+| 2 Screening | 🔄 features built + tuned (silhouette −3%); 96-run screening running (resumable) |
+| 3–7 | ⏳ |
+
 ## 9. Timeline (indicative)
 
 | Week | Work | Compute |
