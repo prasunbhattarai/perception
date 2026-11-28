@@ -450,7 +450,7 @@ perception/
 |---|---|
 | 0 Harness | ✅ done; acceptance exact (0.000%) |
 | 1 Calibration | ✅ done; online ACI calibrates SIM and VR without ground truth; fails on DOT (label starvation + drift) |
-| 2 Screening | 🔄 features built + tuned (silhouette −3%); 96-run screening running (resumable) |
+| 2 Screening | ✅ 96 runs + trio follow-up. Default = silhouette + uncertainty growth + auto graph (sim −12.9%, VR −3.3/−3.7%, calibrated cov95 0.96); simple-fold preset adds can't-stretch (sim −21.9%). Layer order and robust update dropped (PLAN.md §7a) |
 | 3–7 | ⏳ |
 
 ## 9. Timeline (indicative)

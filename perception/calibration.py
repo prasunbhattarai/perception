@@ -31,7 +31,12 @@ TAU_BINS = [(1, 5), (6, 15), (16, 30), (31, 60), (61, 10 ** 9)]
 
 
 def _nees(d, C):
-    return np.einsum("ni,nij,nj->n", d, np.linalg.inv(C + 1e-9 * np.eye(3)), d)
+    C = C + 1e-9 * np.eye(3)
+    try:
+        Ci = np.linalg.inv(C)
+    except np.linalg.LinAlgError:                  # diverged filter: degenerate covariance; never hit by healthy runs
+        Ci = np.linalg.pinv(np.nan_to_num(C, nan=0.0, posinf=1e12, neginf=-1e12))
+    return np.einsum("ni,nij,nj->n", d, Ci, d)
 
 
 def _bin(tau):

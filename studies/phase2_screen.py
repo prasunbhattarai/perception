@@ -130,14 +130,17 @@ def cmd_status():
 
 
 def cell_rows(per_cfg, factor_a, factor_b, ds, restrict=None):
-    """Average per episode over all design runs in each (A, B) cell -> four row lists."""
+    """Per episode, the MEDIAN over all design runs in each (A, B) cell -> four row lists.
+
+    Median (not mean) so that a few diverged episodes (error in the thousands) in one run cannot
+    swamp the effect sizes; the Wilcoxon tests are rank-based either way."""
     cells = {}
     for lv, rows in per_cfg[ds]:
         if restrict and not restrict(lv): continue
         key = (lv[factor_a] > 0, lv[factor_b] > 0) if factor_b else (lv[factor_a] > 0,)
         for r in rows:
             cells.setdefault(key, {}).setdefault(r["episode"], []).append(r["err_hidden"])
-    to_rows = lambda m: [dict(episode=e, err_hidden=float(np.mean(v))) for e, v in m.items()]
+    to_rows = lambda m: [dict(episode=e, err_hidden=float(np.median(v))) for e, v in m.items()]
     return {k: to_rows(v) for k, v in cells.items()}
 
 
@@ -187,16 +190,20 @@ def cmd_analyze():
             print(f"    {k:8s} {v['cls']:3s} interaction {v['interaction']:+.4f}  p={v['p']:.2g}  cells 00/10/01/11 = "
                   f"{v['mean']['y00']:.3f}/{v['mean']['y10']:.3f}/{v['mean']['y01']:.3f}/{v['mean']['y11']:.3f}")
         if not flagged: print("    none significant")
-        ranked = sorted(((np.mean([r["err_hidden"] for r in rows]), lv) for lv, rows in per_cfg[ds]), key=lambda x: x[0])
-        b0 = np.mean([r["err_hidden"] for r in base[0]]) if base else float("nan")
-        print(f"  baseline (all off) hid={b0:.4f};  best 3 configurations:")
-        for v, lv in ranked[:3]:
+        med = lambda rows: float(np.median([r["err_hidden"] for r in rows if r["err_hidden"] == r["err_hidden"]]))
+        div = lambda rows: int(sum(r["err_hidden"] > 5 for r in rows))
+        ranked = sorted(((med(rows), lv, div(rows)) for lv, rows in per_cfg[ds]), key=lambda x: x[0])
+        b0 = med(base[0]) if base else float("nan")
+        print(f"  baseline (all off) median hid={b0:.4f};  all configurations, best first (median error):")
+        for v, lv, nd in ranked:
             name = "".join(f"{f}{'+' if lv[f] > 0 else '-'}" for f in FACTORS)
             cr = [calib[k] for k in calib if k[0] == ds and k[1].endswith(name)][0]
             rt = [runtime[k] for k in runtime if k[0] == ds and k[1].endswith(name)][0]
-            print(f"    {name}  hid={v:.4f} ({(v/b0-1)*100:+.1f}%)  ACI cov95={cr['coverage']['95%']:.2f} cal.err={cr['cal_error']:.3f}  {rt:.1f}s/ep")
+            print(f"    {name}  hid={v:.4f} ({(v/b0-1)*100:+.1f}%)  diverged={nd}  ACI cov95={cr['coverage']['95%']:.2f} "
+                  f"cal.err={cr['cal_error']:.3f}  {rt:.1f}s/ep")
         report[ds] = dict(main_effects=effects, interactions=inter, baseline=b0,
-                          ranking=[(float(v), {k: int(x) for k, x in lv.items()}) for v, lv in ranked])
+                          ranking=[(float(v), {k: int(x) for k, x in lv.items()}, nd) for v, lv, nd in ranked],
+                          calibration={k[1]: v for k, v in calib.items() if k[0] == ds})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(report, open(OUT, "w"), indent=1, default=str)
 

@@ -639,7 +639,7 @@ Protocol and observations are identical to P1. Values are hidden error / 95% cov
 - On DOT, report it as "not calibrated".
 - Prioritise F4 (heteroscedastic process noise) in Phase 2 to address the drift.
 
-## 7. Phase 2: measurement and uncertainty features (in progress, 27 Nov 2026)
+## 7. Phase 2: measurement and uncertainty features (complete, 27–28 Nov 2026)
 
 **Files:** `perception/filters/enkf.py`, `perception/camera.py`, `perception/data/depth.py`, `studies/phase2_tune.py` (results: `studies/results/phase2_tune.json`, logs `studies/phase2_tune_log*.txt`), `studies/phase2_screen.py`.
 
@@ -704,9 +704,109 @@ Cells give the MEDIAN per-episode hidden error, the change vs baseline (median, 
 | F4 + F5 | 0.446 / −3.4% / 43% (one diverged episode, mean 2.315) | 0.722 / +1.2% / 70% | 0.733 / −1.1% / 82% |
 | **F4 + F5 + F10 + F12** | **0.368 / −20.1%** / 41% | 0.681 / −4.6% / 28% | 0.801 / +8.1% / 37% |
 
-### Hints (not conclusions: the design is incomplete and no row has F1 on yet)
+### Hints at the time (superseded by the final results in section 7a)
 
 - F12 helps on the sim only together with F10 (CČC); with kNN it gives +31% to +41%.
 - F12 helps VR-start but hurts VR-mid, and always lowers coverage.
 - F4 + F10 is the only row that is better on all three sets, and the most honest.
 - F4 × F5 can diverge (one episode reached an error of 395). **Report medians and divergence counts in the final analysis.**
+
+## 7a. Phase 2 final results (28 Nov 2026)
+
+**Files:** `studies/phase2_screen.py analyze` → `studies/phase2_analysis.txt`, `studies/results/phase2_screen.json`; exact default `studies/phase2_trio.py` → `studies/results/phase2_trio.json`, `studies/phase2_trio_log.txt`; animation `studies/visualize_shirts.py` → `media/shirts_F1_F10.gif`.
+
+All 96 runs complete (26,112 episodes). Metric: **median** per-episode hidden error (a few diverged episodes reach errors in the thousands, so means are meaningless for those rows). Raw 95% coverage = filter's own uncertainty; ACI = after Phase 1 online self-calibration (no ground truth).
+
+**Fixes made during the run:**
+- In `metrics.frame` and `calibration._nees`, a diverged filter can produce a singular covariance, which crashed NEES. The code now falls back to a pseudo-inverse in that case only, so healthy episodes are bit-identical.
+- `cell_rows` aggregates by median over runs, so the effect sizes are robust to divergence. The Wilcoxon tests are rank-based and unaffected.
+
+### All 32 configurations (median hidden error / change vs baseline / raw 95% coverage)
+
+| # | Features on | Sim | VR-start | VR-mid |
+|---|---|---|---|---|
+| 1 | baseline | 0.461 / – / 39% | 0.714 / – / 59% | 0.741 / – / 69% |
+| 2 | F10+F12 | 0.380 / −17.7% / 36% | 0.680 / −4.7% / 23% | 0.771 / +3.9% / 30% |
+| 3 | F5+F12 | 0.604 / +30.9% / 18% | 0.687 / −3.7% / 23% | 0.782 / +5.5% / 30% |
+| 4 | F5+F10 | 0.409 / −11.2% / 49% | 0.738 / +3.4% / 57% | 0.752 / +1.4% / 68% |
+| 5 | F4+F12 | 0.650 / +41.0% / 22% | 0.681 / −4.6% / 28% | 0.797 / +7.6% / 37% |
+| 6 | F4+F10 | 0.420 / −8.8% / 57% | 0.699 / −2.0% / 71% | 0.726 / −2.1% / 83% |
+| 7 | F4+F5 | 0.446 / −3.4% / 43% (1 div) | 0.722 / +1.2% / 70% | 0.733 / −1.1% / 82% |
+| 8 | F4+F5+F10+F12 | 0.368 / −20.1% / 41% | 0.681 / −4.6% / 28% | 0.801 / +8.1% / 37% |
+| 9 | F12 | 0.640 / +38.8% / 19% | 0.680 / −4.7% / 23% | 0.771 / +3.9% / 30% |
+| 10 | F10 | 0.413 / −10.4% / 50% | 0.714 / 0.0% / 59% | 0.741 / 0.0% / 69% |
+| 11 | F5 | 0.444 / −3.8% / 38% | 0.738 / +3.4% / 57% | 0.752 / +1.4% / 68% |
+| 12 | F5+F10+F12 | 0.373 / −19.2% / 35% | 0.687 / −3.7% / 23% | 0.782 / +5.5% / 30% |
+| 13 | F4 | 0.477 / +3.5% / 44% | 0.699 / −2.0% / 71% | 0.726 / −2.1% / 83% |
+| 14 | F4+F10+F12 | 0.383 / −17.0% / 42% (1 div) | 0.681 / −4.6% / 28% | 0.797 / +7.6% / 37% |
+| 15 | F4+F5+F12 | 0.608 / +31.8% / 21% | 0.681 / −4.6% / 28% | 0.801 / +8.1% / 37% |
+| 16 | F4+F5+F10 | 0.420 / −8.9% / 55% | 0.722 / +1.2% / 70% | 0.733 / −1.1% / 82% |
+| 17 | F1+F12 | 0.608 / +31.8% / 20% | 0.669 / −6.3% / 23% | 0.769 / +3.7% / 30% |
+| 18 | F1+F10 | 0.391 / −15.2% / 51% | 0.703 / −1.5% / 58% | 0.729 / −1.6% / 69% |
+| 19 | F1+F5 | 0.433 / −6.0% / 39% (1 div) | 0.728 / +2.0% / 56% | 0.743 / +0.3% / 68% |
+| 20 | F1+F5+F10+F12 | 0.359 / −22.1% / 35% | 0.672 / −5.9% / 23% | 0.765 / +3.2% / 30% |
+| 21 | F1+F4 | 0.462 / +0.1% / 45% | 0.690 / −3.3% / 70% | 0.714 / −3.7% / 82% |
+| 22 | F1+F4+F10+F12 | 0.360 / −21.9% / 43% | 0.669 / −6.2% / 28% | 0.783 / +5.7% / 37% |
+| 23 | F1+F4+F5+F12 | 0.592 / +28.4% / 23% | 0.665 / −6.9% / 28% | 0.788 / +6.4% / 37% |
+| 24 | F1+F4+F5+F10 | 0.409 / −11.4% / 56% | 0.707 / −0.9% / 69% | 0.723 / −2.5% / 82% |
+| 25 | F1+F2 | 0.452 / −2.1% / 42% | 0.704 / −1.3% / 58% | 0.734 / −1.0% / 69% |
+| 26 | F1+F2+F10+F12 | 0.364 / −21.1% / 37% | 0.669 / −6.2% / 23% | 0.775 / +4.5% / 30% |
+| 27 | F1+F2+F5+F12 | 0.585 / +26.9% / 21% | 0.672 / −5.8% / 23% | 0.775 / +4.5% / 30% |
+| 28 | F1+F2+F5+F10 | 0.402 / −12.7% / 50% | 0.727 / +1.9% / 56% | 0.748 / +0.9% / 68% |
+| 29 | F1+F2+F4+F12 | 0.609 / +32.0% / 25% | 0.669 / −6.2% / 28% | 0.787 / +6.1% / 37% |
+| 30 | F1+F2+F4+F10 | 0.403 / −12.7% / 60% | 0.691 / −3.2% / 70% | 0.719 / −3.0% / 82% |
+| 31 | F1+F2+F4+F5 | 0.437 / −5.2% / 46% | 0.710 / −0.6% / 69% | 0.727 / −1.9% / 82% |
+| 32 | all on | 0.357 / −22.5% / 43% (**3 div**, mean 9472) | 0.667 / −6.5% / 28% | 0.790 / +6.5% / 37% |
+| — | **Trio F1+F4+F10 (follow-up run)** | **0.402 / −12.9% / 58%** | **0.690 / −3.3% / 70%** | **0.714 / −3.7% / 82%** |
+
+On VR, F10 selects kNN (same as baseline), so pairs differing only in F10 are identical there.
+
+### Main effects (median over the 16 vs 16 design runs per episode; Holm-corrected Wilcoxon)
+
+| Feature | Sim | VR-start | VR-mid | Decision |
+|---|---|---|---|---|
+| F1 silhouette | −2.9% (win 84%) * | −2.1% (87%) * | −1.7% (84%) * | **keep**: helped in every paired comparison |
+| F10 auto graph | −23.2% (86%) * | 0 | 0 | **keep** |
+| F4 uncertainty growth | +1.3% * | −1.2% * | +0.5% (n.s.) | **keep** for honesty |
+| F12 can't-stretch | +11.2% * (but S+ with F10) | −6.5% * | +5.8% * | **situational** (simple folds, with F10 only) |
+| F5 robust inflation | −1.0% * | +1.9% * | +1.0% * | **drop** (also causes divergence) |
+| F2 layer order | +0.7% * | +0.2% * | +0.4% * | **drop**: corrects depth, but the error is lateral |
+
+\* = significant after Holm.
+
+**Key interactions:**
+- **F10 × F12 synergy on sim (p = 1e-31):** cells none / F10 / F12 / both = 0.496 / 0.467 / 0.661 / **0.417**.
+- **F4 × F12 antagonistic on VR-mid:** 0.785 / 0.766 / 0.807 / 0.834.
+- **F4 × F10 small synergy on sim.**
+- All divergences (7 episodes in total) occurred in configs with F4 and/or F5. Row 32 had 3.
+
+### Calibrated honesty (ACI 95% coverage, target 0.95)
+
+| Group | Sim | VR-start | VR-mid |
+|---|---|---|---|
+| Configs without F12 | 0.92–0.96 | 0.94–0.97 | 0.93–0.96 |
+| F12 with F10 (#20/#22) | 0.91–0.93 | 0.84–0.89 | 0.77–0.82 |
+| F12 without F10 | 0.85–0.87 | 0.84–0.89 | 0.77–0.83 |
+| **Trio** | **0.96** | **0.96** | **0.96** |
+
+### Decision: presets
+
+| Preset | Features | Sim | VR-start | VR-mid | ACI cov95 | Cost (sim) |
+|---|---|---|---|---|---|---|
+| **default** (unknown or crumpled cloth) | **F1 silhouette + F4 + F10** | −12.9% | −3.3% | −3.7% | 0.96 everywhere | 3.3 s/ep (baseline 2.7) |
+| **simple folds** | default + F12 (= #22) | −21.9% | −6.2% | +5.7% ✗ | 0.93 sim only | 4.6 s/ep |
+
+Selection between presets must use observable cues only (hidden fraction, layer count from depth, hand contact). F2 and F5 are dropped.
+
+### Honest assessment
+
+- **Large win** on simulated folding (−13% default, −22% simple-fold preset).
+- **Calibrated uncertainty** is about 95% everywhere for the default.
+- **On real-motion multi-layer shirts the gains are small** (−3 to −4%): the remaining error is wrong-layer and wrong-spot *inside* the silhouette, which no Phase 2 feature addresses.
+
+### Carried into Phase 3
+
+1. Physics dynamics for the wrong-layer error.
+2. Can't-stretch on true (flat-time / motion-validated) connections only.
+3. A divergence safety cap for F4.
+4. Per-moment switching of F12.

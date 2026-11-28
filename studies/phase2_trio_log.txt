@@ -1,0 +1,4 @@
+sim       trio median=0.4017 (-12.9% vs baseline)  raw cov95=0.58  ACI cov95=0.96  diverged=0  3.3s/ep
+vr_start  trio median=0.6903 (-3.3% vs baseline)  raw cov95=0.70  ACI cov95=0.96  diverged=0  3.0s/ep
+vr_mid    trio median=0.7140 (-3.7% vs baseline)  raw cov95=0.82  ACI cov95=0.96  diverged=0  1.4s/ep
+TRIO COMPLETE

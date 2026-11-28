@@ -47,7 +47,11 @@ class Recorder:
             d = (est - truth)[hid]
             if cov is not None:
                 C = cov[hid] + 1e-9 * np.eye(3)
-                nees = np.einsum("ni,nij,nj->n", d, np.linalg.inv(C), d)
+                try:
+                    Ci = np.linalg.inv(C)
+                except np.linalg.LinAlgError:          # diverged filter: degenerate covariance; never hit by healthy runs
+                    Ci = np.linalg.pinv(np.nan_to_num(C, nan=0.0, posinf=1e12, neginf=-1e12))
+                nees = np.einsum("ni,nij,nj->n", d, Ci, d)
                 self.frames["nees_hidden"].append(nees.mean() / 3)
                 self.frames["cover95"].append((nees <= CHI2_3_95).mean())
             if self.log_events:
