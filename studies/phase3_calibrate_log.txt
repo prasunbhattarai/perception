@@ -1,0 +1,87 @@
+
+=== vr: 16 training episodes ===
+  no motion                    1-frame 0.2520  5-frame 1.0703
+  constant velocity            1-frame 0.1945  5-frame 1.4146
+  ParticleFormer               1-frame 0.1258  5-frame 0.3624
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2750  5-frame 0.9682
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.0, "iters": 4, "stiff_scale": 1.0}       1-frame 0.2927  5-frame 0.9599
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.0, "iters": 12, "stiff_scale": 0.5}      1-frame 0.3035  5-frame 0.9563
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.0, "iters": 12, "stiff_scale": 1.0}      1-frame 0.3250  5-frame 0.9526
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2901  5-frame 0.9478
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 1.0}      1-frame 0.3092  5-frame 0.9517
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 12, "stiff_scale": 0.5}     1-frame 0.3221  5-frame 0.9574
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 12, "stiff_scale": 1.0}     1-frame 0.3504  5-frame 0.9764
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2773  5-frame 0.9944
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 4, "stiff_scale": 1.0}      1-frame 0.2949  5-frame 0.9849
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 12, "stiff_scale": 0.5}     1-frame 0.3057  5-frame 0.9808
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 12, "stiff_scale": 1.0}     1-frame 0.3270  5-frame 0.9756
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}     1-frame 0.2939  5-frame 1.0551
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 1.0}     1-frame 0.3128  5-frame 1.0512
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 12, "stiff_scale": 0.5}    1-frame 0.3256  5-frame 1.0523
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 12, "stiff_scale": 1.0}    1-frame 0.3536  5-frame 1.0615
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2962  5-frame 1.1660
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 4, "stiff_scale": 1.0}       1-frame 0.3130  5-frame 1.1507
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 12, "stiff_scale": 0.5}      1-frame 0.3232  5-frame 1.1425
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 12, "stiff_scale": 1.0}      1-frame 0.3435  5-frame 1.1302
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 4, "stiff_scale": 0.5}      1-frame 0.3240  5-frame 1.3906
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 4, "stiff_scale": 1.0}      1-frame 0.3415  5-frame 1.3595
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 12, "stiff_scale": 0.5}     1-frame 0.3534  5-frame 1.3435
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 12, "stiff_scale": 1.0}     1-frame 0.3794  5-frame 1.3209
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2901  5-frame 0.9478
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2901  5-frame 0.9478
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.375}    1-frame 0.2817  5-frame 0.9479
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.625}    1-frame 0.2962  5-frame 0.9484
+  physics {"coll_r": 0.15, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2846  5-frame 0.9419
+  physics {"coll_r": 0.4, "damp": 0.95, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}       1-frame 0.3557  5-frame 1.0285
+  physics {"coll_r": 0.25, "damp": 0.6, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2756  5-frame 0.9963
+  physics {"coll_r": 0.25, "damp": 0.7, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2749  5-frame 0.9853
+  physics {"coll_r": 0.25, "damp": 0.9, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2803  5-frame 0.9414
+  physics {"coll_r": 0.25, "damp": 0.98, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}      1-frame 0.3008  5-frame 1.0464
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 2, "stiff_scale": 0.5}      1-frame 0.2692  5-frame 0.9493
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 8, "stiff_scale": 0.5}      1-frame 0.3091  5-frame 0.9516
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.0, "iters": 20, "stiff_scale": 0.5}     1-frame 0.3421  5-frame 0.9704
+  BEST {"coll_r": 0.25, "damp": 0.9, "grav": 0.0, "iters": 4, "stiff_scale": 0.5}  1-frame 0.2803  5-frame 0.9414
+
+=== dot: 20 training episodes ===
+  no motion                    1-frame 0.1132  5-frame 0.4820
+  constant velocity            1-frame 0.0682  5-frame 0.4128
+  ParticleFormer               1-frame 0.0492  5-frame 0.1266
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1651  5-frame 0.5436
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 4, "stiff_scale": 1.0}      1-frame 0.2111  5-frame 0.5528
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 12, "stiff_scale": 0.5}     1-frame 0.2389  5-frame 0.5672
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.05, "iters": 12, "stiff_scale": 1.0}     1-frame 0.2737  5-frame 0.6167
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}     1-frame 0.1934  5-frame 0.4914
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 1.0}     1-frame 0.2545  5-frame 0.5352
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 12, "stiff_scale": 0.5}    1-frame 0.2864  5-frame 0.5951
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 12, "stiff_scale": 1.0}    1-frame 0.3146  5-frame 0.7009
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 4, "stiff_scale": 0.5}       1-frame 0.1691  5-frame 0.6398
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 4, "stiff_scale": 1.0}       1-frame 0.2120  5-frame 0.5904
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 12, "stiff_scale": 0.5}      1-frame 0.2385  5-frame 0.5683
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.2, "iters": 12, "stiff_scale": 1.0}      1-frame 0.2701  5-frame 0.5724
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2013  5-frame 0.9800
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 4, "stiff_scale": 1.0}      1-frame 0.2579  5-frame 0.7287
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 12, "stiff_scale": 0.5}     1-frame 0.2878  5-frame 0.6120
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.2, "iters": 12, "stiff_scale": 1.0}     1-frame 0.3093  5-frame 0.5970
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.5, "iters": 4, "stiff_scale": 0.5}       1-frame 0.2118  5-frame 1.1095
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.5, "iters": 4, "stiff_scale": 1.0}       1-frame 0.2377  5-frame 0.9699
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.5, "iters": 12, "stiff_scale": 0.5}      1-frame 0.2578  5-frame 0.8590
+  physics {"coll_r": 0.25, "damp": 0.8, "grav": 0.5, "iters": 12, "stiff_scale": 1.0}      1-frame 0.2786  5-frame 0.6591
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.5, "iters": 4, "stiff_scale": 0.5}      1-frame 0.2756  5-frame 2.4058
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.5, "iters": 4, "stiff_scale": 1.0}      1-frame 0.3043  5-frame 1.8402
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.5, "iters": 12, "stiff_scale": 0.5}     1-frame 0.3243  5-frame 1.4342
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.5, "iters": 12, "stiff_scale": 1.0}     1-frame 0.3278  5-frame 0.8035
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.025, "iters": 4, "stiff_scale": 0.5}    1-frame 0.1942  5-frame 0.4958
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.1, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1937  5-frame 0.5754
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.375}   1-frame 0.1704  5-frame 0.4973
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.625}   1-frame 0.2128  5-frame 0.4971
+  physics {"coll_r": 0.15, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}     1-frame 0.1934  5-frame 0.4914
+  physics {"coll_r": 0.4, "damp": 0.95, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1934  5-frame 0.4914
+  physics {"coll_r": 0.25, "damp": 0.6, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1503  5-frame 0.5448
+  physics {"coll_r": 0.25, "damp": 0.7, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1562  5-frame 0.5465
+  physics {"coll_r": 0.25, "damp": 0.9, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}      1-frame 0.1805  5-frame 0.5235
+  physics {"coll_r": 0.25, "damp": 0.98, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}     1-frame 0.2043  5-frame 0.4715
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 2, "stiff_scale": 0.5}     1-frame 0.1432  5-frame 0.5185
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 8, "stiff_scale": 0.5}     1-frame 0.2545  5-frame 0.5352
+  physics {"coll_r": 0.25, "damp": 0.95, "grav": 0.05, "iters": 20, "stiff_scale": 0.5}    1-frame 0.3112  5-frame 0.6778
+  BEST {"coll_r": 0.25, "damp": 0.98, "grav": 0.05, "iters": 4, "stiff_scale": 0.5}  1-frame 0.2043  5-frame 0.4715
+CALIBRATION COMPLETE

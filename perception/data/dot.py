@@ -40,4 +40,12 @@ def build(d, e, protocol, rng, T=300):
     M = occlusion_masks(len(X), rng)
     Z = X + R_OBS * rng.standard_normal(X.shape)
     return Episode(name=s, X=X, V=~M, Z=Z, g=X[:, GRIP], gf=np.ones((len(X), 2), bool), t0=0,
-                   meta=dict(grip_nodes=GRIP))
+                   meta=dict(grip_nodes=GRIP, template=_template()))
+
+
+def _template():
+    """15 x 15 marker grid, unit spacing; no table. Gravity direction is set from training data by
+    the physics parameters (phys_params["gravity"])."""
+    from ..filters.pbd import grid_template
+    IJ = np.array([(k // 15, k % 15) for k in range(225)], float)
+    return grid_template(np.arange(225), table_z=None, rest=np.column_stack([IJ, np.zeros(225)]))

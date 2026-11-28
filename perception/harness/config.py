@@ -9,9 +9,12 @@ import json
 
 IMPLEMENTED = {
     "free_space": ["off", "project", "depth", "silhouette", "both"], "depth_order": ["off", "on"], "noise_model": ["scalar", "hetero"],
-    "update": ["enkf", "robust"], "backbone": ["learned"], "param_aug": ["off"], "obs_model": ["oracle"],
+    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off"], "obs_model": ["oracle"],
     "mixture_k": [1], "topology_mode": ["static", "auto"],
 }
+
+
+PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6}
 
 
 @dataclass
@@ -60,9 +63,16 @@ class Config:
     hetero_d0: float = 3.0
     hetero_dmax: float = 6.0
     robust_cap: float = 4.0              # F5
+    # ---- Phase-3 parameters (omitted from the run-ID hash while at default, so older run IDs are unchanged) ----
+    phys_params: dict = None             # F6 physics settings (calibrated per dataset on training data)
+    hybrid_alpha: float = 0.6            # F6 hybrid: how far physics may move the learned prediction
 
     def to_json(self):
-        return json.dumps(asdict(self), indent=1)
+        d = asdict(self)
+        for k, v in PHASE3_DEFAULTS.items():
+            if d.get(k) == v:
+                d.pop(k)
+        return json.dumps(d, indent=1)
 
     @staticmethod
     def from_dict(d):
@@ -85,6 +95,7 @@ def validate(c: Config):
     # ---- structural rules from the plan (Section 2.1) ----
     if c.depth_order != "off" and c.free_space == "off": p.append("F2 depth_order requires F1 free_space")
     if c.param_aug != "off" and c.backbone == "learned": p.append("F7 param_aug requires a physics backbone (F6)")
+    if c.backbone == "hybrid" and c.model_kind not in ("pfs", "pf2"): p.append("F6 hybrid needs a learned model")
     if c.mixture_k > 1 and c.free_space == "off" and c.obs_model == "oracle":
         p.append("F11 mixture needs discriminating evidence (F1 or non-oracle F9)")
     if c.action_source == "estimated" and c.dataset == "sim": p.append("F8 estimated actions need video (not in sim)")

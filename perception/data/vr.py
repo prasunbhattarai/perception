@@ -25,7 +25,14 @@ def build(d, e, protocol, rng):
     name = str(d["names"][e])
     return Episode(name=name, X=X[:L, nodes], V=d["vis"][e, :L][:, nodes], Z=Z,
                    g=park(d["gpos"][e], None, X[0])[:L], gf=d["gflag"][e, :L], t0=t0,
-                   meta=dict(nodes=nodes, depth=_depth_camera(name, float(d["spacing"][e]))))
+                   meta=dict(nodes=nodes, depth=_depth_camera(name, float(d["spacing"][e])), template=_template(d, e, nodes)))
+
+
+def _template(d, e, nodes):
+    """Garment template: the flat garment of frame 0 (known template), constraints between surface
+    (geodesic) neighbours only; table at z = 30, gravity +z."""
+    from ..filters.pbd import geodesic_template
+    return geodesic_template(d["X"][e][0].astype(np.float64), d["geo"][e].astype(np.float64), nodes)
 
 
 def _depth_camera(name, spacing):

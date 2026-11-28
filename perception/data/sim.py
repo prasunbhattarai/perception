@@ -33,7 +33,13 @@ def build(d, e, protocol, rng):
     tris = _tris()
     cam = DepthCamera(lambda t, X=X: X[t].astype(np.float64), tris, f"sim{e}")
     return Episode(name=f"sim{e}", X=X[:L, nodes].astype(np.float64), V=V[:L, nodes], Z=Z, g=g,
-                   gf=(H[:L] >= 0)[:, None], t0=t0, meta=dict(nodes=nodes, depth=cam))
+                   gf=(H[:L] >= 0)[:, None], t0=t0, meta=dict(nodes=nodes, depth=cam, template=_template(nodes)))
+
+
+def _template(nodes):
+    """Known cloth template: 15 x 15 grid, unit spacing, lying on the table (z = 30), gravity +z."""
+    from ..filters.pbd import grid_template
+    return grid_template(nodes)
 
 
 def _tris(G=15):

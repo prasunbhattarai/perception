@@ -71,6 +71,12 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
     model = get_model(cfg)
     trans = (DampedTransition(cfg.damp) if cfg.model_kind == "damped" else
              PFTransition(model, cfg.model_kind) if cfg.filter != "hu_kf" else None)
+    if cfg.backbone == "physics":
+        from ..filters.pbd import PBDTransition
+        trans = PBDTransition(cfg.phys_params)
+    elif cfg.backbone == "hybrid":
+        from ..filters.pbd import HybridTransition
+        trans = HybridTransition(trans, cfg.phys_params, alpha=cfg.hybrid_alpha)
     rows, events = [], {}
     complete = True
     if resume_dir is not None:
