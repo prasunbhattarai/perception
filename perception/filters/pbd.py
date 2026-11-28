@@ -266,8 +266,20 @@ class PBDTransition:
             P, V = self.oP.clone(), self.oV.clone()
         else:
             P, V = self._frame(self.P, self.V, g0, g1, self.att)
+        P, V = self._guard(P, V)
         self.P, self.V = P, V
         return P[:, self.nodes].double().cpu().numpy()
+
+    def _guard(self, P, V):
+        """A member whose state became non-finite (rare numerical blow-up) is reset to its previous
+        state with zero velocity. Resets are counted in self.resets (reported by studies)."""
+        bad = ~torch.isfinite(P).all(dim=(1, 2)) | ~torch.isfinite(V).all(dim=(1, 2))
+        nb = int(bad.sum())                                     # one host sync per frame
+        if nb:
+            self.resets = getattr(self, "resets", 0) + nb
+            P = torch.where(bad[:, None, None], self.P, P)
+            V = torch.where(bad[:, None, None], torch.zeros_like(V), V)
+        return P, V
 
 
 class HybridTransition(PBDTransition):
@@ -320,5 +332,7 @@ class HybridTransition(PBDTransition):
         self.p["iters"] = it
         out = end + self.alpha * (R[:, self.nodes] - end)
         P = P.clone(); P[:, self.nodes] = out
+        P, V = self._guard(P, V)
+        out = P[:, self.nodes]
         self.P, self.V = P, V
         return out.double().cpu().numpy()

@@ -1,0 +1,38 @@
+done sim      learned                      median hid=0.3963 raw cov95=0.58 2.5s/ep (154s)
+done sim      physics                      median hid=0.1299 raw cov95=0.81 3.5s/ep (212s)
+done sim      hybrid a0.6                  median hid=0.2310 raw cov95=0.67 5.8s/ep (354s)
+done sim      hybrid a1.0                  median hid=0.2126 raw cov95=0.68 7.1s/ep (431s)
+done sim      hybrid a0.6 + can't-stretch  median hid=0.2872 raw cov95=0.56 8.5s/ep (517s)
+done vr_start learned                      median hid=0.6833 raw cov95=0.71 2.4s/ep (150s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\phase3_pilot.py", line 116, in <module>
+    {"run": cmd_run, "status": cmd_status, "table": cmd_table}[sys.argv[1] if len(sys.argv) > 1 else "status"]()
+  File "D:\Perception\studies\phase3_pilot.py", line 73, in cmd_run
+    rows, _, complete = run(cfg, resume_dir=d)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\harness\runner.py", line 111, in run
+    enkf.run(ep, trans, f_rng, rec, cfg.q,
+  File "D:\Perception\perception\filters\enkf.py", line 118, in run
+    K = np.linalg.solve(Sm, PHt.T).T
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 463, in solve
+    r = gufunc(a, b, signature=signature)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+done vr_start physics                      median hid=1.1340 raw cov95=0.47 4.0s/ep (105s)
+done vr_start hybrid a0.6                  median hid=0.6338 raw cov95=0.66 6.7s/ep (406s)
+done vr_start hybrid a1.0                  median hid=0.6391 raw cov95=0.65 7.1s/ep (431s)
+done vr_start hybrid a0.6 + can't-stretch  median hid=0.6512 raw cov95=0.29 10.2s/ep (615s)
+done vr_mid   learned                      median hid=0.7425 raw cov95=0.83 1.2s/ep (74s)
+done vr_mid   physics                      median hid=1.3099 raw cov95=0.52 2.3s/ep (140s)
+done vr_mid   hybrid a0.6                  median hid=0.7217 raw cov95=0.80 3.8s/ep (228s)
+done vr_mid   hybrid a1.0                  median hid=0.7309 raw cov95=0.79 3.7s/ep (227s)
+done vr_mid   hybrid a0.6 + can't-stretch  median hid=0.7728 raw cov95=0.38 4.5s/ep (273s)
+done dot      learned                      median hid=0.3759 raw cov95=0.58 41.0s/ep (164s)
+done dot      physics                      median hid=0.2874 raw cov95=0.53 45.4s/ep (182s)
+done dot      hybrid a0.6                  median hid=0.2826 raw cov95=0.54 69.6s/ep (278s)
+done dot      hybrid a1.0                  median hid=0.2799 raw cov95=0.53 70.8s/ep (284s)
+done dot      hybrid a0.6 + can't-stretch  median hid=0.2761 raw cov95=0.25 363.3s/ep (1453s)
+PILOT COMPLETE

@@ -1,0 +1,28 @@
+
+=== sim (61 episodes) ===
+  learned                      median 0.3963 ( +0.0% vs learned)  wins nan%  raw cov95 0.58  ACI cov95 0.95  div 0  2.5s/ep
+  physics                      median 0.1299 (-67.2% vs learned)  wins  90%  raw cov95 0.81  ACI cov95 0.97  div 2  3.5s/ep
+  hybrid a0.6                  median 0.2310 (-41.7% vs learned)  wins 100%  raw cov95 0.67  ACI cov95 0.96  div 0  5.8s/ep
+  hybrid a1.0                  median 0.2126 (-46.3% vs learned)  wins 100%  raw cov95 0.68  ACI cov95 0.96  div 0  7.1s/ep
+  hybrid a0.6 + can't-stretch  median 0.2872 (-27.5% vs learned)  wins  92%  raw cov95 0.56  ACI cov95 0.93  div 0  8.5s/ep
+
+=== vr_start (60 episodes) ===
+  learned                      median 0.6833 ( +0.0% vs learned)  wins nan%  raw cov95 0.71  ACI cov95 0.96  div 0  2.4s/ep
+  physics                      median 1.1340 (+65.9% vs learned)  wins   0%  raw cov95 0.47  ACI cov95 0.91  div 2  4.0s/ep
+  hybrid a0.6                  median 0.6338 ( -7.2% vs learned)  wins  88%  raw cov95 0.66  ACI cov95 0.96  div 0  6.7s/ep
+  hybrid a1.0                  median 0.6391 ( -6.5% vs learned)  wins  77%  raw cov95 0.65  ACI cov95 0.96  div 1  7.1s/ep
+  hybrid a0.6 + can't-stretch  median 0.6512 ( -4.7% vs learned)  wins  67%  raw cov95 0.29  ACI cov95 0.87  div 0  10.2s/ep
+
+=== vr_mid (60 episodes) ===
+  learned                      median 0.7425 ( +0.0% vs learned)  wins nan%  raw cov95 0.83  ACI cov95 0.95  div 0  1.2s/ep
+  physics                      median 1.3099 (+76.4% vs learned)  wins   3%  raw cov95 0.52  ACI cov95 0.91  div 0  2.3s/ep
+  hybrid a0.6                  median 0.7217 ( -2.8% vs learned)  wins  87%  raw cov95 0.80  ACI cov95 0.95  div 2  3.8s/ep
+  hybrid a1.0                  median 0.7309 ( -1.6% vs learned)  wins  82%  raw cov95 0.79  ACI cov95 0.94  div 2  3.7s/ep
+  hybrid a0.6 + can't-stretch  median 0.7728 ( +4.1% vs learned)  wins  40%  raw cov95 0.38  ACI cov95 0.79  div 0  4.5s/ep
+
+=== dot (4 episodes) ===
+  learned                      median 0.3759 ( +0.0% vs learned)  wins nan%  raw cov95 0.58  ACI cov95 0.67  div 0  41.0s/ep
+  physics                      median 0.2874 (-23.6% vs learned)  wins  50%  raw cov95 0.53  ACI cov95 0.56  div 0  45.4s/ep
+  hybrid a0.6                  median 0.2826 (-24.8% vs learned)  wins  75%  raw cov95 0.54  ACI cov95 0.66  div 0  69.6s/ep
+  hybrid a1.0                  median 0.2799 (-25.5% vs learned)  wins  75%  raw cov95 0.53  ACI cov95 0.65  div 0  70.8s/ep
+  hybrid a0.6 + can't-stretch  median 0.2761 (-26.6% vs learned)  wins  75%  raw cov95 0.25  ACI cov95 0.38  div 0  363.3s/ep
