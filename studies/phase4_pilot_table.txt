@@ -1,0 +1,41 @@
+
+=== sim (61 episodes) ===
+  oracle (labels)                          median 0.2310  visible 0.097  ACI cov95 0.96
+  L1 unlabelled points                     median 0.5210 (2.26x oracle)  visible 0.409  better than oracle in   0%  ACI cov95 0.75  blow-ups 0  5.4s/ep
+  L2 depth only                            median 1.0674 (4.62x oracle)  visible 1.150  better than oracle in   0%  ACI cov95 0.32  blow-ups 1  4.4s/ep
+  L3 depth + 5% anchors                    median 0.7784 (3.37x oracle)  visible 0.708  better than oracle in   0%  ACI cov95 0.91  blow-ups 0  4.5s/ep
+  tracks, geometry only                    median 0.3934 (1.70x oracle)  visible 0.204  better than oracle in   0%  ACI cov95 0.82  blow-ups 0  5.9s/ep
+  tracks + re-ID 80%                       median 0.2935 (1.27x oracle)  visible 0.162  better than oracle in   3%  ACI cov95 0.95  blow-ups 0  5.4s/ep
+  tracks + re-ID 50%                       median 0.3049 (1.32x oracle)  visible 0.159  better than oracle in   0%  ACI cov95 0.94  blow-ups 0  8.7s/ep
+  tracks + re-ID 80%, perfect tracker      median 0.2336 (1.01x oracle)  visible 0.098  better than oracle in  36%  ACI cov95 0.95  blow-ups 0  9.3s/ep
+  tracks + re-ID 80%, silhouette off       median 0.2993 (1.30x oracle)  visible 0.162  better than oracle in   2%  ACI cov95 0.96  blow-ups 0  5.5s/ep
+  tracks + re-ID 80%, learned backbone     median 0.5019 (2.17x oracle)  visible 0.215  better than oracle in   0%  ACI cov95 0.94  blow-ups 0  2.6s/ep
+
+=== vr_start (60 episodes) ===
+  oracle (labels)                          median 0.6339  visible 0.133  ACI cov95 0.96
+  L1 unlabelled points                     median 0.7888 (1.24x oracle)  visible 0.449  better than oracle in   0%  ACI cov95 0.78  blow-ups 0  6.4s/ep
+  L2 depth only                            median 1.1098 (1.75x oracle)  visible 0.922  better than oracle in   0%  ACI cov95 0.46  blow-ups 1  5.9s/ep
+  L3 depth + 5% anchors                    median 1.0526 (1.66x oracle)  visible 0.834  better than oracle in   0%  ACI cov95 0.83  blow-ups 1  10.6s/ep
+  tracks, geometry only                    median 0.8713 (1.37x oracle)  visible 0.471  better than oracle in   0%  ACI cov95 0.84  blow-ups 0  8.7s/ep
+  tracks + re-ID 80%                       median 0.6843 (1.08x oracle)  visible 0.235  better than oracle in   0%  ACI cov95 0.95  blow-ups 0  6.6s/ep
+  tracks + re-ID 50%                       median 0.7303 (1.15x oracle)  visible 0.263  better than oracle in   0%  ACI cov95 0.93  blow-ups 0  6.5s/ep
+  tracks + re-ID 80%, perfect tracker      median 0.6495 (1.02x oracle)  visible 0.156  better than oracle in  13%  ACI cov95 0.94  blow-ups 0  6.5s/ep
+  tracks + re-ID 80%, silhouette off       median 0.6935 (1.09x oracle)  visible 0.232  better than oracle in   0%  ACI cov95 0.95  blow-ups 0  5.6s/ep
+  tracks + re-ID 80%, learned backbone     median 0.7627 (1.20x oracle)  visible 0.239  better than oracle in   0%  ACI cov95 0.95  blow-ups 0  2.5s/ep
+
+=== vr_mid (60 episodes) ===
+  oracle (labels)                          median 0.7126  visible 0.132  ACI cov95 0.95
+  L1 unlabelled points                     median 0.8494 (1.19x oracle)  visible 0.392  better than oracle in   0%  ACI cov95 0.79  blow-ups 0  3.9s/ep
+  L2 depth only                            median 1.2591 (1.77x oracle)  visible 1.086  better than oracle in   0%  ACI cov95 0.56  blow-ups 2  3.9s/ep
+  L3 depth + 5% anchors                    median 1.1996 (1.68x oracle)  visible 0.873  better than oracle in   0%  ACI cov95 0.80  blow-ups 1  6.1s/ep
+  tracks, geometry only                    median 0.9398 (1.32x oracle)  visible 0.452  better than oracle in   0%  ACI cov95 0.84  blow-ups 0  5.8s/ep
+  tracks + re-ID 80%                       median 0.7888 (1.11x oracle)  visible 0.256  better than oracle in   5%  ACI cov95 0.94  blow-ups 0  4.5s/ep
+  tracks + re-ID 50%                       median 0.8182 (1.15x oracle)  visible 0.288  better than oracle in   3%  ACI cov95 0.91  blow-ups 0  6.8s/ep
+  tracks + re-ID 80%, perfect tracker      median 0.7330 (1.03x oracle)  visible 0.145  better than oracle in  38%  ACI cov95 0.92  blow-ups 0  5.3s/ep
+  tracks + re-ID 80%, silhouette off       median 0.7885 (1.11x oracle)  visible 0.257  better than oracle in   3%  ACI cov95 0.94  blow-ups 0  3.9s/ep
+  tracks + re-ID 80%, learned backbone     median 0.8504 (1.19x oracle)  visible 0.258  better than oracle in   2%  ACI cov95 0.94  blow-ups 0  1.4s/ep
+
+=== dot (4 episodes) ===
+  oracle (labels)                          median 0.2826  visible 0.112  ACI cov95 0.66
+  L1 unlabelled points                     median 0.2917 (1.03x oracle)  visible 0.124  better than oracle in   0%  ACI cov95 0.81  blow-ups 0  80.9s/ep
+  tracks + re-ID 80%                       median 0.3540 (1.25x oracle)  visible 0.230  better than oracle in   0%  ACI cov95 0.66  blow-ups 0  81.7s/ep
