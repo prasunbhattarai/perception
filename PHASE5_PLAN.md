@@ -245,3 +245,33 @@ The hidden-error share per category, for the labelled oracle and the label-free 
 1. On real garments the dominant error is wrong-layer (about 60%). This is the same with and without labels, so it is a weakness of the estimator, not of Phase 4. It explains why VR barely moved through Phases 2–4 while sim improved a lot (only 10–14% there).
 2. 5b has real headroom on VR: halving the wrong-layer error would be worth roughly 25–30% (upper bound). The bank is not expected to help sim much.
 3. The second factor is the motion model, since error triples with time hidden and with distance from visible cloth. A targeted research round on learned dynamics for hidden cloth (ParticleFormer architecture and training) was started for a possible later package.
+
+### Wrong-layer follow-ups (29 Nov 2026)
+
+**Under-surface depth constraint** (`studies/phase5_under_surface.py`, validation): **rejected**.
+- Forcing covered hidden particles at least h below the visible surface made results worse, more so the deeper the push:
+  - VR-mid: +7% at h = 0.2, +20% at h = 0.6;
+  - VR start: +5% / +24%;
+  - sim: +9% at h = 0.2.
+- Switching the depth rule on at all did not help either: mode `both` with margin +0.25 vs silhouette only.
+- Reason: wrong-layer error is mostly sideways (≈ 1.1 along the surface vs ≈ 0.67 across it), so a depth rule cannot fix it.
+
+**Wrong-layer diagnostic** (`studies/diag_layers.py`, labelled oracle hybrid, 15 + 15 VR pilot episodes):
+
+| | VR start | VR-mid |
+|---|---|---|
+| Wrong-layer events with all members on the wrong part | 60% | 61% |
+| … members split between the right and the wrong part | 40% | 39% |
+| … members in the gap between layers | 0% | 0% |
+| Motion error per step for hidden particles: ParticleFormer only | 0.180 | 0.210 |
+| … physics only | 0.533 | 0.623 |
+| … blend (current hybrid) | 0.182 | 0.212 |
+
+**Consequences**
+- Wrong-layer error is mainly **gradual drift** of hidden particles under the learned dynamics (about 0.2 per step, accumulating over 20–30 hidden frames). In most cases the whole ensemble ends up confidently on the wrong part.
+- Physics adds almost nothing on VR: the blend ≈ ParticleFormer alone.
+- The Fold-Grammar Bank's hypothesis selection addresses only the split cases (about 40%), so its expected gain is revised down.
+- **Order changed:**
+  - **5d (dynamics: retrain ParticleFormer) now runs before 5b.**
+  - Variants: input noise 0.05 / 0.1, 10-step unroll, hidden-weighted loss, velocity input (the deployed model sees only current positions), against a retrained baseline and the deployed model.
+  - Each is tested inside the Phase 5 default filter on VR validation (`studies/phase5_dynamics.py`).

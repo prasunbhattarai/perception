@@ -1,0 +1,13 @@
+
+=== vr_start (labelled oracle hybrid, 15 episodes) ===
+  one-step prediction, learned only     hidden error median 0.621 mean 0.766  wrong-layer rate 34.9%  motion error per step 0.180
+  one-step prediction, physics only     hidden error median 0.734 mean 0.923  wrong-layer rate 41.1%  motion error per step 0.533
+  one-step prediction, blend (current)  hidden error median 0.620 mean 0.765  wrong-layer rate 34.8%  motion error per step 0.182
+  wrong-layer events 20972: some members right 7% | split across parts 40% | all on other part 60% | mostly in the gap 0% | member spread / error of mean (median) 0.70
+
+=== vr_mid (labelled oracle hybrid, 15 episodes) ===
+  one-step prediction, learned only     hidden error median 0.625 mean 0.826  wrong-layer rate 36.1%  motion error per step 0.210
+  one-step prediction, physics only     hidden error median 0.834 mean 1.047  wrong-layer rate 44.9%  motion error per step 0.623
+  one-step prediction, blend (current)  hidden error median 0.625 mean 0.824  wrong-layer rate 36.1%  motion error per step 0.212
+  wrong-layer events 9820: some members right 4% | split across parts 39% | all on other part 61% | mostly in the gap 0% | member spread / error of mean (median) 0.91
+DIAGNOSTIC COMPLETE
