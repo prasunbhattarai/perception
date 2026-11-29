@@ -1,0 +1,96 @@
+{
+ "sim": {
+  "L2 depth only": {
+   "hidden": 1.343230360603528,
+   "visible": 1.1057952487857818,
+   "blowups": 0,
+   "depth_per_frame": 98.39554858729961,
+   "depth_true_top": 0.8635978598236119,
+   "anchors_per_frame": 0.0,
+   "anchor_wrong": 0.0
+  },
+  "L3 depth + 2% anchors": {
+   "hidden": 1.0152223773646112,
+   "visible": 1.0456374678141125,
+   "blowups": 0,
+   "depth_per_frame": 98.61837215224355,
+   "depth_true_top": 0.8731688433626681,
+   "anchors_per_frame": 2.237449144562688,
+   "anchor_wrong": 0.010178320018382989
+  },
+  "L3 depth + 5% anchors": {
+   "hidden": 1.0036347590941281,
+   "visible": 0.8251849161568169,
+   "blowups": 0,
+   "depth_per_frame": 98.06667803696533,
+   "depth_true_top": 0.8837544708724704,
+   "anchors_per_frame": 4.967617744772327,
+   "anchor_wrong": 0.01671511609271913
+  },
+  "L3 depth + 10% anchors": {
+   "hidden": 0.7180325598214886,
+   "visible": 0.5353038378829341,
+   "blowups": 0,
+   "depth_per_frame": 94.01546781080297,
+   "depth_true_top": 0.9155779224761373,
+   "anchors_per_frame": 10.145472962969544,
+   "anchor_wrong": 0.01673311473001818
+  },
+  "anchors 5% only (no depth)": {
+   "hidden": 0.8335580452237817,
+   "visible": 0.9560528827240723,
+   "blowups": 0,
+   "depth_per_frame": 0.0,
+   "depth_true_top": 0.0,
+   "anchors_per_frame": 4.967617744772327,
+   "anchor_wrong": 0.01671511609271913
+  }
+ },
+ "vr_mid": {
+  "L2 depth only": {
+   "hidden": 1.3378633488138472,
+   "visible": 1.0617682886824575,
+   "blowups": 0,
+   "depth_per_frame": 30.310085615050866,
+   "depth_true_top": 0.627964763019897,
+   "anchors_per_frame": 0.0,
+   "anchor_wrong": 0.0
+  },
+  "L3 depth + 2% anchors": {
+   "hidden": 1.2978602265203398,
+   "visible": 0.9826023670295958,
+   "blowups": 0,
+   "depth_per_frame": 30.678728906707207,
+   "depth_true_top": 0.6347826628514668,
+   "anchors_per_frame": 0.5721146970163704,
+   "anchor_wrong": 0.006436104218362283
+  },
+  "L3 depth + 5% anchors": {
+   "hidden": 1.2986949054792383,
+   "visible": 1.0520048079657713,
+   "blowups": 1,
+   "depth_per_frame": 29.558093479232102,
+   "depth_true_top": 0.6405514852057944,
+   "anchors_per_frame": 1.247526669347682,
+   "anchor_wrong": 0.008241619228336496
+  },
+  "L3 depth + 10% anchors": {
+   "hidden": 1.2133778013021217,
+   "visible": 0.9461777934236731,
+   "blowups": 0,
+   "depth_per_frame": 29.074114731914925,
+   "depth_true_top": 0.6235572151994733,
+   "anchors_per_frame": 2.197783392858275,
+   "anchor_wrong": 0.012661164190419509
+  },
+  "anchors 5% only (no depth)": {
+   "hidden": 1.2891991806327157,
+   "visible": 1.2301524612017072,
+   "blowups": 0,
+   "depth_per_frame": 0.0,
+   "depth_true_top": 0.0,
+   "anchors_per_frame": 1.247526669347682,
+   "anchor_wrong": 0.008241619228336496
+  }
+ }
+}

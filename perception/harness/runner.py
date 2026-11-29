@@ -114,10 +114,11 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
             if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
                 T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
             obs = None
-            if cfg.obs_model == "assoc":
-                from ..filters.observe import Associator
+            if cfg.obs_model in ("assoc", "depth", "tracks"):
+                from ..filters.observe import Associator, DepthAnchors, Tracks
                 T_ = ep.meta.get("template")
-                obs = Associator(ep, cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
+                cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks}[cfg.obs_model]
+                obs = cls(ep, cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
             enkf.run(ep, trans, f_rng, rec, cfg.q,
                      E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
                      sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,

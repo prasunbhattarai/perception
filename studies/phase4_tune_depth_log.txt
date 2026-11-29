@@ -1,0 +1,11 @@
+sim     L2 depth only                  hidden 1.343  visible 1.106  blowups 0.000  depth_per_frame 98.396  depth_true_top 0.864  anchors_per_frame 0.000  anchor_wrong 0.000
+sim     L3 depth + 2% anchors          hidden 1.015  visible 1.046  blowups 0.000  depth_per_frame 98.618  depth_true_top 0.873  anchors_per_frame 2.237  anchor_wrong 0.010
+sim     L3 depth + 5% anchors          hidden 1.004  visible 0.825  blowups 0.000  depth_per_frame 98.067  depth_true_top 0.884  anchors_per_frame 4.968  anchor_wrong 0.017
+sim     L3 depth + 10% anchors         hidden 0.718  visible 0.535  blowups 0.000  depth_per_frame 94.015  depth_true_top 0.916  anchors_per_frame 10.145  anchor_wrong 0.017
+sim     anchors 5% only (no depth)     hidden 0.834  visible 0.956  blowups 0.000  depth_per_frame 0.000  depth_true_top 0.000  anchors_per_frame 4.968  anchor_wrong 0.017
+vr_mid  L2 depth only                  hidden 1.338  visible 1.062  blowups 0.000  depth_per_frame 30.310  depth_true_top 0.628  anchors_per_frame 0.000  anchor_wrong 0.000
+vr_mid  L3 depth + 2% anchors          hidden 1.298  visible 0.983  blowups 0.000  depth_per_frame 30.679  depth_true_top 0.635  anchors_per_frame 0.572  anchor_wrong 0.006
+vr_mid  L3 depth + 5% anchors          hidden 1.299  visible 1.052  blowups 1.000  depth_per_frame 29.558  depth_true_top 0.641  anchors_per_frame 1.248  anchor_wrong 0.008
+vr_mid  L3 depth + 10% anchors         hidden 1.213  visible 0.946  blowups 0.000  depth_per_frame 29.074  depth_true_top 0.624  anchors_per_frame 2.198  anchor_wrong 0.013
+vr_mid  anchors 5% only (no depth)     hidden 1.289  visible 1.230  blowups 0.000  depth_per_frame 0.000  depth_true_top 0.000  anchors_per_frame 1.248  anchor_wrong 0.008
+TUNING COMPLETE

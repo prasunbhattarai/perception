@@ -110,3 +110,165 @@ class Associator:
     def summary(self):
         s = self.stats; n = max(s["n_obs"], 1); k = max(s["n_match"], 1)
         return dict(assoc_matched=s["n_match"] / n, assoc_correct=s["n_correct"] / k, assoc_wrong_layer=s["n_wrong_layer"] / k)
+
+
+DEPTH_DEFAULT = dict(r_depth=0.2, depth_gate=1.0, vis_eps=0.15, cand="render", wrong_layer=3.0,
+                     anchor_frac=0.0, anchor_drop=0.2, anchor_noise=2.0, anchor_wrong=0.02, anchor_wrong_r=3.0)
+
+
+class DepthAnchors(Associator):
+    """L2 (anchor_frac = 0): the dense depth image only. Each tracked particle the filter predicts to be
+    on top (its own rendering) is given the camera depth at its predicted pixel as a 1-D observation of
+    its depth, if the two agree within depth_gate. Sideways information comes only from the silhouette
+    rule (F1), which reads the same image.
+    L3 (anchor_frac > 0): plus labelled point tracks on a fixed random subset of the tracked particles
+    (like a tracker following texture): each frame an anchor that is truly visible reports its position
+    unless it drops out (anchor_drop); noise anchor_noise x the normal observation noise; with
+    probability anchor_wrong the track has jumped to another visible particle within anchor_wrong_r.
+    Anchor randomness uses its own generator seeded by the episode name."""
+
+    def __init__(self, ep, params=None, D=None, r_obs=0.1):
+        super().__init__(ep, {**DEPTH_DEFAULT, **(params or {})}, D, r_obs)
+        self.r_obs = r_obs
+        g = np.random.default_rng([self.code, 23])
+        Q = ep.Q
+        self.anchors = np.zeros(Q, bool)
+        k = int(round(self.p["anchor_frac"] * Q))
+        if k:
+            self.anchors[g.choice(Q, k, replace=False)] = True
+        self.stats.update(n_depth=0, n_depth_true_top=0, n_anchor=0, n_anchor_wrong=0, frames=0)
+
+    def __call__(self, t, ens, trans):
+        ep, p = self.ep, self.p
+        Q = ep.Q
+        Zt = np.full((Q, 3), np.nan); vis = np.zeros(Q, bool)
+        st = self.stats; st["frames"] += 1
+        # ---- anchors (labelled tracks)
+        if self.anchors.any():
+            g = np.random.default_rng([self.code, int(t), 29])
+            tv = ep.V[t]
+            a = np.flatnonzero(self.anchors & tv)
+            keep = g.random(len(a)) >= p["anchor_drop"]
+            a = a[keep]
+            z = ep.Z[t, a] + np.sqrt(max(p["anchor_noise"] ** 2 - 1, 0)) * self.r_obs * g.standard_normal((len(a), 3))
+            wrong = g.random(len(a)) < p["anchor_wrong"]
+            if wrong.any() and self.D is not None:
+                visn = np.flatnonzero(tv)
+                for k in np.flatnonzero(wrong):
+                    near = visn[(self.D[a[k], visn] <= p["anchor_wrong_r"]) & (visn != a[k])]
+                    if len(near):
+                        z[k] = ep.Z[t, g.choice(near)]
+                    else:
+                        wrong[k] = False
+            Zt[a] = z; vis[a] = True
+            st["n_anchor"] += len(a); st["n_anchor_wrong"] += int(wrong.sum())
+        # ---- depth image
+        cam = ep.meta.get("depth")
+        di, dz = np.zeros(0, int), np.zeros(0)
+        if cam is not None:
+            Dimg = cam(t)[0]
+            m = ens.mean(0)
+            top = self.candidates(m, trans) & ~vis
+            cand = np.flatnonzero(top)
+            if len(cand):
+                from .. import camera
+                Dc, _, ins = camera.lookup(Dimg, np.zeros(len(Dimg), int), m[cand])
+                ok = ins & np.isfinite(Dc) & (np.abs(Dc - m[cand, 2]) <= p["depth_gate"])
+                di, dz = cand[ok], Dc[ok]
+                vis[di] = True
+                st["n_depth"] += len(di); st["n_depth_true_top"] += int(ep.V[t][di].sum())
+        return vis, Zt, (di, dz, p["r_depth"] ** 2)
+
+    def summary(self):
+        s = self.stats; f = max(s["frames"], 1)
+        return dict(depth_per_frame=s["n_depth"] / f, depth_true_top=s["n_depth_true_top"] / max(s["n_depth"], 1),
+                    anchors_per_frame=s["n_anchor"] / f, anchor_wrong=s["n_anchor_wrong"] / max(s["n_anchor"], 1))
+
+
+TRACK_DEFAULT = dict(track_noise=2.0, drift=0.01, jump=0.002, jump_r=3.0, ratio=0.6, reid=0.0)
+
+
+class Tracks(Associator):
+    """L3-tracks: a point tracker on textured cloth (CoTracker-style), the realistic form of anchors.
+    - Every visible surface point is tracked while it stays in view: its observations keep the label
+      they had (noise track_noise x the observation noise, plus a slow random-walk drift).
+    - A track ends when its point is covered (occlusion). When the point reappears it is a NEW,
+      unlabelled track: it is matched to a particle once (the L1 association, restricted to
+      reappearing points and to particles without a live track), and keeps that label afterwards.
+      A wrong match therefore persists, as with a real tracker, so a label is only given when the match
+      is clear-cut (best distance < ratio x second best); otherwise the track stays unlabelled (not
+      used by the filter) and is tried again next frame.
+    - With probability `jump` per frame a track jumps to a nearby visible point (tracker failure).
+    - reid: probability that a reappearing point is re-identified by appearance (texture) at once with
+      its correct label; otherwise (and always at reid = 0) the geometric matching above is used.
+    At the first frame every visible particle has a correct track (the labelled start, as before).
+    Tracker randomness uses its own generator seeded by the episode name."""
+
+    def __init__(self, ep, params=None, D=None, r_obs=0.1):
+        super().__init__(ep, {**TRACK_DEFAULT, **(params or {})}, D, r_obs)
+        self.r_obs = r_obs
+        Q = ep.Q
+        self.lbl = np.where(ep.V[ep.t0], np.arange(Q), -1)        # lbl[j] = particle label of the track on point j
+        self.drift = np.zeros((Q, 3))
+        self.stats.update(n_tracked=0, n_tracked_correct=0, n_new=0, n_new_matched=0, n_new_correct=0, n_jump=0)
+
+    def __call__(self, t, ens, trans):
+        ep, p, st = self.ep, self.p, self.stats
+        Q = ep.Q
+        g = np.random.default_rng([self.code, int(t), 31])
+        tv = ep.V[t]
+        self.lbl[~tv] = -1                                            # covered: track lost
+        self.drift[~tv] = 0.0
+        self.drift[tv] += p["drift"] * g.standard_normal((int(tv.sum()), 3))
+        # tracker failures: a live track jumps to a nearby visible point (keeps its label)
+        live = np.flatnonzero(self.lbl >= 0)
+        if len(live) and self.D is not None:
+            for j in live[g.random(len(live)) < p["jump"]]:
+                near = np.flatnonzero(tv & (self.D[j] <= p["jump_r"]) & (self.lbl < 0))
+                if len(near):
+                    k = g.choice(near); self.lbl[k], self.lbl[j] = self.lbl[j], -1; st["n_jump"] += 1
+        Zt = np.full((Q, 3), np.nan); vis = np.zeros(Q, bool)
+        noise = np.sqrt(max(p["track_noise"] ** 2 - 1, 0)) * self.r_obs
+        z_all = ep.Z[t] + self.drift + noise * g.standard_normal((Q, 3))
+        # live tracks: labelled observations (first track wins if two carry the same label)
+        for j in np.flatnonzero(self.lbl >= 0):
+            c = self.lbl[j]
+            if not vis[c]:
+                vis[c] = True; Zt[c] = z_all[j]
+                st["n_tracked"] += 1; st["n_tracked_correct"] += int(c == j)
+        # new tracks: unlabelled, matched once against the aligned prediction
+        new = np.flatnonzero(tv & (self.lbl < 0))
+        if p["reid"] > 0 and len(new):
+            hit = (g.random(len(new)) < p["reid"]) & ~vis[new]
+            for j in new[hit]:
+                self.lbl[j] = j; vis[j] = True; Zt[j] = z_all[j]
+            st["n_reid"] = st.get("n_reid", 0) + int(hit.sum())
+            new = new[~hit]
+        st["n_new"] += len(new)
+        if len(new):
+            m = ens.mean(0)
+            s2 = ens.var(0, ddof=1).sum(-1) / 3
+            cand = np.flatnonzero(self.candidates(m, trans) & ~vis)
+            if len(cand):
+                obs = z_all[new]
+                ref = np.flatnonzero(vis)                             # tracked points help the alignment
+                ma = self.align(m, np.concatenate([cand, ref]), np.concatenate([obs, Zt[ref]]))
+                gate = np.clip(np.sqrt(p["gate_chi2"] * (s2[cand] + self.r2)), p["gmin"], p["gmax"])
+                C = np.linalg.norm(obs[:, None] - ma[cand][None], axis=-1)
+                Cg = np.where(C <= gate[None], C, 1e6)
+                r, c = linear_sum_assignment(Cg)
+                keep = Cg[r, c] < 1e6
+                if p["ratio"] < 1 and C.shape[1] > 1:                      # clear-cut matches only
+                    second = np.partition(C, 1, axis=1)[:, 1]
+                    keep &= C[r, c] < p["ratio"] * second[r]
+                r, c = r[keep], cand[c[keep]]
+                self.lbl[new[r]] = c
+                vis[c] = True; Zt[c] = obs[r]
+                st["n_new_matched"] += len(r); st["n_new_correct"] += int((c == new[r]).sum())
+        return vis, Zt
+
+    def summary(self):
+        s = self.stats
+        return dict(tracked_correct=s["n_tracked_correct"] / max(s["n_tracked"], 1),
+                    new_matched=s["n_new_matched"] / max(s["n_new"], 1), new_correct=s["n_new_correct"] / max(s["n_new_matched"], 1),
+                    tracked_share=s["n_tracked"] / max(s["n_tracked"] + s["n_new"], 1))

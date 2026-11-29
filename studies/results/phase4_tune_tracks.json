@@ -1,0 +1,150 @@
+{
+ "sim": {
+  "tracks, default (ratio 0.6)": {
+   "hidden": 0.4838293642547214,
+   "visible": 0.3406730612671865,
+   "blowups": 0,
+   "tracked_share": 0.914375806024756,
+   "tracked_correct": 0.9321862349950447,
+   "new_matched": 0.1935544358712647,
+   "new_correct": 0.6783265007427906
+  },
+  "tracks, ratio 0.4": {
+   "hidden": 0.4681743165554886,
+   "visible": 0.30840601760704456,
+   "blowups": 0,
+   "tracked_share": 0.908843662503862,
+   "tracked_correct": 0.9463247890797982,
+   "new_matched": 0.1782231131456303,
+   "new_correct": 0.7441286797989852
+  },
+  "tracks, no ratio test": {
+   "hidden": 0.47853174910478785,
+   "visible": 0.28835172151666205,
+   "blowups": 0,
+   "tracked_share": 0.9148381077337858,
+   "tracked_correct": 0.9275328151068115,
+   "new_matched": 0.1982377550857724,
+   "new_correct": 0.6405517279403418
+  },
+  "tracks, strict new matches (gate 0.35-1)": {
+   "hidden": 0.49878830105446526,
+   "visible": 0.3208946380782815,
+   "blowups": 0,
+   "tracked_share": 0.909450574359158,
+   "tracked_correct": 0.9384095216964389,
+   "new_matched": 0.17843074844322876,
+   "new_correct": 0.7208593886828332
+  },
+  "tracks, 2x drift and jumps": {
+   "hidden": 0.47598737116045947,
+   "visible": 0.3464707919184071,
+   "blowups": 0,
+   "tracked_share": 0.9101304705277943,
+   "tracked_correct": 0.924505012583717,
+   "new_matched": 0.18276763199432322,
+   "new_correct": 0.6835359403764144
+  },
+  "tracks, perfect tracker": {
+   "hidden": 0.40487439474079506,
+   "visible": 0.19075973751320377,
+   "blowups": 0,
+   "tracked_share": 0.9230620320712335,
+   "tracked_correct": 0.9631360060608632,
+   "new_matched": 0.23731264201566038,
+   "new_correct": 0.7889341288687649
+  },
+  "tracks + re-identification 80%": {
+   "hidden": 0.35731381467052165,
+   "visible": 0.1929135104524034,
+   "blowups": 0,
+   "tracked_share": 0.9887939873538915,
+   "tracked_correct": 0.9880166562383386,
+   "new_matched": 0.112330536686188,
+   "new_correct": 0.8283424908424909
+  },
+  "tracks + re-identification 95%": {
+   "hidden": 0.36034351799647785,
+   "visible": 0.1837866625653082,
+   "blowups": 0,
+   "tracked_share": 0.9948858632871115,
+   "tracked_correct": 0.9919512457814891,
+   "new_matched": 0.06909708988292543,
+   "new_correct": 0.4857142857142857
+  }
+ },
+ "vr_mid": {
+  "tracks, default (ratio 0.6)": {
+   "hidden": 0.9620205682702059,
+   "visible": 0.5799312974146701,
+   "blowups": 0,
+   "tracked_share": 0.8807490655039982,
+   "tracked_correct": 0.9282248258306756,
+   "new_matched": 0.5592399809949575,
+   "new_correct": 0.6934029585211324
+  },
+  "tracks, ratio 0.4": {
+   "hidden": 0.987781850254742,
+   "visible": 0.6254043399151021,
+   "blowups": 0,
+   "tracked_share": 0.8740990528887115,
+   "tracked_correct": 0.922930397249467,
+   "new_matched": 0.5223755357625286,
+   "new_correct": 0.6959048557807535
+  },
+  "tracks, no ratio test": {
+   "hidden": 0.9279564592902476,
+   "visible": 0.4494527336138532,
+   "blowups": 0,
+   "tracked_share": 0.8903362948220881,
+   "tracked_correct": 0.9353761238562353,
+   "new_matched": 0.6540221959392967,
+   "new_correct": 0.682696092981047
+  },
+  "tracks, strict new matches (gate 0.35-1)": {
+   "hidden": 0.9752210868535646,
+   "visible": 0.6686563931150518,
+   "blowups": 0,
+   "tracked_share": 0.8360097747198041,
+   "tracked_correct": 0.9539128150500998,
+   "new_matched": 0.3194351149379669,
+   "new_correct": 0.8027664838384776
+  },
+  "tracks, 2x drift and jumps": {
+   "hidden": 0.9109233155149772,
+   "visible": 0.569774848700471,
+   "blowups": 0,
+   "tracked_share": 0.8785518430158373,
+   "tracked_correct": 0.9288230151320866,
+   "new_matched": 0.5445221235340132,
+   "new_correct": 0.7108735250116298
+  },
+  "tracks, perfect tracker": {
+   "hidden": 0.9396695649123639,
+   "visible": 0.41771504950255106,
+   "blowups": 0,
+   "tracked_share": 0.8771861826429296,
+   "tracked_correct": 0.9368304740048965,
+   "new_matched": 0.5558609245081827,
+   "new_correct": 0.7200439280134358
+  },
+  "tracks + re-identification 80%": {
+   "hidden": 0.7659638230356458,
+   "visible": 0.25560733266553975,
+   "blowups": 0,
+   "tracked_share": 0.9825958883130068,
+   "tracked_correct": 0.9946156530090482,
+   "new_matched": 0.6086283508158508,
+   "new_correct": 0.8238168264484054
+  },
+  "tracks + re-identification 95%": {
+   "hidden": 0.7702655098228517,
+   "visible": 0.249194395431803,
+   "blowups": 0,
+   "tracked_share": 0.9952899575963644,
+   "tracked_correct": 0.9972081773042362,
+   "new_matched": 0.7295751633986928,
+   "new_correct": 0.8892857142857142
+  }
+ }
+}

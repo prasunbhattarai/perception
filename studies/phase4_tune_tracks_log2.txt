@@ -1,0 +1,17 @@
+sim     tracks, default (ratio 0.6)                  hidden 0.484  visible 0.341  blowups 0.000  tracked_share 0.914  tracked_correct 0.932  new_matched 0.194  new_correct 0.678
+sim     tracks, ratio 0.4                            hidden 0.468  visible 0.308  blowups 0.000  tracked_share 0.909  tracked_correct 0.946  new_matched 0.178  new_correct 0.744
+sim     tracks, no ratio test                        hidden 0.479  visible 0.288  blowups 0.000  tracked_share 0.915  tracked_correct 0.928  new_matched 0.198  new_correct 0.641
+sim     tracks, strict new matches (gate 0.35-1)     hidden 0.499  visible 0.321  blowups 0.000  tracked_share 0.909  tracked_correct 0.938  new_matched 0.178  new_correct 0.721
+sim     tracks, 2x drift and jumps                   hidden 0.476  visible 0.346  blowups 0.000  tracked_share 0.910  tracked_correct 0.925  new_matched 0.183  new_correct 0.684
+sim     tracks, perfect tracker                      hidden 0.405  visible 0.191  blowups 0.000  tracked_share 0.923  tracked_correct 0.963  new_matched 0.237  new_correct 0.789
+sim     tracks + re-identification 80%               hidden 0.357  visible 0.193  blowups 0.000  tracked_share 0.989  tracked_correct 0.988  new_matched 0.112  new_correct 0.828
+sim     tracks + re-identification 95%               hidden 0.360  visible 0.184  blowups 0.000  tracked_share 0.995  tracked_correct 0.992  new_matched 0.069  new_correct 0.486
+vr_mid  tracks, default (ratio 0.6)                  hidden 0.962  visible 0.580  blowups 0.000  tracked_share 0.881  tracked_correct 0.928  new_matched 0.559  new_correct 0.693
+vr_mid  tracks, ratio 0.4                            hidden 0.988  visible 0.625  blowups 0.000  tracked_share 0.874  tracked_correct 0.923  new_matched 0.522  new_correct 0.696
+vr_mid  tracks, no ratio test                        hidden 0.928  visible 0.449  blowups 0.000  tracked_share 0.890  tracked_correct 0.935  new_matched 0.654  new_correct 0.683
+vr_mid  tracks, strict new matches (gate 0.35-1)     hidden 0.975  visible 0.669  blowups 0.000  tracked_share 0.836  tracked_correct 0.954  new_matched 0.319  new_correct 0.803
+vr_mid  tracks, 2x drift and jumps                   hidden 0.911  visible 0.570  blowups 0.000  tracked_share 0.879  tracked_correct 0.929  new_matched 0.545  new_correct 0.711
+vr_mid  tracks, perfect tracker                      hidden 0.940  visible 0.418  blowups 0.000  tracked_share 0.877  tracked_correct 0.937  new_matched 0.556  new_correct 0.720
+vr_mid  tracks + re-identification 80%               hidden 0.766  visible 0.256  blowups 0.000  tracked_share 0.983  tracked_correct 0.995  new_matched 0.609  new_correct 0.824
+vr_mid  tracks + re-identification 95%               hidden 0.770  visible 0.249  blowups 0.000  tracked_share 0.995  tracked_correct 0.997  new_matched 0.730  new_correct 0.889
+TUNING COMPLETE
