@@ -1,0 +1,206 @@
+# Phase 5 plan: layer hypotheses and honest calibration
+
+Written 29 Nov 2026, after Phase 4. Status: **plan only, nothing run yet.**
+
+The original Phase 5 in IMPLEMENTATION_PLAN.md ("F11: up to 4 layer hypotheses, crossed with F1 and F5") is
+replaced by this plan. The change follows two research rounds
+(`reports/Hidden state of deformable objects research synthesis.md`), which showed *why* each remaining error
+exists and therefore which fixes can work.
+
+## 1. Starting point
+
+**Default after Phase 4** (the honest-perception default):
+
+- the Phase 2 features: silhouette, uncertainty growth, auto graph;
+- the Phase 3 hybrid backbone (ParticleFormer + physics, 60/40) with the reach cap;
+- point tracks with 80% re-identification after occlusion;
+- the safety net (observed-particle cap + repair of broken members), if the Phase 4 check confirms it.
+
+**Full-set results of that default** (median hidden error; × the labelled oracle; ACI 95% coverage):
+
+| Dataset | Error | × oracle | Coverage: all hidden | Coverage: reappearing | Coverage: never reappearing |
+|---|---|---|---|---|---|
+| Sim | 0.274 | 1.19× | 0.96 | 0.94 | 0.97 |
+| VR flat start | 0.693 | 1.08× | 0.95 | 0.93 | 0.96 |
+| VR half-folded | 0.746 | 1.09× | 0.94 | 0.92 | 0.95 |
+| DOT (4 sequences) | 0.354 | 1.25× | 0.66 | 0.66 | 0.21 |
+
+These stored runs are the **reference** for every Phase 5 comparison. They are not re-run.
+
+## 2. What is left, and why (from the research)
+
+| # | Remaining problem | Size today | Cause (research) | What can fix it | What cannot |
+|---|---|---|---|---|---|
+| P1 | **Wrong layer** for hidden parts of folded cloth | 15–19% of VR association errors land on another layer; largest remaining error on folded shirts | A discrete ambiguity: several layer stackings explain the same image. It is decided by the fold *history*, not by the current image | Hypotheses over fold sequences, weighted by evidence; fold-mechanics shape of the hidden flap | A single Gaussian filter (it averages two layers into an impossible middle sheet); robust/Student-t updates (F5) |
+| P2 | **Mild overconfidence on reappearing points** | coverage 0.92–0.94 (0.89 with weaker re-ID) | Geometric re-matches go through a gate centred on the filter's own prediction, so large errors are never labelled; the calibration then learns from a biased sample | Calibrate only on gate-free (appearance) re-identifications | More calibration data through the same gate |
+| P3 | **Sliding along the sheet is unobservable by depth/silhouette** | patch slips; tangential uncertainty can collapse falsely | Proven: depth and silhouette carry zero information along the surface | Block their tangential corrections; keep tangential spread unless an identity, edge or seam is seen | Better matching cost alone (Gromov–Wasserstein is blind to slips) |
+| P4 | **Uncertainty growth law has the wrong shape** | linear g = 1 + b·d/d0 | Error grows like d^1.5 (strip) to d² (sheet), plus a linear lever-arm term | σ(d)² = σ_b² + σ_0²·d² + κ·d³, fitted on simulated hidden truth | — |
+| P5 | **DOT calibration** | 0.66 vs 0.95 target; never-reappearing points 0.21 | Which points get re-observed is a biased sample (selection bias); points never revealed cannot be checked from data at all | Weight re-observations by inverse reveal probability; a "prior only" flag with simulation-calibrated intervals for points that cannot be revealed | Bigger ensembles (the 48-member effect explains only ~3 points of the gap) |
+
+## 3. Work packages
+
+### 5a. Quick fixes (low risk, from the maths)
+
+Each fix is a separate switch, off by default (stored run IDs unchanged, as in Phases 3–4).
+
+| Switch | What it does | Tuned on | Expected effect |
+|---|---|---|---|
+| `growth_law="cubic"` | Process-noise growth σ(d)² = σ_b² + σ_0²·d² + κ·d³ in place of the linear rule; σ_0, κ fitted by regression of hidden error on geodesic distance d on the **sim validation** split | sim validation | small accuracy gain, better coverage far from visible cloth |
+| `tangent_guard="on"` | Silhouette corrections and geometric (non-re-ID) matches may move a particle only along the surface normal until the match is confirmed for N frames; tangential spread is not shrunk by them | sim + VR-mid validation | fewer slips, honest tangential uncertainty |
+| `calib_labels="appearance"` | ACI learns only from re-identifications by appearance (the 80% re-ID channel), not from geometric matches | — (no tuning) | reappearing-point coverage up from 0.92–0.94 towards 0.95 |
+| `reach_observed="on"` | Safety net from Phase 4 (cap on observed particles + repair of broken members) | — | removes rare blow-ups (Phase 4 check: 1 of 1 fixed, no healthy episode changed > 5%) |
+
+Each switch is accepted into the default only if, on the paired pilot subsets, it does not make median hidden error worse
+by more than 1% on any dataset, and it improves either accuracy or calibration.
+
+### 5b. Fold-Grammar Bank (the main experiment, problem P1)
+
+**Idea.** Every fold is an event the system sees happening: in our data a gripper (sim) or hand (VR) grasps,
+lifts, moves and releases cloth, and these actions are known (F8 = ground truth, as in all phases). A fold
+creates a small, *countable* set of possible outcomes. The filter keeps one sub-ensemble per outcome and lets the
+camera decide between them.
+
+**Mechanism.**
+
+1. **Fold event detection.** A grasp-move-release cycle whose release point is over cloth (from the filter's own
+   rendering) starts a fold event. No ground-truth state is used.
+2. **Hypothesis generation**, at most K = 4 per event. Candidates come from the fold grammar:
+   - crease line position (the predicted crease, and one particle spacing either side);
+   - how many existing layers the flap carries (1, or 2 when folding already-folded cloth);
+   - for sim drag actions (kind 1): flap folded over vs dragged flat.
+
+   Each candidate fixes the layer order deterministically. Candidates failing exact checks are dropped:
+   - covering-number parity;
+   - area conservation;
+   - no self-intersection.
+3. **Hidden flap shape per hypothesis** from the mechanics template:
+   - the folded layer is the mirror image of the hidden pattern region across the crease;
+   - the fold loop rises at most 0.91·ℓ_eg;
+   - the layers touch down by about 3.24·ℓ_eg behind the fold edge;
+   - beyond that, the layer lies one fabric thickness above the layer below;
+   - ℓ_eg is the elasto-gravity length, estimated per member from visible loop heights.
+4. **Sub-ensembles.** 48 members are split into K groups (e.g. 4 × 12), so the total cost of the filter update
+   stays close to today's. Physics and learned prediction run on all 48 as now.
+5. **Weighting.** Each hypothesis k gets weight w_k ∝ w_k · N(d_k; 0, S_k), evaluated in ensemble space
+   (Woodbury identity). It uses **at most 6 summary measurements per decision** (beyond that, 48 members give
+   unreliable weights):
+   - top-layer identity at the fold edge;
+   - covering count where measurable;
+   - fold edge vs free edge;
+   - silhouette area.
+6. **Re-seeding.** A hypothesis whose weight stays below 0.05 for 5 frames is re-seeded from the strongest
+   one (members copied, own seeded generator), so all 48 members stay useful.
+7. **Output.** The mixture mean and mixture covariance, including the spread *between* hypotheses, so
+   honesty covers the layer ambiguity.
+
+**New metric: wrong-layer rate.** A hidden particle is "on the wrong layer" when its estimate is closer to a
+part of the true cloth that is far from it along the cloth (surface distance > 3 spacings) than to its own true
+position. Reported alongside hidden error. The Brier score of the hypothesis weights is reported where the true
+outcome is known (sim).
+
+**Data.**
+
+- Sim protocol B: 2-action episodes; filtering starts after the first release.
+- VR half-folded: real folding motions.
+- Optional: generate 200 three-action sim episodes (the original plan's multi-fold set) if 2-action episodes have
+  too few fold events to judge.
+
+### 5c. DOT calibration (problem P5)
+
+1. **Reveal model.** Fit, on simulation, the probability π that a hidden particle is re-observed later, as a
+   function of features the filter has without ground truth:
+   - frames hidden (τ);
+   - surface distance to the nearest visible particle;
+   - predicted depth below the visible surface;
+   - distance to the occluder edge.
+2. **Weighted calibration.** ACI updates on re-observation events are weighted by 1/π (weighted conformal,
+   covariate-shift form). This assumes reveal depends only on these features (missing at random); that
+   assumption is checked in sim, where all hidden truth is known.
+3. **"Prior only" flag.** Particles with π below a threshold get intervals calibrated in simulation instead, and
+   are flagged in the output. The SDK reports them as "physics prior, not validated by data".
+
+**Risk:** DOT occlusions are synthetic patches, so their reveal mechanism differs from folding. The reveal model
+may need DOT-specific features (patch motion) or may not transfer. That outcome would be reported as it is.
+
+## 4. Hypotheses (written before running)
+
+| # | Statement | Passes if |
+|---|---|---|
+| H5.1 | The Fold-Grammar Bank reduces wrong-layer errors | wrong-layer rate at least halved on VR half-folded; hidden error ≥ 5% better than the Phase 4 default on VR half-folded (the keep-it rule) |
+| H5.2 | The bank does not hurt where there is no fold ambiguity | sim and VR flat start median hidden error not worse by > 1% |
+| H5.3 | The mixture keeps honesty | ACI cov95 within 0.93–0.97 on sim and VR, including reappearing points |
+| H5.4 | Gate-free calibration labels remove the reappearing-point overconfidence | reappearing coverage ≥ 0.94 on all three sim/VR sets |
+| H5.5 | Selection-corrected calibration improves DOT | DOT cov95 ≥ 0.85 (from 0.66), with interval width ≤ 1.5× today's |
+| H5.6 | The cubic growth law fits hidden error better than the linear rule | lower validation error of the fitted σ(d), and coverage of far-hidden points (d > 6) closer to 0.95 |
+
+## 5. Experiments
+
+Same protocol as Phases 3–4: tune on the validation split → pilot on the fixed 60-episode subsets (paired,
+common random numbers, medians, Wilcoxon, blow-up counts) → finalists on full test sets. Resumable at episode level.
+
+| Stage | Runs | Data |
+|---|---|---|
+| 5a tuning | growth-law fit (offline regression, no filter run); tangent guard N ∈ {3, 5, 10} | sim + VR-mid validation |
+| 5a pilot | each switch alone, then all accepted switches together: about 5 configurations × 3 datasets | pilot subsets |
+| 5b tuning | K ∈ {2, 4}; crease jitter ∈ {0, ±1 spacing}; weighting dims ∈ {3, 6} | sim + VR-mid validation |
+| 5b pilot | bank on vs off (on the 5a default); bank without the mechanics template; bank with K = 1 (control: same code, no alternatives) | 3 datasets |
+| 5c | reveal-model fit (sim, offline); weighted ACI and prior-only flag re-scored from **stored event logs** where possible, plus DOT runs | sim, VR, DOT |
+| Finalists | the final Phase 5 default vs the Phase 4 default | full sim / VR sets, DOT 4 sequences |
+
+## 6. Decision rules
+
+- 5a switches: accepted per the rule in 5a.
+- Fold-Grammar Bank: kept only if it passes H5.1 (≥ 5% better on VR half-folded, wrong-layer rate at least halved)
+  and H5.2, H5.3, within a runtime of ≤ 2× the Phase 4 default. Otherwise it is reported as measured and dropped,
+  or kept as a preset for fold-heavy tasks only, if it wins there alone (per-situation presets are allowed).
+- DOT calibration: adopted if H5.5 passes and sim/VR coverage stays within 0.93–0.97. The prior-only flag is
+  adopted regardless as an honesty feature, if the sim check shows its intervals are calibrated.
+
+## 7. Compute and time (laptop RTX 4050)
+
+Estimates use measured Phase 4 speeds (sim ~8 s, VR flat start ~8.5 s, VR half-folded ~4 s per episode) and
+are padded, since earlier estimates ran 1.5–2× short.
+
+| Package | Build | Compute | Wall-clock |
+|---|---|---|---|
+| 5a quick fixes | 2–3 h | 2–3 h | ~half a day |
+| 5b Fold-Grammar Bank | 6–8 h | tuning ~2 h, pilot 5–7 h, finalists 5–7 h | ~1.5–2 days |
+| 5c DOT calibration | ~2 h | 1–2 h | ~half a day |
+| Write-up and push | 30 min | — | 30 min |
+| **Total** | | | **≈ 2.5–3.5 days**, about half of it unattended compute |
+
+If the bank needs a redesign round (as L1 and L3 did in Phase 4), add half a day to a day.
+
+## 8. Risks
+
+| Risk | Likelihood | What we do |
+|---|---|---|
+| Fold events too few or too simple in 2-action sim episodes | medium | VR half-folded is the main test; generate 3-action sim episodes if needed |
+| Hypothesis weights noisy with 12 members per hypothesis | medium | ≤ 6 summary measurements per decision; shared forecast where hypotheses only differ in visibility; K = 2 fallback |
+| The mechanics template does not match VR garments (sleeves, seams, creased fabric) | medium | template only initialises and regularises the flap; physics and observations dominate; ablation run measures its value |
+| Reveal model does not transfer to DOT's synthetic patches | medium–high | reported honestly; the prior-only flag is still useful |
+| Tangent guard slows down legitimate corrections | low–medium | confirmation after N frames; N tuned on validation |
+| Old results shift | low | all switches off by default; run-ID check (122/122) and oracle reproduction (0.0 difference) as in Phase 4 |
+
+## 9. Out of scope (deliberately)
+
+- **Deterministic filter (LETKF) and fixed-lag smoothing:** cleaner statistics for 48 members per the research,
+  but a change of the core filter. Candidate for Phase 6 integration.
+- **Learned correction in place of the fixed 60/40 blend:** needs training; candidate for Phase 6.
+- **Estimated actions (F8)**, real trackers and real sensors: Phase 7.
+- **Cloth found already folded** (no fold history): fallback via the Flat-Folder enumeration is noted in the
+  research but not built in Phase 5.
+
+## 10. Deliverables
+
+- Code:
+  - switches in `perception/harness/config.py` (all off by default);
+  - growth law and tangent guard in `perception/filters/enkf.py`;
+  - `perception/filters/foldbank.py` (fold events, hypothesis generation, mechanics template, weighting);
+  - reveal model and weighted ACI in `perception/calibration.py`;
+  - wrong-layer metric in `perception/metrics.py`.
+- Studies:
+  - `studies/phase5_tune.py`, `phase5_pilot.py`, `phase5_final.py`, `phase5_dot_calibration.py`;
+  - logs and JSON results under `studies/`.
+- PLAN.md section with the full table in run order, hypotheses marked pass/fail, the decision and presets;
+  IMPLEMENTATION_PLAN.md status; pushed to GitHub.
