@@ -884,3 +884,93 @@ On DOT (real cloth), F7 lowers the physics mean from 0.317 to 0.300, against 0.2
 1. Phase 4 perception (F9) on top of the hybrid default.
 2. DOT calibration.
 3. F7 for the hybrid. It needs a scoring signal that separates the learned error from the physics error.
+
+## 9. Phase 4: honest perception without oracle labels (F9) (complete, 29 Nov 2026)
+
+Plan and step-by-step findings: `PHASE4_PLAN.md` (§13 pre-flight, §14 L1). Scripts: `studies/phase4_preflight.py`,
+`phase4_tune_l1.py`, `phase4_tune_depth.py`, `phase4_tune_tracks.py`, `phase4_pilot.py`, `phase4_final.py`,
+`phase4_safety_check.py`; results under `studies/results/phase4_*.json`; tables `studies/phase4_pilot_table.txt`,
+`studies/phase4_final_table.txt`.
+
+### What changed
+
+Until Phase 3 the camera told the filter which particle is which, and which are visible. Phase 4 removes that shortcut.
+
+- **Renderer** (`perception/render.py`): batched GPU depth rendering of every member's full cloth, 4 ms (sim) / 11 ms (VR) for 48 members. The filter uses it to predict its own visibility.
+- **Observation models** (`perception/filters/observe.py`, switch `obs_model`):
+  - L1 `assoc`: unlabelled points, matched with non-rigid ICP alignment and gated one-to-one assignment.
+  - L2 / L3 `depth`: depth image only, or plus sparse anchors.
+  - **`tracks`**: a realistic point tracker. Tracks are labelled while a point stays in view and lost when it is covered. On reappearance a point is re-identified by appearance with probability `reid`; otherwise it is matched geometrically (clear-cut matches only).
+- **Safety net** (`reach_observed`): the reach cap also covers observed particles (within 1.5 of their observation), and members with non-finite or absurd coordinates are replaced by healthy ones. A singular-solve fallback is always on and only reached by diverged members.
+- **Oracle path unchanged:** 122/122 stored run IDs; oracle re-runs reproduce stored results with 0.0 difference.
+
+### Pilot (60-episode subsets; median hidden error, × labelled oracle, ACI cov95)
+
+| # | Setup | Sim | VR flat start | VR half-folded |
+|---|---|---|---|---|
+| — | Oracle (labels) | 0.231 / – / 0.96 | 0.634 / – / 0.96 | 0.713 / – / 0.95 |
+| 1 | L1 unlabelled points | 0.521 / 2.26× / 0.75 | 0.789 / 1.24× / 0.78 | 0.849 / 1.19× / 0.79 |
+| 2 | L2 depth only | 1.067 / 4.62× / 0.32 | 1.110 / 1.75× / 0.46 | 1.259 / 1.77× / 0.56 |
+| 3 | L3 depth + 5% anchors | 0.778 / 3.37× / 0.91 | 1.053 / 1.66× / 0.83 | 1.200 / 1.68× / 0.80 |
+| 4 | Tracks, geometry only | 0.393 / 1.70× / 0.82 | 0.871 / 1.37× / 0.84 | 0.940 / 1.32× / 0.84 |
+| 5 | **Tracks + 80% re-ID** | **0.294 / 1.27× / 0.95** | **0.684 / 1.08× / 0.95** | **0.789 / 1.11× / 0.94** |
+| 6 | Tracks + 50% re-ID | 0.305 / 1.32× / 0.94 | 0.730 / 1.15× / 0.93 | 0.818 / 1.15× / 0.91 |
+| 7 | #5, perfect tracker | 0.234 / 1.01× / 0.95 | 0.650 / 1.02× / 0.94 | 0.733 / 1.03× / 0.92 |
+| 8 | #5, silhouette off | 0.299 / 1.30× / 0.96 | 0.694 / 1.09× / 0.95 | 0.789 / 1.11× / 0.94 |
+| 9 | #5, learned backbone (no physics) | 0.502 / 2.17× / 0.94 | 0.763 / 1.20× / 0.95 | 0.850 / 1.19× / 0.94 |
+
+DOT (4 sequences, no depth image): oracle 0.283; L1 0.292 (1.03×, cov95 0.81); tracks + 80% re-ID 0.354 (1.25×, cov95 0.66). DOT's occlusions are synthetic patches without layers, so the tracker's extra noise costs more than it gains there.
+
+### Finalists (full test sets)
+
+| # | Run | Episodes | Oracle | Without labels | × oracle | ACI cov95 | Blow-ups |
+|---|---|---|---|---|---|---|---|
+| 1 | Sim, tracks + 80% re-ID | 217 | 0.231 | **0.274** | **1.19×** | 0.96 | 0 |
+| 2 | Sim, tracks + 50% re-ID | 217 | 0.231 | 0.289 | 1.25× | 0.94 | 1 |
+| 3 | VR flat start, 80% | 208 | 0.644 | **0.693** | **1.08×** | 0.95 | 0 |
+| 4 | VR flat start, 50% | 208 | 0.644 | 0.733 | 1.14× | 0.93 | 0 |
+| 5 | VR half-folded, 80% | 208 | 0.686 | **0.746** | **1.09×** | 0.94 | 1 |
+| 6 | VR half-folded, 50% | 208 | 0.686 | 0.781 | 1.14× | 0.92 | 0 |
+
+**Honesty split** (cov95: all hidden / reappearing later / never reappearing):
+
+| Dataset | Oracle | Tracks + 80% re-ID |
+|---|---|---|
+| Sim | 0.97 / 0.95 / 0.99 | 0.96 / 0.94 / 0.97 |
+| VR flat start | 0.96 / 0.94 / 0.97 | 0.95 / 0.93 / 0.96 |
+| VR half-folded | 0.96 / 0.94 / 0.96 | 0.94 / 0.92 / 0.95 |
+| DOT | 0.66 / 0.66 / – | 0.66 / 0.66 / 0.21 |
+
+Points that are never re-seen are covered honestly on sim and VR. Reappearing points are mildly overconfident (0.92–0.94; 0.89 with 50% re-ID). This is consistent with the gating bias identified by the research, since geometric re-matches can never label a large error.
+
+**Safety-net check** (tracks + 80% on pilot subsets, safety net on vs off):
+
+| Dataset | Median change | Healthy episodes changed > 5% | Blow-up episode (off → on) |
+|---|---|---|---|
+| Sim | +1.8% (noise level) | none | #190: 3.83 → 0.38 |
+| VR flat start | −0.1% | none | – |
+| VR half-folded | +0.2% | none | #15: 18.0 → 0.98 |
+
+The safety net is adopted into the default.
+
+### Hypotheses
+
+| # | Statement | Result |
+|---|---|---|
+| H4.1 | Label-free within 1.2× of the oracle | ✅ with tracks + 80% re-ID on all three full sets (1.19×, 1.08×, 1.09×); ✅ for 50% re-ID on VR (1.14×); ❌ for 50% on sim (1.25×) |
+| H4.2 | Silhouette matters more without labels | ❌ no measurable effect |
+| H4.3 | Physics matters more without labels | partly: unchanged on sim (×1.71 with and without labels); larger on VR (11.5% vs 8%, 8% vs 3%) |
+| H4.4 | A few anchors close most of the gap | ❌ for sparse anchors; ✅ once tracks carry identity |
+| H4.5 | Honesty survives | ✅ on sim and VR (0.94–0.96); DOT unchanged (0.66) |
+
+### Decision
+
+- **Honest-perception default:** Phase 3 default + point tracks with 80% re-identification + safety net.
+- **Rig requirement for Phase 7:** a point tracker that re-identifies ≥ 50% (preferably ≈ 80%) of points when they reappear, with noise about 2× the observation noise or better. A perfect tracker matches the labelled oracle (1.01–1.03×).
+- **Rejected as defaults:** L1 (plain points), L2 (depth only), sparse anchors. L1 remains the best measured option on DOT, where there are no layers.
+
+### Honest assessment
+
+- Removing the labelling shortcut costs 8–19% accuracy. The realistic system still beats labelled Phase 2 (sim 0.27 vs 0.40).
+- Depth alone is provably blind to sliding along the sheet, and plain point clouds slip by one particle spacing. Identity information (tracks and re-identification) is what makes label-free estimation work.
+- DOT calibration remains unsolved in every phase. It is carried into Phase 5 (`PHASE5_PLAN.md`).

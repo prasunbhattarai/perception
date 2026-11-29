@@ -15,7 +15,7 @@ IMPLEMENTED = {
 
 
 PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5,
-                   "obs_params": None}                       # Phase 4 parameters share the same rule
+                   "obs_params": None, "reach_observed": "off"}                       # Phase 4 parameters share the same rule
 
 
 @dataclass
@@ -72,6 +72,7 @@ class Config:
     reach_margin: float = 1.5
     # ---- Phase-4 parameters (same rule) ----
     obs_params: dict = None              # F9 observation-model settings (filters.observe.ASSOC_DEFAULT)
+    reach_observed: str = "off"          # safety cap also on observed particles (within reach_margin of their observation)
 
     def to_json(self):
         d = asdict(self)

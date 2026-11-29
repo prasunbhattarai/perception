@@ -51,7 +51,8 @@ def feature_kwargs(cfg):
                 depth_order=fs if cfg.depth_order == "on" else None,
                 hetero=dict(b=cfg.hetero_b, d0=cfg.hetero_d0, dmax=cfg.hetero_dmax) if cfg.noise_model == "hetero" else None,
                 robust=dict(cap=cfg.robust_cap) if cfg.update == "robust" else None,
-                reach=dict(factor=cfg.reach_factor, margin=cfg.reach_margin) if cfg.reach_guard == "on" else None)
+                reach=dict(factor=cfg.reach_factor, margin=cfg.reach_margin, observed=cfg.reach_observed == "on")
+                if cfg.reach_guard == "on" else None)
 
 
 def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
@@ -129,6 +130,8 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
                    runtime_s=time.time() - t0, **rec.summary())
         if cfg.reach_guard == "on" or cfg.backbone != "learned":           # Phase-3 safety counters
             row["n_reach"] = int(getattr(rec, "n_reach", 0))
+            if cfg.reach_observed == "on" or getattr(rec, "n_singular", 0):
+                row["n_member_repair"] = int(getattr(rec, "n_member_repair", 0)); row["n_singular"] = int(getattr(rec, "n_singular", 0))
             row["n_phys_reset"] = int(getattr(trans, "resets", 0)); trans.resets = 0
             if cfg.param_aug == "on" and hasattr(trans, "params_summary"):
                 row.update({f"mat_{k}": v for k, v in trans.params_summary().items()})

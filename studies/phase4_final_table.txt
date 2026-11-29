@@ -1,0 +1,15 @@
+
+=== sim (217 episodes) ===
+  oracle (labels)        median 0.2310  visible 0.098  ACI cov95 0.97
+  tracks + re-ID 80%     median 0.2741 (1.19x oracle)  mean 0.3238  visible 0.162  ACI cov95 0.96  blow-ups 0  8.0s/ep  n=217
+  tracks + re-ID 50%     median 0.2889 (1.25x oracle)  mean 594321.6292  visible 0.164  ACI cov95 0.94  blow-ups 1  5.6s/ep  n=217
+
+=== vr_start (208 episodes) ===
+  oracle (labels)        median 0.6443  visible 0.136  ACI cov95 0.96
+  tracks + re-ID 80%     median 0.6934 (1.08x oracle)  mean 0.7103  visible 0.236  ACI cov95 0.95  blow-ups 0  8.5s/ep  n=208
+  tracks + re-ID 50%     median 0.7334 (1.14x oracle)  mean 0.7510  visible 0.274  ACI cov95 0.93  blow-ups 0  6.4s/ep  n=208
+
+=== vr_mid (208 episodes) ===
+  oracle (labels)        median 0.6855  visible 0.134  ACI cov95 0.96
+  tracks + re-ID 80%     median 0.7459 (1.09x oracle)  mean 0.8663  visible 0.256  ACI cov95 0.94  blow-ups 1  3.8s/ep  n=208
+  tracks + re-ID 50%     median 0.7807 (1.14x oracle)  mean 0.8355  visible 0.291  ACI cov95 0.92  blow-ups 0  4.1s/ep  n=208

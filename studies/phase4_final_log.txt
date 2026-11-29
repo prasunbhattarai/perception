@@ -1,0 +1,25 @@
+done sim      tracks + re-ID 80%   median hid=0.2741 n=217 (1739s)
+done sim      tracks + re-ID 50%   median hid=0.2889 n=217 (1209s)
+done vr_start tracks + re-ID 80%   median hid=0.6934 n=208 (1169s)
+done vr_start tracks + re-ID 50%   median hid=0.7334 n=208 (1345s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\phase4_final.py", line 85, in <module>
+    {"run": cmd_run, "status": cmd_status, "table": cmd_table}[sys.argv[1] if len(sys.argv) > 1 else "status"]()
+  File "D:\Perception\studies\phase4_final.py", line 39, in cmd_run
+    rows, _, _ = run(cfg, resume_dir=d)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\harness\runner.py", line 122, in run
+    obs = cls(ep, cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\filters\enkf.py", line 142, in run
+    PHt = PHt * rho[np.ix_(sloc, oloc)]; Sm = Sm * rho[np.ix_(oloc, oloc)]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 463, in solve
+    r = gufunc(a, b, signature=signature)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+done vr_mid   tracks + re-ID 80%   median hid=0.7459 n=208 (44s)
+done vr_mid   tracks + re-ID 50%   median hid=0.7807 n=208 (868s)
+FINAL RUNS COMPLETE

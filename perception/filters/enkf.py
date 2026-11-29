@@ -74,6 +74,8 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         else:
             w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
         ensp, ens = ens, nxt + w
+        if reach is not None and reach.get("observed"):
+            ens = _repair_members(ens, rec)
         m = ens.mean(0); ens = m + infl * (ens - m)
         dob = None                           # depth-only pseudo-observations (index, camera depth, variance)
         if obs is None:
@@ -139,7 +141,11 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                     sloc = np.repeat(np.arange(Q), 3)
                     PHt = PHt * rho[np.ix_(sloc, oloc)]; Sm = Sm * rho[np.ix_(oloc, oloc)]
                 Sm = Sm + np.diag(rr)
-                K = np.linalg.solve(Sm, PHt.T).T
+                try:
+                    K = np.linalg.solve(Sm, PHt.T).T
+                except np.linalg.LinAlgError:              # diverged members only; healthy runs never reach this
+                    K = (np.linalg.pinv(np.nan_to_num(Sm, nan=0.0, posinf=1e12, neginf=-1e12)) @ np.nan_to_num(PHt.T)).T
+                    rec.n_singular = getattr(rec, "n_singular", 0) + 1
                 pert = zz[None] + np.sqrt(rr)[None] * rng.standard_normal((ne, len(zz)))
                 ens = (Xa + (pert - Hx) @ K.T).reshape(ne, Q, 3)
             if free_space is not None and obs_buf is not None:
@@ -173,10 +179,30 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                     ens[:, hid] = P
         if reach is not None and len(idx3) and Dreach is not None:
             ens = _reach_guard(ens, ~vis, idx3, Zt, Dreach, reach, rec)
+            if reach.get("observed"):                        # observed particles: within `margin` of their own observation
+                v = ens[:, idx3] - Zt[idx3][None]; r = np.linalg.norm(v, axis=-1)
+                bad = r > reach["margin"]
+                if bad.any():
+                    f = np.where(bad, reach["margin"] / np.maximum(r, 1e-12), 1.0)
+                    ens = ens.copy(); ens[:, idx3] = Zt[idx3][None] + v * f[..., None]
+                    rec.n_reach = getattr(rec, "n_reach", 0) + int(bad.sum())
+        if reach is not None and reach.get("observed"):
+            ens = _repair_members(ens, rec)
         m = ens.mean(0); d = ens - m
         cov = np.einsum("nqi,nqj->qij", d, d) / (ne - 1) if filt else None
         rec.frame(t, m, cov, ep.X[t], ep.V[t])                 # scoring: true visibility
     return rec
+
+
+def _repair_members(ens, rec, limit=1e3):
+    """Safety net (no RNG): a member with a non-finite or absurd coordinate (|x| > limit; cloth lives within
+    about +-50 units) is replaced by a copy of a healthy member. Healthy runs never trigger it."""
+    badm = ~(np.isfinite(ens) & (np.abs(ens) < limit)).all(axis=(1, 2))
+    if badm.any() and (~badm).any():
+        good = np.flatnonzero(~badm)
+        ens = ens.copy(); ens[badm] = ens[good[np.arange(badm.sum()) % len(good)]]
+        rec.n_member_repair = getattr(rec, "n_member_repair", 0) + int(badm.sum())
+    return ens
 
 
 def _reach_guard(ens, hidden, idx, z, D, reach, rec):

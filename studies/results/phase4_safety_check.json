@@ -1,0 +1,39 @@
+{
+ "sim": {
+  "n": 61,
+  "median_off": 0.29345787063831535,
+  "median_on": 0.29877876210516463,
+  "change_pct": 1.8131704749562605,
+  "episodes_changed_over_5pct": 0.0,
+  "repairs": 0,
+  "blowups": {
+   "190": {
+    "off": 3.827028455350796,
+    "on": 0.3813628083659048
+   }
+  }
+ },
+ "vr_start": {
+  "n": 60,
+  "median_off": 0.6864886018226884,
+  "median_on": 0.6857174183263846,
+  "change_pct": -0.1123374072426464,
+  "episodes_changed_over_5pct": 0.0,
+  "repairs": 0,
+  "blowups": {}
+ },
+ "vr_mid": {
+  "n": 59,
+  "median_off": 0.7853972583776323,
+  "median_on": 0.7873419890234546,
+  "change_pct": 0.2476110815359256,
+  "episodes_changed_over_5pct": 0.0,
+  "repairs": 0,
+  "blowups": {
+   "15": {
+    "off": 18.04476849127182,
+    "on": 0.9847549902397207
+   }
+  }
+ }
+}

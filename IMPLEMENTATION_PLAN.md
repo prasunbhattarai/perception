@@ -452,7 +452,7 @@ perception/
 | 1 Calibration | ✅ done; online ACI calibrates SIM and VR without ground truth; fails on DOT (label starvation + drift) |
 | 2 Screening | ✅ 96 runs + trio follow-up. Default = silhouette + uncertainty growth + auto graph (sim −12.9%, VR −3.3/−3.7%, calibrated cov95 0.96); simple-fold preset adds can't-stretch (sim −21.9%). Layer order and robust update dropped (PLAN.md §7a) |
 | 3 Dynamics | ✅ GPU physics + hybrid (ParticleFormer + physics referee) + reach cap + F7 material estimation. Hybrid beats the Phase 2 default everywhere: sim −42.5%, VR −6.7/−4.0% (87–88% wins), DOT −24.8%; zero blow-ups; ACI cov95 0.96–0.97. Physics+F7 preset for calibratable cloth (DOT mean 0.300 vs Hu 0.297). Learning curve flattens in-filter after ~80 garments (PLAN.md §8) |
-| 4 Perception | 📋 planned in detail: PHASE4_PLAN.md (remove oracle particle labels and oracle visibility; 4 observation levels; pre-flight, pilot, finalists) |
+| 4 Perception | ✅ labels removed. Default = point tracks + 80% re-identification + safety net: 1.19× / 1.08× / 1.09× of the labelled oracle (sim / VR start / VR mid), ACI cov95 0.94–0.96; depth-only, sparse anchors, plain points rejected; perfect tracker 1.01–1.03× (PLAN.md §9) |
 | 5 Layer hypotheses + calibration | 📋 planned in detail: PHASE5_PLAN.md (replaces the original F11 design; Fold-Grammar Bank, quick fixes from the research maths, DOT selection-corrected calibration) |
 | 6–7 | ⏳ |
 
