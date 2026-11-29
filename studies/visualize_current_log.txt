@@ -1,0 +1,22 @@
+sim episodes: [17, 37, 68, 11] max hidden: ['21%', '33%', '45%', '60%']
+  episode 17: avg hidden error 0.560  vs base 0.812
+  episode 37: avg hidden error 0.194  vs base 0.247
+  episode 68: avg hidden error 0.231  vs base 0.297
+  episode 11: avg hidden error 0.721  vs base 1.189
+saved D:\Perception\media\current_sim.gif
+vr_start episodes: [31, 56, 3, 43] max hidden: ['89%', '95%', '98%', '100%']
+  episode 31: avg hidden error 0.570  vs base 0.613
+  episode 56: avg hidden error 0.684  vs base 0.665
+  episode 3: avg hidden error 0.691  vs base 0.732
+  episode 43: avg hidden error 0.607  vs base 0.669
+saved D:\Perception\media\current_vr_start.gif
+vr_mid episodes: [7, 51, 25, 41] max hidden: ['89%', '95%', '98%', '100%']
+  episode 7: avg hidden error 0.606  vs base 0.591
+  episode 51: avg hidden error 0.707  vs base 0.708
+  episode 25: avg hidden error 0.917  vs base 0.908
+  episode 41: avg hidden error 0.784  vs base 0.823
+saved D:\Perception\media\current_vr_mid.gif
+dot episodes: [0, 1] max hidden: ['11%', '11%']
+  episode 0: avg hidden error 1.154  vs base 1.361
+  episode 1: avg hidden error 0.198  vs base 0.202
+saved D:\Perception\media\current_dot.gif

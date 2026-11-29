@@ -1,0 +1,10 @@
+done sim      growth p=2                           median hid=0.2969 n=62 (453s)
+done sim      calibration: appearance only         median hid=0.2988 n=62 (411s)
+done sim      growth p=2 + appearance calibration  median hid=0.2969 n=62 (409s)
+done vr_start growth p=2                           median hid=0.6809 n=60 (407s)
+done vr_start calibration: appearance only         median hid=0.6858 n=60 (551s)
+done vr_start growth p=2 + appearance calibration  median hid=0.6844 n=60 (396s)
+done vr_mid   growth p=2                           median hid=0.7772 n=60 (274s)
+done vr_mid   calibration: appearance only         median hid=0.7885 n=60 (261s)
+done vr_mid   growth p=2 + appearance calibration  median hid=0.7772 n=60 (246s)
+PILOT A COMPLETE

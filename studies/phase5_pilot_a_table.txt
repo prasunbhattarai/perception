@@ -1,0 +1,18 @@
+
+=== sim (62 episodes) ===
+  Phase 4 default + safety net         median 0.2989 ( +0.0%)  wins   0%  p=nan  cov95 0.951  reappearing 0.937  never 0.966  blow-ups 0
+  growth p=2                           median 0.2969 ( -0.7%)  wins  60%  p=0.38  cov95 0.954  reappearing 0.938  never 0.972  blow-ups 0
+  calibration: appearance only         median 0.2988 ( -0.0%)  wins  60%  p=0.26  cov95 0.954  reappearing 0.938  never 0.968  blow-ups 0
+  growth p=2 + appearance calibration  median 0.2969 ( -0.7%)  wins  58%  p=0.43  cov95 0.957  reappearing 0.940  never 0.973  blow-ups 0
+
+=== vr_start (60 episodes) ===
+  Phase 4 default + safety net         median 0.6857 ( +0.0%)  wins   0%  p=nan  cov95 0.948  reappearing 0.926  never 0.954  blow-ups 0
+  growth p=2                           median 0.6809 ( -0.7%)  wins  65%  p=0.017  cov95 0.950  reappearing 0.927  never 0.957  blow-ups 0
+  calibration: appearance only         median 0.6858 ( +0.0%)  wins  40%  p=0.15  cov95 0.950  reappearing 0.932  never 0.955  blow-ups 0
+  growth p=2 + appearance calibration  median 0.6844 ( -0.2%)  wins  65%  p=0.037  cov95 0.953  reappearing 0.931  never 0.958  blow-ups 0
+
+=== vr_mid (60 episodes) ===
+  Phase 4 default + safety net         median 0.7886 ( +0.0%)  wins   0%  p=nan  cov95 0.935  reappearing 0.919  never 0.939  blow-ups 0
+  growth p=2                           median 0.7772 ( -1.5%)  wins  67%  p=0.0079  cov95 0.941  reappearing 0.917  never 0.947  blow-ups 0
+  calibration: appearance only         median 0.7885 ( -0.0%)  wins  55%  p=0.41  cov95 0.936  reappearing 0.920  never 0.940  blow-ups 0
+  growth p=2 + appearance calibration  median 0.7772 ( -1.5%)  wins  67%  p=0.0065  cov95 0.944  reappearing 0.923  never 0.948  blow-ups 0

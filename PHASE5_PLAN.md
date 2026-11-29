@@ -204,3 +204,44 @@ If the bank needs a redesign round (as L1 and L3 did in Phase 4), add half a day
   - logs and JSON results under `studies/`.
 - PLAN.md section with the full table in run order, hypotheses marked pass/fail, the decision and presets;
   IMPLEMENTATION_PLAN.md status; pushed to GitHub.
+
+## 11. Results so far (29 Nov 2026)
+
+### 5a quick fixes
+
+Tuning on the validation split (`studies/phase5_tune.py`): the tangent guard made VR-mid 4% worse (3, 5 and 10 frames) and is **rejected**.
+
+Pilot on the 60-episode subsets (`studies/phase5_pilot_a.py`), paired with the Phase 4 default + safety net. Each cell gives median hidden error and change, then ACI cov95:
+
+| # | Setting | Sim | VR flat start | VR half-folded |
+|---|---|---|---|---|
+| — | Phase 4 default + safety net | 0.299 / 0.951 | 0.686 / 0.948 | 0.789 / 0.935 |
+| 1 | Growth p = 2 | −0.7% (n.s.) / 0.954 | −0.7% (p = 0.017) / 0.950 | −1.5% (p = 0.008) / 0.941 |
+| 2 | Appearance-only calibration | ±0% / 0.954 | ±0% / 0.950 | ±0% / 0.936 |
+| 3 | Both | −0.7% / **0.957** | −0.2% (p = 0.037) / **0.953** | −1.5% (p = 0.007) / **0.944** |
+
+**Decision: the Phase 5 default** = Phase 4 default + safety net + growth exponent p = 2 + appearance-only calibration labels.
+
+- The gains are small but statistically real on VR.
+- Honesty improves slightly everywhere.
+- Appearance-only labels change nothing measurable at 80% re-identification, but they are the theoretically correct choice, so they are kept.
+
+### Error breakdown (`studies/error_breakdown.py`, full test sets, stored runs)
+
+The hidden-error share per category, for the labelled oracle and the label-free default:
+
+| Category | Sim | VR flat start | VR half-folded |
+|---|---|---|---|
+| Wrong layer: estimate nearer another part of the garment (surface distance > 3) than its own truth | 10% / 14% of error (2% of points) | 58% / 60% (37–39% of points) | 62% / 67% (39–42% of points) |
+| Covered, right layer | 57% / 54% | 20% / 19% | 19% / 17% |
+| Uncovered, right layer | 33% / 32% | 22% / 21% | 19% / 17% |
+
+**Error growth.** Error grows with frames hidden: VR-mid oracle 0.44 at 1–5 frames, 1.48 at 31+ frames. It also grows with surface distance to the nearest visible particle: 0.40 at 0–2, 1.13 at 6+; 40% of VR-mid hidden points are 6+ away.
+
+**Is the wrong-layer category real?** On VR, the median gap to the nearest other part of the garment is 0.78. Wrong-layer estimates sit 0.67 off their own surface on average, against 0.24 for right-layer estimates. They have genuinely drifted towards another layer. Part of the category is still "error larger than the layer gap" in tightly stacked regions, rather than a clean discrete mix-up.
+
+**Consequences:**
+
+1. On real garments the dominant error is wrong-layer (about 60%). This is the same with and without labels, so it is a weakness of the estimator, not of Phase 4. It explains why VR barely moved through Phases 2–4 while sim improved a lot (only 10–14% there).
+2. 5b has real headroom on VR: halving the wrong-layer error would be worth roughly 25–30% (upper bound). The bank is not expected to help sim much.
+3. The second factor is the motion model, since error triples with time hidden and with distance from visible cloth. A targeted research round on learned dynamics for hidden cloth (ParticleFormer architecture and training) was started for a possible later package.

@@ -1,0 +1,410 @@
+{
+ "sim": {
+  "oracle (labels)": {
+   "episodes": 217,
+   "events": 288064,
+   "mean_err": 0.2933537633729216,
+   "median_err": 0.1806873830513887,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.01847506109753388,
+     "share_error": 0.0979761516907346,
+     "share_sq_error": 0.2977698636905718,
+     "mean_err": 1.5557010971460212
+    },
+    "covered (right layer)": {
+     "share_events": 0.6261143357031771,
+     "share_error": 0.5676200631746665,
+     "share_sq_error": 0.4335205807375974,
+     "mean_err": 0.2659474032187042
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.355410603199289,
+     "share_error": 0.3344037851345989,
+     "share_sq_error": 0.26870955557183074,
+     "mean_err": 0.27601486273153675
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.20365929323712298,
+    "mean_across": 0.17049974557067565,
+    "share_sq_along": 0.5963579748945719
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.4038755276605199,
+     "mean_err": 0.2496440163507949
+    },
+    "6-15": {
+     "share_events": 0.3801724616751833,
+     "mean_err": 0.30799960048977604
+    },
+    "16-30": {
+     "share_events": 0.19214480115529883,
+     "mean_err": 0.34680025962640926
+    },
+    "31-inf": {
+     "share_events": 0.023807209508998,
+     "mean_err": 0.3696284228075287
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.7068845812041769,
+     "mean_err": 0.25546672282988453
+    },
+    "2-4": {
+     "share_events": 0.25211064207953787,
+     "mean_err": 0.3617463753024964
+    },
+    "4-6": {
+     "share_events": 0.028854698955787603,
+     "mean_err": 0.4846755453274747
+    },
+    "6-inf": {
+     "share_events": 0.012150077760497667,
+     "mean_err": 0.6241110751780307
+    }
+   }
+  },
+  "tracks + 80% re-ID": {
+   "episodes": 217,
+   "events": 288064,
+   "mean_err": 0.3645969362150485,
+   "median_err": 0.2239706452961177,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.02433487002888247,
+     "share_error": 0.1398696937822642,
+     "share_sq_error": 0.9927726308545463,
+     "mean_err": 2.095596227217345
+    },
+    "covered (right layer)": {
+     "share_events": 0.6223061541879582,
+     "share_error": 0.5397967065107325,
+     "share_sq_error": 0.004427643504282391,
+     "mean_err": 0.31625627361760567
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.3533589757831593,
+     "share_error": 0.3203335997070032,
+     "share_sq_error": 0.0027997256411713203,
+     "mean_err": 0.3305212461663394
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.2614821782099612,
+    "mean_across": 0.20417440013222957,
+    "share_sq_along": 0.25680052322285724
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.4038755276605199,
+     "mean_err": 0.3326910886536214
+    },
+    "6-15": {
+     "share_events": 0.3801724616751833,
+     "mean_err": 0.36911125377541776
+    },
+    "16-30": {
+     "share_events": 0.19214480115529883,
+     "mean_err": 0.41701477308086965
+    },
+    "31-inf": {
+     "share_events": 0.023807209508998,
+     "mean_err": 0.4107156112168101
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.7068845812041769,
+     "mean_err": 0.33057966952805956
+    },
+    "2-4": {
+     "share_events": 0.25211064207953787,
+     "mean_err": 0.42674213853704696
+    },
+    "4-6": {
+     "share_events": 0.028854698955787603,
+     "mean_err": 0.536073334567887
+    },
+    "6-inf": {
+     "share_events": 0.012150077760497667,
+     "mean_err": 0.6469749317569258
+    }
+   }
+  }
+ },
+ "vr_start": {
+  "oracle (labels)": {
+   "episodes": 208,
+   "events": 889953,
+   "mean_err": 0.809348447789445,
+   "median_err": 0.6418354091214178,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.3663620438382701,
+     "share_error": 0.5843480257365027,
+     "share_sq_error": 0.7326723559679622,
+     "mean_err": 1.2909120241927796
+    },
+    "covered (right layer)": {
+     "share_events": 0.29442116606157853,
+     "share_error": 0.19809931886549526,
+     "share_sq_error": 0.1281641212209046,
+     "mean_err": 0.5445647076827398
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.3392167901001514,
+     "share_error": 0.21755265539800211,
+     "share_sq_error": 0.1391635228111333,
+     "mean_err": 0.5190660046834943
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.6482416342214558,
+    "mean_across": 0.38675218624549745,
+    "share_sq_along": 0.7073806945395519
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.22205105213421383,
+     "mean_err": 0.4401174659725209
+    },
+    "6-15": {
+     "share_events": 0.27243685902513953,
+     "mean_err": 0.7409474570785448
+    },
+    "16-30": {
+     "share_events": 0.2548977305543102,
+     "mean_err": 0.907569234036295
+    },
+    "31-inf": {
+     "share_events": 0.2506143582863365,
+     "mean_err": 1.1109545651154904
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.20453776772481244,
+     "mean_err": 0.4366612367434957
+    },
+    "2-4": {
+     "share_events": 0.2783090792435106,
+     "mean_err": 0.6700354883765772
+    },
+    "4-6": {
+     "share_events": 0.17905327584715147,
+     "mean_err": 0.9046723530962599
+    },
+    "6-inf": {
+     "share_events": 0.3353042239309267,
+     "mean_err": 1.0949362168532628
+    }
+   }
+  },
+  "tracks + 80% re-ID": {
+   "episodes": 208,
+   "events": 889953,
+   "mean_err": 0.865456470056729,
+   "median_err": 0.6929473159174877,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.3926589381686449,
+     "share_error": 0.5985985449826283,
+     "share_sq_error": 0.7425885320125989,
+     "mean_err": 1.3193663338926853
+    },
+    "covered (right layer)": {
+     "share_events": 0.281594646009396,
+     "share_error": 0.18984254751443524,
+     "share_sq_error": 0.12264992810107993,
+     "mean_err": 0.5834644350196123
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.3257464158219591,
+     "share_error": 0.21155890750293654,
+     "share_sq_error": 0.1347615398863211,
+     "mean_err": 0.5620784033326783
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.6934936846981854,
+    "mean_across": 0.4133927509480594,
+    "share_sq_along": 0.7075208428091764
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.22205105213421383,
+     "mean_err": 0.4997181248660444
+    },
+    "6-15": {
+     "share_events": 0.27243685902513953,
+     "mean_err": 0.7867968990056878
+    },
+    "16-30": {
+     "share_events": 0.2548977305543102,
+     "mean_err": 0.9583351200080861
+    },
+    "31-inf": {
+     "share_events": 0.2506143582863365,
+     "mean_err": 1.1805533155656975
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.20453776772481244,
+     "mean_err": 0.5027386374472652
+    },
+    "2-4": {
+     "share_events": 0.2783090792435106,
+     "mean_err": 0.7315915260964891
+    },
+    "4-6": {
+     "share_events": 0.17905327584715147,
+     "mean_err": 0.9530104638938276
+    },
+    "6-inf": {
+     "share_events": 0.3353042239309267,
+     "mean_err": 1.145022445814876
+    }
+   }
+  }
+ },
+ "vr_mid": {
+  "oracle (labels)": {
+   "episodes": 208,
+   "events": 379081,
+   "mean_err": 0.8537822185307706,
+   "median_err": 0.6514467497883033,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.3853846539393955,
+     "share_error": 0.6205465428706757,
+     "share_sq_error": 0.7708947078363615,
+     "mean_err": 1.3747605117588362
+    },
+    "covered (right layer)": {
+     "share_events": 0.2880360661705546,
+     "share_error": 0.19440607614032976,
+     "share_sq_error": 0.12331919931999911,
+     "mean_err": 0.5762488468533339
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.32657927989004987,
+     "share_error": 0.1850473809889947,
+     "share_sq_error": 0.10578609284363943,
+     "mean_err": 0.4837727718895195
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.6832857147781434,
+    "mean_across": 0.4095244919125427,
+    "share_sq_along": 0.7036321058519728
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.3007985100809589,
+     "mean_err": 0.44404735543746604
+    },
+    "6-15": {
+     "share_events": 0.36619086685958935,
+     "mean_err": 0.8419540328282479
+    },
+    "16-30": {
+     "share_events": 0.24395577726132409,
+     "mean_err": 1.1494365817436432
+    },
+    "31-inf": {
+     "share_events": 0.08905484579812757,
+     "mean_err": 1.476459395131335
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.19103568894246875,
+     "mean_err": 0.39730692162616715
+    },
+    "2-4": {
+     "share_events": 0.2404868616469831,
+     "mean_err": 0.6759307984676021
+    },
+    "4-6": {
+     "share_events": 0.1646692923148351,
+     "mean_err": 0.9444613850774625
+    },
+    "6-inf": {
+     "share_events": 0.39932098944552746,
+     "mean_err": 1.13365259278548
+    }
+   }
+  },
+  "tracks + 80% re-ID": {
+   "episodes": 208,
+   "events": 379081,
+   "mean_err": 1.0192337275536525,
+   "median_err": 0.7115910496734499,
+   "classes": {
+    "wrong layer": {
+     "share_events": 0.4155813665153358,
+     "share_error": 0.6676944493907906,
+     "share_sq_error": 0.9994666979930026,
+     "mean_err": 1.6375534548764372
+    },
+    "covered (right layer)": {
+     "share_events": 0.273329446740934,
+     "share_error": 0.1658493508525828,
+     "share_sq_error": 0.00028427025634214503,
+     "mean_err": 0.6184450819236085
+    },
+    "uncovered (right layer)": {
+     "share_events": 0.3110891867437302,
+     "share_error": 0.16645619975662665,
+     "share_sq_error": 0.0002490317506557576,
+     "mean_err": 0.5453669885739971
+    }
+   },
+   "along_vs_across": {
+    "mean_along": 0.8253891311925169,
+    "mean_across": 0.4750392190516163,
+    "share_sq_along": 0.8794312403286361
+   },
+   "by_tau": {
+    "1-5": {
+     "share_events": 0.3007985100809589,
+     "mean_err": 0.5267324003475421
+    },
+    "6-15": {
+     "share_events": 0.36619086685958935,
+     "mean_err": 1.0597694766301518
+    },
+    "16-30": {
+     "share_events": 0.24395577726132409,
+     "mean_err": 1.2452159145820618
+    },
+    "31-inf": {
+     "share_events": 0.08905484579812757,
+     "mean_err": 1.8970094797775805
+    }
+   },
+   "by_dist_to_visible": {
+    "0-2": {
+     "share_events": 0.19103568894246875,
+     "mean_err": 0.5057280766251709
+    },
+    "2-4": {
+     "share_events": 0.2404868616469831,
+     "mean_err": 0.7906504246878128
+    },
+    "4-6": {
+     "share_events": 0.1646692923148351,
+     "mean_err": 1.0090879263953232
+    },
+    "6-inf": {
+     "share_events": 0.39932098944552746,
+     "mean_err": 1.4000128267961975
+    }
+   }
+  }
+ }
+}

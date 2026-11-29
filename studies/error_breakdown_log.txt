@@ -1,0 +1,49 @@
+
+=== sim | oracle (labels) | 217 episodes, 288064 hidden events, mean error 0.293 ===
+  wrong layer                1.8% of events    9.8% of error   29.8% of squared error  mean 1.556
+  covered (right layer)     62.6% of events   56.8% of error   43.4% of squared error  mean 0.266
+  uncovered (right layer)   35.5% of events   33.4% of error   26.9% of squared error  mean 0.276
+  along the surface (sliding) mean 0.204 | across (depth/layer) mean 0.170 | sliding share of squared error 59.6%
+  by frames hidden:   1-5: 40% ev, err 0.250  6-15: 38% ev, err 0.308  16-30: 19% ev, err 0.347  31-inf: 2% ev, err 0.370
+  by dist to visible: 0-2: 71% ev, err 0.255  2-4: 25% ev, err 0.362  4-6: 3% ev, err 0.485  6-inf: 1% ev, err 0.624
+
+=== sim | tracks + 80% re-ID | 217 episodes, 288064 hidden events, mean error 0.365 ===
+  wrong layer                2.4% of events   14.0% of error   99.3% of squared error  mean 2.096
+  covered (right layer)     62.2% of events   54.0% of error    0.4% of squared error  mean 0.316
+  uncovered (right layer)   35.3% of events   32.0% of error    0.3% of squared error  mean 0.331
+  along the surface (sliding) mean 0.261 | across (depth/layer) mean 0.204 | sliding share of squared error 25.7%
+  by frames hidden:   1-5: 40% ev, err 0.333  6-15: 38% ev, err 0.369  16-30: 19% ev, err 0.417  31-inf: 2% ev, err 0.411
+  by dist to visible: 0-2: 71% ev, err 0.331  2-4: 25% ev, err 0.427  4-6: 3% ev, err 0.536  6-inf: 1% ev, err 0.647
+
+=== vr_start | oracle (labels) | 208 episodes, 889953 hidden events, mean error 0.809 ===
+  wrong layer               36.6% of events   58.4% of error   73.3% of squared error  mean 1.291
+  covered (right layer)     29.4% of events   19.8% of error   12.8% of squared error  mean 0.545
+  uncovered (right layer)   33.9% of events   21.8% of error   13.9% of squared error  mean 0.519
+  along the surface (sliding) mean 0.648 | across (depth/layer) mean 0.387 | sliding share of squared error 70.7%
+  by frames hidden:   1-5: 22% ev, err 0.440  6-15: 27% ev, err 0.741  16-30: 25% ev, err 0.908  31-inf: 25% ev, err 1.111
+  by dist to visible: 0-2: 20% ev, err 0.437  2-4: 28% ev, err 0.670  4-6: 18% ev, err 0.905  6-inf: 34% ev, err 1.095
+
+=== vr_start | tracks + 80% re-ID | 208 episodes, 889953 hidden events, mean error 0.865 ===
+  wrong layer               39.3% of events   59.9% of error   74.3% of squared error  mean 1.319
+  covered (right layer)     28.2% of events   19.0% of error   12.3% of squared error  mean 0.583
+  uncovered (right layer)   32.6% of events   21.2% of error   13.5% of squared error  mean 0.562
+  along the surface (sliding) mean 0.693 | across (depth/layer) mean 0.413 | sliding share of squared error 70.8%
+  by frames hidden:   1-5: 22% ev, err 0.500  6-15: 27% ev, err 0.787  16-30: 25% ev, err 0.958  31-inf: 25% ev, err 1.181
+  by dist to visible: 0-2: 20% ev, err 0.503  2-4: 28% ev, err 0.732  4-6: 18% ev, err 0.953  6-inf: 34% ev, err 1.145
+
+=== vr_mid | oracle (labels) | 208 episodes, 379081 hidden events, mean error 0.854 ===
+  wrong layer               38.5% of events   62.1% of error   77.1% of squared error  mean 1.375
+  covered (right layer)     28.8% of events   19.4% of error   12.3% of squared error  mean 0.576
+  uncovered (right layer)   32.7% of events   18.5% of error   10.6% of squared error  mean 0.484
+  along the surface (sliding) mean 0.683 | across (depth/layer) mean 0.410 | sliding share of squared error 70.4%
+  by frames hidden:   1-5: 30% ev, err 0.444  6-15: 37% ev, err 0.842  16-30: 24% ev, err 1.149  31-inf: 9% ev, err 1.476
+  by dist to visible: 0-2: 19% ev, err 0.397  2-4: 24% ev, err 0.676  4-6: 16% ev, err 0.944  6-inf: 40% ev, err 1.134
+
+=== vr_mid | tracks + 80% re-ID | 208 episodes, 379081 hidden events, mean error 1.019 ===
+  wrong layer               41.6% of events   66.8% of error   99.9% of squared error  mean 1.638
+  covered (right layer)     27.3% of events   16.6% of error    0.0% of squared error  mean 0.618
+  uncovered (right layer)   31.1% of events   16.6% of error    0.0% of squared error  mean 0.545
+  along the surface (sliding) mean 0.825 | across (depth/layer) mean 0.475 | sliding share of squared error 87.9%
+  by frames hidden:   1-5: 30% ev, err 0.527  6-15: 37% ev, err 1.060  16-30: 24% ev, err 1.245  31-inf: 9% ev, err 1.897
+  by dist to visible: 0-2: 19% ev, err 0.506  2-4: 24% ev, err 0.791  4-6: 16% ev, err 1.009  6-inf: 40% ev, err 1.400
+BREAKDOWN COMPLETE

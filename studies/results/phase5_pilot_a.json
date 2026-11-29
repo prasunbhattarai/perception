@@ -1,0 +1,116 @@
+{
+ "sim": {
+  "Phase 4 default + safety net": {
+   "median": 0.29885521114589075,
+   "change_pct": 0.0,
+   "win": 0.0,
+   "p": NaN,
+   "cov95": 0.951,
+   "cov95_reappearing": 0.9372568093385214,
+   "cov95_never": 0.9660366602350465
+  },
+  "growth p=2": {
+   "median": 0.2968925509637004,
+   "change_pct": -0.6567261031403815,
+   "win": 0.5967741935483871,
+   "p": 0.38272925163502114,
+   "cov95": 0.954,
+   "cov95_reappearing": 0.9377274650867541,
+   "cov95_never": 0.9716232798667719
+  },
+  "calibration: appearance only": {
+   "median": 0.2988399672345657,
+   "change_pct": -0.005100768116650389,
+   "win": 0.5967741935483871,
+   "p": 0.260471574795863,
+   "cov95": 0.954,
+   "cov95_reappearing": 0.9384106109397167,
+   "cov95_never": 0.9683433356018891
+  },
+  "growth p=2 + appearance calibration": {
+   "median": 0.2968925063747644,
+   "change_pct": -0.6567410230528758,
+   "win": 0.5806451612903226,
+   "p": 0.43437053368545697,
+   "cov95": 0.957,
+   "cov95_reappearing": 0.9395688644358258,
+   "cov95_never": 0.9726868254099036
+  }
+ },
+ "vr_start": {
+  "Phase 4 default + safety net": {
+   "median": 0.6857174183263846,
+   "change_pct": 0.0,
+   "win": 0.0,
+   "p": NaN,
+   "cov95": 0.948,
+   "cov95_reappearing": 0.9255994552915846,
+   "cov95_never": 0.9542333504085106
+  },
+  "growth p=2": {
+   "median": 0.6808500845805533,
+   "change_pct": -0.7098162618810022,
+   "win": 0.65,
+   "p": 0.016733071607703435,
+   "cov95": 0.95,
+   "cov95_reappearing": 0.9272576636288318,
+   "cov95_never": 0.9567487027197616
+  },
+  "calibration: appearance only": {
+   "median": 0.6858202453271653,
+   "change_pct": 0.01499553577504198,
+   "win": 0.4,
+   "p": 0.1511410846186405,
+   "cov95": 0.95,
+   "cov95_reappearing": 0.9321862973100907,
+   "cov95_never": 0.9545813129663593
+  },
+  "growth p=2 + appearance calibration": {
+   "median": 0.6844145995644197,
+   "change_pct": -0.1899935348214643,
+   "win": 0.65,
+   "p": 0.037220821584438624,
+   "cov95": 0.953,
+   "cov95_reappearing": 0.9306791665806265,
+   "cov95_never": 0.9579519723662873
+  }
+ },
+ "vr_mid": {
+  "Phase 4 default + safety net": {
+   "median": 0.7886332757255816,
+   "change_pct": 0.0,
+   "win": 0.0,
+   "p": NaN,
+   "cov95": 0.935,
+   "cov95_reappearing": 0.9192599963814004,
+   "cov95_never": 0.9388771068199576
+  },
+  "growth p=2": {
+   "median": 0.7771829313743287,
+   "change_pct": -1.4519225479952103,
+   "win": 0.6666666666666666,
+   "p": 0.007871355636524647,
+   "cov95": 0.941,
+   "cov95_reappearing": 0.9173873873873873,
+   "cov95_never": 0.9470826163713155
+  },
+  "calibration: appearance only": {
+   "median": 0.7884984694475438,
+   "change_pct": -0.01709365838181709,
+   "win": 0.55,
+   "p": 0.4096557792251261,
+   "cov95": 0.936,
+   "cov95_reappearing": 0.9197276837880405,
+   "cov95_never": 0.9399663098407868
+  },
+  "growth p=2 + appearance calibration": {
+   "median": 0.7771961067939417,
+   "change_pct": -1.4502518830589728,
+   "win": 0.6666666666666666,
+   "p": 0.006453692031418415,
+   "cov95": 0.944,
+   "cov95_reappearing": 0.9234930842647885,
+   "cov95_never": 0.9484284240812116
+  }
+ }
+}
