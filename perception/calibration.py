@@ -88,6 +88,14 @@ def fit_offline(val_events):
     return np.quantile(n, LEVELS) / Q3
 
 
+def _safe_inv(S):
+    """Inverse with a pseudo-inverse fallback (non-finite or singular covariances from diverged members)."""
+    try:
+        return np.linalg.inv(S)
+    except np.linalg.LinAlgError:
+        return np.linalg.pinv(np.nan_to_num(S, nan=0.0, posinf=1e12, neginf=-1e12))
+
+
 def evaluate(events, method, r_obs=0.1, gamma=0.05, offline_scales=None):
     """Run a calibration method over the stream and score the coverage of hidden truth.
     Returns coverage per level, calibration error, coverage split by 'reappears later' (bias
@@ -115,7 +123,7 @@ def evaluate(events, method, r_obs=0.1, gamma=0.05, offline_scales=None):
                     nu, Cp = f["nu"][m], f["Cp"][m]
                     for j in range(len(LEVELS)):
                         Sj = np.exp(logs[k, j]) * Cp + R
-                        miss = (np.einsum("ni,nij,nj->n", nu, np.linalg.inv(Sj), nu) > Q3[j]).mean()
+                        miss = (np.einsum("ni,nij,nj->n", nu, _safe_inv(Sj), nu) > Q3[j]).mean()
                         logs[k, j] += gamma * (miss - (1 - LEVELS[j]))
                 n_upd += 1
             traj.append(np.exp(logs[0, 3]))

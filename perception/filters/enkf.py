@@ -40,7 +40,7 @@ def _arm_exempt(P, ep, t, arm_r=1.2):
 
 def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.05, filt=True,
         loc_D=None, loc_c=3.0, ne=48, r_obs=0.1,
-        free_space=None, depth_order=None, hetero=None, robust=None):
+        free_space=None, depth_order=None, hetero=None, robust=None, reach=None):
     Q, Z, t0 = ep.Q, ep.Z, ep.t0
     Lc = np.linalg.cholesky(laplacian_cov(Q, E_noise) + 1e-9 * np.eye(Q))
     ens = Z[t0][None] + r_obs * rng.standard_normal((ne, Q, 3))
@@ -54,6 +54,11 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
     if hetero is not None:
         Dgeo = loc_D if loc_D is not None else np.linalg.norm(Z[t0][:, None] - Z[t0][None], axis=-1)
         Dgeo = np.where(np.isfinite(Dgeo), Dgeo, 1e9)
+    Dreach = None
+    if reach is not None:
+        Dreach = reach.get("D")                     # cloth surface distance (template); fallback: graph geodesic
+        if Dreach is None:
+            Dreach = loc_D if loc_D is not None else np.linalg.norm(Z[t0][:, None] - Z[t0][None], axis=-1)
     for t in range(t0 + 1, ep.L):
         vis = ep.V[t]
         idx = np.flatnonzero(vis)
@@ -147,7 +152,37 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                             f = np.where(viol, lim / P[..., 2], 1.0)          # move along the camera ray
                             P = P * f[..., None]
                     ens[:, hid] = P
+        if reach is not None and len(idx) and Dreach is not None:
+            ens = _reach_guard(ens, ~vis, idx, Z[t], Dreach, reach, rec)
         m = ens.mean(0); d = ens - m
         cov = np.einsum("nqi,nqj->qij", d, d) / (ne - 1) if filt else None
         rec.frame(t, m, cov, ep.X[t], vis)
     return rec
+
+
+def _reach_guard(ens, hidden, idx, z, D, reach, rec):
+    """Safety cap (no RNG): cloth cannot stretch much, so a hidden particle i cannot be farther from a
+    visible particle j than the cloth length between them. For each hidden particle, take the visible
+    particle j with the smallest graph-geodesic distance D[i, j] and allow at most
+    reach["factor"] * D[i, j] + reach["margin"]; a member violating it is pulled back onto that sphere.
+    Healthy estimates are far inside the bound; it only stops run-away divergence."""
+    hid = np.flatnonzero(hidden)
+    if not len(hid):
+        return ens
+    Dh = D[np.ix_(hid, idx)]
+    Dh = np.where(np.isfinite(Dh), Dh, np.inf)
+    j = Dh.argmin(1); dj = Dh[np.arange(len(hid)), j]
+    ok = np.isfinite(dj)
+    if not ok.any():
+        return ens
+    hid, j, dj = hid[ok], j[ok], dj[ok]
+    anchor = z[idx[j]]                                                   # (h, 3) observed visible particle
+    bound = reach["factor"] * dj + reach["margin"]
+    v = ens[:, hid] - anchor[None]
+    r = np.linalg.norm(v, axis=-1)
+    bad = r > bound[None]
+    if bad.any():
+        f = np.where(bad, bound[None] / np.maximum(r, 1e-12), 1.0)
+        ens = ens.copy(); ens[:, hid] = anchor[None] + v * f[..., None]
+        rec.n_reach = getattr(rec, "n_reach", 0) + int(bad.sum())
+    return ens

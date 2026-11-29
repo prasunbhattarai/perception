@@ -50,7 +50,8 @@ def feature_kwargs(cfg):
     return dict(free_space=fs if cfg.free_space != "off" else None,
                 depth_order=fs if cfg.depth_order == "on" else None,
                 hetero=dict(b=cfg.hetero_b, d0=cfg.hetero_d0, dmax=cfg.hetero_dmax) if cfg.noise_model == "hetero" else None,
-                robust=dict(cap=cfg.robust_cap) if cfg.update == "robust" else None)
+                robust=dict(cap=cfg.robust_cap) if cfg.update == "robust" else None,
+                reach=dict(factor=cfg.reach_factor, margin=cfg.reach_margin) if cfg.reach_guard == "on" else None)
 
 
 def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
@@ -71,12 +72,13 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
     model = get_model(cfg)
     trans = (DampedTransition(cfg.damp) if cfg.model_kind == "damped" else
              PFTransition(model, cfg.model_kind) if cfg.filter != "hu_kf" else None)
+    pp = {**(cfg.phys_params or {}), **({"param_est": True} if cfg.param_aug == "on" else {})}
     if cfg.backbone == "physics":
         from ..filters.pbd import PBDTransition
-        trans = PBDTransition(cfg.phys_params)
+        trans = PBDTransition(pp)
     elif cfg.backbone == "hybrid":
         from ..filters.pbd import HybridTransition
-        trans = HybridTransition(trans, cfg.phys_params, alpha=cfg.hybrid_alpha)
+        trans = HybridTransition(trans, pp, alpha=cfg.hybrid_alpha)
     rows, events = [], {}
     complete = True
     if resume_dir is not None:
@@ -108,14 +110,22 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
             hu_kf.run(ep, graphs.geodesic(P0, G), rec, cfg.q, cfg.hu_R, cfg.hu_kappa, cfg.r_obs, cfg.hu_gripper_mode)
         else:
             filt = cfg.filter == "enkf"
+            fk = feature_kwargs(cfg)
+            if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
+                T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
             enkf.run(ep, trans, f_rng, rec, cfg.q,
                      E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
                      sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,
                      loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs,
-                     **feature_kwargs(cfg))
+                     **fk)
         row = dict(config=cfg.name, dataset=cfg.dataset, protocol=cfg.protocol, split=cfg.split,
                    episode=int(e), episode_name=ep.name, Q=ep.Q, frames=ep.L - ep.t0 - 1,
                    runtime_s=time.time() - t0, **rec.summary())
+        if cfg.reach_guard == "on" or cfg.backbone != "learned":           # Phase-3 safety counters
+            row["n_reach"] = int(getattr(rec, "n_reach", 0))
+            row["n_phys_reset"] = int(getattr(trans, "resets", 0)); trans.resets = 0
+            if cfg.param_aug == "on" and hasattr(trans, "params_summary"):
+                row.update({f"mat_{k}": v for k, v in trans.params_summary().items()})
         rows.append(row)
         ev = rec.events() if cfg.log_events else None
         if ev is not None:

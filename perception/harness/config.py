@@ -9,12 +9,12 @@ import json
 
 IMPLEMENTED = {
     "free_space": ["off", "project", "depth", "silhouette", "both"], "depth_order": ["off", "on"], "noise_model": ["scalar", "hetero"],
-    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off"], "obs_model": ["oracle"],
+    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off", "on"], "obs_model": ["oracle"],
     "mixture_k": [1], "topology_mode": ["static", "auto"],
 }
 
 
-PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6}
+PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5}
 
 
 @dataclass
@@ -66,6 +66,9 @@ class Config:
     # ---- Phase-3 parameters (omitted from the run-ID hash while at default, so older run IDs are unchanged) ----
     phys_params: dict = None             # F6 physics settings (calibrated per dataset on training data)
     hybrid_alpha: float = 0.6            # F6 hybrid: how far physics may move the learned prediction
+    reach_guard: str = "off"             # safety cap: hidden particle within (factor * cloth surface distance + margin) of a visible one
+    reach_factor: float = 1.3
+    reach_margin: float = 1.5
 
     def to_json(self):
         d = asdict(self)

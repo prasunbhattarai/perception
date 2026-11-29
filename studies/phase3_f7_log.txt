@@ -1,0 +1,19 @@
+DOT physics + cap, F7 off: mean 0.3172 [0.267, 0.28, 0.292, 0.43] cap fired [0, 0, 0, 0]
+vr_start hybrid a0.6  n=30 median F7 off 0.6531  F7 on 0.6524  (-0.1%)  F7 wins 40%
+vr_start physics      n=30 median F7 off 1.1306  F7 on 1.0731  (-5.1%)  F7 wins 90%
+vr_mid   hybrid a0.6  n=30 median F7 off 0.7083  F7 on 0.6847  (-3.3%)  F7 wins 40%
+vr_mid   physics      n=30 median F7 off 1.3739  F7 on 1.3147  (-4.3%)  F7 wins 90%
+
+[exited with code 0]
+physics      F7(reobs, spread 1.5): mean 0.3031 (pilot 0.3173) [(0.27, 0.257), (0.28, 0.274), (0.295, 0.29), (0.424, 0.391)]  estimate (stiff, damp, grav): [(0.96, 0.972, 0.028), (1.24, 0.973, 0.042), (1.4, 0.982, 0.043), (1.77, 0.983, 0.041)]
+hybrid a0.6  F7(reobs, spread 1.5): mean 0.3745 (pilot 0.3736) [(0.731, 0.74), (0.198, 0.198), (0.201, 0.201), (0.364, 0.358)]  estimate (stiff, damp, grav): [(1.6, 0.98, 0.043), (1.53, 0.974, 0.043), (1.02, 0.982, 0.049), (1.48, 0.988, 0.036)]
+
+[exited with code 0]
+--- F7 off must reproduce the pilot
+sim physics [(3, 0.09074, 0.09038)]
+vr_start hybrid a0.6 [(0, 0.66124, 0.66059), (1, 0.5995, 0.59949)]
+--- F7 on, DOT (4 sequences), physics and hybrid; plus safety cap
+physics      F7 on : mean 0.3895 (pilot 0.3173)  per sequence [(0.27, 0.357), (0.28, 0.338), (0.295, 0.355), (0.424, 0.509)]  material estimate (stiff, damp, grav): [(0.12, 0.648, 0.018), (0.25, 0.883, 0.019), (0.28, 0.856, 0.013), (1.05, 0.853, 0.028)]
+hybrid a0.6  F7 on : mean 0.4593 (pilot 0.3736)  per sequence [(0.731, 1.008), (0.198, 0.194), (0.201, 0.201), (0.364, 0.435)]  material estimate (stiff, damp, grav): [(0.1, 0.953, 0.043), (0.1, 0.994, 0.015), (0.1, 0.993, 0.245), (0.1, 0.938, 0.059)]
+
+[exited with code 0]

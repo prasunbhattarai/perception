@@ -1,0 +1,7 @@
+done sim      hybrid      median hid=0.2310 n=217 (4848s)
+done vr_start hybrid      median hid=0.6443 n=208 (1689s)
+done vr_mid   hybrid      median hid=0.6855 n=208 (884s)
+done dot      hybrid      median hid=0.2826 n=4 (414s)
+done sim      physics+F7  median hid=0.1299 n=217 (751s)
+done dot      physics+F7  median hid=0.2783 n=4 (173s)
+FINAL RUNS COMPLETE

@@ -810,3 +810,77 @@ Selection between presets must use observable cues only (hidden fraction, layer 
 2. Can't-stretch on true (flat-time / motion-validated) connections only.
 3. A divergence safety cap for F4.
 4. Per-moment switching of F12.
+
+## 8. Phase 3: physics dynamics (F6, F7) (complete, 28–29 Nov 2026)
+
+Scripts: `studies/phase3_pilot.py` (pilot, 60-episode subsets), `studies/phase3_final.py` (full test sets),
+`studies/phase3_learning_curve.py`. Results: `studies/results/phase3_final.json`, `studies/results/phase3_learning_curve.json`,
+logs `studies/phase3_*_log.txt`.
+
+### What was added
+
+- **F6 physics backbone** (`perception/filters/pbd.py`): batched GPU position-based dynamics. It holds a full-cloth latent state, so the untracked particles are simulated as well. Each member gets the same treatment:
+  - collisions and the table;
+  - the grasp offset;
+  - strain limiting and a speed limit;
+  - a non-finite guard.
+
+  Runtime is 21 ms per frame for 48 members (CUDA graph).
+- **Hybrid** (`HybridTransition`): ParticleFormer predicts the motion, physics corrects the prediction for consistency (no stretching, gravity, no passing through), and the two are blended 60/40 (alpha 0.6). Physics acts as a referee on the learned model; it does not replace it.
+- **Reachability safety cap** (`reach_guard`): a hidden particle must lie within 1.3 × the cloth surface distance + 1.5 of its nearest visible observation. It was validated against ground truth (0.000–0.007% violations). The cap removes the rare chaotic blow-ups (errors up to 1e18) and leaves healthy episodes unchanged.
+- **F7 material estimation** (`param_aug`): each member carries its own stiffness, damping and gravity values. Members are scored on re-observation events, using camera data only, never ground truth. Every 5 frames the worst quarter copies the best quarter, with a small jitter.
+
+### Final results (full test sets, paired by episode, median hidden error)
+
+| # | Run | Episodes | Reference | New | Change | Wins | p (Wilcoxon) | ACI cov95 | Blow-ups |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Sim, hybrid | 217 | 0.402 (Phase 2 default) | 0.231 | **−42.5%** | 100% | 2e-37 | 0.97 | 0 |
+| 2 | VR flat start, hybrid | 208 | 0.690 (Phase 2 default) | 0.644 | **−6.7%** | 88% | 2e-30 | 0.96 | 0 |
+| 3 | VR half-folded, hybrid | 208 | 0.714 (Phase 2 default) | 0.686 | **−4.0%** | 87% | 4e-29 | 0.96 | 0 |
+| 4 | DOT, hybrid | 4 seq | 0.376 (learned base) | 0.283 | **−24.8%** | 3/4 | – | 0.66 | 0 |
+| 5 | Sim, physics + F7 | 217 | 0.402 (Phase 2 default) | 0.130 | −67.7%\* | 99% | 9e-35 | 0.97 | 0 |
+| 6 | DOT, physics + F7 | 4 seq | 0.376 (learned base) | 0.278 | −26.0% | 2/4 | – | 0.61 | 0 |
+
+\*In the simulator the physics model is the data generator, so this is the upper bound of perfectly matched physics. It is not a real-world claim.
+On sim, F7 adds nothing over calibrated physics (51% wins against the pilot's physics-only run on the 61 shared episodes): there is nothing to estimate when the physics is already exact.
+
+On DOT (real cloth), F7 lowers the physics mean from 0.317 to 0.300, against 0.297 for Hu et al. All 4 sequences improved in the F7 check. DOT calibration stays poor for every option (0.61–0.67), a known DOT issue from Phase 1.
+
+### Pilot findings that set the finalists (60-episode subsets)
+
+- **Physics alone** wins only where it matches the cloth. On VR it is +66% / +76% worse, because the real garment physics is unknown.
+- **The hybrid** wins everywhere: alpha 0.6 and 1.0 are similar, and 0.6 is better calibrated on VR.
+- **Can't-stretch (F12) on top of physics** is redundant and hurts honesty (VR ACI cov95 0.79–0.87). It is dropped when physics is on.
+- **F7 with the hybrid on VR** won only 40% of episodes, so it was dropped. **F7 with physics alone on VR** gave −4 to −5% (90% wins), but physics alone is still worse than the hybrid there.
+
+### Learning curve: does more training data help ParticleFormer? (VR T-shirts, nested subsets, same recipe)
+
+| Training garments | Open-loop error, 5-step (test) | In filter, VR flat start | In filter, VR half-folded |
+|---|---|---|---|
+| 40 | 0.488 | 0.755 | 0.824 |
+| 80 | 0.448 | 0.676 | 0.744 |
+| 161 | 0.417 | 0.667 (−1.4% vs 80, p=6e-4) | 0.731 (−1.7%, p=0.12) |
+
+- On its own, the model keeps improving by about 7% per doubling of the data.
+- Inside the filter the gain flattens after about 80 garments, because the observations correct most model error.
+- More data would help only a little (an estimated ~3% for 4× the data). Physics (rows 2–3) gives more.
+
+### Decision: presets after Phase 3
+
+| Situation | Preset |
+|---|---|
+| Default (unknown cloth, real motion) | Phase 2 default + **hybrid (alpha 0.6)** + reach cap |
+| Cloth whose physics can be calibrated (known material, real or simulated) | Phase 2 default + **physics + F7** + reach cap |
+| Simple folds without physics (compute-limited) | Phase 2 simple-fold preset (+ can't-stretch) |
+
+### Honest assessment
+
+- **Every dataset improved over Phase 2**, with zero blow-ups across 637 full-set episodes and calibration kept at 0.96–0.97 on sim and VR.
+- **Real multi-layer shirts gain 4–7%.** That is a solid and very consistent gain (87–88% wins), but most of the error remains, so hidden-layer ambiguity is still the bottleneck.
+- **Cost:** the hybrid is 2–4× slower than learned-only (4–22 s per episode).
+
+### Carried forward
+
+1. Phase 4 perception (F9) on top of the hybrid default.
+2. DOT calibration.
+3. F7 for the hybrid. It needs a scoring signal that separates the learned error from the physics error.
