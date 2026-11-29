@@ -1,0 +1,17 @@
+sim     Phase 4 default (+ safety net)   hidden 0.360  visible 0.192  cov95 0.914  cov95_reappearing 0.860  cov95_never 0.952  blowups 0.000
+sim     growth p=1.5                     hidden 0.362  visible 0.193  cov95 0.909  cov95_reappearing 0.857  cov95_never 0.947  blowups 0.000
+sim     growth p=2                       hidden 0.362  visible 0.191  cov95 0.911  cov95_reappearing 0.853  cov95_never 0.954  blowups 0.000
+sim     growth p=2, b halved             hidden 0.362  visible 0.188  cov95 0.909  cov95_reappearing 0.851  cov95_never 0.953  blowups 0.000
+sim     tangent guard 3                  hidden 0.366  visible 0.194  cov95 0.913  cov95_reappearing 0.863  cov95_never 0.948  blowups 0.000
+sim     tangent guard 5                  hidden 0.361  visible 0.194  cov95 0.915  cov95_reappearing 0.864  cov95_never 0.952  blowups 0.000
+sim     tangent guard 10                 hidden 0.371  visible 0.190  cov95 0.915  cov95_reappearing 0.861  cov95_never 0.953  blowups 0.000
+sim     calibration: appearance only     hidden 0.360  visible 0.192  cov95 0.913  cov95_reappearing 0.864  cov95_never 0.947  blowups 0.000
+vr_mid  Phase 4 default (+ safety net)   hidden 0.766  visible 0.256  cov95 0.926  cov95_reappearing 0.884  cov95_never 0.937  blowups 0.000
+vr_mid  growth p=1.5                     hidden 0.764  visible 0.256  cov95 0.929  cov95_reappearing 0.892  cov95_never 0.939  blowups 0.000
+vr_mid  growth p=2                       hidden 0.761  visible 0.256  cov95 0.939  cov95_reappearing 0.900  cov95_never 0.949  blowups 0.000
+vr_mid  growth p=2, b halved             hidden 0.779  visible 0.256  cov95 0.925  cov95_reappearing 0.891  cov95_never 0.934  blowups 0.000
+vr_mid  tangent guard 3                  hidden 0.801  visible 0.263  cov95 0.922  cov95_reappearing 0.896  cov95_never 0.929  blowups 0.000
+vr_mid  tangent guard 5                  hidden 0.795  visible 0.259  cov95 0.925  cov95_reappearing 0.898  cov95_never 0.932  blowups 0.000
+vr_mid  tangent guard 10                 hidden 0.794  visible 0.263  cov95 0.930  cov95_reappearing 0.901  cov95_never 0.938  blowups 0.000
+vr_mid  calibration: appearance only     hidden 0.766  visible 0.256  cov95 0.929  cov95_reappearing 0.883  cov95_never 0.939  blowups 0.000
+TUNING COMPLETE

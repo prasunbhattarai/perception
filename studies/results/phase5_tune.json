@@ -1,0 +1,134 @@
+{
+ "sim": {
+  "Phase 4 default (+ safety net)": {
+   "hidden": 0.3597058848586672,
+   "visible": 0.19247708318966247,
+   "cov95": 0.914,
+   "cov95_reappearing": 0.8603714085494043,
+   "cov95_never": 0.9518930401099588,
+   "blowups": 0
+  },
+  "growth p=1.5": {
+   "hidden": 0.36193642148873933,
+   "visible": 0.19265622404518148,
+   "cov95": 0.909,
+   "cov95_reappearing": 0.8571178733823015,
+   "cov95_never": 0.9467033654447642,
+   "blowups": 0
+  },
+  "growth p=2": {
+   "hidden": 0.36191829952347115,
+   "visible": 0.19054039629239822,
+   "cov95": 0.911,
+   "cov95_reappearing": 0.8525409130060293,
+   "cov95_never": 0.9538325322539843,
+   "blowups": 0
+  },
+  "growth p=2, b halved": {
+   "hidden": 0.3620500826644655,
+   "visible": 0.18813633561475962,
+   "cov95": 0.909,
+   "cov95_reappearing": 0.8505727474782014,
+   "cov95_never": 0.9528109895700839,
+   "blowups": 0
+  },
+  "tangent guard 3": {
+   "hidden": 0.36628850510736816,
+   "visible": 0.19416504900567383,
+   "cov95": 0.913,
+   "cov95_reappearing": 0.862889122070654,
+   "cov95_never": 0.9482046790942075,
+   "blowups": 0
+  },
+  "tangent guard 5": {
+   "hidden": 0.36050094819715506,
+   "visible": 0.19433696091255714,
+   "cov95": 0.915,
+   "cov95_reappearing": 0.8636443507292216,
+   "cov95_never": 0.9519950124688279,
+   "blowups": 0
+  },
+  "tangent guard 10": {
+   "hidden": 0.37052687370075804,
+   "visible": 0.18954347126449755,
+   "cov95": 0.915,
+   "cov95_reappearing": 0.8613467197507356,
+   "cov95_never": 0.9534913032518276,
+   "blowups": 0
+  },
+  "calibration: appearance only": {
+   "hidden": 0.3597423524812355,
+   "visible": 0.19247700494862877,
+   "cov95": 0.913,
+   "cov95_reappearing": 0.8644986449864499,
+   "cov95_never": 0.9465508806262231,
+   "blowups": 0
+  }
+ },
+ "vr_mid": {
+  "Phase 4 default (+ safety net)": {
+   "hidden": 0.76580283028389,
+   "visible": 0.2555800314750365,
+   "cov95": 0.926,
+   "cov95_reappearing": 0.8838871025366202,
+   "cov95_never": 0.9370609981515712,
+   "blowups": 0
+  },
+  "growth p=1.5": {
+   "hidden": 0.763767810177222,
+   "visible": 0.25600466170104136,
+   "cov95": 0.929,
+   "cov95_reappearing": 0.892378263937897,
+   "cov95_never": 0.9388038942976356,
+   "blowups": 0
+  },
+  "growth p=2": {
+   "hidden": 0.7613603924638052,
+   "visible": 0.25556937518598755,
+   "cov95": 0.939,
+   "cov95_reappearing": 0.899645390070922,
+   "cov95_never": 0.9493471617742384,
+   "blowups": 0
+  },
+  "growth p=2, b halved": {
+   "hidden": 0.7790611520391115,
+   "visible": 0.2558048325607492,
+   "cov95": 0.925,
+   "cov95_reappearing": 0.8906695156695157,
+   "cov95_never": 0.9341411525298308,
+   "blowups": 0
+  },
+  "tangent guard 3": {
+   "hidden": 0.8011668162764911,
+   "visible": 0.26303583050013735,
+   "cov95": 0.922,
+   "cov95_reappearing": 0.895848246241947,
+   "cov95_never": 0.9290531177829099,
+   "blowups": 0
+  },
+  "tangent guard 5": {
+   "hidden": 0.7954778144943202,
+   "visible": 0.2593747179072604,
+   "cov95": 0.925,
+   "cov95_reappearing": 0.8979812545061283,
+   "cov95_never": 0.9319502074688797,
+   "blowups": 0
+  },
+  "tangent guard 10": {
+   "hidden": 0.7937428498975811,
+   "visible": 0.2629114699068995,
+   "cov95": 0.93,
+   "cov95_reappearing": 0.900597119775202,
+   "cov95_never": 0.9378017081321945,
+   "blowups": 0
+  },
+  "calibration: appearance only": {
+   "hidden": 0.7659450472727876,
+   "visible": 0.25557347806141495,
+   "cov95": 0.929,
+   "cov95_reappearing": 0.8834405144694534,
+   "cov95_never": 0.9389991914473094,
+   "blowups": 0
+  }
+ }
+}

@@ -49,7 +49,7 @@ def feature_kwargs(cfg):
     fs = dict(margin=cfg.fs_margin, splat_px=cfg.fs_splat_px, mode=mode)
     return dict(free_space=fs if cfg.free_space != "off" else None,
                 depth_order=fs if cfg.depth_order == "on" else None,
-                hetero=dict(b=cfg.hetero_b, d0=cfg.hetero_d0, dmax=cfg.hetero_dmax) if cfg.noise_model == "hetero" else None,
+                hetero=dict(b=cfg.hetero_b, d0=cfg.hetero_d0, dmax=cfg.hetero_dmax, p=cfg.hetero_p) if cfg.noise_model == "hetero" else None,
                 robust=dict(cap=cfg.robust_cap) if cfg.update == "robust" else None,
                 reach=dict(factor=cfg.reach_factor, margin=cfg.reach_margin, observed=cfg.reach_observed == "on")
                 if cfg.reach_guard == "on" else None)
@@ -119,7 +119,10 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
                 from ..filters.observe import Associator, DepthAnchors, Tracks
                 T_ = ep.meta.get("template")
                 cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks}[cfg.obs_model]
-                obs = cls(ep, cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
+                op = dict(cfg.obs_params or {})
+                if cfg.tangent_guard: op["guard_frames"] = int(cfg.tangent_guard)
+                if cfg.calib_labels != "all": op["calib_labels"] = cfg.calib_labels
+                obs = cls(ep, op or None, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
             enkf.run(ep, trans, f_rng, rec, cfg.q,
                      E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
                      sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,

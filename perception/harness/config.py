@@ -15,7 +15,8 @@ IMPLEMENTED = {
 
 
 PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5,
-                   "obs_params": None, "reach_observed": "off"}                       # Phase 4 parameters share the same rule
+                   "obs_params": None, "reach_observed": "off",
+                   "hetero_p": 1.0, "tangent_guard": 0, "calib_labels": "all"}       # Phase 5                       # Phase 4 parameters share the same rule
 
 
 @dataclass
@@ -73,6 +74,10 @@ class Config:
     # ---- Phase-4 parameters (same rule) ----
     obs_params: dict = None              # F9 observation-model settings (filters.observe.ASSOC_DEFAULT)
     reach_observed: str = "off"          # safety cap also on observed particles (within reach_margin of their observation)
+    # ---- Phase-5 parameters (same rule) ----
+    hetero_p: float = 1.0                # F4 growth exponent: g = 1 + b * (min(d, dmax) / d0) ** p   (1 = Phase 2 rule)
+    tangent_guard: int = 0               # frames a geometric re-match may only correct along the surface normal (0 = off)
+    calib_labels: str = "all"            # "appearance": calibration learns only from appearance re-identifications
 
     def to_json(self):
         d = asdict(self)

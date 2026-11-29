@@ -202,7 +202,16 @@ class Tracks(Associator):
     - reid: probability that a reappearing point is re-identified by appearance (texture) at once with
       its correct label; otherwise (and always at reid = 0) the geometric matching above is used.
     At the first frame every visible particle has a correct track (the labelled start, as before).
-    Tracker randomness uses its own generator seeded by the episode name."""
+    Tracker randomness uses its own generator seeded by the episode name.
+
+    Phase 5 options (off by default; with both off the output is exactly the Phase 4 output):
+    - guard_frames N > 0 (tangent guard): for the first N frames after a GEOMETRIC re-match, the particle is
+      observed only along its surface normal (n . x = n . z). Depth-like evidence cannot fix sliding along
+      the sheet, and a fresh geometric match may be a slip, so it may not move the particle tangentially
+      until the track has been consistent for N frames. Appearance re-identifications are not guarded.
+    - calib_labels = "appearance": calibration events (re-observations used by the honesty check) come only
+      from appearance re-identifications, never from geometric matches made through the filter's own gate
+      (which can never label a large error and so make coverage look optimistic)."""
 
     def __init__(self, ep, params=None, D=None, r_obs=0.1):
         super().__init__(ep, {**TRACK_DEFAULT, **(params or {})}, D, r_obs)
@@ -211,6 +220,26 @@ class Tracks(Associator):
         self.lbl = np.where(ep.V[ep.t0], np.arange(Q), -1)        # lbl[j] = particle label of the track on point j
         self.drift = np.zeros((Q, 3))
         self.stats.update(n_tracked=0, n_tracked_correct=0, n_new=0, n_new_matched=0, n_new_correct=0, n_jump=0)
+        self.guard = np.zeros(Q, int)
+        self.lab_prev = ep.V[ep.t0].copy()
+        self.extras = bool(self.p.get("guard_frames", 0)) or self.p.get("calib_labels", "all") != "all"
+
+    def normals(self, m, trans):
+        """Unit surface normals at the tracked particles, from the filter's mean cloth (own estimate)."""
+        full = np.zeros((self.N, 3)); P = getattr(trans, "P", None)
+        if P is not None and P.shape[1] == self.N:
+            full[:] = P.mean(0).double().cpu().numpy(); tris = self.R_full.tris.cpu().numpy()
+        else:
+            tris = self.R_nodes.tris.cpu().numpy()
+        full[self.nodes] = m
+        a, b, c = full[tris[:, 0]], full[tris[:, 1]], full[tris[:, 2]]
+        fn = np.cross(b - a, c - a)
+        vn = np.zeros_like(full)
+        for k in range(3):
+            np.add.at(vn, tris[:, k], fn)
+        vn = vn[self.nodes]
+        nrm = np.linalg.norm(vn, axis=1, keepdims=True)
+        return np.where(nrm > 1e-9, vn / np.maximum(nrm, 1e-9), np.array([0.0, 0.0, 1.0]))
 
     def __call__(self, t, ens, trans):
         ep, p, st = self.ep, self.p, self.stats
@@ -238,10 +267,11 @@ class Tracks(Associator):
                 st["n_tracked"] += 1; st["n_tracked_correct"] += int(c == j)
         # new tracks: unlabelled, matched once against the aligned prediction
         new = np.flatnonzero(tv & (self.lbl < 0))
+        reid_new = np.zeros(Q, bool); geo_new = np.zeros(Q, bool)
         if p["reid"] > 0 and len(new):
             hit = (g.random(len(new)) < p["reid"]) & ~vis[new]
             for j in new[hit]:
-                self.lbl[j] = j; vis[j] = True; Zt[j] = z_all[j]
+                self.lbl[j] = j; vis[j] = True; Zt[j] = z_all[j]; reid_new[j] = True
             st["n_reid"] = st.get("n_reid", 0) + int(hit.sum())
             new = new[~hit]
         st["n_new"] += len(new)
@@ -263,9 +293,31 @@ class Tracks(Associator):
                     keep &= C[r, c] < p["ratio"] * second[r]
                 r, c = r[keep], cand[c[keep]]
                 self.lbl[new[r]] = c
-                vis[c] = True; Zt[c] = obs[r]
+                vis[c] = True; Zt[c] = obs[r]; geo_new[c] = True
                 st["n_new_matched"] += len(r); st["n_new_correct"] += int((c == new[r]).sum())
-        return vis, Zt
+        if not self.extras:
+            return vis, Zt
+        # ---- Phase 5 extras
+        lab = vis & np.isfinite(Zt[:, 0])
+        if p.get("calib_labels", "all") == "appearance":
+            calib = reid_new
+        else:
+            calib = lab & ~self.lab_prev
+        self.lab_prev = lab.copy()
+        extra = dict(calib=calib, calib_z=Zt.copy())
+        N = int(p.get("guard_frames", 0))
+        if N:
+            self.guard[~lab] = 0                                      # track lost: guard no longer applies
+            self.guard[reid_new] = 0
+            self.guard[geo_new] = N
+            gd = np.flatnonzero(lab & (self.guard > 0))
+            if len(gd):
+                n = self.normals(ens.mean(0), trans)[gd]
+                extra["proj"] = (gd, n, np.einsum("kd,kd->k", n, Zt[gd]), self.r2)
+                Zt[gd] = np.nan                                       # no 3-D observation while guarded
+                self.guard[gd] -= 1
+                st["n_guarded"] = st.get("n_guarded", 0) + len(gd)
+        return vis, Zt, None, extra
 
     def summary(self):
         s = self.stats

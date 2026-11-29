@@ -69,7 +69,11 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         nxt = trans(ens, ensp, ep, t)
         if hetero is not None and len(idx):
             d = Dgeo[:, idx].min(1)                                   # distance to nearest visible
-            gmul = np.where(vis, 1.0, 1.0 + hetero["b"] * np.minimum(d, hetero["dmax"]) / hetero["d0"])
+            p_ = hetero.get("p", 1.0)
+            if p_ == 1.0:                                              # Phase 2 rule, bit-identical
+                gmul = np.where(vis, 1.0, 1.0 + hetero["b"] * np.minimum(d, hetero["dmax"]) / hetero["d0"])
+            else:                                                      # Phase 5: curved growth (research: d^1.5 - d^2)
+                gmul = np.where(vis, 1.0, 1.0 + hetero["b"] * (np.minimum(d, hetero["dmax"]) / hetero["d0"]) ** p_)
             w = q * np.einsum("ij,njk->nik", gmul[:, None] * Lc, rng.standard_normal((ne, Q, 3)))
         else:
             w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
@@ -85,14 +89,18 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             out = obs(t, ens, trans)
             vis, Zt = out[0], out[1]
             dob = out[2] if len(out) > 2 else None
+            extra = out[3] if len(out) > 3 else {}
             idx = np.flatnonzero(vis)                           # observed in any way (noise growth, free space)
             lab = vis & np.isfinite(Zt[:, 0])                   # observed with a 3-D position (label or match)
             idx3 = np.flatnonzero(lab)
             new = np.flatnonzero(lab & ~lab_prev)               # observed now, not last frame
             vis_prev, lab_prev = vis, lab
+        Zc = Zt
+        if obs is not None and "calib" in extra:                # the observation model chooses calibration events
+            new = np.flatnonzero(extra["calib"]); Zc = extra["calib_z"]
         if len(new):
             pm = ens[:, new].mean(0); pd = ens[:, new] - pm
-            rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Zt[new])
+            rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Zc[new])
         obs_buf = None                       # sparse buffer from visible tracked observations (+ owners)
         dense = None                         # dense depth camera image: (D, nearest-cloth index)
         if (free_space is not None or depth_order is not None) and len(idx):
@@ -131,13 +139,17 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                 Hx.append(np.linalg.norm(ens[:, a] - ens[:, b], axis=2)); zz.append(rest); rr.append(np.full(len(rest), sig_l ** 2))
             if dob is not None and len(dob[0]):
                 Hx.append(ens[:, dob[0], 2]); zz.append(dob[1]); rr.append(np.full(len(dob[0]), dob[2]))
+            prj = extra.get("proj") if obs is not None else None   # normal-only observations: n . x = n . z
+            if prj is not None and len(prj[0]):
+                Hx.append(np.einsum("nkd,kd->nk", ens[:, prj[0]], prj[1])); zz.append(prj[2]); rr.append(np.full(len(prj[0]), prj[3]))
             Hx = np.concatenate(Hx, 1); zz = np.concatenate(zz); rr = np.concatenate(rr)
             if len(zz):
                 Xa = ens.reshape(ne, -1); Xa_ = Xa - Xa.mean(0); Ha_ = Hx - Hx.mean(0)
                 PHt = Xa_.T @ Ha_ / (ne - 1); Sm = Ha_.T @ Ha_ / (ne - 1)
                 if rho is not None:
                     oloc = np.concatenate([np.repeat(idx3, 3)] + ([a] if rest is not None else [])
-                                          + ([dob[0]] if dob is not None and len(dob[0]) else []))
+                                          + ([dob[0]] if dob is not None and len(dob[0]) else [])
+                                          + ([prj[0]] if prj is not None and len(prj[0]) else []))
                     sloc = np.repeat(np.arange(Q), 3)
                     PHt = PHt * rho[np.ix_(sloc, oloc)]; Sm = Sm * rho[np.ix_(oloc, oloc)]
                 Sm = Sm + np.diag(rr)
