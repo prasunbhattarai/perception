@@ -199,3 +199,32 @@ measured in Step 1 will fix them.
   and JSON results under `studies/`.
 - PLAN.md §9 write-up with the full table in run order, hypotheses marked pass/fail, the decision
   and presets; IMPLEMENTATION_PLAN.md status; pushed to GitHub.
+
+## 13. Step 0 results (pre-flight, 29 Nov 2026)
+
+Script `studies/phase4_preflight.py`, results `studies/results/phase4_preflight.json`, 20 episodes per set, every 5th frame.
+
+| Check | Sim | VR flat start | VR half-folded | Verdict |
+|---|---|---|---|---|
+| Render at truth vs camera: depth residual (median / 90th pct) | 0.073 / 0.19 | 0.158 / 0.62 | 0.174 / 0.72 | ✅ sim at noise level (0.1); VR close |
+| Render at truth vs camera: silhouette overlap (IoU) | 0.96 | 0.93 | 0.92 | ✅ VR misses ~10% garment rim (particles do not reach the edge) |
+| Own-render visibility agrees with dataset | 94% | 84% | 83% | ⚠ hidden particles called visible: 21% sim, 38% VR |
+| Hidden particles lying under another layer | 63% | 59% | 65% | depth gives only a bound for most hidden particles |
+| Renderer, 48 members | 4.1 ms | 11.1 ms | 11.1 ms | ✅ about the 10 ms budget |
+
+Renderer settings fixed by this step: 10 barycentric samples per triangle; VR triangles = 3-cliques of
+surface neighbours within 3.2 (1265 triangles). Sparser settings left holes (IoU 0.1–0.8).
+
+**Association without labels** (one-to-one, gate 3, candidates = particles visible in their own rendering),
+as a function of the prediction error of the matched particles:
+
+| Prediction error | 0.10 | 0.20 | 0.30 | 0.45 | 0.65 |
+|---|---|---|---|---|---|
+| Sim: correct label / wrong layer | 90% / 0.9% | 89% / 1.1% | 88% / 1.1% | 83% / 1.8% | 72% / 3.3% |
+| VR half-folded: correct label / wrong layer | 89% / 4.9% | 86% / 6.8% | 83% / 7.7% | 75% / 11.8% | 64% / 16.3% |
+
+**What this changes in the plan**
+
+- The plan holds. The renderer is trustworthy on both datasets.
+- VR association is the weak point, as expected: even with good predictions about 5% of matches land on the wrong layer, and this rises quickly with prediction error. Wrong-layer matches pull the estimate into the wrong layer, so L1 on VR needs a robust update (down-weight or drop matches with large residuals) and the filter's spread as the gate rather than a fixed 3.0. This is added to tuning.
+- Own-render visibility over-reports visible particles (layers touching within 0.15). The visibility tolerance (eps) joins the tuning list, and in L2 a particle counts as "on top" only if no other member layer is within eps in front of it.

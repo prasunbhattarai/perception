@@ -1,0 +1,6 @@
+sim {"resid_med": 0.073, "resid_p90": 0.189, "iou": 0.957, "vis_agree": 0.945, "vis_false_hidden": 0.044, "vis_false_visible": 0.213, "covered": 0.628, "assoc_truth_correct": 0.909, "assoc_truth_wrong_layer": 0.008, "assoc_truth_unmatched": 0.025, "assoc_pred_correct": 0.883, "assoc_pred_wrong_layer": 0.01, "assoc_pred_unmatched": 0.023, "episodes": 20}
+vr_start {"resid_med": 0.158, "resid_p90": 0.62, "iou": 0.925, "vis_agree": 0.841, "vis_false_hidden": 0.071, "vis_false_visible": 0.383, "covered": 0.594, "assoc_truth_correct": 0.893, "assoc_truth_wrong_layer": 0.043, "assoc_truth_unmatched": 0.011, "assoc_pred_correct": 0.657, "assoc_pred_wrong_layer": 0.15, "assoc_pred_unmatched": 0.039, "episodes": 20}
+vr_mid {"resid_med": 0.174, "resid_p90": 0.717, "iou": 0.921, "vis_agree": 0.834, "vis_false_hidden": 0.071, "vis_false_visible": 0.378, "covered": 0.649, "assoc_truth_correct": 0.9, "assoc_truth_wrong_layer": 0.049, "assoc_truth_unmatched": 0.005, "assoc_pred_correct": 0.633, "assoc_pred_wrong_layer": 0.191, "assoc_pred_unmatched": 0.041, "episodes": 20}
+render 48 members (sim grid, 392 triangles): 4.09 ms
+render 48 members (vr surface, 1265 triangles): 11.10 ms
+PREFLIGHT COMPLETE
