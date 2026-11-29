@@ -1,0 +1,84 @@
+{
+ "sim": {
+  "oracle": {
+   "hidden": 0.26635833577452417,
+   "visible": 0.12189437712765161
+  },
+  "default (icp, gate 0.5-3)": {
+   "hidden": 0.6177282728080672,
+   "visible": 0.3958240975619778,
+   "assoc_matched": 0.8456534531262708,
+   "assoc_correct": 0.8246734762541897,
+   "assoc_wrong_layer": 0.02837506679675633
+  },
+  "no icp, gate 0.35-1": {
+   "hidden": 0.6617744242276807,
+   "visible": 0.7381367236062506,
+   "assoc_matched": 0.6589350755543819,
+   "assoc_correct": 0.7141458906709565,
+   "assoc_wrong_layer": 0.029885143035933256
+  },
+  "icp trim 0.6, gate 0.35-1": {
+   "hidden": 0.5994031316477971,
+   "visible": 0.47056599134758903,
+   "assoc_matched": 0.8140857467445792,
+   "assoc_correct": 0.8226625670031903,
+   "assoc_wrong_layer": 0.021576804482283662
+  },
+  "icp trim 0.6, gate 0.35-0.6": {
+   "hidden": 0.5878764401300147,
+   "visible": 0.44926692461753637,
+   "assoc_matched": 0.8058128905128787,
+   "assoc_correct": 0.8352615955507715,
+   "assoc_wrong_layer": 0.018089643212869797
+  },
+  "icp trim 1, gate 0.5-1, all candidates": {
+   "hidden": 0.6451850381691021,
+   "visible": 0.3371887999544662,
+   "assoc_matched": 0.9221994732059525,
+   "assoc_correct": 0.8412466851667678,
+   "assoc_wrong_layer": 0.04499776006808055
+  }
+ },
+ "vr_mid": {
+  "oracle": {
+   "hidden": 0.7036629064057021,
+   "visible": 0.1384089043901887
+  },
+  "default (icp, gate 0.5-3)": {
+   "hidden": 1.0723394238895554,
+   "visible": 0.8232515766642807,
+   "assoc_matched": 0.7874886012554763,
+   "assoc_correct": 0.7981909747698972,
+   "assoc_wrong_layer": 0.12498401440180433
+  },
+  "no icp, gate 0.35-1": {
+   "hidden": 1.104573719501714,
+   "visible": 0.7821552384291419,
+   "assoc_matched": 0.7079782226908435,
+   "assoc_correct": 0.8907193428938169,
+   "assoc_wrong_layer": 0.06062006243714941
+  },
+  "icp trim 0.6, gate 0.35-1": {
+   "hidden": 1.029662219716072,
+   "visible": 0.815514687167329,
+   "assoc_matched": 0.7149293985321834,
+   "assoc_correct": 0.9208357604860528,
+   "assoc_wrong_layer": 0.04419587799903206
+  },
+  "icp trim 0.6, gate 0.35-0.6": {
+   "hidden": 1.1614574790549006,
+   "visible": 0.9516704319570697,
+   "assoc_matched": 0.6438298104711705,
+   "assoc_correct": 0.9511861691131009,
+   "assoc_wrong_layer": 0.033120837735794155
+  },
+  "icp trim 1, gate 0.5-1, all candidates": {
+   "hidden": 0.9619780625814589,
+   "visible": 0.5439149434019214,
+   "assoc_matched": 0.9551035073789125,
+   "assoc_correct": 0.8888283770192208,
+   "assoc_wrong_layer": 0.057205649383606595
+  }
+ }
+}

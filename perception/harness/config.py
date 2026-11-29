@@ -9,12 +9,13 @@ import json
 
 IMPLEMENTED = {
     "free_space": ["off", "project", "depth", "silhouette", "both"], "depth_order": ["off", "on"], "noise_model": ["scalar", "hetero"],
-    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off", "on"], "obs_model": ["oracle"],
+    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off", "on"], "obs_model": ["oracle", "assoc"],
     "mixture_k": [1], "topology_mode": ["static", "auto"],
 }
 
 
-PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5}
+PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5,
+                   "obs_params": None}                       # Phase 4 parameters share the same rule
 
 
 @dataclass
@@ -69,6 +70,8 @@ class Config:
     reach_guard: str = "off"             # safety cap: hidden particle within (factor * cloth surface distance + margin) of a visible one
     reach_factor: float = 1.3
     reach_margin: float = 1.5
+    # ---- Phase-4 parameters (same rule) ----
+    obs_params: dict = None              # F9 observation-model settings (filters.observe.ASSOC_DEFAULT)
 
     def to_json(self):
         d = asdict(self)
@@ -99,6 +102,8 @@ def validate(c: Config):
     if c.depth_order != "off" and c.free_space == "off": p.append("F2 depth_order requires F1 free_space")
     if c.param_aug != "off" and c.backbone == "learned": p.append("F7 param_aug requires a physics backbone (F6)")
     if c.backbone == "hybrid" and c.model_kind not in ("pfs", "pf2"): p.append("F6 hybrid needs a learned model")
+    if c.obs_model != "oracle" and c.param_aug != "off": p.append("F7 scores members on labelled re-observations; not label-free yet")
+    if c.obs_model != "oracle" and c.filter != "enkf": p.append("F9 observation models are implemented in the EnKF only")
     if c.mixture_k > 1 and c.free_space == "off" and c.obs_model == "oracle":
         p.append("F11 mixture needs discriminating evidence (F1 or non-oracle F9)")
     if c.action_source == "estimated" and c.dataset == "sim": p.append("F8 estimated actions need video (not in sim)")

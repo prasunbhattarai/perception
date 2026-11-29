@@ -228,3 +228,26 @@ as a function of the prediction error of the matched particles:
 - The plan holds. The renderer is trustworthy on both datasets.
 - VR association is the weak point, as expected: even with good predictions about 5% of matches land on the wrong layer, and this rises quickly with prediction error. Wrong-layer matches pull the estimate into the wrong layer, so L1 on VR needs a robust update (down-weight or drop matches with large residuals) and the filter's spread as the gate rather than a fixed 3.0. This is added to tuning.
 - Own-render visibility over-reports visible particles (layers touching within 0.15). The visibility tolerance (eps) joins the tuning list, and in L2 a particle counts as "on top" only if no other member layer is within eps in front of it.
+
+## 14. Step 2 results: L1 (unlabelled points) built and tuned (29 Nov 2026)
+
+Code: `perception/filters/observe.py` (Associator: candidates from the filter's own rendering, non-rigid ICP
+alignment along the cloth surface, gated one-to-one matching). Oracle path unchanged: 122/122 stored run IDs,
+oracle re-runs reproduce stored results with 0.0 difference.
+
+Tuning on the validation split (hybrid default; sim 7 episodes, VR half-folded 8; `studies/phase4_tune_l1.py`):
+
+| # | Setting | Sim hidden | Sim visible | Sim correct / wrong layer | VR-mid hidden | VR-mid visible | VR-mid correct / wrong layer |
+|---|---|---|---|---|---|---|---|
+| 1 | Oracle | 0.266 | 0.122 | – | 0.704 | 0.138 | – |
+| 2 | ICP, gate 0.5–3 | 0.618 | 0.396 | 83% / 2.8% | 1.072 | 0.823 | 80% / 12.5% |
+| 3 | No ICP, gate 0.35–1 | 0.662 | 0.738 | 71% / 3.0% | 1.105 | 0.782 | 89% / 6.1% |
+| 4 | ICP trim 0.6, gate 0.35–1 | 0.599 | 0.471 | 82% / 2.2% | 1.030 | 0.816 | 92% / 4.4% |
+| 5 | ICP trim 0.6, gate 0.35–0.6 | **0.588** | 0.449 | 84% / 1.8% | 1.161 | 0.952 | 95% / 3.3% |
+| 6 | ICP trim 1, gate 0.5–1, all candidates | 0.645 | 0.337 | 84% / 4.5% | **0.962** | 0.544 | 89% / 5.7% |
+
+**Finding (L1 fails H4.1 by a wide margin):** without labels the best settings give 2.2× the oracle error on sim and
+1.4× on VR. A trace of a sim episode shows the cause: during folds, whole patches slip by exactly one particle
+spacing. A uniform particle cloud shifted by one spacing fits the points as well as the truth, so neither gating nor
+ICP can undo it. This is the in-plane sliding ambiguity; it needs identity information (texture / point tracks = L3).
+L1 is kept as a measured level (best settings: #5 for sim, #6 for VR) but cannot be the default.

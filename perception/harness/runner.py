@@ -113,11 +113,16 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
             fk = feature_kwargs(cfg)
             if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
                 T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
+            obs = None
+            if cfg.obs_model == "assoc":
+                from ..filters.observe import Associator
+                T_ = ep.meta.get("template")
+                obs = Associator(ep, cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
             enkf.run(ep, trans, f_rng, rec, cfg.q,
                      E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
                      sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,
                      loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs,
-                     **fk)
+                     obs=obs, **fk)
         row = dict(config=cfg.name, dataset=cfg.dataset, protocol=cfg.protocol, split=cfg.split,
                    episode=int(e), episode_name=ep.name, Q=ep.Q, frames=ep.L - ep.t0 - 1,
                    runtime_s=time.time() - t0, **rec.summary())
@@ -126,6 +131,8 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
             row["n_phys_reset"] = int(getattr(trans, "resets", 0)); trans.resets = 0
             if cfg.param_aug == "on" and hasattr(trans, "params_summary"):
                 row.update({f"mat_{k}": v for k, v in trans.params_summary().items()})
+        if cfg.obs_model != "oracle" and cfg.filter == "enkf" and obs is not None:
+            row.update(obs.summary())
         rows.append(row)
         ev = rec.events() if cfg.log_events else None
         if ev is not None:

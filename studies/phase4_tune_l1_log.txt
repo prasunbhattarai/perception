@@ -1,0 +1,13 @@
+sim     oracle                                   hidden 0.266  visible 0.122
+sim     default (icp, gate 0.5-3)                hidden 0.618  visible 0.396  assoc_matched 0.846  assoc_correct 0.825  assoc_wrong_layer 0.028
+sim     no icp, gate 0.35-1                      hidden 0.662  visible 0.738  assoc_matched 0.659  assoc_correct 0.714  assoc_wrong_layer 0.030
+sim     icp trim 0.6, gate 0.35-1                hidden 0.599  visible 0.471  assoc_matched 0.814  assoc_correct 0.823  assoc_wrong_layer 0.022
+sim     icp trim 0.6, gate 0.35-0.6              hidden 0.588  visible 0.449  assoc_matched 0.806  assoc_correct 0.835  assoc_wrong_layer 0.018
+sim     icp trim 1, gate 0.5-1, all candidates   hidden 0.645  visible 0.337  assoc_matched 0.922  assoc_correct 0.841  assoc_wrong_layer 0.045
+vr_mid  oracle                                   hidden 0.704  visible 0.138
+vr_mid  default (icp, gate 0.5-3)                hidden 1.072  visible 0.823  assoc_matched 0.787  assoc_correct 0.798  assoc_wrong_layer 0.125
+vr_mid  no icp, gate 0.35-1                      hidden 1.105  visible 0.782  assoc_matched 0.708  assoc_correct 0.891  assoc_wrong_layer 0.061
+vr_mid  icp trim 0.6, gate 0.35-1                hidden 1.030  visible 0.816  assoc_matched 0.715  assoc_correct 0.921  assoc_wrong_layer 0.044
+vr_mid  icp trim 0.6, gate 0.35-0.6              hidden 1.161  visible 0.952  assoc_matched 0.644  assoc_correct 0.951  assoc_wrong_layer 0.033
+vr_mid  icp trim 1, gate 0.5-1, all candidates   hidden 0.962  visible 0.544  assoc_matched 0.955  assoc_correct 0.889  assoc_wrong_layer 0.057
+TUNING COMPLETE

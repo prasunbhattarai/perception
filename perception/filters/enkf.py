@@ -40,8 +40,12 @@ def _arm_exempt(P, ep, t, arm_r=1.2):
 
 def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.05, filt=True,
         loc_D=None, loc_c=3.0, ne=48, r_obs=0.1,
-        free_space=None, depth_order=None, hetero=None, robust=None, reach=None):
+        free_space=None, depth_order=None, hetero=None, robust=None, reach=None, obs=None):
+    """obs: None = oracle observations (labelled, dataset visibility). Otherwise an observation model
+    (filters.observe.Associator) giving the filter its own visible set and observations each frame;
+    the dataset visibility is then used for scoring only."""
     Q, Z, t0 = ep.Q, ep.Z, ep.t0
+    vis_prev = ep.V[t0].copy()
     Lc = np.linalg.cholesky(laplacian_cov(Q, E_noise) + 1e-9 * np.eye(Q))
     ens = Z[t0][None] + r_obs * rng.standard_normal((ne, Q, 3))
     ensp = ens.copy()
@@ -60,7 +64,7 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         if Dreach is None:
             Dreach = loc_D if loc_D is not None else np.linalg.norm(Z[t0][:, None] - Z[t0][None], axis=-1)
     for t in range(t0 + 1, ep.L):
-        vis = ep.V[t]
+        vis = ep.V[t] if obs is None else vis_prev        # label-free: noise growth uses last frame's matches
         idx = np.flatnonzero(vis)
         nxt = trans(ens, ensp, ep, t)
         if hetero is not None and len(idx):
@@ -71,19 +75,26 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
         ensp, ens = ens, nxt + w
         m = ens.mean(0); ens = m + infl * (ens - m)
-        new = np.flatnonzero(vis & ~ep.V[t - 1])                 # re-observed now (no RNG used)
+        if obs is None:
+            Zt = Z[t]
+            new = np.flatnonzero(vis & ~ep.V[t - 1])             # re-observed now (no RNG used)
+        else:
+            vis, Zt = obs(t, ens, trans)
+            idx = np.flatnonzero(vis)
+            new = np.flatnonzero(vis & ~vis_prev)                # matched now, not matched last frame
+            vis_prev = vis
         if len(new):
             pm = ens[:, new].mean(0); pd = ens[:, new] - pm
-            rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Z[t, new])
+            rec.reobs(t, new, pm, np.einsum("nqi,nqj->qij", pd, pd) / (ne - 1), Zt[new])
         obs_buf = None                       # sparse buffer from visible tracked observations (+ owners)
         dense = None                         # dense depth camera image: (D, nearest-cloth index)
         if (free_space is not None or depth_order is not None) and len(idx):
-            obs_buf = camera.depth_buffer(Z[t, idx], (free_space or depth_order).get("splat_px", 2.5))
+            obs_buf = camera.depth_buffer(Zt[idx], (free_space or depth_order).get("splat_px", 2.5))
             cam = ep.meta.get("depth")
             if cam is not None and (free_space or depth_order).get("mode", "sparse") != "sparse":
                 dense = cam(t)
         if not filt:
-            ens[:, idx] = Z[t, idx]
+            ens[:, idx] = Zt[idx]
         else:
             rho = rho0
             if depth_order is not None and obs_buf is not None and rho0 is not None:
@@ -103,12 +114,12 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                 # frame after frame because nothing pulls them back): lambda = excess innovation
                 # variance / forecast variance, clipped to [1, cap]
                 Hv = ens[:, idx].reshape(ne, -1)
-                nu2 = (Z[t, idx].ravel() - Hv.mean(0)) ** 2
+                nu2 = (Zt[idx].ravel() - Hv.mean(0)) ** 2
                 lam = (nu2.mean() - r_obs ** 2) / max(Hv.var(0, ddof=1).mean(), 1e-12)
                 lam = float(np.clip(lam, 1.0, robust["cap"]))
                 if lam > 1:
                     mv = ens[:, idx].mean(0); ens[:, idx] = mv + np.sqrt(lam) * (ens[:, idx] - mv)
-            Hx = [ens[:, idx].reshape(ne, -1)]; zz = [Z[t, idx].ravel()]; rr = [np.full(3 * len(idx), r_obs ** 2)]
+            Hx = [ens[:, idx].reshape(ne, -1)]; zz = [Zt[idx].ravel()]; rr = [np.full(3 * len(idx), r_obs ** 2)]
             if rest is not None:
                 Hx.append(np.linalg.norm(ens[:, a] - ens[:, b], axis=2)); zz.append(rest); rr.append(np.full(len(rest), sig_l ** 2))
             Hx = np.concatenate(Hx, 1); zz = np.concatenate(zz); rr = np.concatenate(rr)
@@ -153,10 +164,10 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                             P = P * f[..., None]
                     ens[:, hid] = P
         if reach is not None and len(idx) and Dreach is not None:
-            ens = _reach_guard(ens, ~vis, idx, Z[t], Dreach, reach, rec)
+            ens = _reach_guard(ens, ~vis, idx, Zt, Dreach, reach, rec)
         m = ens.mean(0); d = ens - m
         cov = np.einsum("nqi,nqj->qij", d, d) / (ne - 1) if filt else None
-        rec.frame(t, m, cov, ep.X[t], vis)
+        rec.frame(t, m, cov, ep.X[t], ep.V[t])                 # scoring: true visibility
     return rec
 
 
