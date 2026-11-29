@@ -27,7 +27,10 @@ class PFTransition:
         u = torch.tensor(g1 - g0, dtype=torch.float32, device=DEV)[None].expand(n, -1, -1)
         if self.kind == "pfs":
             f = torch.tensor((ep.gf[t - 1] & ep.gf[t]).astype(np.float32), device=DEV)[None].expand(n, -1)
-            dx = self.m.step(x, ee, u, f)
+            if self.m.use_vel:
+                dx = self.m.step(x, ee, u, f, torch.tensor(ens - ensp, dtype=torch.float32, device=DEV))
+            else:
+                dx = self.m.step(x, ee, u, f)
         else:
             v = torch.tensor(ens - ensp, dtype=torch.float32, device=DEV) if self.m.use_vel else None
             dx = self.m.step(x, ee, u, v)
