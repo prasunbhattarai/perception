@@ -1,0 +1,11 @@
+done vr_start velocity-input model     median hid=0.6629 n=60 (525s)
+done vr_mid   velocity-input model     median hid=0.7121 n=60 (414s)
+PILOT D COMPLETE
+
+=== vr_start (60 episodes) ===
+  current default (5a)     median 0.6844 ( +0.0%)  mean 0.6966  wins   0%  p=nan  cov95 0.953  reappearing 0.931  never 0.958  blow-ups 0
+  velocity-input model     median 0.6629 ( -3.1%)  mean 0.6653  wins  67%  p=0.00065  cov95 0.962  reappearing 0.935  never 0.969  blow-ups 0
+
+=== vr_mid (60 episodes) ===
+  current default (5a)     median 0.7772 ( +0.0%)  mean 0.7968  wins   0%  p=nan  cov95 0.944  reappearing 0.923  never 0.948  blow-ups 0
+  velocity-input model     median 0.7121 ( -8.4%)  mean 0.7499  wins  72%  p=0.0011  cov95 0.952  reappearing 0.924  never 0.958  blow-ups 0
