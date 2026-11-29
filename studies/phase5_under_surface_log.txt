@@ -1,0 +1,19 @@
+sim      silhouette only (current default)                                 hidden 0.362  mean 0.348  visible 0.191  cov95 0.917  blowups 0.000
+sim      depth rule, margin +0.25           (0.25 in front allowed)        hidden 0.377  mean 0.367  visible 0.189  cov95 0.923  blowups 0.000
+sim      depth rule, margin +0.00           (at the surface)               hidden 0.373  mean 0.368  visible 0.193  cov95 0.920  blowups 0.000
+sim      depth rule, margin -0.20           (at least 0.2 below surface)   hidden 0.393  mean 0.388  visible 0.190  cov95 0.904  blowups 0.000
+sim      depth rule, margin -0.40           (at least 0.4 below surface)   hidden 0.387  mean 0.396  visible 0.190  cov95 0.915  blowups 0.000
+sim      depth rule, margin -0.60           (at least 0.6 below surface)   hidden 0.405  mean 0.421  visible 0.191  cov95 0.908  blowups 0.000
+vr_start silhouette only (current default)                                 hidden 0.699  mean 0.717  visible 0.246  cov95 0.932  blowups 0.000
+vr_start depth rule, margin +0.25           (0.25 in front allowed)        hidden 0.714  mean 0.702  visible 0.246  cov95 0.937  blowups 0.000
+vr_start depth rule, margin +0.00           (at the surface)               hidden 0.701  mean 0.696  visible 0.244  cov95 0.936  blowups 0.000
+vr_start depth rule, margin -0.20           (at least 0.2 below surface)   hidden 0.737  mean 0.721  visible 0.251  cov95 0.940  blowups 0.000
+vr_start depth rule, margin -0.40           (at least 0.4 below surface)   hidden 0.793  mean 0.779  visible 0.250  cov95 0.938  blowups 0.000
+vr_start depth rule, margin -0.60           (at least 0.6 below surface)   hidden 0.868  mean 0.857  visible 0.263  cov95 0.938  blowups 0.000
+vr_mid   silhouette only (current default)                                 hidden 0.761  mean 0.805  visible 0.256  cov95 0.939  blowups 0.000
+vr_mid   depth rule, margin +0.25           (0.25 in front allowed)        hidden 0.755  mean 0.763  visible 0.256  cov95 0.932  blowups 0.000
+vr_mid   depth rule, margin +0.00           (at the surface)               hidden 0.769  mean 0.781  visible 0.255  cov95 0.926  blowups 0.000
+vr_mid   depth rule, margin -0.20           (at least 0.2 below surface)   hidden 0.811  mean 0.813  visible 0.261  cov95 0.930  blowups 0.000
+vr_mid   depth rule, margin -0.40           (at least 0.4 below surface)   hidden 0.889  mean 0.887  visible 0.282  cov95 0.913  blowups 0.000
+vr_mid   depth rule, margin -0.60           (at least 0.6 below surface)   hidden 0.915  mean 0.949  visible 0.302  cov95 0.904  blowups 0.000
+UNDER-SURFACE TEST COMPLETE

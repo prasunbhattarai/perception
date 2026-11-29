@@ -1,0 +1,134 @@
+{
+ "sim": {
+  "silhouette only (current default)": {
+   "hidden": 0.36213501085485533,
+   "mean": 0.34845551506386274,
+   "visible": 0.19055879400856376,
+   "cov95": 0.917,
+   "blowups": 0
+  },
+  "depth rule, margin +0.25": {
+   "hidden": 0.37653605260186046,
+   "mean": 0.3666753626163163,
+   "visible": 0.18894293609911916,
+   "cov95": 0.923,
+   "blowups": 0
+  },
+  "depth rule, margin +0.00": {
+   "hidden": 0.3731008285567222,
+   "mean": 0.36765776107408094,
+   "visible": 0.19298763603290894,
+   "cov95": 0.92,
+   "blowups": 0
+  },
+  "depth rule, margin -0.20": {
+   "hidden": 0.3932731937756232,
+   "mean": 0.38817745896676964,
+   "visible": 0.18977461675317975,
+   "cov95": 0.904,
+   "blowups": 0
+  },
+  "depth rule, margin -0.40": {
+   "hidden": 0.3866743069560839,
+   "mean": 0.3958542620127492,
+   "visible": 0.1899053042625719,
+   "cov95": 0.915,
+   "blowups": 0
+  },
+  "depth rule, margin -0.60": {
+   "hidden": 0.40490970736928217,
+   "mean": 0.4213329648164352,
+   "visible": 0.1909291146918212,
+   "cov95": 0.908,
+   "blowups": 0
+  }
+ },
+ "vr_start": {
+  "silhouette only (current default)": {
+   "hidden": 0.699051647220903,
+   "mean": 0.7172241611339485,
+   "visible": 0.24592718654791718,
+   "cov95": 0.932,
+   "blowups": 0
+  },
+  "depth rule, margin +0.25": {
+   "hidden": 0.7135270611620483,
+   "mean": 0.7024076108358921,
+   "visible": 0.24570435485635184,
+   "cov95": 0.937,
+   "blowups": 0
+  },
+  "depth rule, margin +0.00": {
+   "hidden": 0.7013316094030092,
+   "mean": 0.6961720013281968,
+   "visible": 0.24385561640761896,
+   "cov95": 0.936,
+   "blowups": 0
+  },
+  "depth rule, margin -0.20": {
+   "hidden": 0.7374479174865516,
+   "mean": 0.7212512592689995,
+   "visible": 0.25135171026855563,
+   "cov95": 0.94,
+   "blowups": 0
+  },
+  "depth rule, margin -0.40": {
+   "hidden": 0.7925113321106243,
+   "mean": 0.7788128780055534,
+   "visible": 0.24969387087878764,
+   "cov95": 0.938,
+   "blowups": 0
+  },
+  "depth rule, margin -0.60": {
+   "hidden": 0.8683811213513913,
+   "mean": 0.8568519022690996,
+   "visible": 0.2627135259381994,
+   "cov95": 0.938,
+   "blowups": 0
+  }
+ },
+ "vr_mid": {
+  "silhouette only (current default)": {
+   "hidden": 0.7612668375479996,
+   "mean": 0.8045245688664919,
+   "visible": 0.25557427651449405,
+   "cov95": 0.939,
+   "blowups": 0
+  },
+  "depth rule, margin +0.25": {
+   "hidden": 0.7549581365904845,
+   "mean": 0.7630041559745295,
+   "visible": 0.25601356138099896,
+   "cov95": 0.932,
+   "blowups": 0
+  },
+  "depth rule, margin +0.00": {
+   "hidden": 0.7693246795579243,
+   "mean": 0.7809343044125149,
+   "visible": 0.255040373674609,
+   "cov95": 0.926,
+   "blowups": 0
+  },
+  "depth rule, margin -0.20": {
+   "hidden": 0.8112395212269903,
+   "mean": 0.8134160830713737,
+   "visible": 0.2614489423265138,
+   "cov95": 0.93,
+   "blowups": 0
+  },
+  "depth rule, margin -0.40": {
+   "hidden": 0.8886593447507272,
+   "mean": 0.8866202082025312,
+   "visible": 0.2822431339428672,
+   "cov95": 0.913,
+   "blowups": 0
+  },
+  "depth rule, margin -0.60": {
+   "hidden": 0.915326791845235,
+   "mean": 0.9486177551088685,
+   "visible": 0.3023763002898081,
+   "cov95": 0.904,
+   "blowups": 0
+  }
+ }
+}
