@@ -312,8 +312,28 @@ The hidden-error share per category, for the labelled oracle and the label-free 
 - Coverage stays honest; it is slightly conservative on VR start (0.966).
 - The full-set run also confirms that 5a itself is significant but small on VR (−0.3% / −0.5% median vs the Phase 4 finalist; the mean on VR-mid drops 0.866 → 0.773, mostly from the removed blow-up).
 
+**Follow-ups (30 Nov 2026)**
+
+- **VR velocity + input noise 0.1:** no gain over velocity + noise 0.05 on validation (open-loop 0.428 vs 0.424; VR start 0.626 vs 0.624; VR-mid 0.727 vs 0.718). Rejected.
+- **Sim velocity model** (`studies/phase5_dynamics_sim.py`, same recipe as `experiments/pf_sim.py` + velocity input): open-loop hid_err5 0.309 → 0.234 (noise 0.05) / 0.244 (noise 0.1).
+- **Sim pilot** (`studies/phase5_pilot_d.py`, 62 episodes, paired vs the 5a default):
+  - noise 0.05: −16.6% (wins 82%, p = 1.3e-7, cov95 0.971);
+  - noise 0.1: −12.4% (wins 82%, cov95 0.968).
+- **Sim finalists** (`studies/phase5_final_d.py`, full sim test set, 217 episodes):
+
+| System | Median hidden | Mean | Wins vs 5a | p | cov95 | cov95 reappearing / never | Blow-ups |
+|---|---|---|---|---|---|---|---|
+| Phase 4 finalist (reference) | 0.274 | 0.324 | 43% | 0.24 | 0.956 | 0.943 / 0.969 | 0 |
+| 5a default | 0.273 | 0.308 | | | 0.962 | 0.948 / 0.976 | 0 |
+| **5a + velocity model** | **0.232 (−14.8%)** | **0.264** | **76%** | 4.7e-18 | 0.973 | 0.963 / 0.982 | 0 |
+
+**Decision:** velocity input (noise 0.05) is the dynamics default on **sim and VR**:
+- sim: `experiments/results/pfsim_p5_velocity_input_noise_005.pt`;
+- VR: `experiments/results/pfvr_p5_velocity_input_noise_005.pt`;
+- both with `model_use_vel=True`.
+
+Coverage is now slightly conservative (0.957–0.973), so a re-tune of the growth exponent and coefficient on validation is a cheap follow-up.
+
 **Next:**
-- velocity + input noise 0.1 combined;
-- velocity input for the sim model;
 - surface-aware (geodesic) attention against the wrong-layer drift;
 - then 5b on top of the better dynamics.
