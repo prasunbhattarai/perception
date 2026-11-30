@@ -91,6 +91,10 @@ class PF2(_Base):
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
+    d = sd["proj.0.weight"].shape[0]
+    layers = 1 + max(int(k.split(".")[2]) for k in sd if k.startswith("dyn.layers."))
+    if d != 128 or layers != 3:                                                # bigger / smaller model checkpoint
+        extra.update(d=d, layers=layers)
     m = {"pfs": PFS, "pf2": PF2}[kind](use_vel=use_vel, **extra).to(DEV)
     m.load_state_dict(sd); m.eval()
     for p in m.parameters(): p.requires_grad_(False)
