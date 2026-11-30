@@ -1,0 +1,48 @@
+[sim geodesic attention] training on 23567 windows
+  ep  0 loss 0.2862 val_err(5-step mean) 0.3550  alpha [1.000e-03 3.040e-01 9.930e-01 3.008e+00]  87s
+  ep  1 loss 0.1647 val_err(5-step mean) 0.2721  alpha [1.000e-03 3.130e-01 9.990e-01 3.037e+00]  87s
+  ep  2 loss 0.0724 val_err(5-step mean) 0.2609  alpha [1.000e-03 3.180e-01 1.019e+00 3.045e+00]  87s
+  ep  3 loss 0.1151 val_err(5-step mean) 0.2196  alpha [1.000e-03 3.230e-01 1.036e+00 3.042e+00]  87s
+  ep  4 loss 0.0614 val_err(5-step mean) 0.2145  alpha [1.000e-03 3.290e-01 1.045e+00 3.033e+00]  87s
+  ep  5 loss 0.0668 val_err(5-step mean) 0.1975  alpha [1.000e-03 3.370e-01 1.044e+00 3.023e+00]  87s
+  ep  6 loss 0.1466 val_err(5-step mean) 0.1911  alpha [1.000e-03 3.440e-01 1.048e+00 3.010e+00]  87s
+  ep  7 loss 0.2027 val_err(5-step mean) 0.1856  alpha [1.000e-03 3.500e-01 1.053e+00 2.992e+00]  87s
+  ep  8 loss 0.0543 val_err(5-step mean) 0.1766  alpha [1.000e-03 3.560e-01 1.058e+00 2.979e+00]  87s
+  ep  9 loss 0.0770 val_err(5-step mean) 0.1746  alpha [1.000e-03 3.600e-01 1.064e+00 2.962e+00]  87s
+  ep 10 loss 0.0413 val_err(5-step mean) 0.1712  alpha [1.000e-03 3.630e-01 1.068e+00 2.948e+00]  87s
+  ep 11 loss 0.0685 val_err(5-step mean) 0.1584  alpha [1.000e-03 3.670e-01 1.074e+00 2.935e+00]  87s
+  ep 12 loss 0.0508 val_err(5-step mean) 0.1614  alpha [1.000e-03 3.690e-01 1.079e+00 2.923e+00]  87s
+  ep 13 loss 0.0518 val_err(5-step mean) 0.1566  alpha [1.000e-03 3.710e-01 1.082e+00 2.913e+00]  87s
+  ep 14 loss 0.0166 val_err(5-step mean) 0.1503  alpha [1.000e-03 3.730e-01 1.086e+00 2.904e+00]  87s
+  ep 15 loss 0.0352 val_err(5-step mean) 0.1480  alpha [1.000e-03 3.740e-01 1.088e+00 2.897e+00]  87s
+  ep 16 loss 0.0430 val_err(5-step mean) 0.1462  alpha [1.000e-03 3.740e-01 1.090e+00 2.892e+00]  87s
+  ep 17 loss 0.0268 val_err(5-step mean) 0.1441  alpha [1.000e-03 3.750e-01 1.091e+00 2.890e+00]  87s
+  ep 18 loss 0.0466 val_err(5-step mean) 0.1432  alpha [1.000e-03 3.750e-01 1.091e+00 2.889e+00]  87s
+  ep 19 loss 0.0559 val_err(5-step mean) 0.1431  alpha [1.000e-03 3.750e-01 1.091e+00 2.888e+00]  87s
+[sim geodesic attention] open-loop hid_err5 0.2040  alpha [1.000e-03 3.750e-01 1.091e+00 2.888e+00]
+   sim      in filter (validation, n=7): median 0.2692 vs velocity model 0.3055 (-11.9%)  mean 0.2994 vs 0.3413  wins 86%  cov95 0.91
+[vr geodesic attention] training on 10470 windows
+  ep  0 loss 0.4820 val_err(5-step mean) 0.5297  alpha [1.000e-03 2.990e-01 1.001e+00 3.006e+00]  39s
+  ep  1 loss 0.3440 val_err(5-step mean) 0.4158  alpha [1.000e-03 3.000e-01 1.005e+00 3.026e+00]  39s
+  ep  2 loss 0.4821 val_err(5-step mean) 0.3666  alpha [1.000e-03 3.050e-01 1.009e+00 3.041e+00]  40s
+  ep  3 loss 0.2306 val_err(5-step mean) 0.3410  alpha [1.000e-03 3.160e-01 1.013e+00 3.059e+00]  39s
+  ep  4 loss 0.2193 val_err(5-step mean) 0.3276  alpha [1.000e-03 3.280e-01 1.015e+00 3.079e+00]  39s
+  ep  5 loss 0.1887 val_err(5-step mean) 0.3189  alpha [1.000e-03 3.400e-01 1.016e+00 3.092e+00]  39s
+  ep  6 loss 0.2581 val_err(5-step mean) 0.3231  alpha [1.000e-03 3.480e-01 1.017e+00 3.104e+00]  39s
+  ep  7 loss 0.2026 val_err(5-step mean) 0.3127  alpha [1.000e-03 3.560e-01 1.017e+00 3.112e+00]  39s
+  ep  8 loss 0.1572 val_err(5-step mean) 0.3114  alpha [1.000e-03 3.630e-01 1.015e+00 3.118e+00]  39s
+  ep  9 loss 0.1663 val_err(5-step mean) 0.3017  alpha [1.000e-03 3.680e-01 1.013e+00 3.122e+00]  39s
+  ep 10 loss 0.1455 val_err(5-step mean) 0.3035  alpha [1.000e-03 3.740e-01 1.011e+00 3.123e+00]  39s
+  ep 11 loss 0.1841 val_err(5-step mean) 0.3060  alpha [1.000e-03 3.780e-01 1.009e+00 3.122e+00]  39s
+  ep 12 loss 0.1269 val_err(5-step mean) 0.2946  alpha [1.000e-03 3.810e-01 1.006e+00 3.122e+00]  39s
+  ep 13 loss 0.1496 val_err(5-step mean) 0.2985  alpha [1.000e-03 3.840e-01 1.005e+00 3.120e+00]  39s
+  ep 14 loss 0.1149 val_err(5-step mean) 0.2965  alpha [1.000e-03 3.860e-01 1.003e+00 3.118e+00]  39s
+  ep 15 loss 0.1176 val_err(5-step mean) 0.2974  alpha [1.000e-03 3.870e-01 1.002e+00 3.117e+00]  39s
+  ep 16 loss 0.0925 val_err(5-step mean) 0.2965  alpha [1.000e-03 3.870e-01 1.001e+00 3.116e+00]  39s
+  ep 17 loss 0.1200 val_err(5-step mean) 0.2967  alpha [1.000e-03 3.880e-01 1.001e+00 3.115e+00]  39s
+  ep 18 loss 0.1264 val_err(5-step mean) 0.2963  alpha [1.000e-03 3.880e-01 1.001e+00 3.115e+00]  39s
+  ep 19 loss 0.1174 val_err(5-step mean) 0.2960  alpha [1.000e-03 3.880e-01 1.001e+00 3.115e+00]  39s
+[vr geodesic attention] open-loop hid_err5 0.4185  alpha [1.000e-03 3.810e-01 1.006e+00 3.122e+00]
+   vr_start in filter (validation, n=8): median 0.6255 vs velocity model 0.6236 (+0.3%)  mean 0.6566 vs 0.6678  wins 62%  cov95 0.95
+   vr_mid   in filter (validation, n=8): median 0.7335 vs velocity model 0.7175 (+2.2%)  mean 0.7440 vs 0.7369  wins 50%  cov95 0.92
+GEO STUDY COMPLETE

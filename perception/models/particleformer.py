@@ -51,8 +51,17 @@ class PFS(_Base):
         fe = [ee - c, me, u * gf[..., None], gf[..., None]]
         if self.use_vel: fo.append(v); fe.append(torch.zeros_like(u))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
-        mask = self._mask(Gd, B, n, n + G) if self.geo else None
-        return self.scale * self.pred(self.dyn(self.proj(tok), mask=mask)[:, :n])
+        if not self.geo:
+            return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
+        # the inference fast path of nn.TransformerEncoder mishandles a per-head (B * heads, L, L) float mask
+        # (eval output differed from train output by up to 0.07); run the standard path instead
+        fp = torch.backends.mha.get_fastpath_enabled()
+        torch.backends.mha.set_fastpath_enabled(False)
+        try:
+            h = self.dyn(self.proj(tok), mask=self._mask(Gd, B, n, n + G))
+        finally:
+            torch.backends.mha.set_fastpath_enabled(fp)
+        return self.scale * self.pred(h[:, :n])
 
     def rollout(self, prev, cur, ee, gf, k=5, Gd=None):
         x, xp, out = cur, prev, []
