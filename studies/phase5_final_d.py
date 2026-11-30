@@ -1,4 +1,4 @@
-"""Phase 5 finalists (VR, full test sets, 208 episodes each): the velocity-input VR ParticleFormer vs the 5a default
+﻿"""Phase 5 finalists (VR, full test sets, 208 episodes each): the velocity-input VR ParticleFormer vs the 5a default
 (Phase 4 default + safety net + growth p=2 + appearance-only calibration), paired on the same episodes and seeds.
 The stored Phase 4 finalist (tracks + 80% re-ID, no safety net) is shown as a reference.
 
@@ -11,12 +11,12 @@ import numpy as np
 import phase4_final as F4
 import phase4_pilot as P
 import phase5_under_surface as U
-from phase5_pilot_d import VEL
+from phase5_pilot_d import VEL, SIM_VEL
 from perception.harness.runner import run
 from perception.harness import store, analysis
 
 OUT = os.path.join(ROOT, "studies", "results", "phase5_final_d.json")
-DS = ("vr_start", "vr_mid")
+DS = ("vr_start", "vr_mid", "sim")
 
 
 def configs():
@@ -26,7 +26,7 @@ def configs():
         d5 = U.phase5_default(ds)
         out.append((ds, "Phase 4 finalist (reference)", p4))
         out.append((ds, "5a default", d5))
-        out.append((ds, "5a default + velocity model", dataclasses.replace(d5, name=f"p5f_{ds}", model_path=VEL, model_use_vel=True)))
+        out.append((ds, "5a default + velocity model", dataclasses.replace(d5, name=f"p5f_{ds}", model_path=SIM_VEL["velocity-input model"] if ds == "sim" else VEL, model_use_vel=True)))
     return out
 
 

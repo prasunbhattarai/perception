@@ -38,6 +38,7 @@ VARIANTS = [
     ("unroll 10, noise 0.05", dict(noise=0.05, k=10)),
     ("hidden-weighted, noise 0.05", dict(noise=0.05, hidden_w=3.0)),
     ("velocity input, noise 0.05", dict(noise=0.05, use_vel=True)),
+    ("velocity input, noise 0.1", dict(noise=0.1, use_vel=True)),          # follow-up: combine the two best changes
 ]
 EPS = {"vr_start": list(range(8)), "vr_mid": list(range(8))}
 

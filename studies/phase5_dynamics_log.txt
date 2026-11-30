@@ -165,3 +165,33 @@ TypeError: expected Tensor as element 4 in argument 0, but got NoneType
 [hidden-weighted, noise 0.05 ] open-loop hid_err5 0.4440 | in filter (validation): VR start 0.6442 (cov95 0.94)  VR mid 0.7974 (cov95 0.94)
 [velocity input, noise 0.05  ] open-loop hid_err5 0.4240 | in filter (validation): VR start 0.6236 (cov95 0.96)  VR mid 0.7175 (cov95 0.94)
 DYNAMICS STUDY COMPLETE
+[deployed model (original)   ] open-loop hid_err5 0.4515 | in filter (validation): VR start 0.6992 (cov95 0.93)  VR mid 0.7608 (cov95 0.94)
+[retrained baseline          ] open-loop hid_err5 0.4489 | in filter (validation): VR start 0.6750 (cov95 0.94)  VR mid 0.7361 (cov95 0.93)
+[noise 0.05                  ] open-loop hid_err5 0.4418 | in filter (validation): VR start 0.6568 (cov95 0.94)  VR mid 0.7706 (cov95 0.94)
+[noise 0.1                   ] open-loop hid_err5 0.4397 | in filter (validation): VR start 0.6435 (cov95 0.94)  VR mid 0.7366 (cov95 0.94)
+[unroll 10, noise 0.05       ] open-loop hid_err5 0.4489 | in filter (validation): VR start 0.6973 (cov95 0.94)  VR mid 0.7708 (cov95 0.93)
+[hidden-weighted, noise 0.05 ] open-loop hid_err5 0.4440 | in filter (validation): VR start 0.6442 (cov95 0.94)  VR mid 0.7974 (cov95 0.94)
+[velocity input, noise 0.05  ] open-loop hid_err5 0.4240 | in filter (validation): VR start 0.6236 (cov95 0.96)  VR mid 0.7175 (cov95 0.94)
+[velocity input, noise 0.1] training on 10470 windows (unroll 5)
+  ep  0 loss 1.0830 val_err(5-step mean) 0.6914  28s
+  ep  1 loss 0.7657 val_err(5-step mean) 0.5118  27s
+  ep  2 loss 0.3937 val_err(5-step mean) 0.3996  28s
+  ep  3 loss 0.2948 val_err(5-step mean) 0.3778  28s
+  ep  4 loss 0.2469 val_err(5-step mean) 0.3437  28s
+  ep  5 loss 0.2307 val_err(5-step mean) 0.3392  28s
+  ep  6 loss 0.2939 val_err(5-step mean) 0.3290  28s
+  ep  7 loss 0.2632 val_err(5-step mean) 0.3348  28s
+  ep  8 loss 0.1924 val_err(5-step mean) 0.3266  28s
+  ep  9 loss 0.2156 val_err(5-step mean) 0.3233  28s
+  ep 10 loss 0.1821 val_err(5-step mean) 0.3253  28s
+  ep 11 loss 0.2505 val_err(5-step mean) 0.3238  27s
+  ep 12 loss 0.1695 val_err(5-step mean) 0.3181  28s
+  ep 13 loss 0.1931 val_err(5-step mean) 0.3190  28s
+  ep 14 loss 0.1612 val_err(5-step mean) 0.3156  28s
+  ep 15 loss 0.1614 val_err(5-step mean) 0.3168  28s
+  ep 16 loss 0.1338 val_err(5-step mean) 0.3135  28s
+  ep 17 loss 0.1677 val_err(5-step mean) 0.3144  28s
+  ep 18 loss 0.1821 val_err(5-step mean) 0.3143  28s
+  ep 19 loss 0.1656 val_err(5-step mean) 0.3142  28s
+[velocity input, noise 0.1   ] open-loop hid_err5 0.4284 | in filter (validation): VR start 0.6262 (cov95 0.95)  VR mid 0.7272 (cov95 0.94)
+DYNAMICS STUDY COMPLETE
