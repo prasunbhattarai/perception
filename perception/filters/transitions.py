@@ -42,6 +42,22 @@ class PFTransition:
         return ens + dx.double().cpu().numpy()
 
 
+class MixTransition:
+    """Multi-model ensemble (Phase 5d): member i is moved by model i % M, so the models' different systematic
+    errors spread across the ensemble instead of all members drifting the same way."""
+
+    def __init__(self, trans):
+        self.trans = trans
+
+    def __call__(self, ens, ensp, ep, t):
+        out = np.empty_like(ens)
+        M = len(self.trans)
+        for j, tr in enumerate(self.trans):
+            idx = np.arange(j, len(ens), M)
+            out[idx] = tr(ens[idx], ensp[idx], ep, t)
+        return out
+
+
 class DampedTransition:
     def __init__(self, damp=0.8):
         self.damp = damp

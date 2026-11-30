@@ -16,7 +16,7 @@ IMPLEMENTED = {
 
 PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5,
                    "obs_params": None, "reach_observed": "off",
-                   "hetero_p": 1.0, "tangent_guard": 0, "calib_labels": "all"}       # Phase 5                       # Phase 4 parameters share the same rule
+                   "hetero_p": 1.0, "tangent_guard": 0, "calib_labels": "all", "model_mix": None}       # Phase 5                       # Phase 4 parameters share the same rule
 
 
 @dataclass
@@ -78,6 +78,7 @@ class Config:
     hetero_p: float = 1.0                # F4 growth exponent: g = 1 + b * (min(d, dmax) / d0) ** p   (1 = Phase 2 rule)
     tangent_guard: int = 0               # frames a geometric re-match may only correct along the surface normal (0 = off)
     calib_labels: str = "all"            # "appearance": calibration learns only from appearance re-identifications
+    model_mix: list = None               # Phase 5d multi-model ensemble: extra model paths; member i uses model i % (1 + len)
 
     def to_json(self):
         d = asdict(self)

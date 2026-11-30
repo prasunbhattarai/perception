@@ -9,7 +9,7 @@ frame_ids (T,), scale.
 Data: Xue et al., "GarmentTracking", CVPR 2023, huggingface.co/datasets/robotflow/vr-folding (MIT).
 Usage: python -I vrf_fetch.py <index.pkl> <out_dir> <category> <n_videos> [seed]
 """
-import json, os, pickle, struct, sys, time, zlib, collections, urllib.request
+import glob, json, os, pickle, struct, sys, time, zlib, collections, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import numcodecs
@@ -100,7 +100,8 @@ if __name__ == "__main__":
     done = 0
     for vk in chosen:
         fn = os.path.join(out_dir, f"{vk[0]}_{vk[1]}_{vk[2]}.npz")
-        if os.path.exists(fn): done += 1; continue
+        sib = os.path.join(os.path.dirname(os.path.abspath(out_dir)), "*", os.path.basename(fn))
+        if os.path.exists(fn) or glob.glob(sib): done += 1; continue     # already fetched here or in a sibling folder
         frames = sorted(f for (c, i, v, f) in groups if (c, i, v) == vk)
         try:
             with ThreadPoolExecutor(16) as ex:

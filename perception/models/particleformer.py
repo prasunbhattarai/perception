@@ -88,6 +88,11 @@ class PF2(_Base):
         return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
 
 
+def uses_velocity(path):
+    """True if a PFS checkpoint was trained with velocity input (input width 12 instead of 9)."""
+    return torch.load(path, map_location="cpu")["proj.0.weight"].shape[1] == 12
+
+
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint

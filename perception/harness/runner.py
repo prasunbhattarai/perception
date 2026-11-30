@@ -2,6 +2,7 @@
 and return per-episode result rows plus event logs."""
 import subprocess
 import time
+from dataclasses import replace
 import numpy as np
 
 from .config import Config, validate
@@ -26,13 +27,16 @@ def git_commit():
         return ""
 
 
+def _abs(path):
+    return path if ":" in path or path.startswith("/") else str(ROOT / path)
+
+
 def get_model(cfg):
     if cfg.model_kind == "damped":
         return None
     key = (cfg.model_kind, cfg.model_path, cfg.model_use_vel)
     if key not in _MODEL_CACHE:
-        path = cfg.model_path if ":" in cfg.model_path or cfg.model_path.startswith("/") else str(ROOT / cfg.model_path)
-        _MODEL_CACHE[key] = particleformer.load(cfg.model_kind, path, cfg.model_use_vel)
+        _MODEL_CACHE[key] = particleformer.load(cfg.model_kind, _abs(cfg.model_path), cfg.model_use_vel)
     return _MODEL_CACHE[key]
 
 
@@ -73,6 +77,11 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
     model = get_model(cfg)
     trans = (DampedTransition(cfg.damp) if cfg.model_kind == "damped" else
              PFTransition(model, cfg.model_kind) if cfg.filter != "hu_kf" else None)
+    if cfg.model_mix and trans is not None and cfg.model_kind in ("pfs", "pf2"):
+        from ..filters.transitions import MixTransition
+        extra = [PFTransition(get_model(replace(cfg, model_path=p, model_use_vel=particleformer.uses_velocity(_abs(p)))), cfg.model_kind)
+                 for p in cfg.model_mix]
+        trans = MixTransition([trans] + extra)
     pp = {**(cfg.phys_params or {}), **({"param_est": True} if cfg.param_aug == "on" else {})}
     if cfg.backbone == "physics":
         from ..filters.pbd import PBDTransition
