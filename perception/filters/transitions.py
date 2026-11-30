@@ -27,10 +27,15 @@ class PFTransition:
         u = torch.tensor(g1 - g0, dtype=torch.float32, device=DEV)[None].expand(n, -1, -1)
         if self.kind == "pfs":
             f = torch.tensor((ep.gf[t - 1] & ep.gf[t]).astype(np.float32), device=DEV)[None].expand(n, -1)
-            if self.m.use_vel:
-                dx = self.m.step(x, ee, u, f, torch.tensor(ens - ensp, dtype=torch.float32, device=DEV))
+            v = torch.tensor(ens - ensp, dtype=torch.float32, device=DEV) if self.m.use_vel else None
+            if getattr(self.m, "geo", False):
+                if getattr(self, "_geo_ep", None) is not ep:                   # along-cloth distances of the tracked particles
+                    T = ep.meta["template"]
+                    self._geo = torch.tensor(T.surface_distance(np.asarray(ep.meta["nodes"])), dtype=torch.float32, device=DEV)[None]
+                    self._geo_ep = ep
+                dx = self.m.step(x, ee, u, f, v, self._geo)
             else:
-                dx = self.m.step(x, ee, u, f)
+                dx = self.m.step(x, ee, u, f, v)
         else:
             v = torch.tensor(ens - ensp, dtype=torch.float32, device=DEV) if self.m.use_vel else None
             dx = self.m.step(x, ee, u, v)

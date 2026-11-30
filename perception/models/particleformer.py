@@ -22,11 +22,27 @@ class _Base(nn.Module):
 
 
 class PFS(_Base):
-    def __init__(self, use_vel=False, **kw):
-        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0), scale=0.3, **kw)
-        self.use_vel = use_vel
+    """geo=True (Phase 5d): surface-aware attention. Each head h adds -alpha_h * g_ij to the attention logits
+    between particles i and j, where g_ij is their distance ALONG the cloth (template geodesic). alpha_h >= 0 is
+    learned (init 0 / 0.3 / 1 / 3: one head stays global), so layers that touch in 3-D but are far apart along
+    the cloth can be kept apart. Gripper tokens are unbiased. Checkpoints with geo store 'geo_raw'."""
+    GEO_INIT = (1e-3, 0.3, 1.0, 3.0)
 
-    def step(self, x, ee, u, gf, v=None):
+    def __init__(self, use_vel=False, geo=False, **kw):
+        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0), scale=0.3, **kw)
+        self.use_vel, self.geo, self.heads = use_vel, geo, kw.get("heads", 4)
+        if geo:
+            a = torch.tensor(self.GEO_INIT[:self.heads], dtype=torch.float32)
+            self.geo_raw = nn.Parameter(torch.log(torch.expm1(a)))          # softplus^-1
+
+    def _mask(self, Gd, B, n, L):
+        """Gd (B or 1, n, n) along-cloth distances -> additive attention mask (B * heads, L, L)."""
+        a = nn.functional.softplus(self.geo_raw)                              # (H,)
+        m = torch.zeros(Gd.shape[0], self.heads, L, L, device=Gd.device)
+        m[:, :, :n, :n] = -a[None, :, None, None] * Gd[:, None]
+        return m.expand(B, -1, -1, -1).reshape(B * self.heads, L, L)
+
+    def step(self, x, ee, u, gf, v=None, Gd=None):
         B, G, n = x.shape[0], ee.shape[1], x.shape[1]
         c = x.mean(1, keepdim=True)
         mo = torch.zeros(B, n, 2, device=x.device); mo[..., 0] = 1
@@ -35,7 +51,15 @@ class PFS(_Base):
         fe = [ee - c, me, u * gf[..., None], gf[..., None]]
         if self.use_vel: fo.append(v); fe.append(torch.zeros_like(u))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
-        return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
+        mask = self._mask(Gd, B, n, n + G) if self.geo else None
+        return self.scale * self.pred(self.dyn(self.proj(tok), mask=mask)[:, :n])
+
+    def rollout(self, prev, cur, ee, gf, k=5, Gd=None):
+        x, xp, out = cur, prev, []
+        for j in range(k):
+            dx = self.step(x, ee[:, j], ee[:, j + 1] - ee[:, j], gf[:, j], x - xp if self.use_vel else None, Gd)
+            xp, x = x, x + dx; out.append(x)
+        return torch.stack(out, 1)
 
 
 class PF2(_Base):
@@ -56,7 +80,9 @@ class PF2(_Base):
 
 
 def load(kind, path, use_vel=False):
-    m = {"pfs": PFS, "pf2": PF2}[kind](use_vel=use_vel).to(DEV)
-    m.load_state_dict(torch.load(path, map_location=DEV)); m.eval()
+    sd = torch.load(path, map_location=DEV)
+    extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
+    m = {"pfs": PFS, "pf2": PF2}[kind](use_vel=use_vel, **extra).to(DEV)
+    m.load_state_dict(sd); m.eval()
     for p in m.parameters(): p.requires_grad_(False)
     return m

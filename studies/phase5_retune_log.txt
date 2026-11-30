@@ -1,0 +1,19 @@
+sim      current                  b=0.500 q=0.060  hidden 0.305  mean 0.350  cov95 0.921  cov95_reappearing 0.898  cov95_never 0.937  blowups 0.000
+sim      growth b x0.75           b=0.375 q=0.060  hidden 0.302  mean 0.333  cov95 0.920  cov95_reappearing 0.906  cov95_never 0.929  blowups 0.000
+sim      growth b x0.5            b=0.250 q=0.060  hidden 0.297  mean 0.343  cov95 0.913  cov95_reappearing 0.893  cov95_never 0.925  blowups 0.000
+sim      growth b x0.25           b=0.125 q=0.060  hidden 0.279  mean 0.331  cov95 0.918  cov95_reappearing 0.894  cov95_never 0.934  blowups 0.000
+sim      process noise q x0.75    b=0.500 q=0.045  hidden 0.293  mean 0.330  cov95 0.922  cov95_reappearing 0.900  cov95_never 0.935  blowups 0.000
+sim      b x0.5, q x0.75          b=0.250 q=0.045  hidden 0.279  mean 0.313  cov95 0.924  cov95_reappearing 0.909  cov95_never 0.932  blowups 0.000
+vr_start current                  b=0.500 q=0.060  hidden 0.624  mean 0.668  cov95 0.956  cov95_reappearing 0.895  cov95_never 0.970  blowups 0.000
+vr_start growth b x0.75           b=0.375 q=0.060  hidden 0.618  mean 0.668  cov95 0.949  cov95_reappearing 0.888  cov95_never 0.964  blowups 0.000
+vr_start growth b x0.5            b=0.250 q=0.060  hidden 0.621  mean 0.667  cov95 0.949  cov95_reappearing 0.886  cov95_never 0.964  blowups 0.000
+vr_start growth b x0.25           b=0.125 q=0.060  hidden 0.625  mean 0.674  cov95 0.934  cov95_reappearing 0.870  cov95_never 0.950  blowups 0.000
+vr_start process noise q x0.75    b=0.500 q=0.045  hidden 0.633  mean 0.677  cov95 0.944  cov95_reappearing 0.875  cov95_never 0.960  blowups 0.000
+vr_start b x0.5, q x0.75          b=0.250 q=0.045  hidden 0.637  mean 0.687  cov95 0.937  cov95_reappearing 0.871  cov95_never 0.953  blowups 0.000
+vr_mid   current                  b=0.500 q=0.120  hidden 0.717  mean 0.735  cov95 0.940  cov95_reappearing 0.896  cov95_never 0.950  blowups 0.000
+vr_mid   growth b x0.75           b=0.375 q=0.120  hidden 0.684  mean 0.722  cov95 0.945  cov95_reappearing 0.888  cov95_never 0.957  blowups 0.000
+vr_mid   growth b x0.5            b=0.250 q=0.120  hidden 0.673  mean 0.717  cov95 0.938  cov95_reappearing 0.879  cov95_never 0.951  blowups 0.000
+vr_mid   growth b x0.25           b=0.125 q=0.120  hidden 0.690  mean 0.718  cov95 0.936  cov95_reappearing 0.890  cov95_never 0.947  blowups 0.000
+vr_mid   process noise q x0.75    b=0.500 q=0.090  hidden 0.693  mean 0.720  cov95 0.938  cov95_reappearing 0.875  cov95_never 0.952  blowups 0.000
+vr_mid   b x0.5, q x0.75          b=0.250 q=0.090  hidden 0.733  mean 0.734  cov95 0.925  cov95_reappearing 0.879  cov95_never 0.935  blowups 0.000
+RETUNE COMPLETE
