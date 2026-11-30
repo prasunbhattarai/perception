@@ -1,0 +1,15 @@
+done vr_start 5a default + velocity model    median hid=0.6591 n=208 (2244s)
+done vr_mid   5a default + velocity model    median hid=0.6925 n=208 (1582s)
+done vr_start 5a default                     median hid=0.6913 n=208 (3373s)
+done vr_mid   5a default                     median hid=0.7420 n=208 (1497s)
+FINAL D COMPLETE
+
+=== vr_start ===
+  Phase 4 finalist (reference)   n=208 median 0.6934 ( +0.3% vs 5a)  mean 0.7103  wins  41%  p=0.019  cov95 0.954  reappearing 0.930  never 0.961  blow-ups 0
+  5a default                     n=208 median 0.6913 ( +0.0% vs 5a)  mean 0.7076  wins   0%  p=nan  cov95 0.960  reappearing 0.936  never 0.965  blow-ups 0
+  5a default + velocity model    n=208 median 0.6591 ( -4.7% vs 5a)  mean 0.6711  wins  71%  p=2.1e-12  cov95 0.966  reappearing 0.938  never 0.972  blow-ups 0
+
+=== vr_mid ===
+  Phase 4 finalist (reference)   n=208 median 0.7459 ( +0.5% vs 5a)  mean 0.8663  wins  43%  p=0.037  cov95 0.943  reappearing 0.920  never 0.949  blow-ups 1
+  5a default                     n=208 median 0.7420 ( +0.0% vs 5a)  mean 0.7730  wins   0%  p=nan  cov95 0.953  reappearing 0.931  never 0.959  blow-ups 0
+  5a default + velocity model    n=208 median 0.6925 ( -6.7% vs 5a)  mean 0.7329  wins  72%  p=5.5e-12  cov95 0.957  reappearing 0.931  never 0.963  blow-ups 0

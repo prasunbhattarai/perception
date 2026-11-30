@@ -275,3 +275,45 @@ The hidden-error share per category, for the labelled oracle and the label-free 
   - **5d (dynamics: retrain ParticleFormer) now runs before 5b.**
   - Variants: input noise 0.05 / 0.1, 10-step unroll, hidden-weighted loss, velocity input (the deployed model sees only current positions), against a retrained baseline and the deployed model.
   - Each is tested inside the Phase 5 default filter on VR validation (`studies/phase5_dynamics.py`).
+
+### 5d results: velocity-input ParticleFormer adopted for VR (30 Nov 2026)
+
+**Validation screen** (`studies/phase5_dynamics.py`, 8 + 8 VR val episodes, inside the 5a default; median hidden error, lower is better):
+
+| # | Variant | Open-loop hid_err5 | VR start | VR-mid | cov95 start / mid |
+|---|---|---|---|---|---|
+| 1 | deployed model | 0.452 | 0.699 | 0.761 | 0.93 / 0.94 |
+| 2 | retrained baseline | 0.449 | 0.675 | 0.736 | 0.94 / 0.93 |
+| 3 | input noise 0.05 | 0.442 | 0.657 | 0.771 | 0.94 / 0.94 |
+| 4 | input noise 0.1 | 0.440 | 0.644 | 0.737 | 0.94 / 0.94 |
+| 5 | 10-step unroll, noise 0.05 | 0.449 | 0.697 | 0.771 | 0.94 / 0.93 |
+| 6 | hidden-weighted loss, noise 0.05 | 0.444 | 0.644 | 0.797 | 0.94 / 0.94 |
+| 7 | **velocity input, noise 0.05** | **0.424** | **0.624** | **0.718** | 0.96 / 0.94 |
+
+- Retraining alone moves results by about 3% (row 2 vs row 1), so smaller differences are noise.
+- Only the velocity input helped VR-mid; it won on 6 of 8 episodes on both datasets vs the retrained baseline.
+- Bug found on the way: the PFS filter transition never passed velocity (only PF2 did). Fixed in `perception/filters/transitions.py`; no effect on models without velocity.
+
+**Pilot** (`studies/phase5_pilot_d.py`, 60-episode test subsets, paired vs the stored 5a default): VR start −3.1% (wins 67%, p = 0.0007, cov95 0.962); VR-mid −8.4% (wins 72%, p = 0.001, cov95 0.952); no blow-ups.
+
+**Finalists** (`studies/phase5_final_d.py`, full VR test sets, 208 episodes each, paired vs the 5a default):
+
+| Dataset | System | Median hidden | Mean | Wins vs 5a | p | cov95 | cov95 reappearing / never | Blow-ups |
+|---|---|---|---|---|---|---|---|---|
+| VR start | Phase 4 finalist (reference) | 0.693 | 0.710 | 41% | 0.019 | 0.954 | 0.930 / 0.961 | 0 |
+| | 5a default | 0.691 | 0.708 | | | 0.960 | 0.936 / 0.965 | 0 |
+| | **5a + velocity model** | **0.659 (−4.7%)** | **0.671** | **71%** | 2.1e-12 | 0.966 | 0.938 / 0.972 | 0 |
+| VR-mid | Phase 4 finalist (reference) | 0.746 | 0.866 | 43% | 0.037 | 0.943 | 0.920 / 0.949 | 1 |
+| | 5a default | 0.742 | 0.773 | | | 0.953 | 0.931 / 0.959 | 0 |
+| | **5a + velocity model** | **0.693 (−6.7%)** | **0.733** | **72%** | 5.5e-12 | 0.957 | 0.931 / 0.963 | 0 |
+
+**Decision:** the velocity-input model (`experiments/results/pfvr_p5_velocity_input_noise_005.pt`, `model_use_vel=True`) is the new VR default.
+- It is the largest real-garment gain since Phase 0.
+- Coverage stays honest; it is slightly conservative on VR start (0.966).
+- The full-set run also confirms that 5a itself is significant but small on VR (−0.3% / −0.5% median vs the Phase 4 finalist; the mean on VR-mid drops 0.866 → 0.773, mostly from the removed blow-up).
+
+**Next:**
+- velocity + input noise 0.1 combined;
+- velocity input for the sim model;
+- surface-aware (geodesic) attention against the wrong-layer drift;
+- then 5b on top of the better dynamics.
