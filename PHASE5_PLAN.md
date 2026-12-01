@@ -344,6 +344,14 @@ transition replaced; median hidden error, change vs the current velocity model):
 - **About 0.32–0.38 remains even with perfect motion** (initial positions, layer assignment at the start, physics blend). That part needs shape or fold priors, not better dynamics.
 - **Inference, not yet measured:** the step-to-step correlation of the model's errors.
 
+**Filter-state (data-assimilation) training** (`studies/phase5_assim.py`, 1 Dec 2026): **rejected**.
+- Recorded 18,043 filter steps (6 prior members each) on the 161 VR train garments, both protocols.
+- Fine-tuned the VR velocity model, 4 epochs: (filter member state → true displacement) + clean 5-step windows.
+- It learned the task (filter-state loss 0.064 → 0.056) without forgetting (clean val 0.314 vs 0.313).
+- But inside the filter on VR validation: VR start −1.5% median (mean +2%, wins 38%); VR-mid +3.1% (wins 38%); open-loop hidden 0.433 vs 0.424.
+- Likely reason: the floor test's "perfect motion" moves a member by the TRUE displacement of the particle, which depends on where the particle REALLY is. From a member that is already on the wrong layer, no model can infer that from the state alone. The bias is missing information, not missing training.
+- This points to inputs that carry the missing information: the current frame's visible positions ("see this frame"), the gripped vertex, and more data.
+
 **Rejected on VR validation (30 Nov 2026):**
 - geodesic attention: VR start +0.3%, VR-mid +2.2%; sim −11.9%, kept as a sim candidate;
 - sim pre-training + VR fine-tune: lr 1e-3 VR-mid +5%, lr 3e-4 +10%.

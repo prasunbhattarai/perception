@@ -1,0 +1,35 @@
+collected 6768 filter steps on VR train (vr_mid) in 35 min
+  vr_start: garment 1/161 collected (0 min)
+  vr_start: garment 11/161 collected (2 min)
+  vr_start: garment 21/161 collected (3 min)
+  vr_start: garment 31/161 collected (5 min)
+  vr_start: garment 41/161 collected (6 min)
+  vr_start: garment 51/161 collected (7 min)
+  vr_start: garment 61/161 collected (9 min)
+  vr_start: garment 71/161 collected (10 min)
+  vr_start: garment 81/161 collected (11 min)
+  vr_start: garment 91/161 collected (13 min)
+  vr_start: garment 101/161 collected (14 min)
+  vr_start: garment 111/161 collected (15 min)
+  vr_start: garment 121/161 collected (16 min)
+  vr_start: garment 131/161 collected (17 min)
+  vr_start: garment 141/161 collected (18 min)
+  vr_start: garment 151/161 collected (19 min)
+  vr_start: garment 161/161 collected (20 min)
+collected 11275 filter steps on VR train (vr_start) in 20 min
+18043 filter steps in total
+D:\Perception\studies\phase5_assim.py:107: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  lw.append((float(torch.stack(la).mean()), float(lc))); la = []
+18043 filter steps in total
+D:\Perception\studies\phase5_assim.py:107: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  lw.append((float(torch.stack(la).mean()), float(lc))); la = []
+  ep 0 filter-state loss 0.0643  clean loss 0.1537  clean val_err 0.3224  337s
+  ep 1 filter-state loss 0.0605  clean loss 0.1334  clean val_err 0.3182  336s
+  ep 2 filter-state loss 0.0577  clean loss 0.1200  clean val_err 0.3137  314s
+  ep 3 filter-state loss 0.0555  clean loss 0.1090  clean val_err 0.3136  322s
+   vr_start median 0.6141 vs velocity model 0.6236 (-1.5%)  mean 0.6809 vs 0.6678  wins 38%  cov95 0.94
+   vr_mid   median 0.7397 vs velocity model 0.7175 (+3.1%)  mean 0.7457 vs 0.7369  wins 38%  cov95 0.93
+open-loop hid_err5 0.4332 (VR velocity model 0.4240)
+ASSIM STUDY COMPLETE
