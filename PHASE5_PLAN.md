@@ -386,6 +386,17 @@ transition replaced; median hidden error, change vs the current velocity model):
   - train with tracker-like observation errors (wrong matches, drop-outs);
   - test it with oracle observations to separate the two causes.
 
+**"See this frame" with ORACLE observations** (`studies/phase5_see_oracle.py`, 8 + 8 val episodes, against the velocity model with the same oracle observations):
+- VR start: 0.563 → **0.521 (−7.5%)**, mean −11.6%, wins 7/8.
+- VR-mid: 0.651 → **0.551 (−15.4%)**, mean −5.9%, wins 7/8.
+- With the tracker: −2.5% / −10.5% median, wins 6/8 and 4/8.
+- **Both causes matter:**
+  - tracker errors cost part of the gain (wins drop from 7/8 to 4–6/8);
+  - even with perfect observations the gain is far below the open-loop −44%, so the hidden-only post-correction (physics not re-blended) also limits it.
+- Next:
+  - retrain on the big data with tracker-like observation errors (wrong matches, misses);
+  - then try applying the see-model's prediction inside the hybrid blend instead of as a post-correction.
+
 **Bigger VR model (decision 1 Dec 2026):** deferred until ALL new data is in (T-shirts + Tops). First run a fit check on the
 more-data model (error on training garments vs new garments). Only if it UNDERFITS (training error also high) train
 the wider/deeper versions (`studies/phase5_bigvr.py`).
