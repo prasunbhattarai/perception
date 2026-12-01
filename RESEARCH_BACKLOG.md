@@ -15,6 +15,20 @@ into that phase's plan or left parked.
   - SL = in-plane sliding;
   - NS = never-seen inner layers.
 
+## Parked from Phase 5d (dynamics frozen 1 Dec 2026, see `ROADMAP_TO_PHASE7.md`)
+
+Measured results are in `PHASE5_PLAN.md` §11.
+
+| Idea | Measured so far | Next step when resumed |
+|---|---|---|
+| "See this frame" (current-frame observations as model input) | open-loop hidden −44%; in filter −2.5% / −10.5% (tracker), −7.5% / −15.4% (oracle obs) on validation | train with tracker-like errors on the big data; feed it inside the hybrid blend instead of a post-correction |
+| Tops as extra training data (673 videos downloaded to `data_dl/vrfolding/videos_top`) | not trained | convert with `experiments/vrf_convert_train_more.py`, retrain, compare with the 742-T-shirt model |
+| Bigger VR model (`studies/phase5_bigvr.py`) | not run | fit check (train vs new garments) first; only if it underfits |
+| Multi-model ensemble (`model_mix`, `studies/phase5_mix.py`) | 1-episode smoke only | run the validation screen |
+| Geodesic attention | sim −11.9%, VR none | sim-only preset candidate |
+| Sim uncertainty re-tune (growth b ×0.25–0.5) | sim up to −8.5% on validation | sim/VR-mid preset candidate (Phase 6) |
+| Remaining VR error with perfect motion (0.32–0.38) | floor test | shape prior (UV diffusion, #9) / fold reasoning |
+
 ## Already taken into Phase 5 (`PHASE5_PLAN.md`)
 
 | # | Idea | Phase 5 package |
