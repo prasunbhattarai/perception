@@ -28,9 +28,9 @@ class PFS(_Base):
     the cloth can be kept apart. Gripper tokens are unbiased. Checkpoints with geo store 'geo_raw'."""
     GEO_INIT = (1e-3, 0.3, 1.0, 3.0)
 
-    def __init__(self, use_vel=False, geo=False, **kw):
-        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0), scale=0.3, **kw)
-        self.use_vel, self.geo, self.heads = use_vel, geo, kw.get("heads", 4)
+    def __init__(self, use_vel=False, geo=False, see=False, **kw):
+        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0), scale=0.3, **kw)
+        self.use_vel, self.geo, self.heads, self.see = use_vel, geo, kw.get("heads", 4), see
         if geo:
             a = torch.tensor(self.GEO_INIT[:self.heads], dtype=torch.float32)
             self.geo_raw = nn.Parameter(torch.log(torch.expm1(a)))          # softplus^-1
@@ -42,7 +42,9 @@ class PFS(_Base):
         m[:, :, :n, :n] = -a[None, :, None, None] * Gd[:, None]
         return m.expand(B, -1, -1, -1).reshape(B * self.heads, L, L)
 
-    def step(self, x, ee, u, gf, v=None, Gd=None):
+    def step(self, x, ee, u, gf, v=None, Gd=None, ob=None):
+        """see=True ("see this frame", Phase 5d): ob (B, n, 4) = [seen flag, observed position at the TARGET frame
+        minus x] for particles observed in the target frame, zeros otherwise; None = nothing observed."""
         B, G, n = x.shape[0], ee.shape[1], x.shape[1]
         c = x.mean(1, keepdim=True)
         mo = torch.zeros(B, n, 2, device=x.device); mo[..., 0] = 1
@@ -50,6 +52,9 @@ class PFS(_Base):
         fo = [x - c, mo, torch.zeros_like(x), torch.zeros(B, n, 1, device=x.device)]
         fe = [ee - c, me, u * gf[..., None], gf[..., None]]
         if self.use_vel: fo.append(v); fe.append(torch.zeros_like(u))
+        if self.see:
+            fo.append(ob if ob is not None else torch.zeros(B, n, 4, device=x.device))
+            fe.append(torch.zeros(B, G, 4, device=x.device))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
         if not self.geo:
             return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
@@ -89,13 +94,15 @@ class PF2(_Base):
 
 
 def uses_velocity(path):
-    """True if a PFS checkpoint was trained with velocity input (input width 12 instead of 9)."""
-    return torch.load(path, map_location="cpu")["proj.0.weight"].shape[1] == 12
+    """True if a PFS checkpoint was trained with velocity input (input width 12, or 16 with see)."""
+    return torch.load(path, map_location="cpu")["proj.0.weight"].shape[1] in (12, 16)
 
 
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
+    if kind == "pfs" and sd["proj.0.weight"].shape[1] == 16:                   # "see this frame" checkpoint (vel + 4)
+        extra["see"] = True
     d = sd["proj.0.weight"].shape[0]
     layers = 1 + max(int(k.split(".")[2]) for k in sd if k.startswith("dyn.layers."))
     if d != 128 or layers != 3:                                                # bigger / smaller model checkpoint

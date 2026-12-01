@@ -28,7 +28,16 @@ class PFTransition:
         if self.kind == "pfs":
             f = torch.tensor((ep.gf[t - 1] & ep.gf[t]).astype(np.float32), device=DEV)[None].expand(n, -1)
             v = torch.tensor(ens - ensp, dtype=torch.float32, device=DEV) if self.m.use_vel else None
-            if getattr(self.m, "geo", False):
+            if getattr(self.m, "see", False):                                # "see this frame" model
+                ob = None
+                zs = getattr(self, "obs_now", None)                            # (Q, 3), NaN = not observed this frame
+                if zs is not None:
+                    seen = np.isfinite(zs[:, 0])
+                    d = np.where(seen[:, None], np.nan_to_num(zs)[None] - ens, 0.0)   # (Ne, Q, 3)
+                    ob = torch.tensor(np.concatenate([np.broadcast_to(seen[None, :, None], (n, len(seen), 1)), d], -1),
+                                      dtype=torch.float32, device=DEV)
+                dx = self.m.step(x, ee, u, f, v, None, ob)
+            elif getattr(self.m, "geo", False):
                 if getattr(self, "_geo_ep", None) is not ep:                   # along-cloth distances of the tracked particles
                     T = ep.meta["template"]
                     self._geo = torch.tensor(T.surface_distance(np.asarray(ep.meta["nodes"])), dtype=torch.float32, device=DEV)[None]

@@ -77,6 +77,7 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             w = q * np.einsum("ij,njk->nik", gmul[:, None] * Lc, rng.standard_normal((ne, Q, 3)))
         else:
             w = q * np.einsum("ij,njk->nik", Lc, rng.standard_normal((ne, Q, 3)))
+        ens_tm2 = ensp
         ensp, ens = ens, nxt + w
         if reach is not None and reach.get("observed"):
             ens = _repair_members(ens, rec)
@@ -95,6 +96,16 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             idx3 = np.flatnonzero(lab)
             new = np.flatnonzero(lab & ~lab_prev)               # observed now, not last frame
             vis_prev, lab_prev = vis, lab
+        sp = getattr(trans, "base", trans)
+        if getattr(getattr(sp, "m", None), "see", False):
+            # "see this frame" (Phase 5d): re-predict the step t-1 -> t with this frame's observed positions as input,
+            # and move HIDDEN particles by the difference (the physics blend is not re-run; it is stateful)
+            seen = (lab if obs is not None else ep.V[t]) & np.isfinite(Zt[:, 0])
+            d0 = sp(ensp, ens_tm2, ep, t)
+            sp.obs_now = np.where(seen[:, None], Zt, np.nan)
+            d1 = sp(ensp, ens_tm2, ep, t)
+            sp.obs_now = None
+            ens = ens.copy(); ens[:, ~seen] += (d1 - d0)[:, ~seen]
         Zc = Zt
         if obs is not None and "calib" in extra:                # the observation model chooses calibration events
             new = np.flatnonzero(extra["calib"]); Zc = extra["calib_z"]
