@@ -365,6 +365,10 @@ transition replaced; median hidden error, change vs the current velocity model):
 | VR-mid, in filter (8 val episodes) | 0.718 (mean 0.737) | **0.687 (−4.2%), mean 0.706 (−4%), wins 6/8**, cov95 0.95 |
 
 - The first VR change that improves BOTH the model alone and the filter, on both protocols.
+- **Pilot** (`studies/phase5_pilot_data.py`, 60-episode VR test subsets, paired vs the current default): **passes on both.**
+  - VR start: 0.663 → **0.600 (−9.6%)**, mean 0.665 → 0.604, wins **90%**, p = 8.7e-10, cov95 0.967, no blow-ups.
+  - VR-mid: 0.712 → **0.702 (−1.4%)**, mean 0.750 → 0.722 (−3.8%), wins 65%, p = 0.018, cov95 0.952, no blow-ups.
+  - The smaller VR-mid gain matches the floor test: more of VR-mid's error comes from the start state (layers at the half-way point), which better dynamics cannot fix.
 
 **"See this frame"** (`studies/phase5_see.py`, 1 Dec 2026, 161 garments): **promising, mixed in the filter.**
 - Model: the current frame's observed positions are an input (seen flag + observed minus state).

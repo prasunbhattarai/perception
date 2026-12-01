@@ -1,0 +1,42 @@
+{
+ "vr_mid": {
+  "current default (velocity, 161 garments)": {
+   "median": 0.7120567494405832,
+   "mean": 0.7498659845106885,
+   "change_pct": 0.0,
+   "win": 0.0,
+   "p": NaN,
+   "cov95": 0.952,
+   "blowups": 0
+  },
+  "more data (velocity, 742 garments)": {
+   "median": 0.7019999692887875,
+   "mean": 0.7215519676578744,
+   "change_pct": -1.4123565515946068,
+   "win": 0.65,
+   "p": 0.017767111631217053,
+   "cov95": 0.952,
+   "blowups": 0
+  }
+ },
+ "vr_start": {
+  "current default (velocity, 161 garments)": {
+   "median": 0.6629118735068478,
+   "mean": 0.6653401794105008,
+   "change_pct": 0.0,
+   "win": 0.0,
+   "p": NaN,
+   "cov95": 0.962,
+   "blowups": 0
+  },
+  "more data (velocity, 742 garments)": {
+   "median": 0.5995116813905295,
+   "mean": 0.6035943867596302,
+   "change_pct": -9.56389448584275,
+   "win": 0.9,
+   "p": 8.666370804521837e-10,
+   "cov95": 0.967,
+   "blowups": 0
+  }
+ }
+}

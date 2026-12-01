@@ -1,0 +1,11 @@
+done vr_mid   more data (velocity, 742 garments)         median hid=0.7020 n=60 (245s)
+done vr_start more data (velocity, 742 garments)         median hid=0.5995 n=60 (534s)
+PILOT DATA COMPLETE
+
+=== vr_mid (60 episodes) ===
+  current default (velocity, 161 garments)   median 0.7121 ( +0.0%)  mean 0.7499  wins   0%  p=nan  cov95 0.952  blow-ups 0
+  more data (velocity, 742 garments)         median 0.7020 ( -1.4%)  mean 0.7216  wins  65%  p=0.018  cov95 0.952  blow-ups 0
+
+=== vr_start (60 episodes) ===
+  current default (velocity, 161 garments)   median 0.6629 ( +0.0%)  mean 0.6653  wins   0%  p=nan  cov95 0.962  blow-ups 0
+  more data (velocity, 742 garments)         median 0.5995 ( -9.6%)  mean 0.6036  wins  90%  p=8.7e-10  cov95 0.967  blow-ups 0
