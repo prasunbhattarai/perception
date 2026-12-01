@@ -366,6 +366,22 @@ transition replaced; median hidden error, change vs the current velocity model):
 
 - The first VR change that improves BOTH the model alone and the filter, on both protocols.
 
+**"See this frame"** (`studies/phase5_see.py`, 1 Dec 2026, 161 garments): **promising, mixed in the filter.**
+- Model: the current frame's observed positions are an input (seen flag + observed minus state).
+- Filter: the step is re-predicted after the observations and only hidden particles are moved by the difference (`perception/filters/enkf.py`).
+- Warm start from the VR velocity model; 20 epochs.
+- Open-loop hidden err5 on test windows: **0.238 with observations** vs 0.422 without (velocity model 0.424): **−44%**, the information is in the current frame.
+- In filter (8 val episodes each), against the velocity model:
+  - VR start: 0.608 (−2.5%), mean −1.4%, wins 6/8, cov95 0.95;
+  - VR-mid: 0.642 (**−10.5%** median), mean −3.3%, wins 4/8, cov95 0.95.
+- Most of the open-loop gain is lost in the filter. Likely causes:
+  - the filter observations come from the label-free tracker (re-ID errors, misses), while training used clean labels;
+  - the correction is applied after the physics blend and is not re-blended.
+- Next:
+  - retrain on the 742-garment set;
+  - train with tracker-like observation errors (wrong matches, drop-outs);
+  - test it with oracle observations to separate the two causes.
+
 **Bigger VR model (decision 1 Dec 2026):** deferred until ALL new data is in (T-shirts + Tops). First run a fit check on the
 more-data model (error on training garments vs new garments). Only if it UNDERFITS (training error also high) train
 the wider/deeper versions (`studies/phase5_bigvr.py`).

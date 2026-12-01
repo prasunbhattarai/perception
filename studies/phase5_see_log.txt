@@ -1,0 +1,25 @@
+[see this frame (train)] training on 161 videos, 10470 windows
+  ep  0 loss 0.1533 val hidden err (5-step, with obs) 0.3212  35s
+  ep  1 loss 0.1389 val hidden err (5-step, with obs) 0.3244  29s
+  ep  2 loss 0.1660 val hidden err (5-step, with obs) 0.3109  29s
+  ep  3 loss 0.1103 val hidden err (5-step, with obs) 0.3001  29s
+  ep  4 loss 0.0976 val hidden err (5-step, with obs) 0.2754  29s
+  ep  5 loss 0.0821 val hidden err (5-step, with obs) 0.2513  29s
+  ep  6 loss 0.0686 val hidden err (5-step, with obs) 0.2282  29s
+  ep  7 loss 0.0736 val hidden err (5-step, with obs) 0.2178  29s
+  ep  8 loss 0.0826 val hidden err (5-step, with obs) 0.2117  29s
+  ep  9 loss 0.0616 val hidden err (5-step, with obs) 0.2034  29s
+  ep 10 loss 0.0679 val hidden err (5-step, with obs) 0.1986  29s
+  ep 11 loss 0.0802 val hidden err (5-step, with obs) 0.1960  29s
+  ep 12 loss 0.0764 val hidden err (5-step, with obs) 0.1939  29s
+  ep 13 loss 0.0621 val hidden err (5-step, with obs) 0.1939  29s
+  ep 14 loss 0.0615 val hidden err (5-step, with obs) 0.1926  29s
+  ep 15 loss 0.0678 val hidden err (5-step, with obs) 0.1908  29s
+  ep 16 loss 0.0595 val hidden err (5-step, with obs) 0.1904  29s
+  ep 17 loss 0.0648 val hidden err (5-step, with obs) 0.1902  29s
+  ep 18 loss 0.0499 val hidden err (5-step, with obs) 0.1903  29s
+  ep 19 loss 0.0736 val hidden err (5-step, with obs) 0.1904  29s
+[see this frame (train)] open-loop hidden err5: with obs 0.2377  without obs 0.4216  (velocity model 0.4240)
+   vr_start median 0.6078 vs velocity model 0.6236 (-2.5%)  mean 0.6581 vs 0.6678  wins 75%  cov95 0.95
+   vr_mid   median 0.6422 vs velocity model 0.7175 (-10.5%)  mean 0.7126 vs 0.7369  wins 50%  cov95 0.95
+SEE STUDY COMPLETE
