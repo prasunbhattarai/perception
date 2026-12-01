@@ -1,0 +1,23 @@
+done vr_mid   perfect motion                     median hid=0.3814 n=60 (385s)
+done vr_mid   perfect motion + noise 0.05        median hid=0.3842 n=60 (1048s)
+done vr_mid   perfect motion + noise 0.1         median hid=0.4017 n=60 (857s)
+done vr_mid   hold still                         median hid=1.3695 n=60 (812s)
+done vr_start perfect motion                     median hid=0.3199 n=60 (1392s)
+done vr_start perfect motion + noise 0.05        median hid=0.3267 n=60 (1792s)
+done vr_start perfect motion + noise 0.1         median hid=0.3521 n=60 (2025s)
+done vr_start hold still                         median hid=1.3371 n=60 (252s)
+FLOOR RUN COMPLETE
+
+=== vr_mid ===
+  velocity model (current default)   n=60 median 0.7121 (  +0.0% vs current)  mean 0.7499  cov95 0.952
+  perfect motion                     n=60 median 0.3814 ( -46.4% vs current)  mean 0.3810  cov95 0.973
+  perfect motion + noise 0.05        n=60 median 0.3842 ( -46.0% vs current)  mean 0.3891  cov95 0.975
+  perfect motion + noise 0.1         n=60 median 0.4017 ( -43.6% vs current)  mean 0.4019  cov95 0.975
+  hold still                         n=60 median 1.3695 ( +92.3% vs current)  mean 1.4052  cov95 0.898
+
+=== vr_start ===
+  velocity model (current default)   n=60 median 0.6629 (  +0.0% vs current)  mean 0.6653  cov95 0.962
+  perfect motion                     n=60 median 0.3199 ( -51.7% vs current)  mean 0.3192  cov95 0.986
+  perfect motion + noise 0.05        n=60 median 0.3267 ( -50.7% vs current)  mean 0.3313  cov95 0.982
+  perfect motion + noise 0.1         n=60 median 0.3521 ( -46.9% vs current)  mean 0.3575  cov95 0.981
+  hold still                         n=60 median 1.3371 (+101.7% vs current)  mean 1.3559  cov95 0.897

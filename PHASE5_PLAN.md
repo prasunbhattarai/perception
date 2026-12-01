@@ -327,6 +327,27 @@ The hidden-error share per category, for the labelled oracle and the label-free 
 | 5a default | 0.273 | 0.308 | | | 0.962 | 0.948 / 0.976 | 0 |
 | **5a + velocity model** | **0.232 (−14.8%)** | **0.264** | **76%** | 4.7e-18 | 0.973 | 0.963 / 0.982 | 0 |
 
+**VR floor test** (`studies/phase5_floor.py`, 60-episode VR pilot subsets, current default filter, only the learned
+transition replaced; median hidden error, change vs the current velocity model):
+
+| Motion step | VR start | VR-mid | cov95 start / mid |
+|---|---|---|---|
+| hold still (no motion model) | 1.337 (+102%) | 1.370 (+92%) | 0.897 / 0.898 |
+| **velocity model (current default)** | **0.663** | **0.712** | 0.962 / 0.952 |
+| perfect motion + random noise 0.1 per step | 0.352 (−47%) | 0.402 (−44%) | 0.981 / 0.975 |
+| perfect motion + random noise 0.05 per step | 0.327 (−51%) | 0.384 (−46%) | 0.982 / 0.975 |
+| perfect motion (true displacement) | 0.320 (−52%) | 0.381 (−46%) | 0.986 / 0.973 |
+
+- **The motion model is the VR bottleneck:** with the true hidden motion, the same filter halves VR error. The rest of the system (observation, re-ID, physics blend, guards, calibration) is good enough to get there.
+- **The remaining error is systematic, not random:** unbiased per-step noise of 0.1 (about half of the model's measured per-step hidden motion error, ≈ 0.2) costs only 2–5 points. So the model's errors must be correlated over steps (a bias), and training must target that bias, not only average accuracy.
+- **Today's model does real work:** it halves the error of "hold still" and covers about two-thirds of the gap from hold still to perfect.
+- **About 0.32–0.38 remains even with perfect motion** (initial positions, layer assignment at the start, physics blend). That part needs shape or fold priors, not better dynamics.
+- **Inference, not yet measured:** the step-to-step correlation of the model's errors.
+
+**Rejected on VR validation (30 Nov 2026):**
+- geodesic attention: VR start +0.3%, VR-mid +2.2%; sim −11.9%, kept as a sim candidate;
+- sim pre-training + VR fine-tune: lr 1e-3 VR-mid +5%, lr 3e-4 +10%.
+
 **Decision:** velocity input (noise 0.05) is the dynamics default on **sim and VR**:
 - sim: `experiments/results/pfsim_p5_velocity_input_noise_005.pt`;
 - VR: `experiments/results/pfvr_p5_velocity_input_noise_005.pt`;
