@@ -1,0 +1,3 @@
+new training videos 581; skipped duplicates 229; skipped (garment in val/test) 0
+converted 581
+train_tshirt_big: 742 training videos (original 161 + new 581); leak check passed

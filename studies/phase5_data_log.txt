@@ -1,0 +1,25 @@
+[T-shirts x4.5 (velocity model, same recipe)] training on 742 videos, 45904 windows
+  ep  0 loss 0.2325 val_err(5-step mean) 0.4538  122s
+  ep  1 loss 0.1908 val_err(5-step mean) 0.3416  123s
+  ep  2 loss 0.3520 val_err(5-step mean) 0.3223  124s
+  ep  3 loss 0.3512 val_err(5-step mean) 0.3131  124s
+  ep  4 loss 0.2207 val_err(5-step mean) 0.3124  125s
+  ep  5 loss 0.1561 val_err(5-step mean) 0.2965  124s
+  ep  6 loss 0.2029 val_err(5-step mean) 0.2970  124s
+  ep  7 loss 0.1947 val_err(5-step mean) 0.3018  124s
+  ep  8 loss 0.2088 val_err(5-step mean) 0.2885  124s
+  ep  9 loss 0.1219 val_err(5-step mean) 0.2822  125s
+  ep 10 loss 0.1298 val_err(5-step mean) 0.2829  125s
+  ep 11 loss 0.1726 val_err(5-step mean) 0.2798  125s
+  ep 12 loss 0.1808 val_err(5-step mean) 0.2736  125s
+  ep 13 loss 0.1626 val_err(5-step mean) 0.2776  137s
+  ep 14 loss 0.1733 val_err(5-step mean) 0.2725  124s
+  ep 15 loss 0.1537 val_err(5-step mean) 0.2763  125s
+  ep 16 loss 0.1488 val_err(5-step mean) 0.2717  124s
+  ep 17 loss 0.0892 val_err(5-step mean) 0.2714  124s
+  ep 18 loss 0.1485 val_err(5-step mean) 0.2715  123s
+  ep 19 loss 0.1321 val_err(5-step mean) 0.2716  125s
+[T-shirts x4.5 (velocity model, same recipe)] open-loop hid_err5 0.3863 (current VR model 0.4240)
+   vr_start median 0.5922 vs current 0.6236 (-5.0%)  mean 0.5949 vs 0.6678  wins 88%  cov95 0.96
+   vr_mid   median 0.6872 vs current 0.7175 (-4.2%)  mean 0.7058 vs 0.7369  wins 75%  cov95 0.95
+DATA STUDY COMPLETE

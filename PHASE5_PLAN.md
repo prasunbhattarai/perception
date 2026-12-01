@@ -352,6 +352,24 @@ transition replaced; median hidden error, change vs the current velocity model):
 - Likely reason: the floor test's "perfect motion" moves a member by the TRUE displacement of the particle, which depends on where the particle REALLY is. From a member that is already on the wrong layer, no model can infer that from the state alone. The bias is missing information, not missing training.
 - This points to inputs that carry the missing information: the current frame's visible positions ("see this frame"), the gripped vertex, and more data.
 
+**More VR training data** (`studies/phase5_data.py`, 1 Dec 2026): **wins on validation, pilot queued.**
+- Downloaded 581 more VR-Folding T-shirt videos (`experiments/vrf_fetch.py`, byte ranges).
+- Converted them leak-checked (`experiments/vrf_convert_train_more.py`: no garment from val/test/test_extra) into `experiments/vr/train_tshirt_big.npz`: 742 videos, 45,904 windows (×4.4).
+- Same recipe as the VR velocity model, only the data changed. Results against the 161-garment velocity model:
+
+| | 161 garments | 742 garments |
+|---|---|---|
+| clean val err (5-step, all particles) | 0.313 | **0.271 (−13%)** |
+| open-loop hidden err5 (test windows) | 0.424 | **0.386 (−9%)** |
+| VR start, in filter (8 val episodes) | 0.624 (mean 0.668) | **0.592 (−5.0%), mean 0.595 (−11%), wins 7/8**, cov95 0.96 |
+| VR-mid, in filter (8 val episodes) | 0.718 (mean 0.737) | **0.687 (−4.2%), mean 0.706 (−4%), wins 6/8**, cov95 0.95 |
+
+- The first VR change that improves BOTH the model alone and the filter, on both protocols.
+
+**Bigger VR model (decision 1 Dec 2026):** deferred until ALL new data is in (T-shirts + Tops). First run a fit check on the
+more-data model (error on training garments vs new garments). Only if it UNDERFITS (training error also high) train
+the wider/deeper versions (`studies/phase5_bigvr.py`).
+
 **Rejected on VR validation (30 Nov 2026):**
 - geodesic attention: VR start +0.3%, VR-mid +2.2%; sim −11.9%, kept as a sim candidate;
 - sim pre-training + VR fine-tune: lr 1e-3 VR-mid +5%, lr 3e-4 +10%.
