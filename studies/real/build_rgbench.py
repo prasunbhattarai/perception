@@ -54,16 +54,17 @@ def render(P, col, cu, cv):
 def build(seq):
     import vrf_convert as vc
     os.makedirs(OUT, exist_ok=True)
-    s = io.sequence(seq); garment = seq.split("_fold")[0]
+    s = io.sequence(seq); garment = s["garment"]
     T = len(s["files"]); W2C = s["W2C"]
-    V, F = io.read_obj(os.path.join(io.DATA, io.MESH[garment])); V0 = V + INIT
+    V, F = io.read_obj(io.mesh_path(garment)); V0 = V + INIT
     pidx = vc.fps(V0, 225)
     sp = float(np.median(cKDTree(V0[pidx]).query(V0[pidx], 2)[0][:, 1]))
     cx, cy = V0[pidx, :2].mean(0)
     to_v = lambda W: np.stack([(W[..., 0] - cx) / sp, (W[..., 1] - cy) / sp, Z_TABLE - W[..., 2] / sp], -1)
     geo = vc.mesh_geodesic(V0, F, pidx) / sp
-    # video
+    # registration check: first real cloud vs the placed mesh
     P0, _ = io.read_pcd(s["files"][0])
+    reg = cKDTree(V0).query(io.to_world(P0, W2C))[0]
     cu = SIZE / 2 - FIMG * np.median(P0[:, 0] / P0[:, 2]); cv_ = SIZE / 2 - FIMG * np.median(P0[:, 1] / P0[:, 2])
     rgb, dep, mask = [], [], []
     for f in s["files"]:
@@ -100,13 +101,15 @@ def build(seq):
     np.savez_compressed(os.path.join(OUT, f"{seq}_video.npz"), rgb=rgb, depth=dep, mask=mask)
     meta = dict(seq=seq, garment=garment, frames=T, seconds=float(s["times"][-1] - s["times"][0]), spacing_m=sp,
                 cx=float(cx), cy=float(cy), cu=float(cu), cv=float(cv_), f=FIMG, size=SIZE, W2C=W2C.tolist(),
-                visible_at_start=int(vis0.sum()), pidx=pidx.tolist())
+                visible_at_start=int(vis0.sum()), pidx=pidx.tolist(),
+                reg_cm_median=float(np.median(reg) * 100), reg_cm_p95=float(np.percentile(reg, 95) * 100))
     json.dump(meta, open(os.path.join(OUT, f"{seq}_meta.json"), "w"), indent=1)
     np.savez_compressed(os.path.join(OUT, f"{seq}_episode.npz"), X=X[None].astype(np.float32), vis=vis[None],
                         gpos=gpos[None].astype(np.float32), gflag=gflag[None], geo=geo[None].astype(np.float32),
                         length=np.array([T]), spacing=np.array([1.0]), names=np.array([seq]), uv0=uv)
     print(f"{seq}: {T} frames, spacing {sp * 100:.1f} cm, visible at start {vis0.sum()}/225, "
-          f"grasp frames L/R {gflag[:, 0].sum()}/{gflag[:, 1].sum()}", flush=True)
+          f"grasp frames L/R {gflag[:, 0].sum()}/{gflag[:, 1].sum()}, registration {np.median(reg) * 100:.1f} cm "
+          f"(p95 {np.percentile(reg, 95) * 100:.1f})", flush=True)
     return meta
 
 

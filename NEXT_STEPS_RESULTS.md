@@ -518,3 +518,33 @@ push along the camera ray moves a particle mostly sideways over the table, not d
 plausible (p90 −40%) but hidden particles drift laterally.
 - Idea closed (rule 2). Round 1 stays the default for real data.
 - Backlog: push along gravity / the local surface normal instead of the camera ray.
+
+## Real cloth, all garments: 36 RGBench folds, 9 garments — the T-shirt model does not transfer (2 Dec 2026)
+
+`studies/real/run_all.py` (round-1 settings, no depth rules), table in `studies/results/real_all.json`.
+- All 36 folds register well (mesh vs first cloud 0.4–1.0 cm median).
+- 34 folds have ≥ 5 reappearance events.
+- Prediction (written before): filter beats hold-last on reappearance on ≥ 70% of folds; T-shirt/shirt/tops better
+  than skirts/dresses.
+
+| Garment | Folds | Reappearance: filter better on (median change) | Final p90: filter better on |
+|---|---|---|---|
+| white shirt | 3 | **100%** (−51%) | **100%** |
+| green T-shirt | 3 | **100%** (−27%) | **100%** |
+| white cake skirt | 5 | 60% (−26%) | 100% |
+| blue dress | 7 | 43% (+3%) | 86% |
+| khaki blazer | 3 | 33% (+49%) | 100% |
+| beige hoodie | 3 | 33% (+37%) | 0% |
+| brown coat | 4 | 0% (+51%) | 75% |
+| grey pleat skirt | 3 | 0% (+38%) | 33% |
+| grey sunwear | 3 | 0% (+146%) | 33% |
+| **all** | **34** | **41%** | **74%** |
+
+**Outcome:** prediction ✗ (41%, not ≥ 70%).
+- On the garment types the motion model was trained on (T-shirt; the shirt is close), the filter wins every fold.
+- On other garments it mostly loses to "stay where last seen". It predicts T-shirt motion for cloth that moves
+  differently.
+- The final shape is still better in 74% of folds (the filter keeps the cloth together).
+
+**Consequence for the SDK:** one T-shirt model is not a general garment model. Next test: a model trained on
+VR-Folding's Tops category, evaluated on the top-like real garments (hoodie, coat, blazer, sunwear).

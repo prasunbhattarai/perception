@@ -8,6 +8,18 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data_dl", "rgbench")
 MESH = {"green_tshirt": "meshes/Green_Tshirt/green_tshirt_10k.obj", "white_shirt": "meshes/White_Shirt/white_shirt_30k.obj"}
+
+
+def mesh_path(garment):
+    """Mesh for a garment: the fixed choice above, else the smallest .obj in meshes/<folder matching the name>."""
+    if garment in MESH:
+        return os.path.join(DATA, MESH[garment])
+    for d in os.listdir(os.path.join(DATA, "meshes")):
+        if d.lower() == garment.lower():
+            objs = sorted(glob.glob(os.path.join(DATA, "meshes", d, "*.obj")), key=os.path.getsize)
+            if objs:
+                return objs[0]
+    raise FileNotFoundError(f"no mesh for {garment}")
 BASE = {"left": np.array([0.0, 0.25, 0.0]), "right": np.array([0.0, -0.25, 0.0])}
 
 
@@ -32,12 +44,13 @@ def read_obj(p):
 
 
 def sequence(seq):
-    d = os.path.join(DATA, seq.split("_fold")[0] if "_fold" in seq else seq.rsplit("_", 1)[0], seq)
+    hits = glob.glob(os.path.join(DATA, "*", seq))                 # folder names do not always match (grey_sunwear/sunwear_...)
+    d = hits[0] if hits else os.path.join(DATA, seq.split("_fold")[0], seq)
     files = sorted(glob.glob(os.path.join(d, "segment_pcds", "*.pcd")))
     times = np.array([float(os.path.basename(f).split("_")[1]) for f in files])
     W2C = np.array(json.load(open(os.path.join(d, "calibration", "world_to_camera_transform.json"))))
     lm = json.load(open(os.path.join(d, "calibration", "landmarks.json")))
-    return dict(dir=d, files=files, times=times, W2C=W2C, model_points=np.array(lm["model_points"]),
+    return dict(dir=d, garment=os.path.basename(os.path.dirname(d)), files=files, times=times, W2C=W2C, model_points=np.array(lm["model_points"]),
                 scan_points=np.array(lm["scan_points"]))
 
 
