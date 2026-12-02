@@ -205,6 +205,9 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             hid = np.flatnonzero(~vis)
             if len(hid):
                 ens = ens.copy(); ens[:, hid] = con(t, ens[:, hid])
+        insp = ep.meta.get("inspect")                        # read-only diagnostic hook (studies/step4_layers.py)
+        if insp is not None:
+            insp(t, ens)
         if reach is not None and len(idx3) and Dreach is not None:
             ens = _reach_guard(ens, ~vis, idx3, Zt, Dreach, reach, rec)
             if reach.get("observed"):                        # observed particles: within `margin` of their own observation

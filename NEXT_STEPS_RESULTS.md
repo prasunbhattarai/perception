@@ -598,3 +598,30 @@ still (< 0.5 spacings), gets a pseudo-observation = its last report + the neighb
 
 **Fails both rounds; idea closed (rule 2).** Holding a lost point to its neighbours' motion does not recover the
 plain score. The drop-outs that cost the filter are evidently not isolated points inside a still, well-tracked patch.
+
+---
+
+# Step 4: where the remaining error lives — wrong-layer diagnostic on today's best setup (2 Dec 2026)
+
+`studies/step4_layers.py`: dev set (70 garments), 672-garment model, current noise. Read-only `inspect` hook in
+`perception/filters/enkf.py` gives the 48 analysis members after each update. A hidden particle is on the WRONG
+LAYER when the member mean's nearest true particle is > 3 spacings away on the cloth and nearer than its own truth.
+
+| Protocol | Tracker | Hidden error | Wrong-layer share of hidden particle-frames | Share of the hidden ERROR | Error right / wrong layer | All members on other part | Split | Some members right (≥ 10% within 1 spacing) |
+|---|---|---|---|---|---|---|---|---|
+| VR-mid | simulated | 0.664 | 37% | **57%** | 0.45 / 1.05 | 62% | 38% | 58% |
+| VR-mid | TAPNext++ + sceptical | 0.672 | 38% | **61%** | 0.42 / 1.10 | 66% | 34% | 53% |
+| VR start | simulated | 0.587 | 34% | **53%** | 0.43 / 0.99 | 58% | 42% | 69% |
+| VR start | TAPNext++ + sceptical | 0.640 | 39% | **61%** | 0.43 / 1.15 | 62% | 38% | 57% |
+
+**Prediction** (written before): wrong-layer rate 30–40% ✓, 50–65% of the error ✓, "all on other" 55–65% ✓ (58–66%).
+
+**Decision** (plan rule, written before Phase 5):
+- Wrong-layer error is 53–61% of the hidden error: the dominant problem, far above the 30% stop line.
+- The members are all on the other part in 58–66% (> 50%) of wrong-layer events: **the motion model lacks
+  information.** Plan action: give it information it does not have today (garment/template coordinates, i.e. which
+  panel and where on the garment each particle is; the gripped vertex), and test the template surface graph for
+  localisation.
+- **Second reading:** in 53–69% of wrong-layer events at least 10% of members ARE essentially right but outvoted.
+  A cheaper complement is to report the dominant member cluster instead of the mean.
+- Right-layer error (~0.43) is close to the noise floor; nearly all room left is wrong-layer error.

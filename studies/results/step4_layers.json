@@ -1,0 +1,58 @@
+{
+ "vr_mid": {
+  "simulated tracker": {
+   "episodes": 70,
+   "hidden_particle_frames": 130777,
+   "median_hidden_err": 0.6635605364684818,
+   "wrong_layer_rate": 0.37268785795667436,
+   "wrong_layer_error_share": 0.5701681763075317,
+   "err_right_layer_median": 0.44740932316718446,
+   "err_wrong_layer_median": 1.0539050871883784,
+   "events": 48739,
+   "all_on_other": 0.6176368000984838,
+   "split": 0.3820964730503293,
+   "some_right": 0.5840086993988387
+  },
+  "TAPNext++ + sceptical": {
+   "episodes": 70,
+   "hidden_particle_frames": 130777,
+   "median_hidden_err": 0.6717831770728506,
+   "wrong_layer_rate": 0.38302606727482663,
+   "wrong_layer_error_share": 0.6116778807118372,
+   "err_right_layer_median": 0.41602287739884913,
+   "err_wrong_layer_median": 1.104641728947275,
+   "events": 50091,
+   "all_on_other": 0.6552075223093969,
+   "split": 0.3446327683615819,
+   "some_right": 0.5313529376534707
+  }
+ },
+ "vr_start": {
+  "simulated tracker": {
+   "episodes": 70,
+   "hidden_particle_frames": 301517,
+   "median_hidden_err": 0.5874117249936799,
+   "wrong_layer_rate": 0.33864425554778005,
+   "wrong_layer_error_share": 0.5281358838911805,
+   "err_right_layer_median": 0.426519454815009,
+   "err_wrong_layer_median": 0.9865784375440936,
+   "events": 102107,
+   "all_on_other": 0.5760329850059251,
+   "split": 0.4238005229807947,
+   "some_right": 0.6902269188204531
+  },
+  "TAPNext++ + sceptical": {
+   "episodes": 70,
+   "hidden_particle_frames": 301517,
+   "median_hidden_err": 0.6402361340104141,
+   "wrong_layer_rate": 0.3889266608516269,
+   "wrong_layer_error_share": 0.6140492392332048,
+   "err_right_layer_median": 0.4320248789116216,
+   "err_wrong_layer_median": 1.151854023231059,
+   "events": 117268,
+   "all_on_other": 0.6231282191220111,
+   "split": 0.37661595661220454,
+   "some_right": 0.5657383088310537
+  }
+ }
+}

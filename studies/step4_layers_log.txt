@@ -1,0 +1,4 @@
+vr_mid   simulated tracker      n=70 median hidden 0.664 | wrong layer: 37% of hidden particle-frames, 57% of the error (err right layer 0.45, wrong 1.05) | at events: all on other 62%, split 38%, some members right 58%
+vr_mid   TAPNext++ + sceptical  n=70 median hidden 0.672 | wrong layer: 38% of hidden particle-frames, 61% of the error (err right layer 0.42, wrong 1.10) | at events: all on other 66%, split 34%, some members right 53%
+vr_start simulated tracker      n=70 median hidden 0.587 | wrong layer: 34% of hidden particle-frames, 53% of the error (err right layer 0.43, wrong 0.99) | at events: all on other 58%, split 42%, some members right 69%
+vr_start TAPNext++ + sceptical  n=70 median hidden 0.640 | wrong layer: 39% of hidden particle-frames, 61% of the error (err right layer 0.43, wrong 1.15) | at events: all on other 62%, split 38%, some members right 57%
