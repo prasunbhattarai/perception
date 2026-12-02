@@ -392,3 +392,41 @@ Neither is tested further, under the rule.
 **Side finding:** with GRF, the CURRENT process noise is better than ×0.5 on both protocols (VR-mid 0.672 vs 0.702,
 VR start 0.640 vs 0.685). **Best realistic numbers (TAPNext++, patterned, sceptical filter): VR-mid 0.672, VR start
 0.640.** Within 2% of the old default with the idealised simulated tracker (0.705 / 0.660 at Step 0).
+
+---
+
+# Step 2f: coded-print cloth in simulation — on its own it is much worse than a tracker (2 Dec 2026)
+
+Script `studies/step2_coded.py`.
+- **Print:** the garment's outside printed with unique ArUco markers (OpenCV DICT_4X4_1000; front/back panels
+  different IDs; inside unprinted). 12×12 markers per panel (~2 spacings) and 8×8 (~3 spacings).
+- **Decoding:** the 70 dev garments rendered at 1024 px, each stored frame decoded on its own (image + mirror).
+  Particles inside a read marker are observed through the marker's homography + rendered depth.
+- **Detector tuning** (thresholds, 2× upscaling) changed the count by at most 1–2 markers per frame, so the limit is
+  the print on wrinkled/folded cloth, not the settings.
+
+| | Read, visible particles (start / mid) | Wrong position (≥ 1 spacing) | Claims on covered | Re-ID, moved points | Markers read / frame |
+|---|---|---|---|---|---|
+| 12×12 | 33% / 20% | 1.5–2.0% | ~1% | 4–6% | 15 |
+| 8×8 | 25% / 12% | 2.6–3.1% | ~1% | 3–4% | 5 |
+| TAPNext++ (Step 2) | ~90% reported | — | 20% | 44% | — |
+
+Filter, dev set, current noise (best for real-tracker input), hidden error median:
+
+| | VR-mid | VR start |
+|---|---|---|
+| simulated tracker | 0.670 | 0.589 |
+| **TAPNext++ + sceptical filter** | **0.672** | **0.640** |
+| coded 12×12, face value / sceptical | 0.997 / 0.981 | 0.883 / 0.882 |
+| coded 8×8, face value / sceptical | 1.010 / 1.010 | 0.947 / 0.912 |
+
+- Coded cloth alone is worse than TAPNext++ by 38–50%, on 90–99% of garments (p < 10⁻¹¹).
+- Truth-based coverage is high (0.89–0.97): with few observations the filter is uncertain, but honest about it.
+
+**Prediction** (VR-mid 0.60–0.66, read rate 40–70%) **was wrong.** Markers on wrinkled, folding cloth are read rarely,
+and almost never at the moment a point reappears: crumpled, tilted, partly covered. The identity information
+arrives too seldom to help.
+
+**Verdict:** coded cloth does NOT replace a tracker. Dense coverage (a tracker that is often a bit wrong) beats sparse
+certainty (a code that is rarely read). The remaining coded-cloth idea is a hybrid: TAPNext++ for coverage, markers
+to correct or confirm a track's identity when one is read. Not tested.

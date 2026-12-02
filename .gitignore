@@ -27,3 +27,7 @@ studies/results/step2/
 
 # Step 1 tracker-rate runs on training garments (regenerable)
 studies/results/step2_train/
+
+# Step 2f coded-cloth decoded observations (regenerable)
+studies/results/step2_coded/
+studies/results/step2_coded8/

@@ -71,6 +71,12 @@ def make_texture(kind, seed, size=1024):
     return np.clip(img, 0, 1)
 
 
+def uv_frame(V0):
+    """The frame-0 xy -> uv map used for the texture: uv = (xy - lo) / span + 0.02."""
+    xy = V0[:, :2]; lo, hi = xy.min(0), xy.max(0)
+    return lo, (hi - lo).max() * 1.04
+
+
 def uv_and_panels(V0, F):
     """Per-corner UVs (len(F)*3, 2) from the flat frame-0 garment; panel 0/1 by the sign of the face normal."""
     a, b, c = V0[F[:, 0]], V0[F[:, 1]], V0[F[:, 2]]
@@ -111,13 +117,14 @@ void main() {
 """
 FS = """
 #version 330
-uniform sampler2D tex; uniform int mode; uniform vec3 color; uniform vec3 L;
+uniform sampler2D tex; uniform int mode; uniform vec3 color; uniform vec3 L; uniform int inside_plain;
 in vec3 vn; in vec2 vuv; in float vz;
 layout(location = 0) out vec4 rgb; layout(location = 1) out float depth;
 void main() {
     vec3 n = normalize(vn);
     float shade = 0.35 + 0.65 * abs(dot(n, L));        // two-sided Lambert + ambient
     vec3 a = (mode == 0) ? texture(tex, vuv).rgb : color;
+    if (mode == 0 && inside_plain != 0 && (gl_FrontFacing ? 1 : -1) * inside_plain > 0) a = vec3(0.78, 0.77, 0.74);  // unprinted side
     rgb = vec4(a * shade, 1.0); depth = vz;
 }
 """
@@ -156,6 +163,7 @@ class Renderer:
         for k, v in dict(f=f, cx=size / 2, cy=size / 2, W=size, H=size, znear=0.1, zfar=60.0).items():
             self.prog[k].value = v
         L = np.array([0.3, 0.4, -1.0]); self.prog["L"].value = tuple(L / np.linalg.norm(L))
+        self.prog["inside_plain"].value = 0          # +1 / -1: front-facing / back-facing triangles drawn unprinted
         self.col = self.ctx.texture((size, size), 4, dtype="f1")
         self.dep = self.ctx.texture((size, size), 1, dtype="f4")
         self.zb = self.ctx.depth_renderbuffer((size, size))
