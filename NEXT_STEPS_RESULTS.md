@@ -582,3 +582,19 @@ reappearances where the point moved ≥ 1 spacing while unreported (32–73% of 
 - The Tops category model does not help.
 - Next idea (new evidence): hold a dropped point still while its observed neighbours are still (drop-out vs
   occlusion).
+
+## Real cloth: drop-out pseudo-observations — closed after two rounds (2 Dec 2026)
+
+`Replay` option `dropout`: a particle reported at t−1 but not at t, whose cloth neighbours are mostly reported and
+still (< 0.5 spacings), gets a pseudo-observation = its last report + the neighbours' median displacement.
+- Pass rule (written before): plain reappearance better than hold-last on ≥ 70% of folds, moved ≥ 85%.
+- Scored with `studies/real/compare.py`; 34 / 30 folds.
+
+| Variant | Pseudo-observations | Plain | Moved | Final p90 / outline / in-front vs round 1 |
+|---|---|---|---|---|
+| round 1 filter | — | 44% | 90% | — |
+| drop-out, round 1 (radius 2.5, ≥ 50% neighbours reported at t−1 and t, after scepticism) | 0.4% of particle-frames | 41% | 90% | better on 50% / 33% / 39% |
+| drop-out, round 2 (radius 3, ≥ 30%, raw tracker reports) | 3.8% (sunwear fold) | 38% | 90% | better on 41% / 48% / 34% |
+
+**Fails both rounds; idea closed (rule 2).** Holding a lost point to its neighbours' motion does not recover the
+plain score. The drop-outs that cost the filter are evidently not isolated points inside a still, well-tracked patch.

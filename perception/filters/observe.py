@@ -338,7 +338,11 @@ class Replay:
       gate_k  > 0 : reject an observation farther from the ensemble mean than gate_k * sqrt(var + r_obs^2) (per
                     particle, var = mean coordinate variance), clipped to [gmin, gmax] spacings.
       front   > 0 : reject an observation lying more than `front` spacings IN FRONT of (closer to the camera than) the
-                    ensemble mean: the tracker is reporting the covering layer."""
+                    ensemble mean: the tracker is reporting the covering layer.
+      dropout > 0 : a particle reported at t-1 but not at t, whose surface neighbours (within `dropout` spacings on
+                    the cloth) are mostly reported at t-1 and t and moved less than `still` spacings, is treated as a
+                    tracker drop-out, not an occlusion: pseudo-observation = its last report + the neighbours' median
+                    displacement (real data, 2 Dec 2026)."""
 
     def __init__(self, ep, params=None, D=None, r_obs=0.1):
         import os
@@ -355,7 +359,11 @@ class Replay:
         self.r2 = r_obs ** 2
         self.gate_k, self.gmin, self.gmax = float(p.get("gate_k", 0)), float(p.get("gmin", 0.5)), float(p.get("gmax", 3.0))
         self.front = float(p.get("front", 0))
-        self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0, n_claims=0, n_rej=0, n_rej_bad=0, n_kept_bad=0)
+        self.dropout, self.still = float(p.get("dropout", 0)), float(p.get("still", 0.5))
+        self.nb_share = float(p.get("nb_share", 0.5)); self.prev_raw = np.zeros(len(self.V[0]), bool)
+        self.Dsurf = D
+        self.last = np.full((len(self.V[0]), 3), np.nan); self.prev_v = np.zeros(len(self.V[0]), bool); self.prev_P = None
+        self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0, n_claims=0, n_rej=0, n_rej_bad=0, n_kept_bad=0, n_pseudo=0)
 
     def __call__(self, t, ens, trans):
         k = t - self.ep.t0
@@ -377,6 +385,20 @@ class Replay:
             v = v & ~rej
         s["n_kept_bad"] += int((v & bad).sum())
         Zt = np.where(v[:, None], P, np.nan)
+        if self.dropout > 0 and self.Dsurf is not None and self.prev_P is not None:
+            raw = self.V[k].astype(bool) & np.isfinite(P[:, 0])               # reported now (before scepticism)
+            both = raw & self.prev_raw                                          # raw tracker reports at t-1 and t
+            for j in np.flatnonzero(self.prev_v & ~raw):
+                nb = np.flatnonzero((self.Dsurf[j] <= self.dropout) & (np.arange(len(raw)) != j))
+                if len(nb) < 3 or both[nb].mean() < self.nb_share:
+                    continue
+                nb = nb[both[nb]]
+                disp = P[nb] - self.prev_P[nb]
+                if np.median(np.linalg.norm(disp, axis=1)) < self.still:
+                    Zt[j] = self.last[j] + np.median(disp, axis=0); v[j] = True; s["n_pseudo"] += 1
+        self.prev_raw = self.V[k].astype(bool) & np.isfinite(P[:, 0])
+        self.last = np.where(v[:, None] & np.isfinite(Zt), Zt, self.last)
+        self.prev_v = v.copy(); self.prev_P = np.where(np.isfinite(Zt), Zt, P)
         s["n"] += len(v); s["n_obs"] += int(v.sum())
         if v.any():
             e = np.linalg.norm(P[v] - self.ep.X[t][v], axis=1)
@@ -389,4 +411,5 @@ class Replay:
                     replay_obs_on_hidden=s["n_obs_hidden"] / max(s["n_obs"], 1),
                     replay_rejected=s["n_rej"] / max(s["n_claims"], 1),
                     replay_rejected_were_bad=s["n_rej_bad"] / max(s["n_rej"], 1),
-                    replay_bad_kept=s["n_kept_bad"] / max(s["n_claims"], 1))
+                    replay_bad_kept=s["n_kept_bad"] / max(s["n_claims"], 1),
+                    replay_pseudo=s["n_pseudo"] / max(s["n"], 1))

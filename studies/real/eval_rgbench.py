@@ -43,7 +43,8 @@ def config(seq):
         base = dataclasses.replace(base, model_path=os.environ["REAL_MODEL"])
     return dataclasses.replace(base, name=f"real_{seq}", dataset="real", protocol="start", split=seq, episodes=[0],
                                obs_model="replay", r_obs=0.2, free_space="off", depth_order="off",
-                               obs_params=dict(tracker="tapnextpp", texture="real", dir=OUT, gate_k=3.0, front=0.5))
+                               obs_params=dict(tracker="tapnextpp", texture="real", dir=OUT, gate_k=3.0, front=0.5,
+                                               **json.loads(os.environ.get("REAL_OBS", "{}"))))
 
 
 def to_camera(Xv, meta):
