@@ -333,7 +333,12 @@ class Replay:
     observation, whenever the tracker flags the point visible. So the filter sees the tracker's real errors: drift,
     jumps, wrong re-identifications, and 'visible' claims for covered points (which back-project onto the covering
     layer). No geometric re-association is done (the tracker's identity is taken as is).
-    params: tracker (e.g. "tapnextpp"), texture ("pattern" | "plain"), dir (default studies/results/step2)."""
+    params: tracker (e.g. "tapnextpp"), texture ("pattern" | "plain"), dir (default studies/results/step2).
+    Scepticism options (off by default = the tracker is taken at face value):
+      gate_k  > 0 : reject an observation farther from the ensemble mean than gate_k * sqrt(var + r_obs^2) (per
+                    particle, var = mean coordinate variance), clipped to [gmin, gmax] spacings.
+      front   > 0 : reject an observation lying more than `front` spacings IN FRONT of (closer to the camera than) the
+                    ensemble mean: the tracker is reporting the covering layer."""
 
     def __init__(self, ep, params=None, D=None, r_obs=0.1):
         import os
@@ -347,14 +352,32 @@ class Replay:
         if not np.array_equal(z["nodes_global"], nodes) or int(z["t0"]) != ep.t0:
             raise ValueError(f"replay file does not match the episode: {f}")
         self.ep, self.P, self.V = ep, z["P"], z["vis"]          # (frames from t0, Q, 3), (frames from t0, Q)
-        self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0)
+        self.r2 = r_obs ** 2
+        self.gate_k, self.gmin, self.gmax = float(p.get("gate_k", 0)), float(p.get("gmin", 0.5)), float(p.get("gmax", 3.0))
+        self.front = float(p.get("front", 0))
+        self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0, n_claims=0, n_rej=0, n_rej_bad=0, n_kept_bad=0)
 
     def __call__(self, t, ens, trans):
         k = t - self.ep.t0
         P, v = self.P[k].astype(np.float64), self.V[k].astype(bool)
         v = v & np.isfinite(P[:, 0])
+        s = self.stats
+        bad = np.linalg.norm(P - self.ep.X[t], axis=1) >= 1.0          # for statistics only (truth)
+        s["n_claims"] += int(v.sum())
+        if (self.gate_k > 0 or self.front > 0) and v.any():
+            m = ens.mean(0); rej = np.zeros(len(v), bool)
+            if self.gate_k > 0:
+                sd = np.sqrt(ens.var(0, ddof=1).mean(-1) + self.r2)
+                g = np.clip(self.gate_k * sd, self.gmin, self.gmax)
+                rej |= np.linalg.norm(P - m, axis=1) > g
+            if self.front > 0:
+                rej |= P[:, 2] < m[:, 2] - self.front              # camera z grows away from the camera
+            rej &= v
+            s["n_rej"] += int(rej.sum()); s["n_rej_bad"] += int((rej & bad).sum())
+            v = v & ~rej
+        s["n_kept_bad"] += int((v & bad).sum())
         Zt = np.where(v[:, None], P, np.nan)
-        s = self.stats; s["n"] += len(v); s["n_obs"] += int(v.sum())
+        s["n"] += len(v); s["n_obs"] += int(v.sum())
         if v.any():
             e = np.linalg.norm(P[v] - self.ep.X[t][v], axis=1)
             s["n_obs_good"] += int((e < 1.0).sum()); s["n_obs_hidden"] += int((~self.ep.V[t][v]).sum())
@@ -363,4 +386,7 @@ class Replay:
     def summary(self):
         s = self.stats
         return dict(replay_obs_share=s["n_obs"] / max(s["n"], 1), replay_obs_good=s["n_obs_good"] / max(s["n_obs"], 1),
-                    replay_obs_on_hidden=s["n_obs_hidden"] / max(s["n_obs"], 1))
+                    replay_obs_on_hidden=s["n_obs_hidden"] / max(s["n_obs"], 1),
+                    replay_rejected=s["n_rej"] / max(s["n_claims"], 1),
+                    replay_rejected_were_bad=s["n_rej_bad"] / max(s["n_rej"], 1),
+                    replay_bad_kept=s["n_kept_bad"] / max(s["n_claims"], 1))

@@ -307,3 +307,47 @@ VR-mid ×0.5, VR start current. 70 episodes per row (Track-On2: 20).
 | Filter replay | `studies/step2_replay.py`, log `studies/step2_replay_log.txt`; `Replay` in `perception/filters/observe.py` |
 | Raw tracker outputs | `studies/results/step2/` |
 | Third-party code + weights (not in git) | `third_party/` |
+
+---
+
+# Step 2e: a sceptical filter for real-tracker observations (2 Dec 2026)
+
+**Idea:** most of the real-tracker loss comes from "visible" claims for covered points that the filter accepted
+without question. Options added to the `Replay` observation model (`perception/filters/observe.py`); the filter itself
+is unchanged. Script: `studies/step2_robust.py`. TAPNext++ output, dev set (70 garments), reference noise.
+
+| Variant | What it adds |
+|---|---|
+| G | Gate: reject an observation farther than 3 sd (ensemble spread + observation noise) from the ensemble mean, clipped to 0.5–3 spacings |
+| GR | G + observation noise 0.2 instead of 0.1 (TAPNext++'s error while tracking well is ~0.18) |
+| GRF | GR + reject observations more than 0.5 spacings in front of the ensemble mean (the covering layer) |
+
+**Honesty metric note:** the usual cov95 (ACI on re-observations) compares the prediction with the OBSERVATION. With
+a real tracker the observation can be wrong, so that score partly measures tracker error, and it changes with what
+the gate lets through. The table therefore also reports the **truth-based coverage**: the share of hidden particles
+whose true position lies in the filter's raw 95% ellipsoid, per-frame mean.
+
+Hidden error, median; change vs the simulated tracker on the same 70 episodes:
+
+| Texture | Protocol | Simulated | Face value | G | GR | **GRF** | Truth coverage: sim / face / GRF |
+|---|---|---|---|---|---|---|---|
+| pattern | VR-mid | 0.656 | 0.787 (+20%) | 0.727 (+11%) | 0.697 (+6.3%) | **0.702 (+7.0%)** | 0.53 / 0.41 / 0.64 |
+| pattern | VR start | 0.589 | 0.776 (+32%) | 0.660 (+12%) | 0.677 (+15%) | **0.640 (+8.7%)** | 0.68 / 0.53 / 0.76 |
+| plain | VR-mid | 0.656 | 0.946 (+44%) | | | **0.761 (+16%)** | 0.53 / 0.33 / 0.62 |
+| plain | VR start | 0.589 | 1.033 (+75%) | | | **0.718 (+22%)** | 0.68 / 0.43 / 0.73 |
+
+- GRF vs face value: better on 69% / 90% (pattern) and 89% / 99% (plain) of garments, all p < 0.001.
+- No blow-ups.
+- GRF rejects 11–21% of the tracker's "visible" claims; 49–65% of the rejected ones were wrong (≥ 1 spacing off).
+
+**Prediction vs outcome:** predicted VR-mid pattern G ≈ +12%, GR ≈ +10%, GRF +8 to +10%. Outcome: +11%, +6.3%, +7.0%
+(✓, slightly better). The predicted cov95 recovery (0.92–0.94) did not happen on the observation-based score
+(0.80–0.85), but the truth-based coverage improved markedly (above the simulated tracker).
+
+**Verdict:**
+- **Target met on patterned cloth:** under +10% on both protocols (+7.0%, +8.7%), recovering about two-thirds of
+  the real-tracker loss.
+- **Plain cloth stays clearly worse** (+16%, +22%).
+- GRF becomes the default way to consume real tracker output.
+- A note for later: even with the simulated tracker the raw (un-calibrated) coverage of true hidden positions is only
+  0.53–0.68. The 0.95 figures come from the ACI calibration step.

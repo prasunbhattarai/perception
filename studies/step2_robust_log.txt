@@ -1,0 +1,22 @@
+done G    pattern vr_mid median hid=0.7267 n=70 (265s)
+done GR   pattern vr_mid median hid=0.6969 n=70 (361s)
+done GRF  pattern vr_mid median hid=0.7015 n=70 (484s)
+done G    pattern vr_start median hid=0.6596 n=70 (763s)
+done GR   pattern vr_start median hid=0.6772 n=70 (821s)
+done GRF  pattern vr_start median hid=0.6402 n=70 (830s)
+pattern vr_mid   G    n=70 0.7267  vs simulated +10.8% (face value was +20.0%)  vs face value -7.6% better on 61% p=0.016  cov95 0.658 (face 0.885)  rejected 0.25 (bad 0.38)  bad kept 0.032  blow-ups 0
+pattern vr_mid   GR   n=70 0.6969  vs simulated +6.3% (face value was +20.0%)  vs face value -11.4% better on 67% p=0.0003  cov95 0.804 (face 0.885)  rejected 0.15 (bad 0.53)  bad kept 0.050  blow-ups 0
+pattern vr_mid   GRF  n=70 0.7015  vs simulated +7.0% (face value was +20.0%)  vs face value -10.8% better on 69% p=0.00019  cov95 0.801 (face 0.885)  rejected 0.18 (bad 0.49)  bad kept 0.041  blow-ups 0
+pattern vr_start G    n=70 0.6596  vs simulated +12.0% (face value was +31.8%)  vs face value -15.0% better on 89% p=1.3e-10  cov95 0.737 (face 0.871)  rejected 0.14 (bad 0.44)  bad kept 0.035  blow-ups 0
+pattern vr_start GR   n=70 0.6772  vs simulated +15.0% (face value was +31.8%)  vs face value -12.8% better on 89% p=1.1e-10  cov95 0.828 (face 0.871)  rejected 0.08 (bad 0.57)  bad kept 0.055  blow-ups 0
+pattern vr_start GRF  n=70 0.6402  vs simulated +8.7% (face value was +31.8%)  vs face value -17.5% better on 90% p=6.7e-11  cov95 0.853 (face 0.871)  rejected 0.11 (bad 0.54)  bad kept 0.039  blow-ups 0
+done GRF plain vr_mid median hid=0.7611 n=70 (495s)
+done GRF plain vr_start median hid=0.7183 n=70 (825s)
+pattern vr_mid   G    n=70 0.7267  vs simulated +10.8% (face value was +20.0%)  vs face value -7.6% better on 61% p=0.016  cov95 0.658 (face 0.885)  rejected 0.25 (bad 0.38)  bad kept 0.032  blow-ups 0
+pattern vr_mid   GR   n=70 0.6969  vs simulated +6.3% (face value was +20.0%)  vs face value -11.4% better on 67% p=0.0003  cov95 0.804 (face 0.885)  rejected 0.15 (bad 0.53)  bad kept 0.050  blow-ups 0
+pattern vr_mid   GRF  n=70 0.7015  vs simulated +7.0% (face value was +20.0%)  vs face value -10.8% better on 69% p=0.00019  cov95 0.801 (face 0.885)  rejected 0.18 (bad 0.49)  bad kept 0.041  blow-ups 0
+pattern vr_start G    n=70 0.6596  vs simulated +12.0% (face value was +31.8%)  vs face value -15.0% better on 89% p=1.3e-10  cov95 0.737 (face 0.871)  rejected 0.14 (bad 0.44)  bad kept 0.035  blow-ups 0
+pattern vr_start GR   n=70 0.6772  vs simulated +15.0% (face value was +31.8%)  vs face value -12.8% better on 89% p=1.1e-10  cov95 0.828 (face 0.871)  rejected 0.08 (bad 0.57)  bad kept 0.055  blow-ups 0
+pattern vr_start GRF  n=70 0.6402  vs simulated +8.7% (face value was +31.8%)  vs face value -17.5% better on 90% p=6.7e-11  cov95 0.853 (face 0.871)  rejected 0.11 (bad 0.54)  bad kept 0.039  blow-ups 0
+plain   vr_mid   GRF  n=70 0.7611  vs simulated +16.1% (face value was +44.3%)  vs face value -19.6% better on 89% p=4.5e-10  cov95 0.793 (face 0.855)  rejected 0.21 (bad 0.62)  bad kept 0.049  blow-ups 0
+plain   vr_start GRF  n=70 0.7183  vs simulated +22.0% (face value was +75.5%)  vs face value -30.5% better on 99% p=1.6e-12  cov95 0.830 (face 0.850)  rejected 0.15 (bad 0.65)  bad kept 0.040  blow-ups 0
