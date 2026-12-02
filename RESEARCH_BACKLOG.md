@@ -102,3 +102,8 @@ on fresh seeds.
 | 42 | Pure / partial / semi-relaxed Gromov–Wasserstein matching for slips | provably zero cost difference between the right answer and a slip |
 | 43 | Functional maps / heat- and wave-kernel descriptors | flat cloth has no curvature, so the interior is featureless; only edges carry information |
 | 44 | mmWave or terahertz see-through sensing | about 1 cm depth resolution vs 0.1–1 mm fabric layers |
+
+- (2 Dec 2026, real data) Free-space constraint for tilted cameras: push hidden particles that are in front of the
+  observed surface DOWN (gravity / local surface normal) instead of along the camera ray. The ray version
+  (perception/data/real.py RealCameraConstraint) improved the final shape (p90 -40%) but hurt reappearance on 4/5
+  RGBench folds because on a ~60 deg camera the ray is mostly horizontal. Closed after two rounds; needs new evidence.

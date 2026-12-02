@@ -92,6 +92,12 @@ def hold_last(obs, X0):
 
 def main(seqs):
     from perception.harness.runner import run
+    from perception.data import real as REAL
+    key = "filter"
+    if seqs and seqs[0] == "--constrain":                   # round 2: real-camera free-space constraint
+        REAL.CONSTRAIN = True; key = "filter_constrained"; seqs = seqs[1:]
+    elif seqs and seqs[0] == "--front-only":                # round 2b: only "not in front of the observed surface"
+        REAL.CONSTRAIN = "front_only"; key = "filter_front_only"; seqs = seqs[1:]
     _capture()
     res = json.load(open(os.path.join(OUT, "eval.json"))) if os.path.exists(os.path.join(OUT, "eval.json")) else {}
     for seq in seqs:
@@ -104,15 +110,16 @@ def main(seqs):
         for t, e in EST:
             est[t] = e
         hl = hold_last(obs, ep["X"][0, 0, nodes].astype(np.float64))
-        r = {"filter": score(est, obs, meta, video, seq), "hold_last": score(hl, obs, meta, video, seq),
-             "frames": T, "seconds": meta["seconds"], "tracked": int(len(nodes)), "spacing_cm": meta["spacing_m"] * 100,
-             "observed_share": float(obs["vis"].mean())}
+        r = res.get(seq, {})
+        r.update({key: score(est, obs, meta, video, seq), "hold_last": score(hl, obs, meta, video, seq),
+                  "frames": T, "seconds": meta["seconds"], "tracked": int(len(nodes)), "spacing_cm": meta["spacing_m"] * 100,
+                  "observed_share": float(obs["vis"].mean())})
         res[seq] = r
-        np.save(os.path.join(OUT, f"{seq}_filter_est.npy"), est)
+        np.save(os.path.join(OUT, f"{seq}_{key}_est.npy"), est)
         print(f"{seq}: tracked {len(nodes)}, observed {r['observed_share']:.2f}", flush=True)
-        for k in ("filter", "hold_last"):
+        for k in [x for x in ("filter", "filter_constrained", "filter_front_only", "hold_last") if x in r]:
             x = r[k]
-            print(f"   {k:9s} reappear {x['reappear_cm_median']:.1f} cm (n={x['reappear_events']})  final {x['final_cm_median']:.1f} cm "
+            print(f"   {k:18s} reappear {x['reappear_cm_median']:.1f} cm (n={x['reappear_events']})  final {x['final_cm_median']:.1f} cm "
                   f"(p90 {x['final_cm_p90']:.1f})  outside outline {x['silhouette_violation']:.3f}  in front {x['in_front_violation']:.3f}", flush=True)
     json.dump(res, open(os.path.join(OUT, "eval.json"), "w"), indent=1)
 

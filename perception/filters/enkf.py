@@ -200,6 +200,11 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                             f = np.where(viol, lim / P[..., 2], 1.0)          # move along the camera ray
                             P = P * f[..., None]
                     ens[:, hid] = P
+        con = ep.meta.get("constrain")                       # episode-supplied camera constraint (real data; None elsewhere)
+        if con is not None and filt:
+            hid = np.flatnonzero(~vis)
+            if len(hid):
+                ens = ens.copy(); ens[:, hid] = con(t, ens[:, hid])
         if reach is not None and len(idx3) and Dreach is not None:
             ens = _reach_guard(ens, ~vis, idx3, Zt, Dreach, reach, rec)
             if reach.get("observed"):                        # observed particles: within `margin` of their own observation

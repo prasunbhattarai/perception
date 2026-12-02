@@ -486,3 +486,35 @@ and on both violation checks. **Outcome:**
 - Weakness: hidden estimates often end up in front of the visible surface. The depth rules that prevent this are
   off on this tilted camera; adapting them (a virtual top-down depth image from the real cloud) is the next test.
 - **Limits:** 5 folds, 4 fps, one camera, a robot (not hands), no hidden ground truth.
+
+## Real cloth, round 2: a free-space constraint in the real (tilted) camera — closed after two rounds
+
+Hook `ep.meta["constrain"]` in `perception/filters/enkf.py` (applied to hidden particles after each update; None
+everywhere except opted-in real episodes). `RealCameraConstraint` (`perception/data/real.py`) uses the observed depth
+image of the same frame:
+- **(a)** a hidden estimate outside the cloth outline moves sideways, at the same depth, to the nearest cloth pixel;
+- **(b)** a hidden estimate in front of the observed surface is pushed back along the camera ray to 1 cm behind it.
+
+Pass rule (written before): reappearance better than round 1 on ≥ 4/5 folds and final p90 not worse on ≥ 4/5.
+(Outline / in-front are enforced by construction, so they are no longer independent tests.)
+
+| Fold | Re-found (cm): round 1 / (a)+(b) / (b) only | Final p90 (cm): round 1 / (a)+(b) / (b) only |
+|---|---|---|
+| T-shirt 1 | **5.4** / 10.8 / 11.9 | 7.7 / 4.5 / **3.6** |
+| T-shirt 2 | **4.4** / 4.7 / 6.9 | 4.6 / **2.6** / 2.8 |
+| T-shirt 3 | **5.1** / 8.0 / 7.0 | 3.2 / 2.7 / **2.4** |
+| White shirt 1 | 7.3 / 6.0 / **5.6** | 7.4 / 3.7 / **3.5** |
+| White shirt 2 | 5.2 / **4.6** / 6.2 | **3.8** / **3.8** / 3.9 |
+
+**Both rounds fail the pass rule.**
+
+| Variant | Reappearance better on | Final p90 better on |
+|---|---|---|
+| (a)+(b) | 2/5 folds | 4/5 (+1 tie) |
+| (b) only | 1/5 folds | 4/5 |
+
+**Reading:** the "behind the surface" push (b) is what hurts reappearance. The camera looks ~60° from vertical, so a
+push along the camera ray moves a particle mostly sideways over the table, not down. The final shape becomes more
+plausible (p90 −40%) but hidden particles drift laterally.
+- Idea closed (rule 2). Round 1 stays the default for real data.
+- Backlog: push along gravity / the local surface normal instead of the camera ray.
