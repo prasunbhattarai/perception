@@ -40,7 +40,7 @@ def _depth_camera(name, spacing):
     experiments/vrf_convert.py (divide by particle spacing; camera frame z = 30 - height)."""
     from ..paths import ROOT
     from .depth import DepthCamera
-    for sub in ("videos", "videos_extra"):
+    for sub in ("videos", "videos_extra", "videos_more"):
         f = ROOT / "data_dl" / "vrfolding" / sub / f"{name}.npz"
         if f.exists():
             break

@@ -1,0 +1,17 @@
+done vr_mid   current default (161 garments)     noise current  median hid=0.7049 n=70 (101s)
+done vr_mid   current default (161 garments)     noise x0.5     median hid=0.7112 n=70 (1138s)
+done vr_mid   more data (672 garments, no dev)   noise current  median hid=0.6700 n=70 (1457s)
+done vr_mid   more data (672 garments, no dev)   noise x0.5     median hid=0.6557 n=70 (872s)
+done vr_start current default (161 garments)     noise current  median hid=0.6604 n=70 (1803s)
+done vr_start current default (161 garments)     noise x0.5     median hid=0.6771 n=70 (944s)
+done vr_start more data (672 garments, no dev)   noise current  median hid=0.5888 n=70 (926s)
+done vr_start more data (672 garments, no dev)   noise x0.5     median hid=0.5881 n=70 (877s)
+STEP0 REFERENCE COMPLETE
+vr_mid   current default (161 garments)     noise current  n=70 median 0.7049 mean 0.7535 cov95 0.956 blowups 0
+vr_mid   current default (161 garments)     noise x0.5     n=70 median 0.7112 mean 0.7602 cov95 0.952 blowups 0  vs current/noise current +0.9% median, wins 46%
+vr_mid   more data (672 garments, no dev)   noise current  n=70 median 0.6700 mean 0.7060 cov95 0.963 blowups 0  vs current/noise current -5.0% median, wins 76%
+vr_mid   more data (672 garments, no dev)   noise x0.5     n=70 median 0.6557 mean 0.6943 cov95 0.963 blowups 0  vs current/noise current -7.0% median, wins 80%
+vr_start current default (161 garments)     noise current  n=70 median 0.6604 mean 0.6716 cov95 0.965 blowups 0
+vr_start current default (161 garments)     noise x0.5     n=70 median 0.6771 mean 0.6980 cov95 0.963 blowups 0  vs current/noise current +2.5% median, wins 16%
+vr_start more data (672 garments, no dev)   noise current  n=70 median 0.5888 mean 0.6049 cov95 0.969 blowups 0  vs current/noise current -10.8% median, wins 86%
+vr_start more data (672 garments, no dev)   noise x0.5     n=70 median 0.5881 mean 0.6138 cov95 0.964 blowups 0  vs current/noise current -11.0% median, wins 76%

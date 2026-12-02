@@ -1,0 +1,29 @@
+done vr_mid   A default filter             median hid=0.3902 mean 0.4063 n=12 (167s)
+done vr_mid   B no physics blend           median hid=0.4084 mean 0.4198 n=12 (122s)
+done vr_mid   C B + small plain noise      median hid=0.1478 mean 0.1461 n=12 (89s)
+done vr_mid   D no filter, oracle obs      median hid=0.1570 mean 0.1589 n=12 (3s)
+done vr_mid   G C without silhouette/caps  median hid=0.1478 mean 0.1458 n=12 (19s)
+done vr_mid   E A + oracle observations    median hid=0.2872 mean 0.3212 n=12 (39s)
+done vr_mid   F C + oracle observations    median hid=0.0773 mean 0.0840 n=12 (54s)
+done vr_start A default filter             median hid=0.3244 mean 0.3279 n=12 (57s)
+done vr_start B no physics blend           median hid=0.3221 mean 0.3187 n=12 (253s)
+done vr_start C B + small plain noise      median hid=0.1408 mean 0.1422 n=12 (225s)
+done vr_start D no filter, oracle obs      median hid=0.1573 mean 0.1572 n=12 (11s)
+done vr_start G C without silhouette/caps  median hid=0.1338 mean 0.1396 n=12 (151s)
+done vr_start E A + oracle observations    median hid=0.2633 mean 0.2675 n=12 (478s)
+done vr_start F C + oracle observations    median hid=0.0687 mean 0.0722 n=12 (169s)
+DIAG FLOOR COMPLETE
+vr_mid   A default filter             n=12 median 0.3902 mean 0.4063
+vr_mid   B no physics blend           n=12 median 0.4084 mean 0.4198
+vr_mid   C B + small plain noise      n=12 median 0.1478 mean 0.1461
+vr_mid   D no filter, oracle obs      n=12 median 0.1570 mean 0.1589
+vr_mid   G C without silhouette/caps  n=12 median 0.1478 mean 0.1458
+vr_mid   E A + oracle observations    n=12 median 0.2872 mean 0.3212
+vr_mid   F C + oracle observations    n=12 median 0.0773 mean 0.0840
+vr_start A default filter             n=12 median 0.3244 mean 0.3279
+vr_start B no physics blend           n=12 median 0.3221 mean 0.3187
+vr_start C B + small plain noise      n=12 median 0.1408 mean 0.1422
+vr_start D no filter, oracle obs      n=12 median 0.1573 mean 0.1572
+vr_start G C without silhouette/caps  n=12 median 0.1338 mean 0.1396
+vr_start E A + oracle observations    n=12 median 0.2633 mean 0.2675
+vr_start F C + oracle observations    n=12 median 0.0687 mean 0.0722

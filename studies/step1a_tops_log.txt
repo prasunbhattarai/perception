@@ -1,0 +1,32 @@
+training set: 672 T-shirt + 673 Tops videos
+training on 1345 videos, 69011 windows
+  ep  0 loss 1.1208 val_err(5-step mean) 0.3769  236s
+  ep  1 loss 0.4463 val_err(5-step mean) 0.3519  218s
+  ep  2 loss 0.4628 val_err(5-step mean) 0.3231  250s
+  ep  3 loss 0.1205 val_err(5-step mean) 0.3148  224s
+  ep  4 loss 0.2313 val_err(5-step mean) 0.3000  219s
+  ep  5 loss 0.2352 val_err(5-step mean) 0.3019  220s
+  ep  6 loss 0.1572 val_err(5-step mean) 0.2992  220s
+  ep  7 loss 0.1750 val_err(5-step mean) 0.2896  218s
+  ep  8 loss 0.2888 val_err(5-step mean) 0.2813  221s
+  ep  9 loss 0.1800 val_err(5-step mean) 0.2826  219s
+  ep 10 loss 0.1864 val_err(5-step mean) 0.2884  220s
+  ep 11 loss 0.2487 val_err(5-step mean) 0.2778  254s
+  ep 12 loss 0.1978 val_err(5-step mean) 0.2774  261s
+  ep 13 loss 0.1982 val_err(5-step mean) 0.2732  272s
+  ep 14 loss 0.2684 val_err(5-step mean) 0.2728  266s
+  ep 15 loss 0.1907 val_err(5-step mean) 0.2711  224s
+  ep 16 loss 0.2031 val_err(5-step mean) 0.2689  217s
+  ep 17 loss 0.2155 val_err(5-step mean) 0.2697  217s
+  ep 18 loss 0.2050 val_err(5-step mean) 0.2706  217s
+  ep 19 loss 0.2223 val_err(5-step mean) 0.2702  218s
+done in 77 min; open-loop T-shirt hid_err5 0.3796 (reference 0.3767)
+done vr_mid   noise current  median hid=0.6859 n=70 (629s)
+done vr_mid   noise x0.5     median hid=0.6667 n=70 (531s)
+done vr_start noise current  median hid=0.5968 n=70 (958s)
+done vr_start noise x0.5     median hid=0.6080 n=70 (877s)
+STEP1A RUN COMPLETE
+vr_mid   noise current  n=70 Tops+T-shirts 0.6859 vs T-shirts 0.6700 (+2.4%)  mean 0.7207 vs 0.7060  wins 37%  p=0.047  cov95 0.955 (ref 0.963)  blow-ups 0
+vr_mid   noise x0.5     n=70 Tops+T-shirts 0.6667 vs T-shirts 0.6557 (+1.7%)  mean 0.7180 vs 0.6943  wins 24%  p=0.00074  cov95 0.955 (ref 0.963)  blow-ups 0
+vr_start noise current  n=70 Tops+T-shirts 0.5968 vs T-shirts 0.5888 (+1.4%)  mean 0.6196 vs 0.6049  wins 33%  p=0.0012  cov95 0.969 (ref 0.969)  blow-ups 0
+vr_start noise x0.5     not finished

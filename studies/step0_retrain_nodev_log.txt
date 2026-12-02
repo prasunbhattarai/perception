@@ -1,0 +1,22 @@
+training on 672 videos, 41508 windows
+  ep  0 loss 0.5431 val_err(5-step mean) 0.4260  131s
+  ep  1 loss 0.2666 val_err(5-step mean) 0.3470  129s
+  ep  2 loss 0.2304 val_err(5-step mean) 0.3268  130s
+  ep  3 loss 0.2486 val_err(5-step mean) 0.3124  130s
+  ep  4 loss 0.2055 val_err(5-step mean) 0.3091  129s
+  ep  5 loss 0.1742 val_err(5-step mean) 0.3004  130s
+  ep  6 loss 0.2495 val_err(5-step mean) 0.2997  129s
+  ep  7 loss 0.1748 val_err(5-step mean) 0.2931  129s
+  ep  8 loss 0.1283 val_err(5-step mean) 0.2970  129s
+  ep  9 loss 0.1801 val_err(5-step mean) 0.2932  130s
+  ep 10 loss 0.1260 val_err(5-step mean) 0.2832  130s
+  ep 11 loss 0.1430 val_err(5-step mean) 0.2843  155s
+  ep 12 loss 0.1495 val_err(5-step mean) 0.2759  133s
+  ep 13 loss 0.1396 val_err(5-step mean) 0.2789  130s
+  ep 14 loss 0.1176 val_err(5-step mean) 0.2813  129s
+  ep 15 loss 0.1558 val_err(5-step mean) 0.2759  130s
+  ep 16 loss 0.1282 val_err(5-step mean) 0.2742  130s
+  ep 17 loss 0.1219 val_err(5-step mean) 0.2753  129s
+  ep 18 loss 0.1039 val_err(5-step mean) 0.2747  131s
+  ep 19 loss 0.1075 val_err(5-step mean) 0.2745  131s
+done in 44 min; open-loop hid_err5 0.3767 (742-garment model: see phase5_data.json)
