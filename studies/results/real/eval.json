@@ -1,0 +1,77 @@
+{
+ "green_tshirt_fold_2025-07-28-18-21-20": {
+  "filter": {
+   "hidden_estimates": 928,
+   "silhouette_violation": 0.23922413793103448,
+   "in_front_violation": 0.1206896551724138,
+   "reappear_cm_median": 5.386120599206041,
+   "reappear_events": 41,
+   "final_cm_median": 1.524881152564763,
+   "final_cm_p90": 7.726628382147883
+  },
+  "hold_last": {
+   "hidden_estimates": 928,
+   "silhouette_violation": 0.22629310344827586,
+   "in_front_violation": 0.040948275862068964,
+   "reappear_cm_median": 6.061646354430074,
+   "reappear_events": 41,
+   "final_cm_median": 0.6583346876081759,
+   "final_cm_p90": 9.796369448745722
+  },
+  "frames": 49,
+  "seconds": 11.558872938156128,
+  "tracked": 98,
+  "spacing_cm": 4.443302197181839,
+  "observed_share": 0.806747188671387
+ },
+ "white_shirt_fold_2025-07-28-18-34-10": {
+  "filter": {
+   "hidden_estimates": 1427,
+   "silhouette_violation": 0.1913104414856342,
+   "in_front_violation": 0.23756131744919412,
+   "reappear_cm_median": 7.266646045382579,
+   "reappear_events": 32,
+   "final_cm_median": 2.1897534241149295,
+   "final_cm_p90": 7.395141919908651
+  },
+  "hold_last": {
+   "hidden_estimates": 1427,
+   "silhouette_violation": 0.424667133847232,
+   "in_front_violation": 0.051156271899089,
+   "reappear_cm_median": 10.980238762265039,
+   "reappear_events": 32,
+   "final_cm_median": 6.191280729360463,
+   "final_cm_p90": 18.247897864508015
+  },
+  "frames": 56,
+  "seconds": 12.891955852508545,
+  "tracked": 90,
+  "spacing_cm": 5.390923967375626,
+  "observed_share": 0.7166666666666667
+ },
+ "white_shirt_fold_2025-07-28-18-36-00": {
+  "filter": {
+   "hidden_estimates": 1363,
+   "silhouette_violation": 0.1401320616287601,
+   "in_front_violation": 0.21790168745414526,
+   "reappear_cm_median": 5.16796956240348,
+   "reappear_events": 18,
+   "final_cm_median": 1.671028698165899,
+   "final_cm_p90": 3.8404877089050395
+  },
+  "hold_last": {
+   "hidden_estimates": 1363,
+   "silhouette_violation": 0.4181951577402788,
+   "in_front_violation": 0.022743947175348497,
+   "reappear_cm_median": 10.469047351915972,
+   "reappear_events": 18,
+   "final_cm_median": 5.222801665390147,
+   "final_cm_p90": 18.83443415624614
+  },
+  "frames": 58,
+  "seconds": 13.310835123062134,
+  "tracked": 96,
+  "spacing_cm": 5.390923967375626,
+  "observed_share": 0.7552083333333334
+ }
+}

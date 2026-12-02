@@ -8,14 +8,14 @@ import numpy as np
 from .config import Config, validate
 from .seeds import Streams
 from .. import graphs
-from ..data import sim, vr, dot
+from ..data import sim, vr, dot, real
 from ..filters import enkf, hu_kf
 from ..filters.transitions import PFTransition, DampedTransition
 from ..metrics import Recorder
 from ..models import particleformer
 from ..paths import ROOT
 
-DATASETS = {"sim": sim, "vr": vr, "dot": dot}
+DATASETS = {"sim": sim, "vr": vr, "dot": dot, "real": real}
 _MODEL_CACHE = {}
 
 

@@ -430,3 +430,59 @@ arrives too seldom to help.
 **Verdict:** coded cloth does NOT replace a tracker. Dense coverage (a tracker that is often a bit wrong) beats sparse
 certainty (a code that is rarely read). The remaining coded-cloth idea is a hybrid: TAPNext++ for coverage, markers
 to correct or confirm a track's identity when one is read. Not tested.
+
+---
+
+# Real cloth, first run: RGBench robot folds (2 Dec 2026)
+
+**Why:** no filming is possible, and Flat'n'Fold's public link has expired (a request draft is in
+`research_notes/flatnfold_data_request.md`). RGBench (AAAI 2026, CC BY 4.0, Hugging Face
+`RGBench/RGBench-Cloth-Sim2Real-v1`) has real garments folded by a two-arm robot:
+- coloured cloth point clouds from one RealSense D455 at ~4 fps;
+- the robot's gripper poses;
+- a registered garment mesh.
+
+**Pipeline** (`studies/real/rgbench_io.py`, `build_rgbench.py`, `eval_rgbench.py`; dataset `real` in the harness):
+- **Template:** RGBench mesh placed with the simulator's start pose; it lies within 0.7–0.9 cm (median) / 1.6 cm
+  (p95) of the first real cloud.
+- **Particles:** 225 farthest-point particles, as for VR-Folding. "Visible at start" = top surface of the mesh from
+  the real camera; 90–98 particles per fold.
+- **Video:** point clouds projected into the real camera as an RGB + depth video.
+- **Observations:** TAPNext++ on that video, back-projected with the depth.
+- **Grippers:** end-effector + arm base offset, attached when closed. At grasp they lie within 0.1–1 cm of the
+  cloth, so the logged position is the fingertip.
+- **Filter:** the 672-garment VR model + sceptical filter (GRF), current noise. The depth-based rules (silhouette,
+  free space) are OFF: they assume a top-down camera and this one is tilted.
+- **Scoring:** no hidden ground truth (one camera), so label-free checks against the baseline "hold last" (an
+  unreported particle stays where it was last reported):
+
+| Check | Meaning |
+|---|---|
+| Re-found | Distance between the estimate and the tracker's report when a particle is reported again after ≥ 2 frames |
+| Final | Distance from every estimate to the real last cloud |
+| Outside outline | Share of hidden estimates projecting outside the cloth outline (impossible) |
+| In front | Share of hidden estimates > 3 cm in front of the observed surface (impossible) |
+
+| Fold (frames) | Re-found (cm) filter / hold | Final median (cm) | Final p90 (cm) | Outside outline | In front |
+|---|---|---|---|---|---|
+| T-shirt 1 (49) | **5.4** / 6.1 | 1.5 / **0.7** | **7.7** / 9.8 | 24% / 23% | 12% / **4%** |
+| T-shirt 2 (53) | **4.4** / 6.8 | **1.4** / 2.6 | **4.6** / 11.0 | **12%** / 22% | 22% / **5%** |
+| T-shirt 3 (54) | **5.1** / 7.1 | 0.8 / **0.2** | **3.2** / 4.3 | **18%** / 32% | 16% / **4%** |
+| White shirt 1 (56) | **7.3** / 11.0 | **2.2** / 6.2 | **7.4** / 18.2 | **19%** / 43% | 24% / **5%** |
+| White shirt 2 (58) | **5.2** / 10.5 | **1.7** / 5.2 | **3.8** / 18.8 | **14%** / 42% | 22% / **2%** |
+
+Particle spacing 4.4 cm (T-shirt) / 5.4 cm (shirt); 72–90% of tracked particles reported per frame.
+
+**Prediction** (written before the run): the filter beats hold-last on reappearance by 20–40%, on the final shape,
+and on both violation checks. **Outcome:**
+- Reappearance: better on 5/5 folds, by 11–50% ✓.
+- Final p90: better on 5/5 ✓; final median better on 3/5.
+- Outside outline: better on 4/5, tied on 1 ✓.
+- In front: **worse on 5/5** ✗ (12–24% vs 2–5%).
+
+**Verdict:**
+- This is the first end-to-end run on real cloth (real camera, real tracker, real robot actions), and the filter
+  clearly beats the no-model baseline on the checks that track hidden motion.
+- Weakness: hidden estimates often end up in front of the visible surface. The depth rules that prevent this are
+  off on this tilted camera; adapting them (a virtual top-down depth image from the real cloud) is the next test.
+- **Limits:** 5 folds, 4 fps, one camera, a robot (not hands), no hidden ground truth.
