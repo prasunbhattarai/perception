@@ -548,3 +548,37 @@ plausible (p90 −40%) but hidden particles drift laterally.
 
 **Consequence for the SDK:** one T-shirt model is not a general garment model. Next test: a model trained on
 VR-Folding's Tops category, evaluated on the top-like real garments (hoodie, coat, blazer, sunwear).
+
+## Real cloth: Tops model, and reappearance on MOVED points (2 Dec 2026)
+
+**Tops-only motion model** (`studies/real/train_tops.py`: 613 VR-Folding Tops videos, same recipe, 22 min; val
+0.421 on held-out Tops) on the 13 top-like real folds (hoodie, coat, blazer, sunwear).
+- Prediction: beats the T-shirt model on reappearance on ≥ 8/13 and hold-last on ≥ 50%.
+- Outcome: 5/13 and 2/13 ✗. Final p90 better than the T-shirt model on 10/13.
+
+**Rescoring (post hoc, decided after seeing the results).** The plain reappearance check counts every point the
+tracker reports again after ≥ 2 frames. Many of these are tracker drop-outs of cloth that never moved; "stay where
+last seen" is trivially right there (the same free-credit effect as the static baseline in Step 2). Counting only
+reappearances where the point moved ≥ 1 spacing while unreported (32–73% of events per garment;
+`studies/results/real_moved_reappear.json`):
+
+| Garment | Folds | Filter (T-shirt model) better than hold-last | Tops model better than hold-last |
+|---|---|---|---|
+| green T-shirt | 3 | 100% | — |
+| white shirt | 3 | 100% | — |
+| blue dress | 7 | 100% | — |
+| white cake skirt | 4 | 100% | — |
+| grey pleat skirt | 2 | 100% | — |
+| grey sunwear | 3 | 100% | 100% |
+| khaki blazer | 2 | 100% | 100% |
+| brown coat | 3 | 67% | 100% |
+| beige hoodie | 3 | 33% | 0% |
+| **all** | **30** | **90%** | **73% (11 folds)** |
+
+**Reading:**
+- For cloth that really moves while hidden, the T-shirt-trained filter beats the no-model baseline on almost every
+  garment. The 41% overall figure was dominated by drop-outs of static cloth, where the filter lets a still point
+  drift.
+- The Tops category model does not help.
+- Next idea (new evidence): hold a dropped point still while its observed neighbours are still (drop-out vs
+  occlusion).

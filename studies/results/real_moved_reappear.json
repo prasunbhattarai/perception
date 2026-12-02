@@ -1,0 +1,356 @@
+{
+ "beige_hoodie_fold_2025-07-28-18-13-17": {
+  "garment": "beige_hoodie",
+  "filter": {
+   "filter_cm": 6.8841110410407,
+   "hold_cm": 6.817757141021869,
+   "moved_events": 23,
+   "all_events": 39
+  },
+  "filter_tops": {
+   "filter_cm": 8.460082117808822,
+   "hold_cm": 6.817757141021869,
+   "moved_events": 23,
+   "all_events": 39
+  }
+ },
+ "beige_hoodie_fold_2025-07-28-18-15-54": {
+  "garment": "beige_hoodie"
+ },
+ "beige_hoodie_fold_2025-07-28-18-17-38": {
+  "garment": "beige_hoodie",
+  "filter": {
+   "filter_cm": 7.246840664081543,
+   "hold_cm": 8.004234748775332,
+   "moved_events": 10,
+   "all_events": 20
+  },
+  "filter_tops": {
+   "filter_cm": 8.06815691044578,
+   "hold_cm": 8.004234748775332,
+   "moved_events": 10,
+   "all_events": 20
+  }
+ },
+ "beige_hoodie_fold_2025-07-28-18-19-16": {
+  "garment": "beige_hoodie",
+  "filter": {
+   "filter_cm": 7.049243598179606,
+   "hold_cm": 7.016321155297206,
+   "moved_events": 21,
+   "all_events": 43
+  },
+  "filter_tops": {
+   "filter_cm": 8.535168053363465,
+   "hold_cm": 7.016321155297206,
+   "moved_events": 21,
+   "all_events": 43
+  }
+ },
+ "blazer_fold_2025-07-19-18-29-10": {
+  "garment": "khaki_blazer"
+ },
+ "blazer_fold_2025-07-19-18-29-58": {
+  "garment": "khaki_blazer",
+  "filter": {
+   "filter_cm": 11.513376162217877,
+   "hold_cm": 15.933029908797172,
+   "moved_events": 21,
+   "all_events": 36
+  },
+  "filter_tops": {
+   "filter_cm": 11.685475717954288,
+   "hold_cm": 15.933029908797172,
+   "moved_events": 21,
+   "all_events": 36
+  }
+ },
+ "blazer_fold_2025-07-19-18-31-00": {
+  "garment": "khaki_blazer",
+  "filter": {
+   "filter_cm": 15.131089899824113,
+   "hold_cm": 29.218858075475172,
+   "moved_events": 5,
+   "all_events": 13
+  },
+  "filter_tops": {
+   "filter_cm": 16.33320714898879,
+   "hold_cm": 29.218858075475172,
+   "moved_events": 5,
+   "all_events": 13
+  }
+ },
+ "blue_dress_fold_2025-07-19-18-50-00": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 13.03829273520037,
+   "hold_cm": 14.297973646534782,
+   "moved_events": 17,
+   "all_events": 29
+  }
+ },
+ "blue_dress_fold_2025-07-28-14-43-26": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 5.725419561050661,
+   "hold_cm": 23.19864343699752,
+   "moved_events": 15,
+   "all_events": 31
+  }
+ },
+ "blue_dress_fold_2025-07-28-14-44-48": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 3.3645533132712564,
+   "hold_cm": 17.329364604359643,
+   "moved_events": 12,
+   "all_events": 27
+  }
+ },
+ "blue_dress_fold_2025-07-28-17-41-42": {
+  "garment": "blue_dress"
+ },
+ "blue_dress_fold_2025-07-28-17-43-49": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 11.854486647193989,
+   "hold_cm": 30.81965838124512,
+   "moved_events": 20,
+   "all_events": 35
+  }
+ },
+ "blue_dress_fold_2025-07-28-17-46-02": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 18.32363684635811,
+   "hold_cm": 19.51460389814254,
+   "moved_events": 11,
+   "all_events": 24
+  }
+ },
+ "blue_dress_fold_2025-07-28-17-47-46": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 8.723738456355504,
+   "hold_cm": 13.799791018919377,
+   "moved_events": 10,
+   "all_events": 16
+  }
+ },
+ "blue_dress_fold_2025-07-28-17-49-12": {
+  "garment": "blue_dress",
+  "filter": {
+   "filter_cm": 10.31721849131316,
+   "hold_cm": 30.911010656790875,
+   "moved_events": 6,
+   "all_events": 9
+  }
+ },
+ "brown_coat_fold_2025-07-28-17-52-15": {
+  "garment": "brown_coat",
+  "filter": {
+   "filter_cm": 9.64754095058207,
+   "hold_cm": 12.827488675659826,
+   "moved_events": 7,
+   "all_events": 22
+  },
+  "filter_tops": {
+   "filter_cm": 10.502011742085388,
+   "hold_cm": 12.827488675659826,
+   "moved_events": 7,
+   "all_events": 22
+  }
+ },
+ "brown_coat_fold_2025-07-28-17-54-16": {
+  "garment": "brown_coat",
+  "filter": {
+   "filter_cm": 14.457469829674993,
+   "hold_cm": 11.987534032169124,
+   "moved_events": 21,
+   "all_events": 28
+  },
+  "filter_tops": {
+   "filter_cm": 9.361878992335729,
+   "hold_cm": 11.987534032169124,
+   "moved_events": 21,
+   "all_events": 28
+  }
+ },
+ "brown_coat_fold_2025-07-28-17-56-25": {
+  "garment": "brown_coat"
+ },
+ "brown_coat_fold_2025-07-28-17-59-34": {
+  "garment": "brown_coat",
+  "filter": {
+   "filter_cm": 12.875070031016875,
+   "hold_cm": 14.67043850158082,
+   "moved_events": 12,
+   "all_events": 19
+  },
+  "filter_tops": {
+   "filter_cm": 10.237574718056708,
+   "hold_cm": 14.67043850158082,
+   "moved_events": 12,
+   "all_events": 19
+  }
+ },
+ "green_tshirt_fold_2025-07-28-18-21-20": {
+  "garment": "green_tshirt",
+  "filter": {
+   "filter_cm": 7.285923894063336,
+   "hold_cm": 11.258396428152452,
+   "moved_events": 25,
+   "all_events": 40
+  }
+ },
+ "green_tshirt_fold_2025-07-28-18-22-41": {
+  "garment": "green_tshirt",
+  "filter": {
+   "filter_cm": 7.000451631437799,
+   "hold_cm": 10.97017466138162,
+   "moved_events": 13,
+   "all_events": 18
+  }
+ },
+ "green_tshirt_fold_2025-07-28-18-29-24": {
+  "garment": "green_tshirt",
+  "filter": {
+   "filter_cm": 6.188660212614131,
+   "hold_cm": 11.308194172008943,
+   "moved_events": 39,
+   "all_events": 55
+  }
+ },
+ "grey_pleat_skirt_fold_2025-07-28-18-07-21": {
+  "garment": "grey_pleat_skirt",
+  "filter": {
+   "filter_cm": 7.142067884169721,
+   "hold_cm": 7.3821686372050745,
+   "moved_events": 14,
+   "all_events": 23
+  }
+ },
+ "grey_pleat_skirt_fold_2025-07-28-18-09-26": {
+  "garment": "grey_pleat_skirt"
+ },
+ "grey_pleat_skirt_fold_2025-07-28-18-10-26": {
+  "garment": "grey_pleat_skirt",
+  "filter": {
+   "filter_cm": 4.356904913703785,
+   "hold_cm": 4.544695940807118,
+   "moved_events": 7,
+   "all_events": 22
+  }
+ },
+ "sunwear_fold_2025-07-19-18-00-32": {
+  "garment": "grey_sunwear",
+  "filter": {
+   "filter_cm": 13.736246202919338,
+   "hold_cm": 17.90901598950655,
+   "moved_events": 14,
+   "all_events": 42
+  },
+  "filter_tops": {
+   "filter_cm": 13.028035456432459,
+   "hold_cm": 17.90901598950655,
+   "moved_events": 14,
+   "all_events": 42
+  }
+ },
+ "sunwear_fold_2025-07-19-18-02-01": {
+  "garment": "grey_sunwear",
+  "filter": {
+   "filter_cm": 13.155563664279189,
+   "hold_cm": 21.482554700368606,
+   "moved_events": 12,
+   "all_events": 33
+  },
+  "filter_tops": {
+   "filter_cm": 12.644599872775895,
+   "hold_cm": 21.482554700368606,
+   "moved_events": 12,
+   "all_events": 33
+  }
+ },
+ "sunwear_fold_2025-07-19-18-03-11": {
+  "garment": "grey_sunwear",
+  "filter": {
+   "filter_cm": 10.14110596081124,
+   "hold_cm": 14.25688837493907,
+   "moved_events": 11,
+   "all_events": 40
+  },
+  "filter_tops": {
+   "filter_cm": 9.97277619174267,
+   "hold_cm": 14.25688837493907,
+   "moved_events": 11,
+   "all_events": 40
+  }
+ },
+ "white_cakeskirt_fold_2025-07-28-17-32-08": {
+  "garment": "white_cakeskirt",
+  "filter": {
+   "filter_cm": 6.740286112188095,
+   "hold_cm": 15.239950006881017,
+   "moved_events": 19,
+   "all_events": 38
+  }
+ },
+ "white_cakeskirt_fold_2025-07-28-17-34-00": {
+  "garment": "white_cakeskirt",
+  "filter": {
+   "filter_cm": 6.118372417666166,
+   "hold_cm": 6.472039202778902,
+   "moved_events": 7,
+   "all_events": 22
+  }
+ },
+ "white_cakeskirt_fold_2025-07-28-17-36-17": {
+  "garment": "white_cakeskirt",
+  "filter": {
+   "filter_cm": 18.03217454507951,
+   "hold_cm": 24.891475577462476,
+   "moved_events": 6,
+   "all_events": 16
+  }
+ },
+ "white_cakeskirt_fold_2025-07-28-17-38-10": {
+  "garment": "white_cakeskirt",
+  "filter": {
+   "filter_cm": 15.974335649376977,
+   "hold_cm": 22.038427619672525,
+   "moved_events": 37,
+   "all_events": 50
+  }
+ },
+ "white_cakeskirt_fold_2025-07-28-17-39-24": {
+  "garment": "white_cakeskirt"
+ },
+ "white_shirt_fold_2025-07-28-18-34-10": {
+  "garment": "white_shirt",
+  "filter": {
+   "filter_cm": 10.792933069388736,
+   "hold_cm": 11.673577620407034,
+   "moved_events": 24,
+   "all_events": 32
+  }
+ },
+ "white_shirt_fold_2025-07-28-18-36-00": {
+  "garment": "white_shirt",
+  "filter": {
+   "filter_cm": 10.54565094978779,
+   "hold_cm": 19.270189524378953,
+   "moved_events": 11,
+   "all_events": 17
+  }
+ },
+ "white_shirt_fold_2025-07-28-18-37-24": {
+  "garment": "white_shirt",
+  "filter": {
+   "filter_cm": 8.491825906644404,
+   "hold_cm": 18.93384272107445,
+   "moved_events": 11,
+   "all_events": 14
+  }
+ }
+}

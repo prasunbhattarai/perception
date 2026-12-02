@@ -39,6 +39,8 @@ def _capture():
 def config(seq):
     import step0_reference as S0
     base = [c for d_, m_, n_, c in S0.configs() if d_ == "vr_start" and m_.startswith("more data") and n_ == "noise current"][0]
+    if os.environ.get("REAL_MODEL"):                       # e.g. a category model (studies/real/train_tops.py)
+        base = dataclasses.replace(base, model_path=os.environ["REAL_MODEL"])
     return dataclasses.replace(base, name=f"real_{seq}", dataset="real", protocol="start", split=seq, episodes=[0],
                                obs_model="replay", r_obs=0.2, free_space="off", depth_order="off",
                                obs_params=dict(tracker="tapnextpp", texture="real", dir=OUT, gate_k=3.0, front=0.5))
@@ -93,7 +95,7 @@ def hold_last(obs, X0):
 def main(seqs):
     from perception.harness.runner import run
     from perception.data import real as REAL
-    key = "filter"
+    key = "filter" + (("_" + os.environ["REAL_KEY"]) if os.environ.get("REAL_KEY") else "")
     if seqs and seqs[0] == "--constrain":                   # round 2: real-camera free-space constraint
         REAL.CONSTRAIN = True; key = "filter_constrained"; seqs = seqs[1:]
     elif seqs and seqs[0] == "--front-only":                # round 2b: only "not in front of the observed surface"
@@ -117,7 +119,7 @@ def main(seqs):
         res[seq] = r
         np.save(os.path.join(OUT, f"{seq}_{key}_est.npy"), est)
         print(f"{seq}: tracked {len(nodes)}, observed {r['observed_share']:.2f}", flush=True)
-        for k in [x for x in ("filter", "filter_constrained", "filter_front_only", "hold_last") if x in r]:
+        for k in [x for x in tuple(sorted(k for k in r if k.startswith("filter"))) + ("hold_last",) if x in r]:
             x = r[k]
             print(f"   {k:18s} reappear {x['reappear_cm_median']:.1f} cm (n={x['reappear_events']})  final {x['final_cm_median']:.1f} cm "
                   f"(p90 {x['final_cm_p90']:.1f})  outside outline {x['silhouette_violation']:.3f}  in front {x['in_front_violation']:.3f}", flush=True)
