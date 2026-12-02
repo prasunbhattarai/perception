@@ -1,0 +1,33 @@
+tracker error rates (TAPNext++, training garments): {'garments': 60, 'p_miss': 0.0884, 'p_lost': 0.0858, 'p_false': 0.2073, 'sigma': 0.0286}
+training on 672 videos, 41508 windows; rates {'garments': 60, 'p_miss': 0.08836286607713258, 'p_lost': 0.0857546340549602, 'p_false': 0.20727780620948483, 'sigma': 0.028639565684729078}
+  ep  0 loss 0.1395 val hidden err (5-step, with obs) 0.2795  112s
+  ep  1 loss 0.0974 val hidden err (5-step, with obs) 0.2433  112s
+  ep  2 loss 0.0662 val hidden err (5-step, with obs) 0.1782  113s
+  ep  3 loss 0.0576 val hidden err (5-step, with obs) 0.1641  112s
+  ep  4 loss 0.0795 val hidden err (5-step, with obs) 0.1553  112s
+  ep  5 loss 0.0606 val hidden err (5-step, with obs) 0.1519  112s
+  ep  6 loss 0.0574 val hidden err (5-step, with obs) 0.1503  112s
+  ep  7 loss 0.0622 val hidden err (5-step, with obs) 0.1488  112s
+  ep  8 loss 0.0349 val hidden err (5-step, with obs) 0.1439  112s
+  ep  9 loss 0.0559 val hidden err (5-step, with obs) 0.1441  112s
+  ep 10 loss 0.0397 val hidden err (5-step, with obs) 0.1406  113s
+  ep 11 loss 0.0452 val hidden err (5-step, with obs) 0.1393  112s
+  ep 12 loss 0.0526 val hidden err (5-step, with obs) 0.1368  112s
+  ep 13 loss 0.0353 val hidden err (5-step, with obs) 0.1376  112s
+  ep 14 loss 0.0470 val hidden err (5-step, with obs) 0.1361  113s
+  ep 15 loss 0.0438 val hidden err (5-step, with obs) 0.1352  112s
+  ep 16 loss 0.0374 val hidden err (5-step, with obs) 0.1348  111s
+  ep 17 loss 0.0507 val hidden err (5-step, with obs) 0.1339  112s
+  ep 18 loss 0.0490 val hidden err (5-step, with obs) 0.1343  112s
+  ep 19 loss 0.0479 val hidden err (5-step, with obs) 0.1338  112s
+done; open-loop hidden err5 with tracker-like obs 0.1611, without 0.3721 (reference model 0.3767)
+done s1b_ref_current_vr_mid median hid=0.6720 n=70 (259s)
+done s1b_see_current_vr_mid median hid=0.6767 n=70 (278s)
+done s1b_see_x0.5_vr_mid median hid=0.7045 n=70 (273s)
+done s1b_see_current_vr_start median hid=0.6528 n=70 (460s)
+done s1b_ref_x0.5_vr_start median hid=0.6849 n=70 (429s)
+done s1b_see_x0.5_vr_start median hid=0.6747 n=70 (454s)
+vr_mid   noise current  n=70 see+tracker-trained 0.6767 vs reference 0.6720 (+0.7%, mean +3.6%, wins 30%, p=0.002)  truth coverage 0.835 (ref 0.825)  blow-ups 0
+vr_mid   noise x0.5     n=70 see+tracker-trained 0.7045 vs reference 0.7015 (+0.4%, mean -4.3%, wins 56%, p=0.11)  truth coverage 0.677 (ref 0.642)  blow-ups 0
+vr_start noise current  n=70 see+tracker-trained 0.6528 vs reference 0.6402 (+2.0%, mean +0.2%, wins 43%, p=0.19)  truth coverage 0.776 (ref 0.762)  blow-ups 0
+vr_start noise x0.5     n=70 see+tracker-trained 0.6747 vs reference 0.6849 (-1.5%, mean -4.1%, wins 53%, p=0.32)  truth coverage 0.655 (ref 0.623)  blow-ups 0

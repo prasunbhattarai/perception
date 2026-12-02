@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "studies"))
 import numpy as np
 
-OUT_DIR = os.path.join(ROOT, "studies", "results", "step2")
+OUT_DIR = os.environ.get("STEP2_OUT") or os.path.join(ROOT, "studies", "results", "step2")   # env overrides: Step 1 error model
 CKPT = os.path.join(ROOT, "third_party", "checkpoints")
 GOOD = 1.0                      # spacings: closer than the next particle
 REID_WINDOW = 3                 # stored frames after reappearance
@@ -189,7 +189,7 @@ def score(gt, pred_xy, pred_vis, t0, nodes):
 
 
 def episodes(n):
-    d = np.load(os.path.join(ROOT, "experiments", "vr", "dev.npz"))
+    d = np.load(os.path.join(ROOT, "experiments", "vr", f"{os.environ.get('STEP2_SPLIT', 'dev')}.npz"))
     names = [str(x) for x in d["names"]][:n]; L = d["length"]
     return [(nm, int(L[i])) for i, nm in enumerate(names)]
 
@@ -199,7 +199,9 @@ def cmd_run(tracker, n=10):
     os.makedirs(OUT_DIR, exist_ok=True)
     trk = TRACKERS[tracker]()
     for name, L in episodes(n):
-        todo = [(tx, pr) for tx in TEXTURES for pr in PROTOCOLS
+        txs = os.environ.get("STEP2_TEXTURES", ",".join(TEXTURES)).split(",")
+        prs = os.environ.get("STEP2_PROTOCOLS", ",".join(PROTOCOLS)).split(",")
+        todo = [(tx, pr) for tx in txs for pr in prs
                 if not os.path.exists(os.path.join(OUT_DIR, f"{tracker}__{name}__{tx}__{pr}.json"))]
         for tx in sorted({t for t, _ in todo}):
             gt = render_video(name, tx)

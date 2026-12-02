@@ -24,3 +24,6 @@ third_party/
 
 # Step 2 raw per-run tracker outputs (~160 MB; regenerate with studies/step2_trackers.py run/obs)
 studies/results/step2/
+
+# Step 1 tracker-rate runs on training garments (regenerable)
+studies/results/step2_train/

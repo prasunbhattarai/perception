@@ -351,3 +351,44 @@ Hidden error, median; change vs the simulated tracker on the same 70 episodes:
 - GRF becomes the default way to consume real tracker output.
 - A note for later: even with the simulated tracker the raw (un-calibrated) coverage of true hidden positions is only
   0.53–0.68. The 0.95 figures come from the ACI calibration step.
+
+---
+
+# Step 1 (1a+1b): "see this frame" trained with tracker-like observations — failed, line closed (2 Dec 2026)
+
+Script `studies/step1b_see_tracker.py`.
+- **Model:** "see this frame" (Phase 5d), warm-started from the 672-garment reference.
+- **Training observations:** misses, jumps, and false "visible" claims on the covering layer, at TAPNext++ rates
+  measured on 60 TRAINING garments (pattern):
+
+  | Rate | Value |
+  |---|---|
+  | Miss | 8.8% |
+  | Jump | 8.6% |
+  | False claim | 20.7% |
+  | Noise σ | 0.029 per axis |
+
+  This σ is dominated by static cloth; on moving cloth the real error is ~0.18, so training under-represents noise
+  on moving points.
+- **Open-loop hidden err5 (test windows):** with tracker-like observations 0.161, without 0.372 (reference 0.377),
+  i.e. −57% alone.
+- **Inside the filter:** dev set, real TAPNext++ replay + GRF, paired with the reference model:
+
+| Protocol | Noise | Reference | See model | Change | Wins | p |
+|---|---|---|---|---|---|---|
+| VR-mid | current | 0.672 | 0.677 | +0.7% | 30% | 0.002 |
+| VR-mid | ×0.5 | 0.702 | 0.705 | +0.4% | 56% | 0.11 |
+| VR start | current | 0.640 | 0.653 | +2.0% | 43% | 0.19 |
+| VR start | ×0.5 | 0.685 | 0.675 | −1.5% | 53% | 0.32 |
+
+**Pass rule** (written before): VR-mid ≤ 0.667 at its best noise. Outcome 0.677: **fail**. Prediction (−4% to −8%
+VR-mid) was wrong. This was the second and last round of the idea (rule 2); the line is closed. As in Phase 5d, a
+large open-loop gain does not survive the filter. Likely reasons:
+1. The over-trusting noise model in training.
+2. The post-correction plumbing (1d) moving hidden particles toward the tracker's wrong-layer claims.
+
+Neither is tested further, under the rule.
+
+**Side finding:** with GRF, the CURRENT process noise is better than ×0.5 on both protocols (VR-mid 0.672 vs 0.702,
+VR start 0.640 vs 0.685). **Best realistic numbers (TAPNext++, patterned, sceptical filter): VR-mid 0.672, VR start
+0.640.** Within 2% of the old default with the idealised simulated tracker (0.705 / 0.660 at Step 0).
