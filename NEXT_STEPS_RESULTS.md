@@ -185,3 +185,125 @@ Open-loop T-shirt hid_err5: 0.380 vs 0.377 (+0.8%). Dev set, paired vs the T-shi
 | Floor diagnostic | `studies/diag_floor.py`, log `studies/diag_floor_log.txt` |
 | Tops test | `studies/step1a_tops.py`, logs `studies/step1a_tops_log.txt`, `studies/convert_top_log.txt` |
 | Parallel runner (unused) | `perception/harness/parallel.py` |
+
+---
+
+# Step 2: real point trackers on rendered video (2 Dec 2026)
+
+**Question:** the filter has always used a SIMULATED tracker (knows exactly when a point is covered, re-identifies 80%
+of reappearing points, small noise). How good are real published trackers on folding cloth, and what do they cost
+the filter?
+
+## Method
+
+- `studies/step2_render.py`: VR-Folding meshes rendered as RGB + depth video (moderngl; Open3D's renderer went black
+  after ~150 frames and crashed on cleanup). Same camera and the same 225 tracked particles as the harness; ground
+  truth visibility is the harness rule. Two textures:
+  - **pattern:** non-repeating print, with different print regions on the front and back panels;
+  - **plain:** single colour, so only shading gives structure.
+
+  Hands are skin-coloured cylinders. Stored frames are every 5th recorded frame, so 4 interpolated frames are
+  inserted (30-fps-like video); scoring uses the stored frames only.
+- Trackers:
+  - **TAPNext++** (DeepMind, 256 px);
+  - **CoTracker3 online** (Meta, 16-frame windows);
+  - **Track-On2**, DINOv2 version. The DINOv3 version needs gated weights, and mmcv's compiled deformable attention
+    was replaced by a line-for-line pure-PyTorch copy (`third_party/mmcv_shim`).
+  - **static:** a do-nothing baseline.
+- 70 dev garments × 2 protocols × 2 textures (Track-On2: 20 garments). Queries are the particles visible at the first
+  filtered frame, as in the filter.
+- **Metric fix:** under the naive count (any reappearing point found within 1 spacing) the static baseline scores
+  36–45% re-ID, because most cloth barely moves. The headline is therefore **re-ID of points that moved ≥ 1 spacing
+  while hidden** (static: 7%).
+- `Replay` observation model (`perception/filters/observe.py`): the filter is fed each tracker's actual output
+  (pixel + rendered depth → 3-D, with the tracker's own labels and visibility flags). Paired against the Step 0
+  reference (more-data model, simulated tracker) on the same episodes. Script: `studies/step2_replay.py`.
+
+## Tracker quality (`studies/results/step2_trackers.json`)
+
+| Tracker | Texture | Re-ID, moved points | Re-ID, any reappearance | Hidden 1–2 → >20 frames | Wrong re-ID | "Visible" while covered | Error while tracked | fps (RTX 4050) |
+|---|---|---|---|---|---|---|---|---|
+| TAPNext++ | pattern | **44%** | 65% | 55% → 19% | 13% | 20% | 0.18 | 17 |
+| TAPNext++ | plain | **35%** | 60% | 48% → 13% | 16% | 24% | 0.35 | 17 |
+| CoTracker3 online | pattern | 30% | 55% | 44% → 10% | 11% | 18% | 0.11 | 20 |
+| CoTracker3 online | plain | 17% | 46% | 28% → 4% | 12% | 19% | 0.30 | 20 |
+| Track-On2 (20 garments) | pattern | 28% | 55% | 41% → 7% | 18% | 18% | 0.08 | 8 |
+| Track-On2 (20 garments) | plain | 23% | 52% | 31% → 7% | 21% | 23% | 0.20 | 8 |
+| static (do nothing) | either | 7% | 36% | | 93% | 100% | 0.75 | |
+
+**TAPNext++ vs CoTracker3,** paired per episode (140 episodes), moved re-ID:
+- pattern: 47% vs 32%, TAPNext++ better on 87% of episodes, p = 8×10⁻²¹;
+- plain: 39% vs 19%, better on 93%, p = 2×10⁻²².
+
+## Cost inside the filter (`studies/results/step2_replay.json`)
+
+Hidden error, median (lower is better), real tracker vs the simulated tracker on the same episodes. Reference noise:
+VR-mid ×0.5, VR start current. 70 episodes per row (Track-On2: 20).
+
+| Tracker | Texture | VR-mid | VR start | cov95 (mid / start; target 0.95) |
+|---|---|---|---|---|
+| simulated (re-ID 80%) | | 0.656 | 0.589 | 0.963 / 0.969 |
+| **TAPNext++** | pattern | **0.787 (+20%)** | **0.776 (+32%)** | 0.885 / 0.871 |
+| TAPNext++ | plain | 0.946 (+44%) | 1.033 (+75%) | 0.855 / 0.850 |
+| CoTracker3 online | pattern | 1.119 (+71%) | 1.104 (+87%) | 0.916 / 0.933 |
+| CoTracker3 online | plain | 1.173 (+79%) | 1.288 (+119%) | 0.876 / 0.873 |
+| Track-On2 | pattern | 1.162 (+85%) | 0.992 (+71%) | 0.804 / 0.833 |
+| Track-On2 | plain | 1.342 (+114%) | 1.239 (+113%) | 0.744 / 0.812 |
+
+- Every row is worse than the simulated tracker (p ≤ 2×10⁻⁶; worse on 84–100% of episodes).
+- No blow-ups.
+- 19–32% of the real observations are "visible" claims for covered particles, and the filter takes them as is.
+
+**Predictions vs outcome:**
+
+| Prediction (written before the runs) | Outcome |
+|---|---|
+| Pattern re-ID 40–60% (short hides), < 30% (> 20 frames) | 55% / 19% ✓ |
+| Plain re-ID < 20% overall | 35% (TAPNext++) ✗, 17% (CoTracker3) ✓ |
+| CoTracker3 lowest on long hides | 10% / 4%, together with Track-On2 ✓ |
+| Filter cost TAPNext++ pattern +3 to +10%, plain +5 to +15% | +20/+32% and +44/+75% ✗ (much larger) |
+| cov95 below 0.93 with real trackers | 0.74–0.93 ✓ |
+
+## Verdict
+
+1. **The 80% re-ID assumption is not met by any tested tracker on rendered folding cloth.**
+   - Best: TAPNext++, 44% (pattern) / 35% (plain) on moved points, 60–65% counted the simulation's way.
+   - Under the plan's gate this is between "usable with a stated loss" (any-reappearance count) and "identity must
+     come from a coded cloth" (moved-point count).
+2. **A real tracker is now the largest error source.**
+   - The best tracker costs the filter +20% (VR-mid) to +32% (VR start) on patterned cloth, and +44% to +75% on
+     plain cloth.
+   - This is more than all motion-model gains since Phase 5.
+   - Every accuracy number measured with the simulated tracker is optimistic by at least this much.
+3. **TAPNext++ is clearly the best of the three**; CoTracker3 and Track-On2 (DINOv2) are far behind inside the filter.
+4. **Rendered video is the best case** (no blur, no sensor noise, simple hands). Real video will not be better.
+
+## Limits
+
+- Clean rendering; cylinder hands.
+- Track-On2 is the DINOv2 version on a pure-PyTorch attention copy (not checked against the compiled kernel), and was
+  run on 20 garments only.
+- The filter replays tracker labels without any gating or re-association. Part of the loss may be recoverable on the
+  filter side (next item).
+
+## Possible next steps (not started)
+
+1. **Filter-side robustness (hours):** do not take tracker "visible" claims at face value. Candidates:
+   - reject observations inconsistent with depth or with the expected layer;
+   - the existing robust update;
+   - drop labels that disagree with neighbours.
+
+   Measures how much of the loss is the filter's blind trust.
+2. **Fine-tune TAPNext++ on rendered folding cloth (days):** the renderer gives unlimited labelled training video.
+3. **Coded-print cloth, tested in simulation first:** identity from the print; a test-kit mode for the SDK.
+4. **Step 1b should train with the measured error pattern,** not the simulated one.
+
+## Files
+
+| What | File |
+|---|---|
+| Renderer | `studies/step2_render.py` |
+| Trackers + scoring + obs builder | `studies/step2_trackers.py`, log `studies/step2_trackers_log.txt` |
+| Filter replay | `studies/step2_replay.py`, log `studies/step2_replay_log.txt`; `Replay` in `perception/filters/observe.py` |
+| Raw tracker outputs | `studies/results/step2/` |
+| Third-party code + weights (not in git) | `third_party/` |

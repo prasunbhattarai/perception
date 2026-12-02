@@ -1,0 +1,1082 @@
+{
+ "cotracker3_online": {
+  "pattern": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7963595909231037,
+    "good_of_visible_moved": 0.40025727041138043,
+    "missed_of_visible": 0.11274634641074788,
+    "false_vis_of_hidden": 0.17237834019309028,
+    "false_vis_near_share": 0.5666185666185666,
+    "err_good_moved_median": 0.11830571696216978,
+    "reid_all": [
+     0.5087005108556832,
+     12528
+    ],
+    "reid_moved1": [
+     0.27447678614385373,
+     4157
+    ],
+    "reid_moved2": [
+     0.24430078257910853,
+     2939
+    ],
+    "reid_moved1_wrong": 0.10271830647101275,
+    "fps": 18.291814830320035,
+    "reid_moved1_hidden_1_2": [
+     0.41998773758430413,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.2909604519774011,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.1869009584664537,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.12755102040816327,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.09602649006622517,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7858395227079021,
+    "good_of_visible_moved": 0.5420720180736779,
+    "missed_of_visible": 0.11724095945452331,
+    "false_vis_of_hidden": 0.19822292910832945,
+    "false_vis_near_share": 0.5953400455194229,
+    "err_good_moved_median": 0.10011041096501168,
+    "reid_all": [
+     0.615350683722982,
+     6801
+    ],
+    "reid_moved1": [
+     0.34570877531340405,
+     2074
+    ],
+    "reid_moved2": [
+     0.27453769559032715,
+     1406
+    ],
+    "reid_moved1_wrong": 0.12391513982642237,
+    "fps": 20.71656583660761,
+    "reid_moved1_hidden_1_2": [
+     0.4661572052401747,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.33078880407124683,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.2507936507936508,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.20123839009287925,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.12598425196850394,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.79353556615275,
+    "good_of_visible_moved": 0.450404330246511,
+    "missed_of_visible": 0.11395288788073907,
+    "false_vis_of_hidden": 0.18019681050396258,
+    "false_vis_near_share": 0.5761765385504121,
+    "err_good_moved_median": 0.1103820523044289,
+    "reid_all": [
+     0.5462258782140824,
+     19329
+    ],
+    "reid_moved1": [
+     0.2981864869202375,
+     6231
+    ],
+    "reid_moved2": [
+     0.25408515535097814,
+     4345
+    ],
+    "reid_moved1_wrong": 0.1097737120847376,
+    "fps": 19.504190333463825,
+    "reid_moved1_hidden_1_2": [
+     0.43659206910090304,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.30517711171662126,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.20828905419766205,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.15367727771679474,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.1012311901504788,
+     731
+    ]
+   }
+  },
+  "plain": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7714021472515984,
+    "good_of_visible_moved": 0.2684944636416374,
+    "missed_of_visible": 0.14180528189937494,
+    "false_vis_of_hidden": 0.18511725707008228,
+    "false_vis_near_share": 0.44696861115092446,
+    "err_good_moved_median": 0.29423438747785174,
+    "reid_all": [
+     0.41993933588761173,
+     12528
+    ],
+    "reid_moved1": [
+     0.13591532355063748,
+     4157
+    ],
+    "reid_moved2": [
+     0.09288873766587274,
+     2939
+    ],
+    "reid_moved1_wrong": 0.1082511426509502,
+    "fps": 18.360779117314735,
+    "reid_moved1_hidden_1_2": [
+     0.23605150214592274,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.11864406779661017,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.0670926517571885,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.04421768707482993,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.046357615894039736,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7586022159990259,
+    "good_of_visible_moved": 0.44833786712158236,
+    "missed_of_visible": 0.14553756240107146,
+    "false_vis_of_hidden": 0.21380670913081046,
+    "false_vis_near_share": 0.4995171846500483,
+    "err_good_moved_median": 0.3006300483269114,
+    "reid_all": [
+     0.5458020879282458,
+     6801
+    ],
+    "reid_moved1": [
+     0.23529411764705882,
+     2074
+    ],
+    "reid_moved2": [
+     0.16216216216216217,
+     1406
+    ],
+    "reid_moved1_wrong": 0.13886210221793635,
+    "fps": 20.70065543103396,
+    "reid_moved1_hidden_1_2": [
+     0.34934497816593885,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.20610687022900764,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.17142857142857143,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.09287925696594428,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.023622047244094488,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.7679661122205843,
+    "good_of_visible_moved": 0.33208882222512065,
+    "missed_of_visible": 0.14280718154214236,
+    "false_vis_of_hidden": 0.1937963515570422,
+    "false_vis_near_share": 0.46450696491877247,
+    "err_good_moved_median": 0.2970943884300311,
+    "reid_all": [
+     0.4642247400279373,
+     19329
+    ],
+    "reid_moved1": [
+     0.16899374097255657,
+     6231
+    ],
+    "reid_moved2": [
+     0.11530494821634062,
+     4345
+    ],
+    "reid_moved1_wrong": 0.11844005777563794,
+    "fps": 19.530717274174346,
+    "reid_moved1_hidden_1_2": [
+     0.2767962308598351,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.14986376021798364,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.10201912858660998,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.06147091108671789,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.04240766073871409,
+     731
+    ]
+   }
+  }
+ },
+ "static": {
+  "pattern": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7100540163791601,
+    "good_of_visible_moved": 0.04360985698791838,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.10896566362758982,
+    "err_good_moved_median": 0.7788687195369473,
+    "reid_all": [
+     0.34953703703703703,
+     12528
+    ],
+    "reid_moved1": [
+     0.0656723598749098,
+     4157
+    ],
+    "reid_moved2": [
+     0.042531473290234774,
+     2939
+    ],
+    "reid_moved1_wrong": 0.9343276401250902,
+    "fps": 309787020.86131495,
+    "reid_moved1_hidden_1_2": [
+     0.11771919068056406,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.05508474576271186,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.025559105431309903,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.022108843537414966,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.02152317880794702,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.6032022403506636,
+    "good_of_visible_moved": 0.05786343307667481,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.08443380716792709,
+    "err_good_moved_median": 0.7211720041257728,
+    "reid_all": [
+     0.3683281870313189,
+     6801
+    ],
+    "reid_moved1": [
+     0.08100289296046287,
+     2074
+    ],
+    "reid_moved2": [
+     0.049786628733997154,
+     1406
+    ],
+    "reid_moved1_wrong": 0.9189971070395371,
+    "fps": 195178686.81337133,
+    "reid_moved1_hidden_1_2": [
+     0.1331877729257642,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.05597964376590331,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.02857142857142857,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.03715170278637771,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.023622047244094488,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.6813705462639442,
+    "good_of_visible_moved": 0.0486500586931003,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.10154431937524,
+    "err_good_moved_median": 0.7493645479862198,
+    "reid_all": [
+     0.3561487919706141,
+     19329
+    ],
+    "reid_moved1": [
+     0.07077515647568608,
+     6231
+    ],
+    "reid_moved2": [
+     0.04487917146144994,
+     4345
+    ],
+    "reid_moved1_wrong": 0.9292248435243139,
+    "fps": 252482853.8373431,
+    "reid_moved1_hidden_1_2": [
+     0.12328229289360032,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.055404178019981834,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.026567481402763018,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.027442371020856202,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.02188782489740082,
+     731
+    ]
+   }
+  },
+  "plain": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.7100540163791601,
+    "good_of_visible_moved": 0.04360985698791838,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.10896566362758982,
+    "err_good_moved_median": 0.7788687195369473,
+    "reid_all": [
+     0.34953703703703703,
+     12528
+    ],
+    "reid_moved1": [
+     0.0656723598749098,
+     4157
+    ],
+    "reid_moved2": [
+     0.042531473290234774,
+     2939
+    ],
+    "reid_moved1_wrong": 0.9343276401250902,
+    "fps": 294915965.155176,
+    "reid_moved1_hidden_1_2": [
+     0.11771919068056406,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.05508474576271186,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.025559105431309903,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.022108843537414966,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.02152317880794702,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.6032022403506636,
+    "good_of_visible_moved": 0.05786343307667481,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.08443380716792709,
+    "err_good_moved_median": 0.7211720041257728,
+    "reid_all": [
+     0.3683281870313189,
+     6801
+    ],
+    "reid_moved1": [
+     0.08100289296046287,
+     2074
+    ],
+    "reid_moved2": [
+     0.049786628733997154,
+     1406
+    ],
+    "reid_moved1_wrong": 0.9189971070395371,
+    "fps": 181758266.64398912,
+    "reid_moved1_hidden_1_2": [
+     0.1331877729257642,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.05597964376590331,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.02857142857142857,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.03715170278637771,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.023622047244094488,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.6813705462639442,
+    "good_of_visible_moved": 0.0486500586931003,
+    "missed_of_visible": 0.0,
+    "false_vis_of_hidden": 1.0,
+    "false_vis_near_share": 0.10154431937524,
+    "err_good_moved_median": 0.7493645479862198,
+    "reid_all": [
+     0.3561487919706141,
+     19329
+    ],
+    "reid_moved1": [
+     0.07077515647568608,
+     6231
+    ],
+    "reid_moved2": [
+     0.04487917146144994,
+     4345
+    ],
+    "reid_moved1_wrong": 0.9292248435243139,
+    "fps": 238337115.89958256,
+    "reid_moved1_hidden_1_2": [
+     0.12328229289360032,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.055404178019981834,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.026567481402763018,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.027442371020856202,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.02188782489740082,
+     731
+    ]
+   }
+  }
+ },
+ "tapnextpp": {
+  "pattern": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.8267901582067814,
+    "good_of_visible_moved": 0.4990793754886877,
+    "missed_of_visible": 0.0947855652508031,
+    "false_vis_of_hidden": 0.19555779607783308,
+    "false_vis_near_share": 0.6138660877823757,
+    "err_good_moved_median": 0.19001666176170548,
+    "reid_all": [
+     0.6036079182630907,
+     12528
+    ],
+    "reid_moved1": [
+     0.3877796487851816,
+     4157
+    ],
+    "reid_moved2": [
+     0.35216059884314393,
+     2939
+    ],
+    "reid_moved1_wrong": 0.128217464517681,
+    "fps": 17.240319562712568,
+    "reid_moved1_hidden_1_2": [
+     0.507050889025138,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.384180790960452,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.3801916932907348,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.29081632653061223,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.17218543046357615,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.8284183611347863,
+    "good_of_visible_moved": 0.6668357231776476,
+    "missed_of_visible": 0.09018629002800438,
+    "false_vis_of_hidden": 0.2163989080648738,
+    "false_vis_near_share": 0.6735335689045936,
+    "err_good_moved_median": 0.1643583659782803,
+    "reid_all": [
+     0.7325393324511101,
+     6801
+    ],
+    "reid_moved1": [
+     0.5400192864030858,
+     2074
+    ],
+    "reid_moved2": [
+     0.48862019914651494,
+     1406
+    ],
+    "reid_moved1_wrong": 0.14271938283510124,
+    "fps": 17.76214939410697,
+    "reid_moved1_hidden_1_2": [
+     0.6397379912663755,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.5012722646310432,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.4857142857142857,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.4551083591331269,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.29133858267716534,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.8272272357338266,
+    "good_of_visible_moved": 0.558399634798487,
+    "missed_of_visible": 0.09355092808979215,
+    "false_vis_of_hidden": 0.2018626212716346,
+    "false_vis_near_share": 0.6332164466446645,
+    "err_good_moved_median": 0.17911610056714805,
+    "reid_all": [
+     0.648973045682653,
+     19329
+    ],
+    "reid_moved1": [
+     0.4384528968062911,
+     6231
+    ],
+    "reid_moved2": [
+     0.39631760644418873,
+     4345
+    ],
+    "reid_moved1_wrong": 0.13304445514363666,
+    "fps": 17.501234478409767,
+    "reid_moved1_hidden_1_2": [
+     0.5547703180212014,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.4259763851044505,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.4155154091392136,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.34906695938529086,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.19288645690834474,
+     731
+    ]
+   }
+  },
+  "plain": {
+   "start": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.8059386742084076,
+    "good_of_visible_moved": 0.4093121799883976,
+    "missed_of_visible": 0.109641186483842,
+    "false_vis_of_hidden": 0.23522056799450777,
+    "false_vis_near_share": 0.5244983996728847,
+    "err_good_moved_median": 0.36778155224308506,
+    "reid_all": [
+     0.5460568326947637,
+     12528
+    ],
+    "reid_moved1": [
+     0.2994948280009622,
+     4157
+    ],
+    "reid_moved2": [
+     0.2606328683225587,
+     2939
+    ],
+    "reid_moved1_wrong": 0.13567476545585758,
+    "fps": 17.213726702627927,
+    "reid_moved1_hidden_1_2": [
+     0.42673206621704474,
+     1631
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.2951977401129944,
+     708
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.2507987220447284,
+     626
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.20408163265306123,
+     588
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.10430463576158941,
+     604
+    ]
+   },
+   "mid": {
+    "episodes": 70,
+    "garments": 70,
+    "good_of_visible": 0.812175818823816,
+    "good_of_visible_moved": 0.6103093734150952,
+    "missed_of_visible": 0.09528795811518324,
+    "false_vis_of_hidden": 0.24196150699281985,
+    "false_vis_near_share": 0.5623044591220807,
+    "err_good_moved_median": 0.3349433764958215,
+    "reid_all": [
+     0.6884281723275989,
+     6801
+    ],
+    "reid_moved1": [
+     0.45901639344262296,
+     2074
+    ],
+    "reid_moved2": [
+     0.38975817923186346,
+     1406
+    ],
+    "reid_moved1_wrong": 0.19382835101253615,
+    "fps": 17.74019606257252,
+    "reid_moved1_hidden_1_2": [
+     0.584061135371179,
+     916
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.43256997455470736,
+     393
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.39365079365079364,
+     315
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.29102167182662536,
+     323
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.2283464566929134,
+     127
+    ]
+   },
+   "all": {
+    "episodes": 140,
+    "garments": 70,
+    "good_of_visible": 0.8076129837784481,
+    "good_of_visible_moved": 0.48038672231642104,
+    "missed_of_visible": 0.10578818176766867,
+    "false_vis_of_hidden": 0.23725982780237523,
+    "false_vis_near_share": 0.5361620810015014,
+    "err_good_moved_median": 0.35401026681491293,
+    "reid_all": [
+     0.596150861399969,
+     19329
+    ],
+    "reid_moved1": [
+     0.35259187931311187,
+     6231
+    ],
+    "reid_moved2": [
+     0.30241657077100115,
+     4345
+    ],
+    "reid_moved1_wrong": 0.15503129513721714,
+    "fps": 17.476961382600223,
+    "reid_moved1_hidden_1_2": [
+     0.48331370239497445,
+     2547
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.3442325158946412,
+     1101
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.29861849096705634,
+     941
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.2349066959385291,
+     911
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.12585499316005472,
+     731
+    ]
+   }
+  }
+ },
+ "trackon2": {
+  "pattern": {
+   "start": {
+    "episodes": 20,
+    "garments": 20,
+    "good_of_visible": 0.8145097039421269,
+    "good_of_visible_moved": 0.4896013864818024,
+    "missed_of_visible": 0.11020108990088913,
+    "false_vis_of_hidden": 0.1681999386691199,
+    "false_vis_near_share": 0.5153448799756912,
+    "err_good_moved_median": 0.08137852734725605,
+    "reid_all": [
+     0.539417828987265,
+     3298
+    ],
+    "reid_moved1": [
+     0.26754832146490337,
+     983
+    ],
+    "reid_moved2": [
+     0.2116788321167883,
+     685
+    ],
+    "reid_moved1_wrong": 0.1790437436419125,
+    "fps": 7.696987103922872,
+    "reid_moved1_hidden_1_2": [
+     0.39552238805970147,
+     402
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.2934131736526946,
+     167
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.1917808219178082,
+     146
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.13768115942028986,
+     138
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.06153846153846154,
+     130
+    ]
+   },
+   "mid": {
+    "episodes": 20,
+    "garments": 20,
+    "good_of_visible": 0.7761450221887298,
+    "good_of_visible_moved": 0.5405537459283387,
+    "missed_of_visible": 0.14368249183622206,
+    "false_vis_of_hidden": 0.20533370181014232,
+    "false_vis_near_share": 0.4781965006729475,
+    "err_good_moved_median": 0.07943962510598898,
+    "reid_all": [
+     0.5781799899446959,
+     1989
+    ],
+    "reid_moved1": [
+     0.30244755244755245,
+     572
+    ],
+    "reid_moved2": [
+     0.23759791122715404,
+     383
+    ],
+    "reid_moved1_wrong": 0.18706293706293706,
+    "fps": 8.33596695477238,
+    "reid_moved1_hidden_1_2": [
+     0.42084942084942084,
+     259
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.3153153153153153,
+     111
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.13636363636363635,
+     88
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.1625,
+     80
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.11764705882352941,
+     34
+    ]
+   },
+   "all": {
+    "episodes": 40,
+    "garments": 20,
+    "good_of_visible": 0.8039333364110614,
+    "good_of_visible_moved": 0.5085320101657993,
+    "missed_of_visible": 0.1194312358616869,
+    "false_vis_of_hidden": 0.17994041013901388,
+    "false_vis_near_share": 0.5019423132951345,
+    "err_good_moved_median": 0.08078586586639586,
+    "reid_all": [
+     0.5540003782863627,
+     5287
+    ],
+    "reid_moved1": [
+     0.28038585209003214,
+     1555
+    ],
+    "reid_moved2": [
+     0.2209737827715356,
+     1068
+    ],
+    "reid_moved1_wrong": 0.1819935691318328,
+    "fps": 8.016477029347627,
+    "reid_moved1_hidden_1_2": [
+     0.405446293494705,
+     661
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.302158273381295,
+     278
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.17094017094017094,
+     234
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.14678899082568808,
+     218
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.07317073170731707,
+     164
+    ]
+   }
+  },
+  "plain": {
+   "start": {
+    "episodes": 20,
+    "garments": 20,
+    "good_of_visible": 0.8014436406513911,
+    "good_of_visible_moved": 0.427209705372617,
+    "missed_of_visible": 0.1182000701105835,
+    "false_vis_of_hidden": 0.20957272820198303,
+    "false_vis_near_share": 0.4405560297524692,
+    "err_good_moved_median": 0.20482737732961723,
+    "reid_all": [
+     0.49727107337780474,
+     3298
+    ],
+    "reid_moved1": [
+     0.20651068158697863,
+     983
+    ],
+    "reid_moved2": [
+     0.15328467153284672,
+     685
+    ],
+    "reid_moved1_wrong": 0.2034587995930824,
+    "fps": 7.807832978098373,
+    "reid_moved1_hidden_1_2": [
+     0.291044776119403,
+     402
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.19161676646706588,
+     167
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.1643835616438356,
+     146
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.13768115942028986,
+     138
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.08461538461538462,
+     130
+    ]
+   },
+   "mid": {
+    "episodes": 20,
+    "garments": 20,
+    "good_of_visible": 0.770451310391024,
+    "good_of_visible_moved": 0.4835504885993485,
+    "missed_of_visible": 0.14736665829356108,
+    "false_vis_of_hidden": 0.2637004283542905,
+    "false_vis_near_share": 0.381261789981136,
+    "err_good_moved_median": 0.1998149402202043,
+    "reid_all": [
+     0.555052790346908,
+     1989
+    ],
+    "reid_moved1": [
+     0.25874125874125875,
+     572
+    ],
+    "reid_moved2": [
+     0.16971279373368145,
+     383
+    ],
+    "reid_moved1_wrong": 0.22202797202797203,
+    "fps": 8.343882531679128,
+    "reid_moved1_hidden_1_2": [
+     0.35135135135135137,
+     259
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.2882882882882883,
+     111
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.13636363636363635,
+     88
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.1625,
+     80
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.0,
+     34
+    ]
+   },
+   "all": {
+    "episodes": 40,
+    "garments": 20,
+    "good_of_visible": 0.7928996814551498,
+    "good_of_visible_moved": 0.4481423211908508,
+    "missed_of_visible": 0.12624070910853608,
+    "false_vis_of_hidden": 0.2266861222029026,
+    "false_vis_near_share": 0.41874807277212456,
+    "err_good_moved_median": 0.2031369382008725,
+    "reid_all": [
+     0.5190088897295253,
+     5287
+    ],
+    "reid_moved1": [
+     0.2257234726688103,
+     1555
+    ],
+    "reid_moved2": [
+     0.15917602996254682,
+     1068
+    ],
+    "reid_moved1_wrong": 0.21028938906752412,
+    "fps": 8.07585775488875,
+    "reid_moved1_hidden_1_2": [
+     0.3146747352496218,
+     661
+    ],
+    "reid_moved1_hidden_3_5": [
+     0.2302158273381295,
+     278
+    ],
+    "reid_moved1_hidden_6_10": [
+     0.15384615384615385,
+     234
+    ],
+    "reid_moved1_hidden_11_20": [
+     0.14678899082568808,
+     218
+    ],
+    "reid_moved1_hidden_21_up": [
+     0.06707317073170732,
+     164
+    ]
+   }
+  }
+ }
+}

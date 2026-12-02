@@ -124,10 +124,10 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
             if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
                 T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
             obs = None
-            if cfg.obs_model in ("assoc", "depth", "tracks"):
-                from ..filters.observe import Associator, DepthAnchors, Tracks
+            if cfg.obs_model in ("assoc", "depth", "tracks", "replay"):
+                from ..filters.observe import Associator, DepthAnchors, Tracks, Replay
                 T_ = ep.meta.get("template")
-                cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks}[cfg.obs_model]
+                cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks, "replay": Replay}[cfg.obs_model]
                 op = dict(cfg.obs_params or {})
                 if cfg.tangent_guard: op["guard_frames"] = int(cfg.tangent_guard)
                 if cfg.calib_labels != "all": op["calib_labels"] = cfg.calib_labels

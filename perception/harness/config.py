@@ -9,7 +9,7 @@ import json
 
 IMPLEMENTED = {
     "free_space": ["off", "project", "depth", "silhouette", "both"], "depth_order": ["off", "on"], "noise_model": ["scalar", "hetero"],
-    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off", "on"], "obs_model": ["oracle", "assoc", "depth", "tracks"],
+    "update": ["enkf", "robust"], "backbone": ["learned", "physics", "hybrid"], "param_aug": ["off", "on"], "obs_model": ["oracle", "assoc", "depth", "tracks", "replay"],
     "mixture_k": [1], "topology_mode": ["static", "auto"],
 }
 

@@ -1,0 +1,232 @@
+obs Tshirt_00074_000013: 16 runs
+obs Tshirt_00305_000043: 8 runs
+obs Tshirt_00409_000054: 4 runs
+obs Tshirt_00564_000076: 4 runs
+obs Tshirt_00637_000087: 4 runs
+obs Tshirt_01035_000134: 4 runs
+obs Tshirt_01154_000147: 4 runs
+obs Tshirt_01253_000161: 4 runs
+obs Tshirt_01330_000175: 4 runs
+obs Tshirt_01411_000189: 4 runs
+obs Tshirt_01478_000200: 4 runs
+obs Tshirt_01488_000202: 4 runs
+obs Tshirt_01762_000239: 4 runs
+obs Tshirt_01851_000251: 4 runs
+obs Tshirt_01865_000253: 4 runs
+obs Tshirt_02072_000268: 4 runs
+obs Tshirt_02147_000275: 4 runs
+obs Tshirt_02180_000281: 4 runs
+obs Tshirt_02327_000296: 4 runs
+obs Tshirt_02472_000312: 4 runs
+obs Tshirt_02485_000315: 4 runs
+obs Tshirt_02527_000326: 4 runs
+obs Tshirt_02575_000329: 4 runs
+obs Tshirt_02752_000350: 4 runs
+obs Tshirt_02823_000356: 4 runs
+obs Tshirt_02948_000367: 4 runs
+obs Tshirt_03006_000373: 4 runs
+obs Tshirt_03032_000376: 4 runs
+obs Tshirt_03072_000383: 4 runs
+obs Tshirt_03490_000436: 4 runs
+obs Tshirt_03660_000452: 4 runs
+obs Tshirt_03676_000454: 4 runs
+obs Tshirt_03700_000459: 4 runs
+obs Tshirt_03738_000465: 4 runs
+obs Tshirt_03752_000467: 4 runs
+obs Tshirt_03782_000471: 4 runs
+obs Tshirt_03905_000487: 4 runs
+obs Tshirt_03912_000489: 4 runs
+obs Tshirt_03994_000505: 4 runs
+obs Tshirt_04096_000518: 4 runs
+obs Tshirt_04340_000542: 4 runs
+obs Tshirt_04406_000551: 4 runs
+obs Tshirt_04509_000563: 4 runs
+obs Tshirt_04706_000603: 4 runs
+obs Tshirt_04736_000612: 4 runs
+obs Tshirt_04824_000621: 4 runs
+obs Tshirt_04891_000628: 4 runs
+obs Tshirt_05042_000646: 4 runs
+obs Tshirt_05110_000658: 4 runs
+obs Tshirt_05371_000693: 4 runs
+obs Tshirt_05389_000697: 4 runs
+obs Tshirt_05617_000729: 4 runs
+obs Tshirt_05700_000742: 4 runs
+obs Tshirt_05866_000761: 4 runs
+obs Tshirt_06148_000791: 4 runs
+obs Tshirt_06152_000793: 4 runs
+obs Tshirt_06297_000811: 4 runs
+obs Tshirt_06370_000820: 4 runs
+obs Tshirt_06660_000852: 4 runs
+obs Tshirt_06668_000853: 4 runs
+obs Tshirt_06698_000858: 4 runs
+obs Tshirt_06874_000886: 4 runs
+obs Tshirt_06912_000892: 4 runs
+obs Tshirt_06949_000900: 4 runs
+obs Tshirt_07048_000915: 4 runs
+obs Tshirt_07068_000918: 4 runs
+obs Tshirt_07188_000931: 4 runs
+obs Tshirt_07237_000936: 4 runs
+obs Tshirt_07365_000952: 4 runs
+obs Tshirt_07516_000980: 4 runs
+done tapnextpp pattern vr_mid median hid=0.7868 n=70 (884s)
+done tapnextpp pattern vr_start median hid=0.7762 n=70 (1651s)
+done tapnextpp plain vr_mid median hid=0.9462 n=70 (898s)
+done tapnextpp plain vr_start median hid=1.0332 n=70 (1292s)
+obs Tshirt_00305_000043: 4 runs
+obs Tshirt_00409_000054: 8 runs
+obs Tshirt_00564_000076: 8 runs
+obs Tshirt_00637_000087: 8 runs
+obs Tshirt_01035_000134: 8 runs
+obs Tshirt_01154_000147: 8 runs
+obs Tshirt_01253_000161: 8 runs
+obs Tshirt_01330_000175: 8 runs
+obs Tshirt_01411_000189: 8 runs
+obs Tshirt_01478_000200: 8 runs
+obs Tshirt_01488_000202: 8 runs
+obs Tshirt_01762_000239: 8 runs
+obs Tshirt_01851_000251: 8 runs
+obs Tshirt_01865_000253: 4 runs
+obs Tshirt_02072_000268: 4 runs
+obs Tshirt_02147_000275: 4 runs
+obs Tshirt_02180_000281: 4 runs
+obs Tshirt_02327_000296: 4 runs
+obs Tshirt_02472_000312: 4 runs
+obs Tshirt_02485_000315: 4 runs
+obs Tshirt_02527_000326: 4 runs
+obs Tshirt_02575_000329: 4 runs
+obs Tshirt_02752_000350: 4 runs
+obs Tshirt_02823_000356: 4 runs
+obs Tshirt_02948_000367: 4 runs
+obs Tshirt_03006_000373: 4 runs
+obs Tshirt_03032_000376: 4 runs
+obs Tshirt_03072_000383: 4 runs
+obs Tshirt_03490_000436: 4 runs
+obs Tshirt_03660_000452: 4 runs
+obs Tshirt_03676_000454: 4 runs
+obs Tshirt_03700_000459: 4 runs
+obs Tshirt_03738_000465: 4 runs
+obs Tshirt_03752_000467: 4 runs
+obs Tshirt_03782_000471: 4 runs
+obs Tshirt_03905_000487: 4 runs
+obs Tshirt_03912_000489: 4 runs
+obs Tshirt_03994_000505: 4 runs
+obs Tshirt_04096_000518: 4 runs
+obs Tshirt_04340_000542: 4 runs
+obs Tshirt_04406_000551: 4 runs
+obs Tshirt_04509_000563: 4 runs
+obs Tshirt_04706_000603: 4 runs
+obs Tshirt_04736_000612: 4 runs
+obs Tshirt_04824_000621: 4 runs
+obs Tshirt_04891_000628: 4 runs
+obs Tshirt_05042_000646: 4 runs
+obs Tshirt_05110_000658: 4 runs
+obs Tshirt_05371_000693: 4 runs
+obs Tshirt_05389_000697: 4 runs
+obs Tshirt_05617_000729: 4 runs
+obs Tshirt_05700_000742: 4 runs
+obs Tshirt_05866_000761: 4 runs
+obs Tshirt_06148_000791: 4 runs
+obs Tshirt_06152_000793: 4 runs
+obs Tshirt_06297_000811: 4 runs
+obs Tshirt_06370_000820: 4 runs
+obs Tshirt_06660_000852: 4 runs
+obs Tshirt_06668_000853: 4 runs
+obs Tshirt_06698_000858: 4 runs
+obs Tshirt_06874_000886: 4 runs
+obs Tshirt_06912_000892: 4 runs
+obs Tshirt_06949_000900: 4 runs
+obs Tshirt_07048_000915: 4 runs
+obs Tshirt_07068_000918: 4 runs
+obs Tshirt_07188_000931: 4 runs
+obs Tshirt_07237_000936: 4 runs
+obs Tshirt_07365_000952: 4 runs
+obs Tshirt_07516_000980: 4 runs
+done cotracker3_online pattern vr_mid median hid=1.1188 n=70 (450s)
+done cotracker3_online pattern vr_start median hid=1.1038 n=70 (1069s)
+done cotracker3_online plain vr_mid median hid=1.1734 n=70 (635s)
+done cotracker3_online plain vr_start median hid=1.2880 n=70 (1098s)
+obs Tshirt_00305_000043: 4 runs
+obs Tshirt_00409_000054: 4 runs
+obs Tshirt_00564_000076: 4 runs
+obs Tshirt_00637_000087: 4 runs
+obs Tshirt_01035_000134: 4 runs
+obs Tshirt_01154_000147: 4 runs
+obs Tshirt_01253_000161: 4 runs
+obs Tshirt_01330_000175: 4 runs
+obs Tshirt_01411_000189: 4 runs
+obs Tshirt_01478_000200: 4 runs
+obs Tshirt_01488_000202: 4 runs
+obs Tshirt_01762_000239: 4 runs
+obs Tshirt_01851_000251: 4 runs
+obs Tshirt_01865_000253: 8 runs
+obs Tshirt_02072_000268: 8 runs
+obs Tshirt_02147_000275: 8 runs
+obs Tshirt_02180_000281: 8 runs
+obs Tshirt_02327_000296: 8 runs
+obs Tshirt_02472_000312: 8 runs
+obs Tshirt_02485_000315: 4 runs
+obs Tshirt_02527_000326: 4 runs
+obs Tshirt_02575_000329: 4 runs
+obs Tshirt_02752_000350: 4 runs
+obs Tshirt_02823_000356: 4 runs
+obs Tshirt_02948_000367: 4 runs
+obs Tshirt_03006_000373: 4 runs
+obs Tshirt_03032_000376: 4 runs
+obs Tshirt_03072_000383: 4 runs
+obs Tshirt_03490_000436: 4 runs
+obs Tshirt_03660_000452: 4 runs
+obs Tshirt_03676_000454: 4 runs
+obs Tshirt_03700_000459: 4 runs
+obs Tshirt_03738_000465: 4 runs
+obs Tshirt_03752_000467: 4 runs
+obs Tshirt_03782_000471: 4 runs
+obs Tshirt_03905_000487: 4 runs
+obs Tshirt_03912_000489: 4 runs
+obs Tshirt_03994_000505: 4 runs
+obs Tshirt_04096_000518: 4 runs
+obs Tshirt_04340_000542: 4 runs
+obs Tshirt_04406_000551: 4 runs
+obs Tshirt_04509_000563: 4 runs
+obs Tshirt_04706_000603: 4 runs
+obs Tshirt_04736_000612: 4 runs
+obs Tshirt_04824_000621: 4 runs
+obs Tshirt_04891_000628: 4 runs
+obs Tshirt_05042_000646: 4 runs
+obs Tshirt_05110_000658: 4 runs
+obs Tshirt_05371_000693: 4 runs
+obs Tshirt_05389_000697: 4 runs
+obs Tshirt_05617_000729: 4 runs
+obs Tshirt_05700_000742: 4 runs
+obs Tshirt_05866_000761: 4 runs
+obs Tshirt_06148_000791: 4 runs
+obs Tshirt_06152_000793: 4 runs
+obs Tshirt_06297_000811: 4 runs
+obs Tshirt_06370_000820: 4 runs
+obs Tshirt_06660_000852: 4 runs
+obs Tshirt_06668_000853: 4 runs
+obs Tshirt_06698_000858: 4 runs
+obs Tshirt_06874_000886: 4 runs
+obs Tshirt_06912_000892: 4 runs
+obs Tshirt_06949_000900: 4 runs
+obs Tshirt_07048_000915: 4 runs
+obs Tshirt_07068_000918: 4 runs
+obs Tshirt_07188_000931: 4 runs
+obs Tshirt_07237_000936: 4 runs
+obs Tshirt_07365_000952: 4 runs
+obs Tshirt_07516_000980: 4 runs
+done trackon2 pattern vr_mid median hid=1.1623 n=20 (140s)
+done trackon2 pattern vr_start median hid=0.9919 n=20 (232s)
+done trackon2 plain vr_mid median hid=1.3422 n=20 (137s)
+done trackon2 plain vr_start median hid=1.2388 n=20 (232s)
+tapnextpp          pattern vr_mid   n=70 real 0.7868 vs simulated 0.6557 (+20.0%, mean +31.2%, worse on 84%, p=6.8e-10)  cov95 0.885 (sim 0.963)  obs/particle 0.45  good 0.87  on-hidden 0.29  blow-ups 0
+tapnextpp          pattern vr_start n=70 real 0.7762 vs simulated 0.5888 (+31.8%, mean +41.8%, worse on 97%, p=4.6e-13)  cov95 0.871 (sim 0.969)  obs/particle 0.47  good 0.90  on-hidden 0.22  blow-ups 0
+tapnextpp          plain   vr_mid   n=70 real 0.9462 vs simulated 0.6557 (+44.3%, mean +63.9%, worse on 99%, p=4.2e-13)  cov95 0.855 (sim 0.963)  obs/particle 0.46  good 0.82  on-hidden 0.31  blow-ups 0
+tapnextpp          plain   vr_start n=70 real 1.0332 vs simulated 0.5888 (+75.5%, mean +88.3%, worse on 100%, p=3.6e-13)  cov95 0.850 (sim 0.969)  obs/particle 0.49  good 0.86  on-hidden 0.26  blow-ups 0
+cotracker3_online  pattern vr_mid   n=70 real 1.1188 vs simulated 0.6557 (+70.6%, mean +89.9%, worse on 100%, p=3.6e-13)  cov95 0.916 (sim 0.963)  obs/particle 0.41  good 0.87  on-hidden 0.27  blow-ups 0
+cotracker3_online  pattern vr_start n=70 real 1.1038 vs simulated 0.5888 (+87.5%, mean +87.1%, worse on 99%, p=3.9e-13)  cov95 0.933 (sim 0.969)  obs/particle 0.43  good 0.92  on-hidden 0.19  blow-ups 0
+cotracker3_online  plain   vr_mid   n=70 real 1.1734 vs simulated 0.6557 (+79.0%, mean +96.1%, worse on 100%, p=3.6e-13)  cov95 0.876 (sim 0.963)  obs/particle 0.42  good 0.82  on-hidden 0.30  blow-ups 0
+cotracker3_online  plain   vr_start n=70 real 1.2880 vs simulated 0.5888 (+118.8%, mean +116.5%, worse on 100%, p=3.6e-13)  cov95 0.873 (sim 0.969)  obs/particle 0.43  good 0.88  on-hidden 0.21  blow-ups 0
+trackon2           pattern vr_mid   n=20 real 1.1623 vs simulated 0.6280 (+85.1%, mean +79.6%, worse on 100%, p=1.9e-06)  cov95 0.804 (sim 0.963)  obs/particle 0.44  good 0.81  on-hidden 0.28  blow-ups 0
+trackon2           pattern vr_start n=20 real 0.9919 vs simulated 0.5805 (+70.9%, mean +74.5%, worse on 100%, p=1.9e-06)  cov95 0.833 (sim 0.969)  obs/particle 0.46  good 0.89  on-hidden 0.19  blow-ups 0
+trackon2           plain   vr_mid   n=20 real 1.3422 vs simulated 0.6280 (+113.7%, mean +105.4%, worse on 100%, p=1.9e-06)  cov95 0.744 (sim 0.963)  obs/particle 0.47  good 0.77  on-hidden 0.32  blow-ups 0
+trackon2           plain   vr_start n=20 real 1.2388 vs simulated 0.5805 (+113.4%, mean +104.5%, worse on 100%, p=1.9e-06)  cov95 0.812 (sim 0.969)  obs/particle 0.48  good 0.86  on-hidden 0.21  blow-ups 0

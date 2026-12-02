@@ -324,3 +324,43 @@ class Tracks(Associator):
         return dict(tracked_correct=s["n_tracked_correct"] / max(s["n_tracked"], 1),
                     new_matched=s["n_new_matched"] / max(s["n_new"], 1), new_correct=s["n_new_correct"] / max(s["n_new_matched"], 1),
                     tracked_share=s["n_tracked"] / max(s["n_tracked"] + s["n_new"], 1))
+
+
+class Replay:
+    """Step 2d (NEXT_STEPS_PLAN.md): observations from a REAL point tracker run on rendered video of this episode
+    (studies/step2_trackers.py), replayed into the filter. Each tracked particle keeps the label of the query it was
+    started from; at each frame the tracker's pixel, back-projected with the rendered depth at that pixel, is the
+    observation, whenever the tracker flags the point visible. So the filter sees the tracker's real errors: drift,
+    jumps, wrong re-identifications, and 'visible' claims for covered points (which back-project onto the covering
+    layer). No geometric re-association is done (the tracker's identity is taken as is).
+    params: tracker (e.g. "tapnextpp"), texture ("pattern" | "plain"), dir (default studies/results/step2)."""
+
+    def __init__(self, ep, params=None, D=None, r_obs=0.1):
+        import os
+        from ..paths import ROOT
+        p = dict(params or {})
+        prot = "start" if ep.t0 == 0 else "mid"
+        d = p.get("dir") or os.path.join(ROOT, "studies", "results", "step2")
+        f = os.path.join(d, f"{p['tracker']}__{ep.name}__{p['texture']}__{prot}_obs.npz")
+        z = np.load(f)
+        nodes = np.asarray(ep.meta["nodes"])
+        if not np.array_equal(z["nodes_global"], nodes) or int(z["t0"]) != ep.t0:
+            raise ValueError(f"replay file does not match the episode: {f}")
+        self.ep, self.P, self.V = ep, z["P"], z["vis"]          # (frames from t0, Q, 3), (frames from t0, Q)
+        self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0)
+
+    def __call__(self, t, ens, trans):
+        k = t - self.ep.t0
+        P, v = self.P[k].astype(np.float64), self.V[k].astype(bool)
+        v = v & np.isfinite(P[:, 0])
+        Zt = np.where(v[:, None], P, np.nan)
+        s = self.stats; s["n"] += len(v); s["n_obs"] += int(v.sum())
+        if v.any():
+            e = np.linalg.norm(P[v] - self.ep.X[t][v], axis=1)
+            s["n_obs_good"] += int((e < 1.0).sum()); s["n_obs_hidden"] += int((~self.ep.V[t][v]).sum())
+        return v, Zt
+
+    def summary(self):
+        s = self.stats
+        return dict(replay_obs_share=s["n_obs"] / max(s["n"], 1), replay_obs_good=s["n_obs_good"] / max(s["n_obs"], 1),
+                    replay_obs_on_hidden=s["n_obs_hidden"] / max(s["n_obs"], 1))

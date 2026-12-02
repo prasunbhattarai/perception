@@ -18,3 +18,9 @@ experiments/results/calib_cache/
 
 # Harness run outputs (regenerable; can be large because of event logs)
 harness_results/
+
+# Third-party tracker code (Step 2; cloned from GitHub)
+third_party/
+
+# Step 2 raw per-run tracker outputs (~160 MB; regenerate with studies/step2_trackers.py run/obs)
+studies/results/step2/

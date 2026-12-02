@@ -1,6 +1,6 @@
 # Next steps plan: what to do after the project review
 
-Written 1 Dec 2026, in response to `PROJECT_REVIEW.md`. **Status (2 Dec): Step 0 done, Step 1a (Tops) failed and dropped; results in `NEXT_STEPS_RESULTS.md`.** Steps 1b onward not started.
+Written 1 Dec 2026, in response to `PROJECT_REVIEW.md`. **Status (2 Dec): Step 0 done; Step 1a (Tops) failed and dropped; Step 2 (real trackers) done: best tracker costs the filter +20% to +75%. Results in `NEXT_STEPS_RESULTS.md`.** Steps 1b, 3 onward not started.
 The only thing that was run is half of one small diagnostic (section 2.1).
 
 Sources: `PROJECT_REVIEW.md`, `PHASE5_PLAN.md`, `ROADMAP_TO_PHASE7.md`, `RESEARCH_BACKLOG.md`, `reports/`, a read of
