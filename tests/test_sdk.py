@@ -51,7 +51,7 @@ def sdk(seq, strict=False):
     from build_rgbench import INIT
     from perception.sdk import DeformableTracker, ReplayPointTracker
     meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json")))
-    video = np.load(os.path.join(OUT, f"{seq}_video.npz")); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))
+    video = dict(np.load(os.path.join(OUT, f"{seq}_video.npz"))); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))   # video loaded once: indexing a compressed npz re-decompresses on every access
     obs = np.load(os.path.join(OUT, f"tapnextpp__{seq}__real__start_obs.npz"))
     V, F = io.read_obj(io.mesh_path(meta["garment"]))
     tr = DeformableTracker(V + INIT, F, (meta["f"], meta["f"], meta["cu"], meta["cv"]), np.array(meta["W2C"]),

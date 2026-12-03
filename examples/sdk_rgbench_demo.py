@@ -21,7 +21,7 @@ def main(seq=SEQ):
     from build_rgbench import INIT
     from perception.sdk import DeformableTracker
     meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json")))
-    video = np.load(os.path.join(OUT, f"{seq}_video.npz")); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))
+    video = dict(np.load(os.path.join(OUT, f"{seq}_video.npz"))); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))   # video loaded once: indexing a compressed npz re-decompresses on every access
     V, F = io.read_obj(io.mesh_path(meta["garment"]))
     K = (meta["f"], meta["f"], meta["cu"], meta["cv"])
     tr = DeformableTracker(V + INIT, F, K, np.array(meta["W2C"]), preset="tshirt", session=seq)

@@ -6,6 +6,7 @@
 Options: --recorded-tracker  use the stored TAPNext++ output instead of running the tracker live (faster)
          --whole-object      estimate every template point (see perception/sdk/README.md before using)
          --no-open           do not open the browser
+         --force             with --all: redo recordings that already have a page (default: skip them, so --all resumes)
 
 Output: viewer/<sequence>.html (self-contained: images, estimates and the player in one file) and viewer/index.html.
 Recordings: RGBench real robot folds prepared by studies/real/build_rgbench.py (studies/results/real/<seq>_*.npz/json).
@@ -34,7 +35,7 @@ def run(seq, recorded_tracker=False, whole_object=False):
     from build_rgbench import INIT
     from perception.sdk import DeformableTracker, ReplayPointTracker
     meta = json.load(open(os.path.join(REAL, f"{seq}_meta.json")))
-    video = np.load(os.path.join(REAL, f"{seq}_video.npz")); ep = np.load(os.path.join(REAL, f"{seq}_episode.npz"))
+    video = dict(np.load(os.path.join(REAL, f"{seq}_video.npz"))); ep = np.load(os.path.join(REAL, f"{seq}_episode.npz"))   # video loaded once: indexing a compressed npz re-decompresses on every access
     V, F = io.read_obj(io.mesh_path(meta["garment"]))
     pt = None
     if recorded_tracker:
@@ -225,6 +226,8 @@ def main(argv):
         return
     last = None
     for s in names:
+        if "--all" in flags and "--force" not in flags and os.path.exists(os.path.join(OUT, f"{s}.html")):
+            print(f"skip {s} (page exists; --force to redo)", flush=True); continue
         print(f"running SDK on {s} ...", flush=True)
         info, frames = run(s, "--recorded-tracker" in flags, "--whole-object" in flags)
         last = write_page(info, frames)

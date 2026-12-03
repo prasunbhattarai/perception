@@ -7,7 +7,7 @@ import rgbench_io as io
 from build_rgbench import INIT
 from perception.sdk import DeformableTracker, ReplayPointTracker
 OUT = os.path.join(ROOT, "studies", "results", "real"); seq = "green_tshirt_fold_2025-07-28-18-21-20"
-meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json"))); video = np.load(os.path.join(OUT, f"{seq}_video.npz"))
+meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json"))); video = dict(np.load(os.path.join(OUT, f"{seq}_video.npz")))   # video loaded once: indexing a compressed npz re-decompresses on every access
 ep = np.load(os.path.join(OUT, f"{seq}_episode.npz")); obs = np.load(os.path.join(OUT, f"tapnextpp__{seq}__real__start_obs.npz"))
 V, F = io.read_obj(io.mesh_path(meta["garment"])); gpos, gflag = ep["gpos"][0].astype(np.float64), ep["gflag"][0]
 res = {}
