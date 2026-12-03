@@ -722,3 +722,19 @@ only has noisy tracker positions). Truth satisfies the tethers (p99 violation 0.
 → not met (−4.4% upper bound); not built.** Wrong-layer estimates almost always already obey the tethers: a particle
 placed on the other layer of a fold is about as close to the visible cloth as its true position, so distance limits
 cannot tell the layers apart (the PBD blend already enforces the near ones).
+
+## Research follow-up: multi-model forecast ensemble (3 Dec 2026)
+
+`studies/research_mix.py` (from the deep research program, `research_notes/DEEP_RESEARCH_REPORT.md`). Member i is
+moved by model i % 3: the reference 672-garment model + the two rest-coordinate models trained today (each alone
+was within noise of the reference). Real tracker (TAPNext++ + sceptical), current noise, dev 70.
+
+| Protocol | 3-model ensemble | Reference (1 model) | Change | Better on | p |
+|---|---|---|---|---|---|
+| VR-mid | **0.620** | 0.672 | **−7.7%** | 67% | 0.0005 |
+| VR start | **0.612** | 0.640 | **−4.4%** | 71% | 7e-7 |
+
+**Prediction** (written before): −1% to −4%. **PASSES** the rule (≥ 3% on VR-mid, p < 0.05, VR start not worse).
+Different models' systematic drift errors partly cancel in the ensemble mean, which single-model changes cannot do.
+Note (verification.md): the bias formula often quoted for this is not in Hagedorn et al. 2005; the result is empirical.
+Next: confirm on the 208-garment test sets; try more / more diverse members (different seeds, data orders).
