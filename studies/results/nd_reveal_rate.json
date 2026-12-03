@@ -1,0 +1,62 @@
+{
+ "vr_start": {
+  "e0.25": {
+   "D_star": 1.7857142857142856,
+   "reveals_per_min_median": 159.2649077321946,
+   "p90": 200.72289156626508,
+   "share_episodes_none": 0.0,
+   "episodes": 278
+  },
+  "e0.5": {
+   "D_star": 3.571428571428571,
+   "reveals_per_min_median": 74.07407407407409,
+   "p90": 91.60535117056858,
+   "share_episodes_none": 0.0,
+   "episodes": 278
+  },
+  "e1.0": {
+   "D_star": 7.142857142857142,
+   "reveals_per_min_median": 29.26829268292683,
+   "p90": 40.0,
+   "share_episodes_none": 0.0,
+   "episodes": 278
+  },
+  "e2.0": {
+   "D_star": 14.285714285714285,
+   "reveals_per_min_median": 0.0,
+   "p90": 8.368544600938968,
+   "share_episodes_none": 0.802158273381295,
+   "episodes": 278
+  }
+ },
+ "vr_mid": {
+  "e0.25": {
+   "D_star": 1.7857142857142856,
+   "reveals_per_min_median": 166.66666666666666,
+   "p90": 217.36943907156675,
+   "share_episodes_none": 0.01079136690647482,
+   "episodes": 278
+  },
+  "e0.5": {
+   "D_star": 3.571428571428571,
+   "reveals_per_min_median": 75.0,
+   "p90": 97.75984812529661,
+   "share_episodes_none": 0.039568345323741004,
+   "episodes": 278
+  },
+  "e1.0": {
+   "D_star": 7.142857142857142,
+   "reveals_per_min_median": 28.57142857142857,
+   "p90": 42.85714285714286,
+   "share_episodes_none": 0.07553956834532374,
+   "episodes": 278
+  },
+  "e2.0": {
+   "D_star": 14.285714285714285,
+   "reveals_per_min_median": 0.0,
+   "p90": 0.0,
+   "share_episodes_none": 0.9028776978417267,
+   "episodes": 278
+  }
+ }
+}

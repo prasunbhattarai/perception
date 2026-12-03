@@ -49,6 +49,8 @@ Sülar Table 4; dataset link status). See `MASTER_RESEARCH_REPORT.md` §16 and t
 
 ## 3. Open inconsistencies to resolve
 
+- **Simulator-in-the-loop towel numbers (arXiv 2606.24552):** `manipulation_round2.md` line 277 says "a better state estimator raises towel folding from 3/10 to 8/10" — this mixes rows. Its own table (lines 306–307): single-arm full system 9/10 vs weaker (DPM) estimator 6/10; dual-arm 8/10 vs 3/10 (3/10 single-arm is the base policy without MPPI). The master report's "9/10 → 6/10 and 8/10 → 3/10" is correct.
+
 - **Non-crossing gain re-estimated downward** (`POTENTIAL_SOLUTIONS.md`, D3a): crossed estimates carry 22–23% of hidden
   error, but ~79% of wrong-layer squared error is in-plane, which side memory does not fix directly. Arithmetic
   suggests ~2–3% unless correct side memory also improves later in-plane forecasts. The earlier −5% to −10%
@@ -80,3 +82,14 @@ enumeration, from the topology researcher), plus any `nd_math_*.py` written for 
 2. Run experiment 1 above (D2a) first: it is cheap and decides whether the filter's state definition changes.
 3. Keep the project's rules: prediction and pass rule written before each run; never more than 2 heavy jobs at once
    (15 GB RAM); VR-mid and VR start both reported; real-tracker numbers as the headline.
+
+
+## 6. Interdisciplinary round (3 Dec, late) — what remains
+
+- Documents complete (8). Five of them carry an "Update after writing" notice: their bodies show partial N10 rows;
+  the final N10 table is in `research_notes/DOM interdisciplinary technology discovery/own_experiments.md`.
+- Not done: vendor quotes (EM tracker price not found; most tactile sensors, grippers, industrial machines);
+  lead times; the 25 experiments in `CROSS_DISCIPLINARY_EXPERIMENTS.md` except X-01..X-03 (= N12, N10, N11);
+  the float32 GPU port of the EnKF update; profiling of the unexplained ~150–250 ms/frame in the harness (X-05).
+- Researcher coverage gaps are listed at the end of each note in that folder (several numbers are from search
+  excerpts only and are marked so).

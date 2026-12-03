@@ -1,0 +1,84 @@
+{
+ "throughput_MBps": {
+  "RGB-D 1280x720 @30 (RGB8 + depth16), one camera": 138.24,
+  "  of which RGB only": 82.944,
+  "RGB-D 848x480 @30, one camera": 61.056,
+  "RGB-D 640x480 @30, one camera": 46.08,
+  "RGB-D 1280x720 @30, three cameras (A3 multi-view)": 414.72,
+  "DIGIT 360 max, one finger (PUB 148 MB/s)": 148.0,
+  "DIGIT 360 max, two fingers": 296.0,
+  "DIGIT 360 max, four fingers (bimanual)": 592.0,
+  "NDI Aurora 32 coils x 40 Hz x 32 B/record (record size ASM)": 0.04096,
+  "Polhemus Viper 16 sensors x 960 Hz x 32 B (record size ASM)": 0.49152,
+  "ReSkin 400 Hz x 15 values x 4 B": 0.024,
+  "XELA uSPa 44: 16 taxels x 3 axes x 500 Hz x 2 B (2 B ASM)": 0.048,
+  "Wrist F/T 6 axes x 500 Hz x 4 B (500 Hz as in arXiv 2509.26308)": 0.012,
+  "Event camera peak 1.06 Gev/s x 4 B/event (4 B ASM)": 4240.0,
+  "Polarisation camera 2448x2048 8-bit, per FRAME (rate not found)": 5.013504,
+  "Ensemble state 48x225x3 fp32 @30 Hz": 3.888,
+  "Ensemble state 48x225x3 fp32 @10 Hz": 1.296,
+  "Belief summary 225 x (3 pos + 9 cov) fp32 @30 Hz": 0.324
+ },
+ "fits": {
+  "forecast_vs_B": 0.9813657885094674,
+  "forecast_vs_Q": 1.4514265393201224,
+  "cpu_analysis_vs_m": 0.7933431792252582,
+  "cpu_analysis_vs_ne": 0.33268062953836114,
+  "gpu_speedup_m675": 16.283073673092158
+ },
+ "budgets": {
+  "today, research code (brief)": [
+   87.39495798319328,
+   278.8235294117647
+  ],
+  "core only, CPU analysis (MB)": [
+   102.2035294117647,
+   198.0435294117647
+  ],
+  "core only, GPU fp32 analysis (MB)": [
+   68.8295294117647,
+   76.6625294117647
+  ]
+ },
+ "duty": {
+  "track 5 Hz, predict 30 Hz, update 5 Hz (GPU analysis)": [
+   0.5269976470588236,
+   0.6447376470588235
+  ],
+  "track 8 Hz, predict 30 Hz, update 8 Hz (GPU analysis)": [
+   0.7115442352941177,
+   0.8433542352941177
+  ],
+  "track 10 Hz, predict 30 Hz, update 10 Hz (GPU analysis)": [
+   0.8345752941176471,
+   0.975765294117647
+  ],
+  "track 17 Hz, predict 30 Hz, update 17 Hz (GPU analysis)": [
+   1.2651839999999999,
+   1.439204
+  ]
+ },
+ "beacon_VR-mid": {
+  "origin": -1.3297619047619047,
+  "ols": [
+   -1.1589285714285713,
+   -2.049999999999996
+  ]
+ },
+ "beacon_VR start": {
+  "origin": -0.9297619047619047,
+  "ols": [
+   -1.0964285714285715,
+   2.000000000000007
+  ]
+ },
+ "bom": {
+  "A3-H minimal (UMI ~$200 secondary + 2 ReSkin < $30 each)": 260,
+  "A3-H with 2 GelSight Mini ($499 at launch each) + UMI": 1198,
+  "A1/A2 cell, upper reference: Mobile ALOHA $32k + 2 GelSight Mini": 32998,
+  "A1/A2 cell, ALOHA teleop < $20k + 2 ReSkin": 20060,
+  "A1/A2 + AGX Orin 64GB $1,999 edge option": 1999,
+  "A4 add-on: AGX Thor dev kit $3,499": 3499,
+  "GELLO leader arms x2 (~$250 each, secondary)": 500
+ }
+}

@@ -1,0 +1,3 @@
+done K=4 ndbeacon4_vr_start median hid=0.5788
+done K=8 ndbeacon8_vr_start median hid=0.5429
+done K=16 ndbeacon16_vr_start median hid=0.4992

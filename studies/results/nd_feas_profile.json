@@ -1,0 +1,246 @@
+{
+ "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "torch": "2.15.0+cu132",
+ "numpy": "2.5.4",
+ "forecast": [
+  {
+   "B": 48,
+   "Q": 225,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 5.916,
+   "ms_p95": 6.723,
+   "peak_MiB": 219.6
+  },
+  {
+   "B": 48,
+   "Q": 225,
+   "geo": false,
+   "fp16": false,
+   "split": 3,
+   "ms_median": 7.314,
+   "ms_p95": 12.212,
+   "peak_MiB": 17.9
+  },
+  {
+   "B": 48,
+   "Q": 225,
+   "geo": true,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 10.457,
+   "ms_p95": 10.981,
+   "peak_MiB": 116.8
+  },
+  {
+   "B": 48,
+   "Q": 225,
+   "geo": false,
+   "fp16": true,
+   "split": 1,
+   "ms_median": 6.17,
+   "ms_p95": 6.681,
+   "peak_MiB": 32.3
+  },
+  {
+   "B": 48,
+   "Q": 225,
+   "geo": true,
+   "fp16": true,
+   "split": 1,
+   "ms_median": 5.703,
+   "ms_p95": 6.315,
+   "peak_MiB": 100.4
+  },
+  {
+   "B": 24,
+   "Q": 225,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 3.088,
+   "ms_p95": 3.139,
+   "peak_MiB": 24.5
+  },
+  {
+   "B": 96,
+   "Q": 225,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 11.376,
+   "ms_p95": 11.951,
+   "peak_MiB": 90.0
+  },
+  {
+   "B": 192,
+   "Q": 225,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 23.975,
+   "ms_p95": 24.494,
+   "peak_MiB": 177.7
+  },
+  {
+   "B": 48,
+   "Q": 450,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 15.425,
+   "ms_p95": 16.042,
+   "peak_MiB": 89.6
+  },
+  {
+   "B": 48,
+   "Q": 900,
+   "geo": false,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 44.246,
+   "ms_p95": 44.853,
+   "peak_MiB": 177.4
+  },
+  {
+   "B": 48,
+   "Q": 900,
+   "geo": true,
+   "fp16": false,
+   "split": 1,
+   "ms_median": 93.03,
+   "ms_p95": 93.559,
+   "peak_MiB": 1351.8
+  }
+ ],
+ "analysis": [
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 150,
+   "ms_median": 22.778,
+   "ms_p95": 34.028
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 337,
+   "ms_median": 36.066,
+   "ms_p95": 40.425
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 675,
+   "ms_median": 61.664,
+   "ms_p95": 93.911
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 1300,
+   "ms_median": 128.763,
+   "ms_p95": 176.821
+  },
+  {
+   "ne": 24,
+   "Q": 225,
+   "m": 675,
+   "ms_median": 52.132,
+   "ms_p95": 72.924
+  },
+  {
+   "ne": 96,
+   "Q": 225,
+   "m": 675,
+   "ms_median": 73.364,
+   "ms_p95": 128.968
+  },
+  {
+   "ne": 192,
+   "Q": 225,
+   "m": 675,
+   "ms_median": 106.115,
+   "ms_p95": 129.101
+  },
+  {
+   "ne": 48,
+   "Q": 450,
+   "m": 675,
+   "ms_median": 121.933,
+   "ms_p95": 147.768
+  },
+  {
+   "ne": 48,
+   "Q": 450,
+   "m": 1350,
+   "ms_median": 198.89,
+   "ms_p95": 241.951
+  },
+  {
+   "ne": 48,
+   "Q": 900,
+   "m": 1350,
+   "ms_median": 409.399,
+   "ms_p95": 422.763
+  },
+  {
+   "ne": 48,
+   "Q": 900,
+   "m": 2700,
+   "ms_median": 707.475,
+   "ms_p95": 811.076
+  }
+ ],
+ "analysis_breakdown_m675": {
+  "process_noise": 14.207,
+  "anomalies_PHt_Sm": 3.228,
+  "localisation": 6.922,
+  "solve": 28.763,
+  "update": 0.92,
+  "recorder_cov": 0.493
+ },
+ "analysis_gpu": [
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 337,
+   "dtype": "float32",
+   "ms_median": 2.692,
+   "ms_p95": 2.762
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 675,
+   "dtype": "float32",
+   "ms_median": 3.787,
+   "ms_p95": 4.115
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 1300,
+   "dtype": "float32",
+   "ms_median": 7.382,
+   "ms_p95": 7.688
+  },
+  {
+   "ne": 48,
+   "Q": 225,
+   "m": 675,
+   "dtype": "float64",
+   "ms_median": 12.473,
+   "ms_p95": 12.612
+  },
+  {
+   "ne": 48,
+   "Q": 900,
+   "m": 2700,
+   "dtype": "float32",
+   "ms_median": 26.894,
+   "ms_p95": 27.458
+  }
+ ]
+}

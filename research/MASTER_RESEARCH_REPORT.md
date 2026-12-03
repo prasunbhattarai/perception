@@ -842,3 +842,32 @@ mean columns.
 **Net effect on the conclusions:** none of §0's conclusions changes. Confidence rises in L1 (now replicated on 208
 garments and opened at the source), in D2a (whole-garment state holds on test and Tops), and in treating the hidden
 error as random-type (calibration, decorrelated members). L5 shifts from "unvalidated" to "unknown".
+
+---
+
+## 17. Interdisciplinary technology round (3 Dec 2026, late): pointer and headline results
+
+A further investigation looked beyond DOM research for technologies, industrial practice and architectures from any
+field. Eight documents: `INTERDISCIPLINARY_RESEARCH.md`, `TECHNOLOGY_DISCOVERY.md` (169 technologies),
+`TECHNOLOGY_TRANSFER_ANALYSIS.md` (15 transfers), `COMPLETE_DOM_ARCHITECTURE.md` (6 architectures),
+`SYSTEM_BOTTLENECKS.md`, `INNOVATION_OPPORTUNITIES.md` (19 hypotheses), `ENGINEERING_FEASIBILITY.md`,
+`CROSS_DISCIPLINARY_EXPERIMENTS.md` (25 experiments). Notes: `research_notes/DOM interdisciplinary technology
+discovery/`.
+
+Headlines:
+1. No non-contact technology in any field examined locates cloth buried under folds at useful speed, cost and safety
+   (terahertz ≥ €100k and 6–25 s per garment; CT hours; radar ~3.75 cm; UWB/RFID coarser). Only instrumenting the
+   garment does (surgical EM trackers, ~1 mm, up to 32 coils).
+2. Every industry that handles cloth reliably removes hidden state instead of estimating it (standardise, singulate by
+   hanging, clamp corners, constrain on tables/rollers, temporary stiffening, reject path, human at the hardest step);
+   industry runs 600–1,500 items/h vs 30–157/h for research and learned folders.
+3. Own experiments (simulation, dev 70): in-garment beacons in the full EnKF give −6.1 / −12.2 / −20.3% (VR-mid) and
+   −1.7 / −7.8 / −15.2% (VR start) for 4 / 8 / 16 points — consistent but linear (~1% per point), go rule failed → a
+   test-kit / ground-truth instrument, not a deployment fix. A perfect backlit layer-count image makes error worse
+   (+3.0 / +6.0%). Holding buried error under ~4 cm would need a reveal about every 2 s → reveals are a between-stroke
+   check.
+4. Strategic reading: the field's biggest unmet need is REAL hidden-state ground truth; an EM-instrumented test
+   garment plus task metrics is a capability nobody offers and fits the project's testing-SDK goal.
+5. Engineering: the filter's correction step (float64 CPU, 23–129 ms) dominates its cost; a float32 GPU port would be
+   ~16× faster (2.7–7.4 ms), giving tracker + filter 13–14.5 Hz on the laptop; ~150–250 ms per frame in the research
+   harness is unprofiled.

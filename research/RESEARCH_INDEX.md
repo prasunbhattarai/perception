@@ -213,3 +213,26 @@ The earlier research scripts behind DRR (`studies/research_*.py`, `step4_*.py`, 
 **Superseded result files.** `studies/results/nd_cover_run1_abovebug.json` (wrong vertical direction; replaced by `nd_cover.json`). `studies/results/nd_views.json` uses splat radius 0.6, whose top-view false-visible floor is 0.29–0.31; the calibrated reading uses `nd_views_r1.0.json`.
 
 **All 45 inventory contradictions and 13 newly found ones**, each with its resolution, are listed in `research/PRIOR_RESEARCH_REEVALUATION.md` (final section).
+
+---
+
+## 10. Interdisciplinary technology round (3 Dec 2026, late)
+
+| Path | Content | Status |
+|---|---|---|
+| `research/INTERDISCIPLINARY_RESEARCH.md` | Fields outside DOM research: what each knows, principles, what transfers and why not | Current (N10 rows in body partial; see notice at top) |
+| `research/TECHNOLOGY_DISCOVERY.md` | Catalogue of 169 technologies with maturity class, specs, cost, fit to the core bottleneck; ranked top 15 | Current (notice at top) |
+| `research/TECHNOLOGY_TRANSFER_ANALYSIS.md` | 15 detailed transfers with compatibility checks and validation experiments | Current |
+| `research/COMPLETE_DOM_ARCHITECTURE.md` | Six complete architectures (A1–A6), interfaces, timing, reuse map, staged path | Current (notice at top) |
+| `research/SYSTEM_BOTTLENECKS.md` | Lifecycle components, bottleneck table, dependencies, project-specific bottlenecks | Current (notice at top) |
+| `research/INNOVATION_OPPORTUNITIES.md` | 19 testable hypotheses (I-1..I-19) ranked by value × probability / cost | Current (notice at top) |
+| `research/ENGINEERING_FEASIBILITY.md` | Latency budgets, measured filter profile, data rates, bills of materials, scaling | Current |
+| `research/CROSS_DISCIPLINARY_EXPERIMENTS.md` | 25 transfer experiments (X-01..X-25; X-01..03 done), dependency graph, decision tree | Current |
+| `research_notes/DOM interdisciplinary technology discovery/` | Brief, 8 researcher notes, own_experiments.md (N10–N12), SYNTHESIS_SPINE.md | Source notes |
+| `studies/nd_reveal_rate.py`, `nd_beacons.py`, `nd_layercount.py`, `nd_feas_profile.py`, `nd_feas_calc.py` (+ `results/nd_*.json`, logs) | N12 reveal rate, N10 beacons in the full EnKF, N11 layer-count image, filter timing profile, feasibility arithmetic | Results final |
+
+Where each subject is covered (this round): technologies by field → INTERDISCIPLINARY_RESEARCH / TECHNOLOGY_DISCOVERY;
+how to adapt them → TECHNOLOGY_TRANSFER_ANALYSIS; whole-system designs → COMPLETE_DOM_ARCHITECTURE; what blocks
+deployment → SYSTEM_BOTTLENECKS; testable new ideas → INNOVATION_OPPORTUNITIES; costs, timing, hardware →
+ENGINEERING_FEASIBILITY; experiments → CROSS_DISCIPLINARY_EXPERIMENTS (complements EXPERIMENTAL_ROADMAP);
+headline summary → MASTER_RESEARCH_REPORT §17.

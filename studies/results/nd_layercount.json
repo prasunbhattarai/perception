@@ -1,0 +1,20 @@
+{
+ "vr_mid": {
+  "hidden_particle_frames": 130777,
+  "share_in_single_layer_region": 0.07856121489252697,
+  "err_mean": 0.8173974203603731,
+  "err_mean_projected": 0.8419179575192469,
+  "change": 0.02999830504488643,
+  "err_median": 0.6131023938895147,
+  "err_median_projected": 0.654027709392045
+ },
+ "vr_start": {
+  "hidden_particle_frames": 301517,
+  "share_in_single_layer_region": 0.10088983374071778,
+  "err_mean": 0.8411772984380096,
+  "err_mean_projected": 0.892008065359798,
+  "change": 0.06042812498170913,
+  "err_median": 0.6418734960182727,
+  "err_median_projected": 0.7086471258575139
+ }
+}
