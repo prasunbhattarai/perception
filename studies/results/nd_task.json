@@ -1,0 +1,24 @@
+{
+ "vr_mid": {
+  "boundary_share": 0.6817406730541303,
+  "boundary_err_mean": 0.9506102480689219,
+  "interior_err_mean": 0.943955966577116,
+  "boundary_err_median": 0.7240799959538848,
+  "interior_err_median": 0.7156791638531821,
+  "grasps": 202,
+  "grasp_target_hidden_share": 0.47029702970297027,
+  "grasp_target_hidden_err_mean": 0.7653564228646904,
+  "grasp_target_hidden_err_median": 0.4796996184500907
+ },
+ "vr_start": {
+  "boundary_share": 0.6321832599820242,
+  "boundary_err_mean": 0.907513960755573,
+  "interior_err_mean": 0.8908412307809676,
+  "boundary_err_median": 0.7070762602245382,
+  "interior_err_median": 0.7001867206434399,
+  "grasps": 390,
+  "grasp_target_hidden_share": 0.3974358974358974,
+  "grasp_target_hidden_err_mean": 0.7230497499336271,
+  "grasp_target_hidden_err_median": 0.4688174860771717
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "vr_mid": {
+  "top_rule_agreement": 0.7628620256459843,
+  "hidden_particle_frames": 65384,
+  "top_sees_share_of_top_hidden": 0.03245442310045271,
+  "below_sees_share_of_top_hidden": 0.06523002569435947,
+  "obl0_sees_share_of_top_hidden": 0.025816713569068884,
+  "obl90_sees_share_of_top_hidden": 0.02619907010889514,
+  "obl180_sees_share_of_top_hidden": 0.026872017618989354,
+  "obl270_sees_share_of_top_hidden": 0.02728496268200171,
+  "any_of_4_oblique": 0.08933378196500673,
+  "below_or_any_oblique": 0.1458307842897345
+ },
+ "vr_start": {
+  "top_rule_agreement": 0.7818857120984576,
+  "hidden_particle_frames": 150691,
+  "top_sees_share_of_top_hidden": 0.030798123311942982,
+  "below_sees_share_of_top_hidden": 0.08860515890132788,
+  "obl0_sees_share_of_top_hidden": 0.02592722856706771,
+  "obl90_sees_share_of_top_hidden": 0.025117624808382717,
+  "obl180_sees_share_of_top_hidden": 0.02481236437478018,
+  "obl270_sees_share_of_top_hidden": 0.022396825291490535,
+  "any_of_4_oblique": 0.08080110955531518,
+  "below_or_any_oblique": 0.15890796397926885
+ }
+}

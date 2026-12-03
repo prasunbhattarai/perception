@@ -1,0 +1,28 @@
+{
+ "vr_mid": {
+  "A0": 0.9484924609200315,
+  "A": 0.8173974203603731,
+  "B": 0.7896034589878381,
+  "B_untracked_hidden": 0.6720971610076149,
+  "A_untracked_hidden": 0.8044094845725605,
+  "B_over_A": 0.9659970038071796,
+  "episodes": 70,
+  "B_better_share": 0.7285714285714285,
+  "median_of_episode_medians_A": 0.6063419622012404,
+  "median_of_episode_medians_B": 0.5845871188456647,
+  "wilcoxon_p": 0.00012500062189744137
+ },
+ "vr_start": {
+  "A0": 0.9013814515691138,
+  "A": 0.8411772984380096,
+  "B": 0.8171081593566049,
+  "B_untracked_hidden": 0.5165022894266719,
+  "A_untracked_hidden": 0.7065246747473083,
+  "B_over_A": 0.9713863663152834,
+  "episodes": 70,
+  "B_better_share": 0.6857142857142857,
+  "median_of_episode_medians_A": 0.6196160103911623,
+  "median_of_episode_medians_B": 0.6165073552829117,
+  "wilcoxon_p": 0.0004219825123975456
+ }
+}
