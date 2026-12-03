@@ -10,15 +10,20 @@ Prediction (written 3 Dec 2026, before training): open-loop hidden err5 -3% to -
 the real tracker -3% to -8% on VR-mid; wrong-layer share of the error down by a few points.
 Pass rule: dev VR-mid with the real tracker (TAPNext++ + sceptical, current noise) >= 3% better median, paired
 p < 0.05, VR start not worse; reported also with the simulated tracker.
-Usage: python -I studies/step4_rest.py train | run | table
+Round 2 (REST_V2=1, written 3 Dec 2026 after round 1 failed): frame 0 is flat but front and back panels overlap, so
+the only coordinate separating them (height) was ~0.03 after scaling. Round 2 keeps in-plane x, y (x0.1) and replaces
+height by an explicit layer label clamp(3 * (z - median z), -1, 1): upper panel ~ +1, lower ~ -1.
+Prediction: open-loop hidden err5 -2% to -6% vs 0.3767; dev VR-mid real tracker -2% to -6%. Same pass rule. Last round.
+Usage: [REST_V2=1] python -I studies/step4_rest.py train | run | table
 """
 import dataclasses, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "studies")); sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import numpy as np
 
-OUT = os.path.join(ROOT, "studies", "results", "step4_rest.json")
-MODEL = "experiments/results/pfvr_rest_nodev.pt"
+V2 = os.environ.get("REST_V2") == "1"     # round 2: explicit layer label (see PFS rest_v2)
+OUT = os.path.join(ROOT, "studies", "results", "step4_rest_v2.json" if V2 else "step4_rest.json")
+MODEL = "experiments/results/pfvr_rest_v2_nodev.pt" if V2 else "experiments/results/pfvr_rest_nodev.pt"
 VR = os.path.join(ROOT, "experiments", "vr")
 
 
@@ -45,7 +50,7 @@ def cmd_train():
     from pf_sim import evaluate
     tr = windows(load_vr(os.path.join(VR, "train_tshirt_big_nodev.npz")), 1); va = windows(load_vr(os.path.join(VR, "val.npz")), 2)
     print(f"training on {len(tr['C'])} windows", flush=True)
-    torch.manual_seed(0); m = PFS(use_vel=True, rest=True).to(DEV)
+    torch.manual_seed(0); m = PFS(use_vel=True, rest=True, rest_v2=V2).to(DEV)
     opt = torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=1e-4); bs, epochs = 64, 20
     n = len(tr["C"]); sch = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, total_steps=epochs * ((n + bs - 1) // bs), pct_start=0.1)
     best, state, t0 = 1e9, None, time.time()
@@ -83,7 +88,7 @@ def configs():
     import step4_layers as S4
     out = []
     for (ds, tag), ref in S4.configs().items():
-        out.append((ds, tag, ref, dataclasses.replace(ref, name=f"s4r_{tag[:4]}_{ds}", model_path=MODEL)))
+        out.append((ds, tag, ref, dataclasses.replace(ref, name=f"s4r{2 if V2 else ''}_{tag[:4]}_{ds}", model_path=MODEL)))
     return out
 
 

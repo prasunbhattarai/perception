@@ -30,11 +30,14 @@ class PFS(_Base):
 
     REST_SCALE = 0.1      # rest (flat-garment) coordinates are ~ +-10 spacings
 
-    def __init__(self, use_vel=False, geo=False, see=False, rest=False, **kw):
+    def __init__(self, use_vel=False, geo=False, see=False, rest=False, rest_v2=False, **kw):
         super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0), scale=0.3, **kw)
         self.use_vel, self.geo, self.heads, self.see, self.rest = use_vel, geo, kw.get("heads", 4), see, rest
         if rest:   # Step 4 follow-up 2: each particle's position on the flat garment (template), centred on the garment
             self.register_buffer("rest_on", torch.ones(1))
+        self.rest_v2 = rest and rest_v2
+        if self.rest_v2:   # round 2: in-plane rest coords x0.1 + explicit layer label (upper / lower panel, -1..1)
+            self.register_buffer("rest_v2_on", torch.ones(1))
         if geo:
             a = torch.tensor(self.GEO_INIT[:self.heads], dtype=torch.float32)
             self.geo_raw = nn.Parameter(torch.log(torch.expm1(a)))          # softplus^-1
@@ -60,7 +63,12 @@ class PFS(_Base):
             fo.append(ob if ob is not None else torch.zeros(B, n, 4, device=x.device))
             fe.append(torch.zeros(B, G, 4, device=x.device))
         if self.rest:      # R (B or 1, n, 3): rest position minus the garment's rest centroid
-            fo.append(self.REST_SCALE * R.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 3, device=x.device))
+            if self.rest_v2:
+                z = R[..., 2:]; z = (3.0 * (z - z.median(dim=1, keepdim=True).values)).clamp(-1, 1)
+                feat = torch.cat([self.REST_SCALE * R[..., :2], z], -1)
+            else:
+                feat = self.REST_SCALE * R
+            fo.append(feat.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 3, device=x.device))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
         if not self.geo:
             return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
@@ -110,6 +118,7 @@ def load(kind, path, use_vel=False):
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
     if "rest_on" in sd:                                                       # rest-coordinate checkpoint (Step 4)
         extra["rest"] = True
+        extra["rest_v2"] = "rest_v2_on" in sd
     elif kind == "pfs" and sd["proj.0.weight"].shape[1] == 16:                 # "see this frame" checkpoint (vel + 4)
         extra["see"] = True
     d = sd["proj.0.weight"].shape[0]

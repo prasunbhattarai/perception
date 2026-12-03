@@ -662,3 +662,20 @@ input was mostly ignored. Checked afterwards: frame 0 IS a flat layout (spread ~
 through the thickness), but a flat T-shirt lies front panel on back panel, so two particles on opposite panels have
 nearly the same rest position; the one coordinate that separates them is ~0.03 after the 0.1 scale. The input
 carries least information exactly where wrong-layer errors happen.
+
+## Step 4 follow-up 2, round 2: in-plane rest coordinates + explicit layer label (3 Dec 2026)
+
+`REST_V2=1 studies/step4_rest.py`: height replaced by clamp(3·(z − median z), −1, 1) (upper panel ≈ +1, lower ≈ −1).
+Open loop: validation 0.2728 (−0.6%), hidden err5 0.3756 (−0.3%). Predicted −2% to −6%: again barely used.
+
+| Protocol | Tracker | Round 2 | Reference | Change | Better on | p |
+|---|---|---|---|---|---|---|
+| VR-mid | simulated | 0.653 | 0.670 | −2.5% | 50% | 0.96 |
+| VR-mid | TAPNext++ + sceptical | 0.659 | 0.672 | −2.0% | 39% | 0.29 |
+| VR start | simulated | 0.588 | 0.589 | −0.2% | 54% | 0.39 |
+| VR start | TAPNext++ + sceptical | 0.637 | 0.640 | −0.4% | 54% | 0.39 |
+
+**Fails round 2; idea closed (rule 2).** Even an explicit upper/lower-panel label does not change open-loop
+prediction or filter error. Reading: one-step motion of a particle is already determined by its neighbours' current
+positions; knowing which panel it belongs to does not help the model place it when the observations that would
+anchor it are missing. Wrong-layer errors are therefore not fixed by richer per-particle identity in the motion model.
