@@ -16,7 +16,8 @@ IMPLEMENTED = {
 
 PHASE3_DEFAULTS = {"phys_params": None, "hybrid_alpha": 0.6, "reach_guard": "off", "reach_factor": 1.3, "reach_margin": 1.5,
                    "obs_params": None, "reach_observed": "off",
-                   "hetero_p": 1.0, "tangent_guard": 0, "calib_labels": "all", "model_mix": None}       # Phase 5                       # Phase 4 parameters share the same rule
+                   "hetero_p": 1.0, "tangent_guard": 0, "calib_labels": "all", "model_mix": None,
+                   "gpu_update": False}       # Phase 5                       # Phase 4 parameters share the same rule
 
 
 @dataclass
@@ -79,6 +80,7 @@ class Config:
     tangent_guard: int = 0               # frames a geometric re-match may only correct along the surface normal (0 = off)
     calib_labels: str = "all"            # "appearance": calibration learns only from appearance re-identifications
     model_mix: list = None               # Phase 5d multi-model ensemble: extra model paths; member i uses model i % (1 + len)
+    gpu_update: bool = False             # SDK step 3: EnKF correction step in float32 on the GPU (random draws unchanged, CPU)
 
     def to_json(self):
         d = asdict(self)

@@ -1,0 +1,202 @@
+"""DeformableTracker: streaming hidden-state estimation for a deformable object seen by one RGB-D camera.
+
+Object-agnostic interface (any template mesh); the motion model is chosen per object category by the preset. Only the
+"tshirt" preset is validated (see presets.py and research/FINDINGS_SUMMARY.md).
+
+    tr = DeformableTracker(template_vertices, template_faces, K, W2C, preset="tshirt")
+    for rgb, depth, grippers in stream:              # grippers: [(position_xyz_metres or None, closed_bool), ...]
+        out = tr.step(rgb, depth, grippers)          # first call initialises from the template + first frame
+        out.positions, out.covariance, out.observed, out.flags
+    tr.honesty_report()
+
+The filter is the research pipeline itself: harness.runner.make_transition / episode_iter (+ filters.enkf.run_iter),
+with the live observation layer subclassing the validated sceptical Replay. tests/test_sdk.py checks that the SDK
+reproduces the research pipeline (studies/real/eval_rgbench.py) on a recorded real fold.
+"""
+from dataclasses import dataclass
+import numpy as np
+
+from ..harness.runner import make_transition, episode_iter
+from ..harness.seeds import Streams
+from ..filters.pbd import geodesic_template
+from .geometry import Frames, fps, mesh_geodesic, top_surface_visible
+from .live import LiveObservations, stream_episode
+from .presets import make_config, VALIDATED
+
+R_OBS0 = 0.1                 # spread of the initial ensemble around the template (as perception.data.real.R_OBS)
+PARK_UP = 10.0               # an unattached gripper before its first grasp is parked this many units above the cloth
+
+
+@dataclass
+class TrackerOutput:
+    positions: np.ndarray    # (N, 3) metres, table frame; NaN for particles the filter does not estimate
+    covariance: np.ndarray   # (N, 3, 3) m^2; NaN where not estimated
+    observed: np.ndarray     # (N,) bool: an observation of this particle was USED this frame (after scepticism)
+    flags: np.ndarray        # (N,) str: "observed" | "predicted" | "not_estimated"
+    frame: int
+
+
+class PointTracker:
+    """Interface for the 2-D point tracker: start(rgb, queries_xy) once, then step(rgb) -> (xy (Q,2), visible (Q,))."""
+    def start(self, rgb, queries_xy): raise NotImplementedError
+    def step(self, rgb): raise NotImplementedError
+
+
+class TAPNextTracker(PointTracker):
+    """TAPNext++ (Apache-2.0), online, one frame at a time. Needs third_party/tapnet and its checkpoint (see SDK_DESIGN)."""
+    def __init__(self, checkpoint=None, device="cuda", input_resolution=256):
+        import os, sys
+        from ..paths import ROOT
+        sys.path.insert(0, str(ROOT / "third_party" / "tapnet"))
+        from tapnet.tapnextpp.votsp2026.model import TAPNextPP
+        ckpt = checkpoint or os.path.join(str(ROOT), "third_party", "checkpoints", "tapnextpp_ckpt.pt")
+        self.m = TAPNextPP.from_checkpoint(ckpt, device=device, input_resolution=input_resolution)
+        self.state = None
+
+    def start(self, rgb, queries_xy):
+        xy, v, self.state = self.m.track_frame(np.ascontiguousarray(rgb[..., ::-1]), queries_xy.astype(np.float32), None)
+        return xy, v
+
+    def step(self, rgb):
+        xy, v, self.state = self.m.track_frame(np.ascontiguousarray(rgb[..., ::-1]), None, self.state)
+        return xy, v
+
+
+class ReplayPointTracker(PointTracker):
+    """Recorded tracker output (xy (T,Q,2), vis (T,Q)); for tests and offline evaluation."""
+    def __init__(self, xy, vis):
+        self.xy, self.vis, self.k = np.asarray(xy), np.asarray(vis), 0
+
+    def start(self, rgb, queries_xy):
+        self.k = 0
+        return self.xy[0], self.vis[0]
+
+    def step(self, rgb):
+        self.k += 1
+        return self.xy[self.k], self.vis[self.k]
+
+
+class DeformableTracker:
+    def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
+                 point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
+                 **config_overrides):
+        """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
+        template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
+        capacity: maximum number of frames per session.
+        whole_object: estimate ALL template particles, not only those visible at the first frame. Opt-in: on simulated
+        T-shirts it lowers hidden error by 3.2% when the template matches the object's first-frame shape (flat start),
+        but makes it 50% worse when the object is already folded and the template is not (studies/results/
+        sdk_fullstate_summary.md). Particles never observed are flagged "never_seen" (prior only).
+        session: session name. It keys the random streams (with seed) and the physics referee's per-member material
+        draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
+        V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
+        K = np.asarray(K, np.float64)
+        fx, fy, cu, cv = (K[0, 0], K[1, 1], K[0, 2], K[1, 2]) if K.shape == (3, 3) else tuple(K)
+        config_overrides.setdefault("split", session)
+        self.cfg = make_config(preset, **config_overrides) if seed is None else make_config(preset, seed=seed, **config_overrides)
+        self.session = session
+        if warn_unvalidated and preset not in VALIDATED:
+            import warnings
+            warnings.warn(f"preset {preset!r} is not validated; accuracy on this object type is unknown")
+        self.V, self.F = V, F
+        self.pidx = fps(V, n_particles)
+        self.frames = Frames(V[self.pidx], W2C, fx, fy, cu, cv)
+        self.X0_all = self.frames.to_filter(V[self.pidx])                       # (N, 3) filter frame
+        self.geo = mesh_geodesic(V, F, self.pidx) / self.frames.sp
+        self.tracker = point_tracker
+        self.capacity = int(capacity)
+        self.k = -1
+        self.nodes = None
+        self.whole_object = bool(whole_object)
+
+    # ------------------------------------------------------------------ helpers
+    def _grippers(self, grippers):
+        g = np.empty((len(grippers), 3)); f = np.zeros(len(grippers), bool)
+        for h, (pos, closed) in enumerate(grippers):
+            if closed and pos is not None:
+                self._g_last[h] = self.frames.to_filter(np.asarray(pos, np.float64)); f[h] = True
+            g[h] = self._g_last[h]
+        return g, f
+
+    def _output(self, m, cov, used):
+        """m, cov, used are over the filter state (self.state)."""
+        N = len(self.pidx)
+        pos = np.full((N, 3), np.nan); C = np.full((N, 3, 3), np.nan)
+        pos[self.state] = self.frames.to_table(m)
+        if cov is not None:
+            C[self.state] = self.frames.cov_to_table(cov)
+        obs = np.zeros(N, bool); obs[self.state] = used
+        flags = np.full(N, "not_estimated", dtype=object)
+        flags[self.state] = np.where(used, "observed", "predicted")
+        never = np.zeros(N, bool); never[self.state] = ~self._tracked_in_state
+        flags[never & ~obs] = "never_seen"
+        return TrackerOutput(pos, C, obs, flags, self.k)
+
+    # ------------------------------------------------------------------ main API
+    def start(self, rgb, depth, grippers, mask=None):
+        """First frame: choose the tracked particles (template top surface visible to the camera), start the point
+        tracker and the filter. mask: (H, W) bool pixels showing the object (default: finite depth)."""
+        if mask is None:
+            mask = np.isfinite(depth) & (depth > 0)
+        vis0, uv = top_surface_visible(self.frames, self.V, self.F, self.pidx, mask)
+        self.nodes = np.flatnonzero(vis0)
+        if len(self.nodes) < 10:
+            raise ValueError(f"only {len(self.nodes)} template particles visible at the first frame; check registration")
+        N = len(self.pidx)
+        self.state = np.arange(N) if self.whole_object else self.nodes         # particles the filter estimates
+        S = len(self.state)
+        self._tracked_in_state = np.isin(self.state, self.nodes)               # (S,) observed by the point tracker
+        self._trk_rows = np.flatnonzero(self._tracked_in_state)                # rows of tracked particles in the state
+        self._g_last = np.tile(self.X0_all.mean(0) + np.array([0, 0, -PARK_UP]), (len(grippers), 1))
+        obs_rng, f_rng = Streams(self.cfg).for_episode(0)
+        template = geodesic_template(self.X0_all, self.geo, self.state)
+        g0, f0 = self._grippers(grippers)
+        self.ep = stream_episode(self.session, self.X0_all[self.state], g0, self.capacity, obs_rng, R_OBS0, template)
+        self.ep.meta["nodes"] = self.state
+        self.ep.V[0] = self._tracked_in_state                                  # never-seen particles start unobserved
+        self.ep.gf[0] = f0
+        self.trans = make_transition(self.cfg)
+        T_ = self.ep.meta["template"]
+        self.obs = LiveObservations(self.ep, self.cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)),
+                                    self.cfg.r_obs, self.capacity, S)
+        self.rec, self.it, _ = episode_iter(self.cfg, self.ep, self.trans, f_rng, obs=self.obs)
+        if self.tracker is None:
+            self.tracker = TAPNextTracker()
+        self.tracker.start(rgb, uv[self.nodes])
+        self.k = 0
+        Z0 = self.ep.Z[0]
+        return self._output(Z0, None, self._tracked_in_state.copy())
+
+    def step(self, rgb, depth, grippers, mask=None):
+        """Process one frame. The first call initialises (see start)."""
+        if self.k < 0:
+            return self.start(rgb, depth, grippers, mask)
+        self.k += 1
+        if self.k >= self.capacity:
+            raise RuntimeError("session capacity reached; create a new tracker or raise `capacity`")
+        xy, v = self.tracker.step(rgb)
+        P = self.frames.backproject(np.asarray(xy, np.float64), depth)
+        S = len(self.state)
+        Ps = np.full((S, 3), np.nan); Vs = np.zeros(S, bool)
+        Ps[self._trk_rows] = P; Vs[self._trk_rows] = np.asarray(v, bool) & np.isfinite(P[:, 0])
+        self.obs.push(self.k, Ps, Vs)
+        g, f = self._grippers(grippers)
+        self.ep.g[self.k] = g; self.ep.gf[self.k] = f
+        t, m, cov, _ = next(self.it)
+        assert t == self.k
+        return self._output(m, cov, self.obs.last_used)
+
+    def honesty_report(self):
+        """Truth-free checks of the uncertainty: coverage of the 95% region at re-observation (a particle unobserved at
+        t-1 and observed at t, scored against the filter's PRIOR prediction, observation noise included).
+        Re-observations are a biased sample: never-revealed particles cannot be certified from data."""
+        from scipy.stats import chi2
+        re = self.rec.re
+        if not re["t"]:
+            return dict(reobservations=0, note="no re-observations yet")
+        nu = np.concatenate(re["nu"]); Cp = np.concatenate(re["Cp"]) + self.cfg.r_obs ** 2 * np.eye(3)[None]
+        d2 = np.einsum("ni,nij,nj->n", nu, np.linalg.inv(Cp), nu)
+        thr = chi2.ppf(0.95, 3)
+        return dict(reobservations=int(len(d2)), coverage95=float((d2 <= thr).mean()),
+                    median_reobs_error_m=float(np.median(np.linalg.norm(nu, axis=1)) * self.frames.sp),
+                    note="target coverage 0.95; tracker identity errors inflate misses; never-revealed parts uncertified")

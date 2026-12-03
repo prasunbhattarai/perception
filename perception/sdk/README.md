@@ -1,0 +1,82 @@
+# Perception SDK (v0.1, 3 Dec 2026)
+
+Streaming estimation of where every tracked point of a deformable object is — including the parts hidden under folds
+— with a per-point uncertainty, from one RGB-D camera, the gripper/hand positions and a template mesh.
+
+**Status: research-grade, validated for T-shirts only.** Read "What it can and cannot do" before relying on it.
+
+## Quick start
+
+```python
+import numpy as np
+from perception.sdk import DeformableTracker
+
+tr = DeformableTracker(template_vertices,          # (V, 3) metres, table frame (z up, table z = 0), placed where the
+                       template_faces,             #   object lies at the first frame; (F, 3) int
+                       K=(fx, fy, cu, cv),         # pinhole intrinsics, pixels (or a 3x3 matrix)
+                       W2C=W2C,                    # (4, 4) table -> camera
+                       preset="tshirt")            # motion model per object category (only "tshirt" is validated)
+for rgb, depth, grippers in stream:                # rgb (H,W,3) uint8 RGB, depth (H,W) metres (inf/nan = none)
+    out = tr.step(rgb, depth, grippers)            # grippers: [(position_xyz_m or None, closed_bool), ...]
+    out.positions      # (225, 3) metres; NaN for points the filter does not estimate
+    out.covariance     # (225, 3, 3) m^2
+    out.observed       # (225,) bool: an observation was used this frame
+    out.flags          # "observed" | "predicted" | "never_seen" | "not_estimated"
+print(tr.honesty_report())                         # coverage of the 95% region at re-observations
+```
+
+The first `step` initialises: it samples 225 points on the template (farthest-point sampling), finds which are on the
+camera-facing top surface, starts the point tracker (TAPNext++) on them and starts the filter.
+
+Options: `whole_object=True` (see below), `session="name"` (keys the random streams; same session + inputs + PyTorch
+deterministic mode = same result), `point_tracker=` (any object with `start(rgb, queries_xy)` / `step(rgb)`),
+`capacity=` (maximum frames per session), `gpu_update=True` (EnKF correction step in float32 on the GPU; see
+`studies/results/sdk_gpuupdate.json` for its validation status).
+
+## What is inside (identical to the validated research pipeline)
+
+| Part | Implementation |
+|---|---|
+| Point tracker | TAPNext++ online (`TAPNextTracker`); replaceable |
+| Observations | tracker pixels back-projected with depth; sceptical gate (reject > 3 sd from the ensemble, reject reports in front of the estimate) — `filters/observe.Replay` logic, subclassed |
+| Motion model | ParticleFormer trained on 672 VR-Folding T-shirts, blended 60/40 with a physics (PBD) referee |
+| Filter | 48-member ensemble Kalman filter, localisation along the cloth, uncertainty growing with distance from visible cloth, reach guard |
+| Equivalence | `tests/test_sdk.py`: on a recorded real robot fold the SDK equals the research pipeline (strict, same stored inputs: 1.8e-15 spacings; computing its own inputs in float64: within 0.004 spacings ≈ 0.17 mm). Run with `CUBLAS_WORKSPACE_CONFIG=:4096:8` |
+
+Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch deterministic algorithms are on
+(`torch.use_deterministic_algorithms(True)` + `CUBLAS_WORKSPACE_CONFIG=:4096:8`).
+
+## What it can and cannot do (measured; details in research/FINDINGS_SUMMARY.md)
+
+- **Accuracy (simulated T-shirt folding, VR-Folding):** hidden-point error ≈ 0.59–0.67 particle spacings (≈ 2.4–2.7 cm)
+  with a simulated tracker; the real TAPNext++ tracker adds +7% (patterned cloth) to +16% (plain cloth) with the
+  sceptical gate.
+- **Real cloth (RGBench robot folds):** no hidden ground truth exists. For points that moved while hidden it beats
+  "stay where last seen" on 90% of folds; on T-shirts/shirts on 100%. On other garments it often predicts T-shirt
+  motion (plain reappearance score: 41% of folds).
+- **Fundamental limit:** cloth buried under folds is nearly invisible to a camera (for 98% of hidden directions the
+  visible cloth carries < 1% of the information a direct observation would). Hidden estimates come mostly from the
+  motion model; expect scatter of ~14% of the distance a buried part was carried.
+- **Never-seen parts** (hidden at the first frame) are not estimated by default (`not_estimated`). Option
+  `whole_object=True` estimates every template particle (flag `never_seen`: only first-frame points are tracked, so
+  these are never observed). Measured on simulated T-shirts inside the full filter: hidden error on the tracked points
+  −3.2% when the template matches the object's first-frame shape (flat start), but **+50% worse** when the object is
+  already folded and the template is flat (`studies/results/sdk_fullstate_summary.md`). Use it only when the template
+  is placed in the object's actual first-frame shape.
+- **Uncertainty:** the 95% region held 83% of re-observed points on the real fold used in the test (target 95%);
+  re-observations are a biased sample and never-revealed points cannot be certified from data.
+- **Speed:** tracker ~17 fps on an RTX 4050; the filter's update step runs on the CPU by default (23–129 ms per frame);
+  expect ~3.6–11 Hz end to end on a laptop.
+- **Other object types:** the interface is object-agnostic, but each category needs its own trained motion model.
+
+## Presets
+
+`tshirt` (validated) · `generic` (same model, more sceptical; not validated). Add a category by training a
+ParticleFormer on that category and adding a preset with its `model_path`.
+
+## Task metrics (harness)
+
+Every harness result row now also carries task-level columns (`perception/task_metrics.py`): `dcorr_cm`, `a3cm`,
+`a5cm` (VR-Folding-style accuracy, computed over the filter's state particles — an analogue, not the published
+canonical-correspondence metric) and `grasp_n`, `grasp_err_mean`, `grasp_hidden_share`, `grasp_err_hidden_mean`
+(error at the point a gripper grasps next, one frame before the grasp).

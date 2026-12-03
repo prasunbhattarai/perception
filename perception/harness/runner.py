@@ -59,21 +59,8 @@ def feature_kwargs(cfg):
                 if cfg.reach_guard == "on" else None)
 
 
-def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
-    """Run cfg over its episodes.
-
-    resume_dir: per-episode results are written there as they finish (atomic writes), and
-                episodes already present are loaded instead of recomputed. This makes a run
-                resumable at episode granularity.
-    deadline  : time.time() value. Stop (cleanly, between episodes) once it is passed.
-                Returns (rows, events, complete_flag) when resume_dir is given.
-    """
-    problems = validate(cfg)
-    if problems:
-        raise ValueError("invalid configuration: " + "; ".join(problems))
-    mod = DATASETS[cfg.dataset]
-    d = data if data is not None else mod.load(cfg.split)
-    streams = Streams(cfg)
+def make_transition(cfg):
+    """The forecast model of a configuration (learned / mixture / physics / hybrid). Shared by run() and the SDK."""
     model = get_model(cfg)
     trans = (DampedTransition(cfg.damp) if cfg.model_kind == "damped" else
              PFTransition(model, cfg.model_kind) if cfg.filter != "hu_kf" else None)
@@ -89,6 +76,52 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
     elif cfg.backbone == "hybrid":
         from ..filters.pbd import HybridTransition
         trans = HybridTransition(trans, pp, alpha=cfg.hybrid_alpha)
+    return trans
+
+
+def episode_iter(cfg, ep, trans, f_rng, obs=None):
+    """Per-episode EnKF setup (graph, recorder, feature switches, observation model) and the frame generator
+    (filters.enkf.run_iter). Shared by run() and the SDK (perception/sdk). obs: an observation model instance to use
+    instead of the one cfg.obs_model would build (the SDK passes a live one). Returns (recorder, generator, obs)."""
+    P0 = ep.Z[ep.t0]
+    G = graphs.build(cfg.graph, P0, cfg.graph_params)
+    rec = Recorder(cfg.log_events)
+    filt = cfg.filter == "enkf"
+    fk = feature_kwargs(cfg)
+    if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
+        T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
+    if obs is None and cfg.obs_model in ("assoc", "depth", "tracks", "replay"):
+        from ..filters.observe import Associator, DepthAnchors, Tracks, Replay
+        T_ = ep.meta.get("template")
+        cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks, "replay": Replay}[cfg.obs_model]
+        op = dict(cfg.obs_params or {})
+        if cfg.tangent_guard: op["guard_frames"] = int(cfg.tangent_guard)
+        if cfg.calib_labels != "all": op["calib_labels"] = cfg.calib_labels
+        obs = cls(ep, op or None, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
+    it = enkf.run_iter(ep, trans, f_rng, rec, cfg.q,
+                       E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
+                       sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,
+                       loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs,
+                       obs=obs, gpu_update=getattr(cfg, "gpu_update", False), **fk)
+    return rec, it, obs
+
+
+def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
+    """Run cfg over its episodes.
+
+    resume_dir: per-episode results are written there as they finish (atomic writes), and
+                episodes already present are loaded instead of recomputed. This makes a run
+                resumable at episode granularity.
+    deadline  : time.time() value. Stop (cleanly, between episodes) once it is passed.
+                Returns (rows, events, complete_flag) when resume_dir is given.
+    """
+    problems = validate(cfg)
+    if problems:
+        raise ValueError("invalid configuration: " + "; ".join(problems))
+    mod = DATASETS[cfg.dataset]
+    d = data if data is not None else mod.load(cfg.split)
+    streams = Streams(cfg)
+    trans = make_transition(cfg)
     rows, events = [], {}
     complete = True
     if resume_dir is not None:
@@ -113,30 +146,16 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
                 _store.save_episode(resume_dir, e, None, None)       # mark "not applicable"
             continue
         t0 = time.time()
-        P0 = ep.Z[ep.t0]
-        G = graphs.build(cfg.graph, P0, cfg.graph_params)
-        rec = Recorder(cfg.log_events)
+        obs = None
         if cfg.filter == "hu_kf":
+            rec = Recorder(cfg.log_events)
+            P0 = ep.Z[ep.t0]
+            G = graphs.build(cfg.graph, P0, cfg.graph_params)
             hu_kf.run(ep, graphs.geodesic(P0, G), rec, cfg.q, cfg.hu_R, cfg.hu_kappa, cfg.r_obs, cfg.hu_gripper_mode)
         else:
-            filt = cfg.filter == "enkf"
-            fk = feature_kwargs(cfg)
-            if fk.get("reach") is not None and "template" in ep.meta:      # cloth surface distance between tracked nodes
-                T_ = ep.meta["template"]; fk["reach"]["D"] = T_.surface_distance(np.asarray(T_.nodes))
-            obs = None
-            if cfg.obs_model in ("assoc", "depth", "tracks", "replay"):
-                from ..filters.observe import Associator, DepthAnchors, Tracks, Replay
-                T_ = ep.meta.get("template")
-                cls = {"assoc": Associator, "depth": DepthAnchors, "tracks": Tracks, "replay": Replay}[cfg.obs_model]
-                op = dict(cfg.obs_params or {})
-                if cfg.tangent_guard: op["guard_frames"] = int(cfg.tangent_guard)
-                if cfg.calib_labels != "all": op["calib_labels"] = cfg.calib_labels
-                obs = cls(ep, op or None, T_.surface_distance(np.asarray(T_.nodes)) if T_ is not None else None, cfg.r_obs)
-            enkf.run(ep, trans, f_rng, rec, cfg.q,
-                     E_noise=G if cfg.corr_noise else None, E_inext=G if cfg.inext else None,
-                     sig_l=cfg.sig_l, infl=cfg.infl, filt=filt,
-                     loc_D=graphs.geodesic(P0, G) if filt else None, loc_c=cfg.loc_c, ne=cfg.ne, r_obs=cfg.r_obs,
-                     obs=obs, **fk)
+            rec, it, obs = episode_iter(cfg, ep, trans, f_rng)
+            for _ in it:
+                pass
         row = dict(config=cfg.name, dataset=cfg.dataset, protocol=cfg.protocol, split=cfg.split,
                    episode=int(e), episode_name=ep.name, Q=ep.Q, frames=ep.L - ep.t0 - 1,
                    runtime_s=time.time() - t0, **rec.summary())
@@ -149,6 +168,8 @@ def run(cfg: Config, data=None, verbose=False, resume_dir=None, deadline=None):
                 row.update({f"mat_{k}": v for k, v in trans.params_summary().items()})
         if cfg.obs_model != "oracle" and cfg.filter == "enkf" and obs is not None:
             row.update(obs.summary())
+        from ..task_metrics import episode_metrics                       # extra columns only (SDK step 4)
+        row.update(episode_metrics(ep, rec.est, ep.meta.get("spacing_m")))
         rows.append(row)
         ev = rec.events() if cfg.log_events else None
         if ev is not None:

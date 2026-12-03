@@ -1,0 +1,3 @@
+done base vr_mid
+done full vr_mid
+done full_prior vr_mid

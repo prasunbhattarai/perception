@@ -25,7 +25,8 @@ def build(d, e, protocol, rng):
     name = str(d["names"][e])
     return Episode(name=name, X=X[:L, nodes], V=d["vis"][e, :L][:, nodes], Z=Z,
                    g=park(d["gpos"][e], None, X[0])[:L], gf=d["gflag"][e, :L], t0=t0,
-                   meta=dict(nodes=nodes, depth=_depth_camera(name, float(d["spacing"][e])), template=_template(d, e, nodes)))
+                   meta=dict(nodes=nodes, depth=_depth_camera(name, float(d["spacing"][e])), template=_template(d, e, nodes),
+                             spacing_m=float(d["spacing"][e])))
 
 
 def _template(d, e, nodes):

@@ -38,10 +38,21 @@ def _arm_exempt(P, ep, t, arm_r=1.2):
     return ex
 
 
-def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.05, filt=True,
-        loc_D=None, loc_c=3.0, ne=48, r_obs=0.1,
-        free_space=None, depth_order=None, hetero=None, robust=None, reach=None, obs=None):
-    """obs: None = oracle observations (labelled, dataset visibility). Otherwise an observation model
+def run(ep, trans, rng, rec, q, **kw):
+    """Run the filter over the whole episode (see run_iter for the arguments). Returns the Recorder."""
+    for _ in run_iter(ep, trans, rng, rec, q, **kw):
+        pass
+    return rec
+
+
+def run_iter(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.05, filt=True,
+             loc_D=None, loc_c=3.0, ne=48, r_obs=0.1,
+             free_space=None, depth_order=None, hetero=None, robust=None, reach=None, obs=None, gpu_update=False):
+    """Generator form of the filter (SDK streaming, 3 Dec 2026): processes frames t0+1 .. ep.L-1 in order and yields
+    (t, mean (Q,3), covariance (Q,3,3) or None, ensemble (Ne,Q,3)) after each frame. The data of frame t (ep.g, ep.gf,
+    the observation model's input) must be in place before the generator is advanced to frame t. Consuming it fully
+    is exactly the former run(): same arithmetic, same random-number order.
+    obs: None = oracle observations (labelled, dataset visibility). Otherwise an observation model
     (filters.observe.Associator) giving the filter its own visible set and observations each frame;
     the dataset visibility is then used for scoring only."""
     Q, Z, t0 = ep.Q, ep.Z, ep.t0
@@ -157,7 +168,9 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
             if prj is not None and len(prj[0]):
                 Hx.append(np.einsum("nkd,kd->nk", ens[:, prj[0]], prj[1])); zz.append(prj[2]); rr.append(np.full(len(prj[0]), prj[3]))
             Hx = np.concatenate(Hx, 1); zz = np.concatenate(zz); rr = np.concatenate(rr)
-            if len(zz):
+            if len(zz) and gpu_update:                   # SDK step 3: same algebra in float32 on the GPU
+                ens = _gpu_update(ens, Hx, zz, rr, rho, idx3, rest, a if rest is not None else None, dob, prj, Q, ne, rng)
+            elif len(zz):
                 Xa = ens.reshape(ne, -1); Xa_ = Xa - Xa.mean(0); Ha_ = Hx - Hx.mean(0)
                 PHt = Xa_.T @ Ha_ / (ne - 1); Sm = Ha_.T @ Ha_ / (ne - 1)
                 if rho is not None:
@@ -225,7 +238,39 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         m = ens.mean(0); d = ens - m
         cov = np.einsum("nqi,nqj->qij", d, d) / (ne - 1) if filt else None
         rec.frame(t, m, cov, ep.X[t], ep.V[t])                 # scoring: true visibility
-    return rec
+        yield t, m, cov, ens
+
+
+_GPU_RHO = {}
+
+
+def _gpu_update(ens, Hx, zz, rr, rho, idx3, rest, a, dob, prj, Q, ne, rng):
+    """Stochastic EnKF analysis in float32 on the GPU (opt-in, cfg.gpu_update). Same formulas and the same random
+    perturbations, drawn from the same CPU generator in the same order as the float64 CPU path; only the matrix algebra
+    moves (localised gain and linear solve). Not bit-identical to the CPU path (float32 vs float64)."""
+    import torch
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    f = torch.float32
+    Xa = ens.reshape(ne, -1)
+    X = torch.as_tensor(Xa, dtype=f, device=dev); H = torch.as_tensor(Hx, dtype=f, device=dev)
+    Xc = X - X.mean(0); Hc = H - H.mean(0)
+    PHt = Xc.T @ Hc / (ne - 1); Sm = Hc.T @ Hc / (ne - 1)
+    if rho is not None:
+        key = id(rho)
+        if key not in _GPU_RHO:
+            _GPU_RHO.clear(); _GPU_RHO[key] = torch.as_tensor(rho, dtype=f, device=dev)
+        R = _GPU_RHO[key]
+        oloc = np.concatenate([np.repeat(idx3, 3)] + ([a] if rest is not None else [])
+                              + ([dob[0]] if dob is not None and len(dob[0]) else [])
+                              + ([prj[0]] if prj is not None and len(prj[0]) else []))
+        sl = torch.as_tensor(np.repeat(np.arange(Q), 3), device=dev); ol = torch.as_tensor(oloc, device=dev)
+        PHt = PHt * R[sl][:, ol]; Sm = Sm * R[ol][:, ol]
+    Sm = Sm + torch.diag(torch.as_tensor(rr, dtype=f, device=dev))
+    K = torch.linalg.solve(Sm, PHt.T).T
+    pert = zz[None] + np.sqrt(rr)[None] * rng.standard_normal((ne, len(zz)))       # same draws as the CPU path
+    D = torch.as_tensor(pert, dtype=f, device=dev) - H
+    out = X + D @ K.T
+    return out.double().cpu().numpy().reshape(ne, Q, 3)
 
 
 def _repair_members(ens, rec, limit=1e3):

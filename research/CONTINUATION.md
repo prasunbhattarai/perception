@@ -93,3 +93,11 @@ enumeration, from the topology researcher), plus any `nd_math_*.py` written for 
   the float32 GPU port of the EnKF update; profiling of the unexplained ~150–250 ms/frame in the harness (X-05).
 - Researcher coverage gaps are listed at the end of each note in that folder (several numbers are from search
   excerpts only and are marked so).
+
+## 7. Reproducibility finding (3 Dec, SDK work)
+Normal GPU runs of the harness are NOT bit-reproducible: two runs of identical, unmodified code differed by up to
+~1.3% per garment (e.g. 0.6606 vs 0.6689 hidden error; VR-mid dev episode 2), from non-deterministic CUDA kernels.
+With `torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`, repeat runs are bit-identical
+(`studies/sdk_determinism_check.py`), and the SDK refactor (enkf.run_iter, runner.make_transition/episode_iter)
+reproduces the original code exactly in that mode. Paired comparisons over 70+ garments are robust to this noise;
+single-garment differences below ~1.5% are not meaningful without deterministic mode.

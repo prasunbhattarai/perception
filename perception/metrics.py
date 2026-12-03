@@ -25,6 +25,7 @@ class Recorder:
         # that was hidden at t-1 and is visible at t, w.r.t. the PRIOR (predicted) estimate)
         self.re = {"t": [], "i": [], "nu": [], "Cp": [], "tau": []}
         self.tau = None
+        self.est = {}        # t -> estimate (ensemble mean); used only by task_metrics (SDK step 4)
 
     def reobs(self, t, idx, prior_mean, prior_cov, z):
         """idx: particles hidden at t-1 and visible at t; prior_mean/cov: filter prediction for
@@ -36,6 +37,7 @@ class Recorder:
         self.re["nu"].append(z - prior_mean); self.re["Cp"].append(prior_cov); self.re["tau"].append(tau_prev)
 
     def frame(self, t, est, cov, truth, vis):
+        self.est[t] = np.array(est, dtype=np.float64)
         e = np.linalg.norm(est - truth, axis=1)
         self.tau = np.where(vis, 0, (self.tau if self.tau is not None else np.zeros(len(vis))) + 1)
         if vis.any():
