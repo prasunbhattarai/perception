@@ -1,0 +1,354 @@
+{
+ "vr_mid": {
+  "n": 4778,
+  "filter_mean_err": 0.695289835144519,
+  "r2.0": {
+   "coverage": 0.1517371285056509,
+   "extrap_real_err_where_ok": 0.7221936572566369,
+   "filter_err_where_ok": 0.7050242695254505,
+   "extrap_oracle_err_where_ok": 0.7221936572566369,
+   "real_tau0.1": {
+    "used": 0.032231059020510676,
+    "change": 0.0028136947044934413,
+    "err_used_extrap": 0.8131222670030026,
+    "err_used_filter": 0.7524251200060866
+   },
+   "oracle_tau0.1": {
+    "used": 0.032231059020510676,
+    "change": 0.0028136947044934413,
+    "err_used_extrap": 0.8131222670030026,
+    "err_used_filter": 0.7524251200060866
+   },
+   "real_tau0.2": {
+    "used": 0.09460025115110925,
+    "change": 0.0006017482197240298,
+    "err_used_extrap": 0.7365349897542662,
+    "err_used_filter": 0.7321122803491722
+   },
+   "oracle_tau0.2": {
+    "used": 0.09460025115110925,
+    "change": 0.0006017482197240298,
+    "err_used_extrap": 0.7365349897542662,
+    "err_used_filter": 0.7321122803491722
+   },
+   "real_tau0.3": {
+    "used": 0.1297614064462118,
+    "change": 0.00040242300119097685,
+    "err_used_extrap": 0.7156306560676856,
+    "err_used_filter": 0.713474386111777
+   },
+   "oracle_tau0.3": {
+    "used": 0.1297614064462118,
+    "change": 0.00040242300119097685,
+    "err_used_extrap": 0.7156306560676856,
+    "err_used_filter": 0.713474386111777
+   },
+   "real_tau0.5": {
+    "used": 0.14378401004604438,
+    "change": 0.00255057263809233,
+    "err_used_extrap": 0.7138988935528725,
+    "err_used_filter": 0.7015652047894607
+   },
+   "oracle_tau0.5": {
+    "used": 0.14378401004604438,
+    "change": 0.00255057263809233,
+    "err_used_extrap": 0.7138988935528725,
+    "err_used_filter": 0.7015652047894607
+   }
+  },
+  "r3.0": {
+   "coverage": 0.4173294265383005,
+   "extrap_real_err_where_ok": 0.7286077570504356,
+   "filter_err_where_ok": 0.6352118929201919,
+   "extrap_oracle_err_where_ok": 0.7286077570504356,
+   "real_tau0.1": {
+    "used": 0.024277940560904144,
+    "change": 0.0016308262697866116,
+    "err_used_extrap": 0.6808326626703823,
+    "err_used_filter": 0.6341278391939177
+   },
+   "oracle_tau0.1": {
+    "used": 0.024277940560904144,
+    "change": 0.0016308262697866116,
+    "err_used_extrap": 0.6808326626703823,
+    "err_used_filter": 0.6341278391939177
+   },
+   "real_tau0.2": {
+    "used": 0.12118041021347845,
+    "change": 0.012308199271298781,
+    "err_used_extrap": 0.6405032988060836,
+    "err_used_filter": 0.5698832552925208
+   },
+   "oracle_tau0.2": {
+    "used": 0.12118041021347845,
+    "change": 0.012308199271298781,
+    "err_used_extrap": 0.6405032988060836,
+    "err_used_filter": 0.5698832552925208
+   },
+   "real_tau0.3": {
+    "used": 0.2367099204688154,
+    "change": 0.013731557455672672,
+    "err_used_extrap": 0.6571342957073775,
+    "err_used_filter": 0.6168004884012744
+   },
+   "oracle_tau0.3": {
+    "used": 0.2367099204688154,
+    "change": 0.013731557455672672,
+    "err_used_extrap": 0.6571342957073775,
+    "err_used_filter": 0.6168004884012744
+   },
+   "real_tau0.5": {
+    "used": 0.3411469233989117,
+    "change": 0.0233504727849978,
+    "err_used_extrap": 0.6768071278049275,
+    "err_used_filter": 0.6292166462274547
+   },
+   "oracle_tau0.5": {
+    "used": 0.3411469233989117,
+    "change": 0.0233504727849978,
+    "err_used_extrap": 0.6768071278049275,
+    "err_used_filter": 0.6292166462274547
+   }
+  },
+  "r5.0": {
+   "coverage": 0.733361239012139,
+   "extrap_real_err_where_ok": 1.215421147507956,
+   "filter_err_where_ok": 0.6416316991240346,
+   "extrap_oracle_err_where_ok": 1.215421147507956,
+   "real_tau0.1": {
+    "used": 0.010883214734198409,
+    "change": 0.027070101703550842,
+    "err_used_extrap": 2.4646368261126215,
+    "err_used_filter": 0.7352244226557626
+   },
+   "oracle_tau0.1": {
+    "used": 0.010883214734198409,
+    "change": 0.027070101703550842,
+    "err_used_extrap": 2.4646368261126215,
+    "err_used_filter": 0.7352244226557626
+   },
+   "real_tau0.2": {
+    "used": 0.08580996232733361,
+    "change": 0.12489927674333168,
+    "err_used_extrap": 1.7167562480406955,
+    "err_used_filter": 0.7047385850416945
+   },
+   "oracle_tau0.2": {
+    "used": 0.08580996232733361,
+    "change": 0.12489927674333168,
+    "err_used_extrap": 1.7167562480406955,
+    "err_used_filter": 0.7047385850416945
+   },
+   "real_tau0.3": {
+    "used": 0.1992465466722478,
+    "change": 0.22284198523638632,
+    "err_used_extrap": 1.492683685051627,
+    "err_used_filter": 0.7150553157471711
+   },
+   "oracle_tau0.3": {
+    "used": 0.1992465466722478,
+    "change": 0.22284198523638632,
+    "err_used_extrap": 1.492683685051627,
+    "err_used_filter": 0.7150553157471711
+   },
+   "real_tau0.5": {
+    "used": 0.41837588949351195,
+    "change": 0.2924507231289275,
+    "err_used_extrap": 1.1886709957574133,
+    "err_used_filter": 0.7026534689865247
+   },
+   "oracle_tau0.5": {
+    "used": 0.41837588949351195,
+    "change": 0.2924507231289275,
+    "err_used_extrap": 1.1886709957574133,
+    "err_used_filter": 0.7026534689865247
+   }
+  },
+  "isometry_ratio_truth": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "isometry_ratio_filter": [
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "vr_start": {
+  "n": 11912,
+  "filter_mean_err": 0.7253649070826388,
+  "r2.0": {
+   "coverage": 0.18729012760241773,
+   "extrap_real_err_where_ok": 0.693341289245536,
+   "filter_err_where_ok": 0.7423788450462292,
+   "extrap_oracle_err_where_ok": 0.693341289245536,
+   "real_tau0.1": {
+    "used": 0.05700134318334453,
+    "change": 0.008659627184537388,
+    "err_used_extrap": 0.7007635462382519,
+    "err_used_filter": 0.590566324255636
+   },
+   "oracle_tau0.1": {
+    "used": 0.05700134318334453,
+    "change": 0.008659627184537388,
+    "err_used_extrap": 0.7007635462382519,
+    "err_used_filter": 0.590566324255636
+   },
+   "real_tau0.2": {
+    "used": 0.13322699798522497,
+    "change": -0.009003061870606621,
+    "err_used_extrap": 0.6534498978849977,
+    "err_used_filter": 0.7024677789150586
+   },
+   "oracle_tau0.2": {
+    "used": 0.13322699798522497,
+    "change": -0.009003061870606621,
+    "err_used_extrap": 0.6534498978849977,
+    "err_used_filter": 0.7024677789150586
+   },
+   "real_tau0.3": {
+    "used": 0.16588314304902618,
+    "change": -0.017070508724748357,
+    "err_used_extrap": 0.6633580048951078,
+    "err_used_filter": 0.7380030094892206
+   },
+   "oracle_tau0.3": {
+    "used": 0.16588314304902618,
+    "change": -0.017070508724748357,
+    "err_used_extrap": 0.6633580048951078,
+    "err_used_filter": 0.7380030094892206
+   },
+   "real_tau0.5": {
+    "used": 0.1814976494291471,
+    "change": -0.013776820925370581,
+    "err_used_extrap": 0.684911846314161,
+    "err_used_filter": 0.7399716361343405
+   },
+   "oracle_tau0.5": {
+    "used": 0.1814976494291471,
+    "change": -0.013776820925370581,
+    "err_used_extrap": 0.684911846314161,
+    "err_used_filter": 0.7399716361343405
+   }
+  },
+  "r3.0": {
+   "coverage": 0.5012592343854936,
+   "extrap_real_err_where_ok": 0.7115534189541405,
+   "filter_err_where_ok": 0.6912792963923091,
+   "extrap_oracle_err_where_ok": 0.7115534189541405,
+   "real_tau0.1": {
+    "used": 0.06690732034922767,
+    "change": 0.003159904682322745,
+    "err_used_extrap": 0.4183469967958426,
+    "err_used_filter": 0.3840894005519719
+   },
+   "oracle_tau0.1": {
+    "used": 0.06690732034922767,
+    "change": 0.003159904682322745,
+    "err_used_extrap": 0.4183469967958426,
+    "err_used_filter": 0.3840894005519719
+   },
+   "real_tau0.2": {
+    "used": 0.21558092679650773,
+    "change": 0.002680852373699638,
+    "err_used_extrap": 0.5623767350130324,
+    "err_used_filter": 0.5533564739823036
+   },
+   "oracle_tau0.2": {
+    "used": 0.21558092679650773,
+    "change": 0.002680852373699638,
+    "err_used_extrap": 0.5623767350130324,
+    "err_used_filter": 0.5533564739823036
+   },
+   "real_tau0.3": {
+    "used": 0.3263096037609134,
+    "change": -0.01927931823348561,
+    "err_used_extrap": 0.6036335925710491,
+    "err_used_filter": 0.6464902560521989
+   },
+   "oracle_tau0.3": {
+    "used": 0.3263096037609134,
+    "change": -0.01927931823348561,
+    "err_used_extrap": 0.6036335925710491,
+    "err_used_filter": 0.6464902560521989
+   },
+   "real_tau0.5": {
+    "used": 0.42612491605104097,
+    "change": -0.018769386229608775,
+    "err_used_extrap": 0.6548944066616419,
+    "err_used_filter": 0.6868443199044707
+   },
+   "oracle_tau0.5": {
+    "used": 0.42612491605104097,
+    "change": -0.018769386229608775,
+    "err_used_extrap": 0.6548944066616419,
+    "err_used_filter": 0.6868443199044707
+   }
+  },
+  "r5.0": {
+   "coverage": 0.8164036265950302,
+   "extrap_real_err_where_ok": 1.08729369058042,
+   "filter_err_where_ok": 0.6755544068776075,
+   "extrap_oracle_err_where_ok": 1.08729369058042,
+   "real_tau0.1": {
+    "used": 0.02929818670248489,
+    "change": 0.03788330592016731,
+    "err_used_extrap": 1.3047468475376074,
+    "err_used_filter": 0.36683144144748575
+   },
+   "oracle_tau0.1": {
+    "used": 0.02929818670248489,
+    "change": 0.03788330592016731,
+    "err_used_extrap": 1.3047468475376074,
+    "err_used_filter": 0.36683144144748575
+   },
+   "real_tau0.2": {
+    "used": 0.16084620550705173,
+    "change": 0.12278433415129486,
+    "err_used_extrap": 1.0424561334017395,
+    "err_used_filter": 0.4887380842124906
+   },
+   "oracle_tau0.2": {
+    "used": 0.16084620550705173,
+    "change": 0.12278433415129486,
+    "err_used_extrap": 1.0424561334017395,
+    "err_used_filter": 0.4887380842124906
+   },
+   "real_tau0.3": {
+    "used": 0.28038952316991267,
+    "change": 0.16780692126409336,
+    "err_used_extrap": 0.9932747335749006,
+    "err_used_filter": 0.5591598976336478
+   },
+   "oracle_tau0.3": {
+    "used": 0.28038952316991267,
+    "change": 0.16780692126409336,
+    "err_used_extrap": 0.9932747335749006,
+    "err_used_filter": 0.5591598976336478
+   },
+   "real_tau0.5": {
+    "used": 0.4779214237743452,
+    "change": 0.19112160772294784,
+    "err_used_extrap": 0.9646535262786745,
+    "err_used_filter": 0.6745788396647148
+   },
+   "oracle_tau0.5": {
+    "used": 0.4779214237743452,
+    "change": 0.19112160772294784,
+    "err_used_extrap": 0.9646535262786745,
+    "err_used_filter": 0.6745788396647148
+   }
+  },
+  "isometry_ratio_truth": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "isometry_ratio_filter": [
+   NaN,
+   NaN,
+   NaN
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+training on 41508 windows
+  ep  0 loss 0.4387 val_err(5-step mean) 0.4535  133s
+  ep  1 loss 0.2923 val_err(5-step mean) 0.3435  133s
+  ep  2 loss 0.2053 val_err(5-step mean) 0.3236  133s
+  ep  3 loss 0.1675 val_err(5-step mean) 0.3126  132s
+  ep  4 loss 0.2647 val_err(5-step mean) 0.3013  132s
+  ep  5 loss 0.2565 val_err(5-step mean) 0.2994  133s
+  ep  6 loss 0.1998 val_err(5-step mean) 0.2900  133s
+  ep  7 loss 0.1630 val_err(5-step mean) 0.2904  131s
+  ep  8 loss 0.1406 val_err(5-step mean) 0.2876  130s
+  ep  9 loss 0.1163 val_err(5-step mean) 0.2764  130s
+  ep 10 loss 0.1801 val_err(5-step mean) 0.2756  130s
+  ep 11 loss 0.1252 val_err(5-step mean) 0.2726  131s
+  ep 12 loss 0.1498 val_err(5-step mean) 0.2801  131s
+  ep 13 loss 0.1293 val_err(5-step mean) 0.2769  131s
+  ep 14 loss 0.1230 val_err(5-step mean) 0.2732  130s
+  ep 15 loss 0.1038 val_err(5-step mean) 0.2740  130s
+  ep 16 loss 0.1003 val_err(5-step mean) 0.2747  131s
+  ep 17 loss 0.1132 val_err(5-step mean) 0.2748  130s
+  ep 18 loss 0.0837 val_err(5-step mean) 0.2747  131s
+  ep 19 loss 0.1416 val_err(5-step mean) 0.2746  130s
+done in 44 min; val 0.2726 (reference 0.2745); open-loop hid_err5 0.3759 (reference 0.3767)
+done s4r_simu_vr_mid median hid=0.6565 n=70 (862s)
+done s2rob_GRF_pattern_vr_mid median hid=0.6722 n=70 (260s)
+done s4r_TAPN_vr_mid median hid=0.6487 n=70 (257s)
+done s4r_simu_vr_start median hid=0.6065 n=70 (452s)
+done s4r_TAPN_vr_start median hid=0.6601 n=70 (438s)
+vr_mid   simulated tracker      n=70 rest-input 0.6565 vs reference 0.6700 (-2.0%, better on 63%, p=0.072)  blow-ups 0
+vr_mid   TAPNext++ + sceptical  n=70 rest-input 0.6487 vs reference 0.6722 (-3.5%, better on 50%, p=1)  blow-ups 0
+vr_start simulated tracker      n=70 rest-input 0.6065 vs reference 0.5888 (+3.0%, better on 39%, p=0.061)  blow-ups 0
+vr_start TAPNext++ + sceptical  n=70 rest-input 0.6601 vs reference 0.6402 (+3.1%, better on 40%, p=0.04)  blow-ups 0

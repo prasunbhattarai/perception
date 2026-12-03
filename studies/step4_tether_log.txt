@@ -1,0 +1,2 @@
+vr_mid   hidden err (mean over particle-frames) 0.818 -> projected 0.782 (-4.4%; wrong-layer -5.0%, right-layer -3.4%) | violation > 0.5: wrong-layer 6%, right-layer 1% | truth violation p99 0.14
+vr_start hidden err (mean over particle-frames) 0.878 -> projected 0.813 (-7.4%; wrong-layer -8.9%, right-layer -5.1%) | violation > 0.5: wrong-layer 10%, right-layer 2% | truth violation p99 0.17

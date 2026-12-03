@@ -82,6 +82,9 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
         if reach is not None and reach.get("observed"):
             ens = _repair_members(ens, rec)
         m = ens.mean(0); ens = m + infl * (ens - m)
+        insf = ep.meta.get("inspect_forecast")             # read-only diagnostic hook: forecast ensemble (research_diag)
+        if insf is not None:
+            insf(t, ens)
         dob = None                           # depth-only pseudo-observations (index, camera depth, variance)
         if obs is None:
             Zt = Z[t]; idx3 = idx
@@ -207,7 +210,7 @@ def run(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, infl=1.0
                 ens = ens.copy(); ens[:, hid] = con(t, ens[:, hid])
         insp = ep.meta.get("inspect")                        # read-only diagnostic hook (studies/step4_layers.py)
         if insp is not None:
-            insp(t, ens)
+            insp(t, ens, vis) if ep.meta.get("inspect_vis") else insp(t, ens)
         if reach is not None and len(idx3) and Dreach is not None:
             ens = _reach_guard(ens, ~vis, idx3, Zt, Dreach, reach, rec)
             if reach.get("observed"):                        # observed particles: within `margin` of their own observation

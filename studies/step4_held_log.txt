@@ -1,0 +1,30 @@
+training on 41508 windows
+  ep  0 loss 0.4310 val_err(5-step mean) 0.4253  108s
+  ep  1 loss 0.2672 val_err(5-step mean) 0.3611  107s
+  ep  2 loss 0.2621 val_err(5-step mean) 0.3261  108s
+  ep  3 loss 0.1990 val_err(5-step mean) 0.3099  108s
+  ep  4 loss 0.1667 val_err(5-step mean) 0.3060  108s
+  ep  5 loss 0.1946 val_err(5-step mean) 0.2973  108s
+  ep  6 loss 0.1932 val_err(5-step mean) 0.2938  108s
+  ep  7 loss 0.1737 val_err(5-step mean) 0.2928  108s
+  ep  8 loss 0.1630 val_err(5-step mean) 0.2893  108s
+  ep  9 loss 0.1410 val_err(5-step mean) 0.2889  108s
+  ep 10 loss 0.1749 val_err(5-step mean) 0.2852  108s
+  ep 11 loss 0.1464 val_err(5-step mean) 0.2827  108s
+  ep 12 loss 0.1523 val_err(5-step mean) 0.2799  108s
+  ep 13 loss 0.1355 val_err(5-step mean) 0.2775  108s
+  ep 14 loss 0.1079 val_err(5-step mean) 0.2760  108s
+  ep 15 loss 0.1211 val_err(5-step mean) 0.2766  108s
+  ep 16 loss 0.1073 val_err(5-step mean) 0.2760  108s
+  ep 17 loss 0.1031 val_err(5-step mean) 0.2754  108s
+  ep 18 loss 0.1049 val_err(5-step mean) 0.2758  108s
+  ep 19 loss 0.1066 val_err(5-step mean) 0.2757  108s
+done in 36 min; val 0.2754 (reference 0.2745); open-loop hid_err5 0.3761 (reference 0.3767)
+done s4h_simu_vr_mid median hid=0.7015 n=70 (494s)
+done s4h_TAPN_vr_mid median hid=0.6993 n=70 (503s)
+done s4h_simu_vr_start median hid=0.6161 n=70 (743s)
+done s4h_TAPN_vr_start median hid=0.6701 n=70 (433s)
+vr_mid   simulated tracker      n=70 held-input 0.7015 vs reference 0.6700 (+4.7%, better on 31%, p=0.0041)  blow-ups 0
+vr_mid   TAPNext++ + sceptical  n=70 held-input 0.6993 vs reference 0.6722 (+4.0%, better on 27%, p=0.00012)  blow-ups 0
+vr_start simulated tracker      n=70 held-input 0.6161 vs reference 0.5888 (+4.6%, better on 24%, p=3e-05)  blow-ups 0
+vr_start TAPNext++ + sceptical  n=70 held-input 0.6701 vs reference 0.6402 (+4.7%, better on 29%, p=2.7e-05)  blow-ups 0
