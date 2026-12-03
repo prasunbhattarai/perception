@@ -1,0 +1,24 @@
+{
+ "vr_mid": {
+  "particle_frames": 124504,
+  "mean_err": 0.8179926978151306,
+  "mean_err_projected": 0.7823835838904455,
+  "change": -0.04353231272088065,
+  "change_wrong_layer": -0.05023287828774381,
+  "change_right_layer": -0.0335837802872736,
+  "wrong_viol_gt_0p5": 0.056684212815939446,
+  "right_viol_gt_0p5": 0.012568445180185916,
+  "truth_viol_p99": 0.13648892011698768
+ },
+ "vr_start": {
+  "particle_frames": 297752,
+  "mean_err": 0.8784740054596706,
+  "mean_err_projected": 0.8130764401586921,
+  "change": -0.07444450819777937,
+  "change_wrong_layer": -0.08902162157893612,
+  "change_right_layer": -0.051493238496949756,
+  "wrong_viol_gt_0p5": 0.0991543561100381,
+  "right_viol_gt_0p5": 0.023521689185493137,
+  "truth_viol_p99": 0.1651555299244611
+ }
+}

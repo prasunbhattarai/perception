@@ -706,3 +706,19 @@ information" is not supported: the model's short-term prediction is already as g
 wrong-layer error comes from long hidden stretches where nothing observed anchors a particle; the remaining lever is
 the observation / constraint side (template-graph localisation that ties hidden particles to the visible cloth they
 connect to), not motion-model inputs.
+
+## Step 4 option 2: headroom check for "cloth does not stretch" tethers to visible particles (3 Dec 2026)
+
+`studies/step4_tether.py` (read-only, real tracker, current noise, dev 70). For each hidden particle, project the
+member mean onto |x_i − x_j| ≤ G_ij for every visible particle j (TRUE visible positions: an upper bound; a filter
+only has noisy tracker positions). Truth satisfies the tethers (p99 violation 0.14–0.17 spacings).
+
+| Protocol | Hidden err (mean over particle-frames) | Projected (upper bound) | Change | Wrong-layer / right-layer | Wrong-layer means violating > 0.5 |
+|---|---|---|---|---|---|
+| VR-mid | 0.818 | 0.782 | −4.4% | −5.0% / −3.4% | 6% |
+| VR start | 0.878 | 0.813 | −7.4% | −8.9% / −5.1% | 10% |
+
+**Prediction** (written before): violations in 30–50% of wrong-layer events; −5% to −12%. **Go rule: ≥ 6% on VR-mid
+→ not met (−4.4% upper bound); not built.** Wrong-layer estimates almost always already obey the tethers: a particle
+placed on the other layer of a fold is about as close to the visible cloth as its true position, so distance limits
+cannot tell the layers apart (the PBD blend already enforces the near ones).
