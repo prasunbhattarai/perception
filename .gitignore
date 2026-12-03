@@ -38,3 +38,8 @@ studies/results/real/*.npy
 
 # generated SDK viewer pages (1 MB each; regenerate with tools/sdk_viewer.py)
 viewer/
+
+# Python build outputs
+dist/
+build/
+*.egg-info/

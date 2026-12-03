@@ -8,12 +8,16 @@
           reappearance wins, 90% on moved points).
 Other object types (ropes, bags, soft solids) need their own trained motion model: add a preset with its model_path.
 """
+import os
 from dataclasses import replace
 from ..harness.config import Config
 
+MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
+# tshirt_v1.pt = experiments/results/pfvr_p5_train_tshirt_nodev.pt (same bytes), shipped with the package
+
 _TSHIRT = dict(
     name="sdk_tshirt", dataset="real", protocol="start", split="sdk", episodes=[0],
-    filter="enkf", model_kind="pfs", model_path="experiments/results/pfvr_p5_train_tshirt_nodev.pt", model_use_vel=True,
+    filter="enkf", model_kind="pfs", model_path=os.path.join(MODELS, "tshirt_v1.pt"), model_use_vel=True,
     damp=0.8, graph="knn", graph_params={"k": 6}, q=0.06, loc_c=3.0, infl=1.05, ne=48, corr_noise=True, inext=False,
     sig_l=0.15, r_obs=0.2, rng_mode="crn", seed=1, log_events=True, free_space="off", depth_order="off",
     noise_model="hetero", update="enkf", backbone="hybrid", param_aug="off", action_source="gt", obs_model="replay",

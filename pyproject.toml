@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perception-dom"
+version = "0.1.0"
+description = "Hidden-state estimation for deformable objects (cloth first): streaming SDK + research harness"
+readme = "perception/sdk/README.md"
+requires-python = ">=3.11"
+license = { text = "see LICENSE / repository" }
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "torch>=2.1",          # install the CUDA build that matches your GPU from pytorch.org first
+    "threadpoolctl>=3",    # caps OpenBLAS threads (100x faster small solves on many-core CPUs)
+]
+
+[project.optional-dependencies]
+viewer = ["opencv-python>=4.8"]   # tools/sdk_viewer.py and examples (repository checkout)
+# The live point tracker needs google-deepmind/tapnet (TAPNext++) and its checkpoint; not on PyPI.
+# Clone it and set PERCEPTION_TAPNET_DIR / PERCEPTION_TAPNEXT_CKPT (see perception/sdk/README.md).
+
+[tool.setuptools.packages.find]
+include = ["perception*"]
+
+[tool.setuptools.package-data]
+"perception.sdk" = ["models/*.pt", "README.md"]

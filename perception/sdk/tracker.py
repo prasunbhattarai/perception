@@ -45,11 +45,20 @@ class PointTracker:
 class TAPNextTracker(PointTracker):
     """TAPNext++ (Apache-2.0), online, one frame at a time. Needs third_party/tapnet and its checkpoint (see SDK_DESIGN)."""
     def __init__(self, checkpoint=None, device="cuda", input_resolution=256):
+        """checkpoint: path to tapnextpp_ckpt.pt; default $PERCEPTION_TAPNEXT_CKPT, else the repository's
+        third_party/checkpoints/. The tapnet package is imported if installed, else from $PERCEPTION_TAPNET_DIR or the
+        repository's third_party/tapnet (git clone of google-deepmind/tapnet)."""
         import os, sys
         from ..paths import ROOT
-        sys.path.insert(0, str(ROOT / "third_party" / "tapnet"))
-        from tapnet.tapnextpp.votsp2026.model import TAPNextPP
-        ckpt = checkpoint or os.path.join(str(ROOT), "third_party", "checkpoints", "tapnextpp_ckpt.pt")
+        try:
+            from tapnet.tapnextpp.votsp2026.model import TAPNextPP
+        except ImportError:
+            sys.path.insert(0, os.environ.get("PERCEPTION_TAPNET_DIR", str(ROOT / "third_party" / "tapnet")))
+            from tapnet.tapnextpp.votsp2026.model import TAPNextPP
+        ckpt = (checkpoint or os.environ.get("PERCEPTION_TAPNEXT_CKPT")
+                or os.path.join(str(ROOT), "third_party", "checkpoints", "tapnextpp_ckpt.pt"))
+        if not os.path.exists(ckpt):
+            raise FileNotFoundError(f"TAPNext++ checkpoint not found: {ckpt} (pass checkpoint= or set PERCEPTION_TAPNEXT_CKPT)")
         self.m = TAPNextPP.from_checkpoint(ckpt, device=device, input_resolution=input_resolution)
         self.state = None
 

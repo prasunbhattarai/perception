@@ -5,6 +5,21 @@ Streaming estimation of where every tracked point of a deformable object is — 
 
 **Status: research-grade, validated for T-shirts only.** Read "What it can and cannot do" before relying on it.
 
+## Install
+
+```bash
+# 1. PyTorch with CUDA for your GPU (pytorch.org), then:
+pip install perception_dom-0.1.0-py3-none-any.whl        # built with: pip wheel . --no-deps -w dist
+# 2. Live point tracker (optional; not on PyPI): clone google-deepmind/tapnet and get the TAPNext++ checkpoint, then
+#    set PERCEPTION_TAPNET_DIR=<tapnet clone> and PERCEPTION_TAPNEXT_CKPT=<path to tapnextpp_ckpt.pt>
+#    (in this repository both are found automatically under third_party/).
+```
+
+The T-shirt motion model ships inside the package (`perception/sdk/models/tshirt_v1.pt`, 1.7 MB). Checked: the
+wheel unpacked outside the repository gives exactly the same output as the repository copy (difference 0.0 m).
+Importing `perception` caps NumPy's BLAS at 1 thread (`PERCEPTION_BLAS_THREADS`; 0 = library default): on a 12-core
+laptop this made the filter's linear solves ~100x faster.
+
 ## Quick start
 
 ```python
@@ -65,10 +80,10 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   is placed in the object's actual first-frame shape.
 - **Uncertainty:** the 95% region held 83% of re-observed points on the real fold used in the test (target 95%);
   re-observations are a biased sample and never-revealed points cannot be certified from data.
-- **Speed (measured, RTX 4050 laptop, GPU otherwise idle):** 302 ms per frame end to end with the live TAPNext++
-  tracker (≈ 3.3 frames/s; `examples/sdk_rgbench_demo.py`); 267–285 ms per frame without the tracker. `gpu_update=True`
-  gives the same accuracy but no speed-up here (272–277 ms; `studies/results/sdk_timing.json`): with ~100 tracked
-  points the correction step is cheap and most time is spent elsewhere (not yet profiled).
+- **Speed (measured, RTX 4050 laptop):** 71–75 ms per frame for the filter (recorded tracker input;
+  `studies/results/sdk_timing.json`, after capping BLAS threads — before: 267–285 ms); TAPNext++ adds ~59 ms, so
+  ≈ 130 ms per frame (≈ 7.5 frames/s) end to end. `gpu_update=True` gives the same accuracy and no further speed-up
+  (70–72 ms).
 - **Multi-model forecast (3 T-shirt models), config override `model_mix=[...]`:** on 208 test T-shirts (simulated
   tracker) hidden error −2.2% (VR-mid, better on 72%) and −5.1% (VR start, 74%); consistent but below the pre-set 3%
   adoption bar on VR-mid, so it is not a preset (`studies/results/sdk_ensemble.json`).
