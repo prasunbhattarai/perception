@@ -775,3 +775,70 @@ statements. Where they differ, they take precedence.
    if it acts uniformly across garments; an effect as uneven as the multi-model ensemble needs ~6%. A real-world check
    needs roughly 60–130 paired episodes to confirm a 5% effect. Training-data scaling on VR-mid has largely flattened
    (exponent 0.036).
+
+---
+
+## 16. Gap round (3 Dec 2026, evening): what the further round changed
+
+A further round closed most coverage gaps listed in §14 and `CONTINUATION.md`. Four new notes
+(`gap_simulators.md`, `gap_recent_and_datasets.md`, `gap_estimation_learning.md`,
+`gap_tactile_friction_vrfolding.md`) and replication runs (`own_diagnostics.md`, "Gap round RESULTS", N9).
+
+**1. Every diagnostic replicates on the 208-garment test set** (all verdicts unchanged; all quantities within ±15%
+of dev except the grasp-target error, which is larger on test, median 0.62 / 0.65 vs 0.48 / 0.47):
+- whole-garment state vs today: **−13.1% / −5.4%** on test (dev −13.8% / −6.7%); observing the revealed surface
+  adds −3.8% / −2.8% (p ≈ 1e-13);
+- observability Gramian on 208 test windows: 98% of hidden directions get < 1% of a direct observation's
+  information; best possible precision from visible data, median 2.92 spacings; in-plane motions are ~3× less
+  observable than vertical ones;
+- N1 (covering-layer transfer 1.25 vs filter 0.84), N2, N3 (β 0.97–0.98, rescaling −0.4%), N6, N8 identical within
+  noise.
+- On 70 Tops (a category the T-shirt model never saw) the model's errors are ~7% SMALLER than on T-shirts and the
+  whole-garment benefit is larger (−16.3% / −7.9%). In simulation the model transfers across categories; the failure
+  on real RGBench garments is therefore a sim-to-real effect, not a category effect.
+
+**2. Benchmark physics (L5).** The recorder is certainly Unity + Obi, but the public VR-Garment repo is probably a
+LATER version than the one that recorded VR-Folding (repo created after the data upload; different gloves; 1,700-
+particle blueprints vs 4,434-vertex released meshes). Our own test (N9) of gravity from falling cloth is
+inconclusive: consistent with g = 9.81 at 10 fps or g ≈ 3 at 6 fps; hand speeds cannot separate the two. So L5
+stands as stated: the buried-layer physics of the benchmark is unknown, not just unvalidated. No simulator in the
+literature (C-IPC, DiffCloth, VBD/OGC, HOOD, ContourCraft, ARCSim, reduced-order models) has been validated against
+real stacked or folded cloth (`gap_simulators.md`). Newton's VBD/OGC is the only stack-capable, maintained,
+GPU-sized option — as a diverse ensemble member, not a referee.
+
+**3. The hidden error is random-type, and the literature now says what to do with that** (`gap_estimation_learning.md`):
+- model-error methods split into random-error (SPPT, SKEB, additive inflation, per-member sampled model error) and
+  systematic-error (bias models, weak-constraint 4D-Var, increment learning) families. Our error is unbiased and
+  forgets itself within ~2 frames, so it belongs to the random family; bias correction has nothing to correct.
+- closest precedent: ECMWF's SPPT (tendency × (1 + μr), r a correlated random field), smallest-scale σ 0.52 —
+  similar in size to our per-step miss of ~0.4. A Lorenz-96 study (Mitchell & Carrassi 2015) shows per-member sampled
+  model error improves unobserved variables only where they are coupled to observations; our Gramian says the coupling
+  is tiny, so expect better calibration, not a lower median. Relaxation-to-prior-spread cannot help hidden particles
+  at all (it only inflates where observations shrank the spread).
+- Krener & Ide 2009 (opened): Gramian formula confirmed; the unobservability index is 1/√λ_min (corrected in
+  `MATHEMATICAL_ANALYSIS.md` §5).
+- negative-correlation training of the 3 ensemble models is a cheap untested way to lower their correlation ρ ≈ 0.78;
+  at ρ = 0.6 the 3-model formula gives −14.4% (arithmetic, not evidence; the gap note's "−17%" is an arithmetic slip).
+
+**4. Recent literature (Sep–Dec 2026, sweep completed but sampled where listings were truncated).** Still no paper
+reports calibrated uncertainty or occluded-region error for cloth under folds. Independent support for our design:
+PointCast loses to ParticleFormer on real cloth (32.20 vs 31.65 mm) and zero-shot cloth (42.20 vs 32.43 mm);
+ViTrust (learned per-point observation trust) is a published counterpart of our sceptical gate (cloth track error
+−12.6%); RoboTrack shows real-robot point tracking is hard (best 63.9 AJ vs 85.5 on an easier benchmark), consistent
+with our real-tracker penalty. cRVAE (2609.10308) is the closest new full-shape estimator (no uncertainty).
+
+**5. Data.** ClothCastBench is not released; cloth-var has released only one sample episode; FoldNet++ is live
+(224 GB, CC BY-NC) but meshes/depth are not confirmed; Flat'n'Fold is request-only. There is still no downloadable
+dataset — real or simulated — with layered hidden ground truth other than VR-Folding.
+
+**6. Manipulation and touch.** De Gusseme et al. 2025 (towels): 28% end-to-end success; multi-layer "edge exposure"
+failures ≈ 39% of categorised failures — the first counted share of a layer-related failure. DenseTact's 98.2% layer
+count was on one silk handkerchief only; RoTipBot fails when layers stick. No tactile method senses cloth away from
+the gripper. Real cloth-on-smooth-surface friction (µs ≈ 0.36–0.55 for knits, Rasheed et al. 2020 supplement) is
+about half of Obi's cloth µs 1.0 — the benchmark may bias towards layers shearing over a stuck bottom layer
+(inference). Sülar 2013 ranges clarified: 0.57–1.14 / 0.12–0.72 are per-direction columns, 0.67–1.14 / 0.15–0.70 the
+mean columns.
+
+**Net effect on the conclusions:** none of §0's conclusions changes. Confidence rises in L1 (now replicated on 208
+garments and opened at the source), in D2a (whole-garment state holds on test and Tops), and in treating the hidden
+error as random-type (calibration, decorrelated members). L5 shifts from "unvalidated" to "unknown".

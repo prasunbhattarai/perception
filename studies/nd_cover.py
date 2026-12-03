@@ -107,7 +107,7 @@ def run_ep(X, V, nodes, G, t0, L, sp, rng):
 
 
 def main(n):
-    d = vr.load("dev")
+    d = vr.load(os.environ.get("ND_SPLIT", "dev"))
     rng = np.random.default_rng(0)
     out = {}
     cols = ["since", "hold", "cov_trk", "cov_any", "cov_above", "geo_trk", "cov_trk_n", "cov_any_n", "cov_above_n"]
@@ -143,7 +143,7 @@ def main(n):
         out[prot] = res
         print(prot, json.dumps(res, indent=1), flush=True)
     os.makedirs(os.path.join(ROOT, "studies", "results"), exist_ok=True)
-    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_cover.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_cover" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

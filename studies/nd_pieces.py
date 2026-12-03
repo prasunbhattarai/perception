@@ -60,7 +60,7 @@ def cover(A, B, tau, rng, nseed=300, k=6):
 
 
 def main(n):
-    d = vr.load("dev"); rng = np.random.default_rng(0)
+    d = vr.load(os.environ.get("ND_SPLIT", "dev")); rng = np.random.default_rng(0)
     out = {}
     for prot, f0 in (("vr_mid", 0.4), ("vr_start", 0.0)):
         for tau in (0.05, 0.10):
@@ -99,7 +99,7 @@ def main(n):
                        geo_far_share_of_anchored_moving=float(np.mean(far)) if far else None)
             out[f"{prot}_tau{tau}"] = res
             print(prot, tau, json.dumps(res), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_pieces.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_pieces" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

@@ -269,3 +269,6 @@ For us, n = 675 gives 1350 short rollouts, or one batch of Jacobian-vector produ
 - Krener & Ide (2009), Lall et al. (1999) and Hahn & Edgar (2002) were not opened directly. The formula was verified through two consistent secondary sources: one preprint and one peer-reviewed IEEE TPWRS paper. They differ in normalisation (symmetric ±ε with 1/(4ε²) vs one-sided with 1/(r s c_m²)), which is equivalent in the small-ε limit.
 - I found no published application of the empirical observability Gramian to a **learned neural simulator** or to deformable objects. Not verified exhaustively; do not claim novelty without a further search.
 - Runtime estimates for our case are my extrapolations, not measured.
+
+
+**Correction (gap round, 3 Dec):** Krener & Ide 2009 (original, opened in gap_estimation_learning.md B) define the unobservability index as 1/√λ_min and the condition number as √(λ_max/λ_min); the forms 1/λ_min and λ_max/λ_min written above are wrong labels. Numbers computed elsewhere used the square-root convention.

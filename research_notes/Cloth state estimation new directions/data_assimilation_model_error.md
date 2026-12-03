@@ -311,3 +311,6 @@ Geoscience Lagrangian DA has a niche on unknown tracer identity/locations, via s
 - **Bocquet et al. 2026:** no numbers on the abstract page; the full PDF was not read.
 - **Pairing:** I found no geoscience paper that explicitly pairs "carried, rigid-ish, never-observed subregions" with bias estimation. Sea-ice superfloe is the closest; the analogy is mine.
 - **Unverified formula:** the empirical Gramian formula in §4 is the standard form, written from memory, not checked against Krener & Ide's text.
+
+
+**Correction (gap round, 3 Dec):** Krener & Ide 2009 (original, opened in gap_estimation_learning.md B) define the unobservability index as 1/√λ_min and the condition number as √(λ_max/λ_min); the forms 1/λ_min and λ_max/λ_min written above are wrong labels. Numbers computed elsewhere used the square-root convention.

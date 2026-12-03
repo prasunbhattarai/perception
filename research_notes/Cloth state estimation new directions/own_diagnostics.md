@@ -216,3 +216,48 @@ lists gravity −9.81. So "gravity 3 m/s² for every task" (physics_simulators_r
 folding most likely ran at −9.81 after loading. This file is an "Imitation2" scene manager and is not confirmed as the
 VR-Folding recorder. Friction asset confirmed: static 1.0, dynamic 0.6. N6 (slip flat in hand acceleration) is
 consistent with normal gravity.
+
+## Gap round (3 Dec, evening): replication on the 208-garment test set and on Tops — PREDICTION (written before)
+
+Same scripts, `ND_SPLIT=test_all` (208 T-shirts never trained on; 138-frame padding) and `ND_SPLIT=train_top`
+(first 70 Tops videos — a garment category the T-shirt model never saw). Prediction: on test_all every headline
+quantity of N1, N3, N4, N6, N7, N8 is within ±15% (relative) of its dev value and every verdict is unchanged; N2
+pieces/anchored shares within ±0.05 absolute. On Tops: N3 β stays within 0.9–1.1, but errors are 10–40% larger, and
+the N7 whole-garment benefit keeps its sign. A verdict flip on test_all would mean the dev conclusions are
+garment-sample artefacts.
+
+## Gap round RESULTS (3 Dec, evening) — replication on test_all (208 T-shirts) and Tops (70)
+
+Mean over hidden particle-frames; pairs are VR-mid / VR start. All dev verdicts hold on test_all.
+
+| Diagnostic | dev | test_all (208) | Tops (70, unseen category) |
+|---|---|---|---|
+| N1 oracle transfer, any visible / tracked / above / geodesic | 1.25 / 2.02 / 1.71 / 2.24 (mid) | 1.25 / 1.95 / 1.70 / 2.20 (mid) | — |
+| N1 slip ratio (relative/own step, cover above) | 0.81 / 0.77 | 0.84 / 0.78 | — |
+| N2 hidden MOVING with ≥ 3 tracked visible in its piece (τ 0.05 / 0.10), mid | 0.016 / 0.087 | 0.015 / 0.078 | — |
+| — same, start; any visible (τ 0.10) mid / start | 0.023 / 0.110; 0.28 / 0.29 | 0.015 / 0.087; 0.27 / 0.28 | — |
+| N3 slope β | 0.988 / 0.979 | 0.969 / 0.975 | 0.981 / 0.975 |
+| N3 mean error (single-member, perfect obs) | 0.948 / 0.901 | 0.976 / 0.925 | 0.887 / 0.859 |
+| N3 cross-validated rescaling | +0.0% / +0.5% | −0.4% / −0.4% | −0.3% / −0.4% |
+| N4 outline share of hidden; grasp target hidden before contact | 0.68 / 0.63; 0.47 / 0.40 | 0.67 / 0.61; 0.42 / 0.41 | — |
+| N4 grasp-target error median | 0.48 / 0.47 | **0.62 / 0.65** | — |
+| N6 slip ratio by hand-acceleration bin | 0.63→0.57 (flat) | 0.62→0.58 (flat) | — |
+| N7 whole-garment state vs today (A vs A0) | −13.8% / −6.7% | **−13.1% / −5.4%** | −16.3% / −7.9% |
+| N7 observe revealed surface on top (B vs A); p | −3.4% / −2.9%; 1e-4 | −3.8% / −2.8%; 7e-13 / 1e-13 | −4.5% / −3.6%; 1e-4 / 2e-6 |
+| N8 near 0 / near 1 / between (mid) | 0.44 / 0.17 / 0.36 | 0.45 / 0.17 / 0.35 | — |
+| Gramian: hidden directions with < 1% of direct-observation information; CRB median | 98%; 2.9 | **98%; 2.92** (208 windows, 26,556 hidden dims) | — |
+
+Prediction check: every verdict unchanged ✓; every quantity within ±15% ✓ EXCEPT the N4 grasp-target error median
+(+29% / +38% on test) ✗ — test garments have harder grasp approaches; the verdict ("grasp targets are often hidden
+just before contact") is unchanged. Tops: β within 0.9–1.1 ✓; errors 10–40% LARGER ✗ — they are ~7% SMALLER; N7 sign
+kept ✓. In simulation the T-shirt model transfers to Tops, unlike real RGBench garments — so the real-garment
+transfer failure is a sim-to-real effect, not a category effect inside VR-Folding.
+
+## N9 — What gravity did the VR-Folding recorder use? (`nd_gravity.py`, `nd_handspeed.py`) — INCONCLUSIVE
+Raw `frame_ids` stride 5 between stored frames. Coherent downward acceleration of cloth > 1.5 spacings above the
+table and > 4 spacings from both hands (per-frame median, 15,999 frames, dev + test): p99 / p99.9 / max =
+2.74 / 4.65 / 8.45 m/s² if a stored frame is 0.1 s (10 fps), or 0.99 / 1.67 / 3.04 m/s² at 0.167 s (6 fps).
+Both readings fit a physically consistent world: g = 9.81 with drag at 10 fps, or g ≈ 3 at 6 fps. Hand speeds
+(attached hands, median / p99): 0.70 / 1.42 m/s at 10 fps (median video 7.0 s) vs 0.42 / 0.85 m/s at 6 fps (11.8 s);
+2 fps (0.14 m/s, 35 s) is implausible. The recorder's frame rate is the missing clock; gravity cannot be settled
+from the data alone. The public repo is probably a later version than the recorder (gap_tactile_friction_vrfolding.md).

@@ -2,7 +2,9 @@
 
 **Date:** 3 Dec 2026. This is the entry point to the project's research writing. It lists every research document in the repository with its path, date, a one-line summary and its status, then maps subjects to documents and flags duplicated or superseded material.
 
-**How dates were found.** For tracked files: `git -C D:\Perception log --format="%h %ad %s" --date=short -- <file>` (first and last commit shown). The folder `research_notes/Cloth state estimation new directions/`, the package folder `research/` and the `studies/nd_*` diagnostics are **untracked in git** (git status, 3 Dec); their dates come from file timestamps and headers (all 3 Dec 2026).
+**How dates were found.** For tracked files: `git -C D:\Perception log --format="%h %ad %s" --date=short -- <file>` (first and last commit shown). The folder `research_notes/Cloth state estimation new directions/`, the package folder `research/` and the `studies/nd_*` diagnostics are **untracked in git** (git status, 3 Dec); their dates come from file timestamps and headers (all 3 Dec 2026). (corrected in gap round: since commit 0185d5a these folders and the `studies/nd_*.py` scripts are tracked; the four `gap_*.md` notes, `studies/nd_gravity.py`, `studies/nd_handspeed.py`, `studies/nd_gap_*.sh` and the gap-round result and log files are untracked as of the evening of 3 Dec; their times below are file timestamps.)
+
+**Gap round (3 Dec 2026, evening).** Four gap-closing literature notes, a replication of the own diagnostics on the 208-garment test set and on Tops, and a new diagnostic N9 (VR-Folding gravity) were added. This index lists them in §2 and §7 and maps them in §8; the evidence ledger and literature database were extended accordingly.
 
 **Status vocabulary.** *Current* = the latest word on its subject. *Partially superseded* = still the record for some content, overtaken on other points (named). *Superseded* = replaced as a source of conclusions (named); keep for history and numbers. *Planned* = part of the package but not yet written when this index was compiled.
 
@@ -15,9 +17,9 @@
 | `research/MASTER_RESEARCH_REPORT.md` | 3 Dec | Main report: problem formulation, landscape summary, own measurements, fundamental limits, alternative formulations, solutions, combinations, datasets and metrics, re-evaluation summary, roadmap, answers to the 12 questions | Current |
 | `research/RESEARCH_LANDSCAPE.md` | 3 Dec | Map of eight fields → subfields → directions, with what each offers, evidence strength, key sources, project status, deprioritised directions and a relationships table | Current |
 | `research/POTENTIAL_SOLUTIONS.md` | 3 Dec | Catalogue of solution directions D1–D11, judged against the measured weaknesses, with where each plugs into the pipeline and its first test | Current |
-| `research/MATHEMATICAL_ANALYSIS.md` | 2026-12-03 | Derivations and quantitative limits, 13 sections, verified with `studies/nd_math_*.py` (observability Gramian on the learned model, error persistence, subset distribution shift, layer-order entropy, CRPS, compute, sample sizes) | Current |
-| `research/LITERATURE_DATABASE.md` | 3 Dec | Deduplicated bibliography of every paper in the notes, one ID per paper, with publication and verification status, disagreements between notes, and sources not accessed | Current |
-| `research/RESEARCH_EVIDENCE.md` | 2026-12-03 | Claim-to-evidence ledger: 150 claims in 6 groups, 27 corrections/contradictions, established / uncertain / speculative lists | Current |
+| `research/MATHEMATICAL_ANALYSIS.md` | 2026-12-03 | Derivations and quantitative limits, 13 sections, verified with `studies/nd_math_*.py` (observability Gramian on the learned model, error persistence, subset distribution shift, layer-order entropy, CRPS, compute, sample sizes) | Current; gap round: Gramian replicated on test_all (`studies/nd_math_gramian_test_all_log.txt`); §5.2 index / condition-number labels should read 1/√λ_min and √(λ_max/λ_min) (Krener & Ide original; §5.5 numbers unaffected) |
+| `research/LITERATURE_DATABASE.md` | 3 Dec | Deduplicated bibliography of every paper in the notes, one ID per paper, with publication and verification status, disagreements between notes, and sources not accessed; gap round: entries updated in place and new sources in §16 | Current |
+| `research/RESEARCH_EVIDENCE.md` | 2026-12-03 | Claim-to-evidence ledger: 150 claims in 6 groups, 27 corrections/contradictions, established / uncertain / speculative lists; gap round: 42 more claims (A36–A43, B18–B21, C36–C47, D24–D29, E14–E21, F28–F31), so 192 claims and 31 corrections/contradictions | Current |
 | `research/EXPERIMENTAL_ROADMAP.md` | 2026-12-03 | 40 pre-registered experiments in Stages 1–6, dependency graph, decision tree | Current |
 | `research/PRIOR_RESEARCH_REEVALUATION.md` | 3 Dec | Re-classification of all 177 earlier idea rows against N1–N8 and the literature; causes of rejection; overlooked ideas; all contradictions with resolutions | Current |
 | `research/RESEARCH_INDEX.md` | 3 Dec | This index | Current |
@@ -29,16 +31,20 @@
 |---|---|---|---|
 | `00_project_brief.md` | 13:20 | Brief shared by all researchers: problem, current system, data, measured facts, what the user wants | Current as a brief; one error: it calls 0.62–0.67 a simulated-tracker headline, but these are real-tracker numbers (re-evaluation R3) |
 | `SYNTHESIS_SPINE.md` | 13:40 (updated after 13:38) | Coordinator's binding conclusions: problem nature, limits L1–L5, community knowledge, what was overlooked, directions D1–D11 with tiers, combinations, next steps | Current; minor wording issue on L2 (re-evaluation R8) |
-| `own_diagnostics.md` | 13:38 | Own diagnostics N1–N8, calculations C1–C2, correction notice for N1, verification of the VR-Garment gravity claim | Current |
+| `own_diagnostics.md` | 13:38 (gap-round sections added; file time 14:54) | Own diagnostics N1–N8, calculations C1–C2, correction notice for N1, verification of the VR-Garment gravity claim; gap round: pre-registered replication prediction, RESULTS on test_all (208 T-shirts) and Tops (70), and N9 (VR-Folding gravity, inconclusive) | Current |
+| `gap_simulators.md` | 14:41 | Gap round: cloth simulators and learned simulators not opened before (C-IPC, DiffCloth, VBD, OGC, Newton/Warp, ARCSim, HOOD, ContourCraft, 2610.33492, Spring-Gaus, subspace models); real-cloth accuracy, stacked contact, speed, code; studies comparing simulated multi-layer cloth with real measurements (none found) | Current |
+| `gap_recent_and_datasets.md` | 14:44 | Gap round: arXiv sweep 1 Sep – 4 Dec 2026 (new: cRVAE, PointZero, RoboTrack, …); full reads of TrackCast, ViTrust, GPWM, PointCast, LaGarNet; dataset availability (ClothCastBench not released, cloth-var sample only, FoldNet++ live, Flat'n'Fold request-only) | Current |
+| `gap_estimation_learning.md` | 14:45 | Gap round: model-error representation (SPPT/SKEB, RTPS/RTPP, Mitchell & Carrassi, Bocquet IEnKF-G); Krener & Ide 2009 opened (index definition correction); generative DA successors, diffusion amodal completion, negative correlation learning | Current; its "ρ = 0.6 → about −17%" is arithmetically wrong (−14.4%; RESEARCH_EVIDENCE F28) |
+| `gap_tactile_friction_vrfolding.md` | 14:46 | Gap round: tactile layer counting (DenseTact, RoTipBot, UnfoldIR), De Gusseme 2025 and Doumanoglou 2016 failure counts, pi0.5 / Gemini 1.5, fabric friction (Sülar Table 4 resolved, Rasheed Table S2, knit and historical data), VR-Folding recording software and settings | Current |
 | `prior_ideas_inventory.md` | 13:34 | Inventory of every earlier idea (177 rows; says 156), critical reading of rejections, untested list, 45 contradictions, key numbers | Current as an inventory; total miscounted (R1); classifications updated in `research/PRIOR_RESEARCH_REEVALUATION.md` |
 | `lit_recent_cloth_state.md` | 13:25 | 2024–Dec 2026 full-state cloth estimation: ClothCode, UniClothDiff, ClothCast, DefO-Flow, HermiteTwin, CloDS, Cloth-Splatting; layers; history; benchmarks | Partially superseded by `lit_recent_sweep_round2.md` (verification read, ClothCode free-rollout correction) |
 | `lit_recent_sweep_round2.md` | 13:34 | Sep–Dec 2026 arXiv sweep; full verification read of ClothCast, ClothCode, DefO-Flow; CloSE on VR-Folding; FoldNet++ contents; cloth-var | Current |
 | `physics_mechanics.md` | 13:25 | Fabric friction and bending data, friction-locked slack calculations, sim-to-real errors, contact reasoning | Current for physics; its slaving prediction does not hold in VR-Folding (N1, N6; R5) |
-| `physics_simulators_round2.md` | 13:33 | How VR-Folding was simulated (Obi PBD, repo audit), other simulators, KES jersey data | Partially superseded: "gravity 3 m/s² for all tasks" is wrong (verification in `own_diagnostics.md`; R2) |
+| `physics_simulators_round2.md` | 13:33 | How VR-Folding was simulated (Obi PBD, repo audit), other simulators, KES jersey data | Partially superseded: "gravity 3 m/s² for all tasks" is wrong (verification in `own_diagnostics.md`; R2); gap round: simulators it did not open are covered in `gap_simulators.md`, recording settings in `gap_tactile_friction_vrfolding.md` Q4 |
 | `manipulation_task_state.md` | 13:24 | Round 1: task-relevant state, interactive perception, tactile layer counting, closed-loop folding, error-to-failure links | Partially superseded by round 2 (R10: 2608.19490 is not a folding study; snippets confirmed) |
 | `manipulation_round2.md` | 13:39 | Round 2: named folding systems' state and failures, active perception, perception-error ladders (MEDOR, Cloth-Splatting, 2606.24552), multi-camera evidence | Current |
-| `data_assimilation_model_error.md` | 13:26 | Model-error treatment (DdSM, LDM, inflation, multi-physics, learned corrections), Lagrangian DA, sea-ice superfloes, observability, association | Current; LDM bias-correction priority weakened by N3 (R7) |
-| `distributional_dynamics_hybrid_filters.md` | 13:36 | CRPS-trained / diffusion dynamics, hybrid discrete–continuous filters (OPF, OPNet, RBPF, IMM), verified empirical observability Gramian | Current; its "MSE under-transport" mechanism is disproved by N3 (R4) |
+| `data_assimilation_model_error.md` | 13:26 | Model-error treatment (DdSM, LDM, inflation, multi-physics, learned corrections), Lagrangian DA, sea-ice superfloes, observability, association | Current; LDM bias-correction priority weakened by N3 (R7); gap round: its §4 index label 1/λ_min should read 1/√λ_min (`gap_estimation_learning.md` (B)) |
+| `distributional_dynamics_hybrid_filters.md` | 13:36 | CRPS-trained / diffusion dynamics, hybrid discrete–continuous filters (OPF, OPNet, RBPF, IMM), verified empirical observability Gramian | Current; its "MSE under-transport" mechanism is disproved by N3 (R4); gap round: its (C) index and condition-number labels should carry square roots (`gap_estimation_learning.md` (B)) |
 | `cross_domain_deformable_tracking.md` | 13:26 | Liver sparse-data challenge, sliding interfaces, probabilistic human mesh recovery, amodal tracking, non-rigid SLAM, STIR ground truth, psychophysics | Current; carrier-latent ranking weakened by N1/N2/N6 (R6) |
 | `topology_folding_representations.md` | 13:27 | Flat-folding layer-order theory, simple-fold dimension count, own enumeration of top-view ambiguity, rope crossings, hybrid filters | Current |
 | `datasets_benchmarks.md` | 13:28 | Dataset table (access checked), hidden-layer GT capture methods, sim-to-real evidence, metrics and what they penalise | Current |
@@ -109,7 +115,7 @@ These folders hold the researchers' notes that the `reports/` files were written
 
 ## 7. New diagnostic scripts and results `studies/nd_*` (3 Dec 2026, untracked)
 
-Each script states its prediction and go rule in its docstring, written before the run (`own_diagnostics.md`). All run on the 70-garment dev set with ground truth.
+Each script states its prediction and go rule in its docstring, written before the run (`own_diagnostics.md`). All run on the 70-garment dev set with ground truth. (corrected in gap round: the scripts now read the split from the environment variable `ND_SPLIT` (default dev); N1–N4, N6–N8 and the Gramian were also run on test_all, N3 and N7 on Tops (`train_top`, first 70 videos); see the gap-round table below.)
 
 | Script | Diagnostic | Result files | Finding (from `own_diagnostics.md`) | Status |
 |---|---|---|---|---|
@@ -124,6 +130,25 @@ Each script states its prediction and go rule in its docstring, written before t
 | `studies/nd_fold_grid.py` | Own enumeration: top-view ambiguity for k simple folds of an N × N sheet (L2) | Prints to stdout; no result file | Table in `topology_folding_representations.md` Q2 | Current (re-runnable) |
 | `studies/nd_fold_stamps.py` | Own enumeration: stamp-folding counts (matches OEIS A000136) | Prints to stdout; no result file | Same | Current |
 
+**Gap round (3 Dec 2026, evening): replication runs and N9.** Files found by a directory listing of `studies/` and `studies/results/` (all dated 3 Dec, 14:36–14:48). Findings from `own_diagnostics.md` (Gap round RESULTS, N9).
+
+| Script / driver | Purpose | Result files | Log files | Finding | Status |
+|---|---|---|---|---|---|
+| `studies/nd_gap_cpu.sh` | CPU chain, one job at a time: `nd_modes`, `nd_slip_acc`, `nd_cover`, `nd_pieces` with `ND_SPLIT=test_all` | (written by the scripts below) | — | — | Current (driver) |
+| `studies/nd_gap_gpu.sh` | GPU chain, one job at a time: `nd_shrink`, `nd_revealed`, `nd_task` on test_all, then `nd_shrink` and `nd_revealed` on `train_top` (70) | (written by the scripts below) | — | — | Current (driver) |
+| `studies/nd_cover.py` (N1, test_all) | replication | `studies/results/nd_cover_test_all.json` | `studies/nd_cover_test_all_log.txt` | 1.25 / 1.95 / 1.70 / 2.20 (VR-mid); slip ratio 0.84 / 0.78 — verdict holds | Current |
+| `studies/nd_pieces.py` (N2, test_all) | replication | none (log only) | `studies/nd_pieces_test_all_log.txt` | 0.015 / 0.078 (τ 0.05 / 0.10, VR-mid) — holds | Current |
+| `studies/nd_shrink.py` (N3, test_all and Tops) | replication | `studies/results/nd_shrink_test_all.json`; `studies/results/nd_shrink_train_top.json` | `studies/nd_shrink_test_all_log.txt`; `studies/nd_shrink_train_top_log.txt` | β 0.969 / 0.975 (test), 0.981 / 0.975 (Tops); rescaling ≈ −0.4% — holds | Current |
+| `studies/nd_task.py` (N4, test_all) | replication | `studies/results/nd_task_test_all.json` | `studies/nd_task_test_all_log.txt` | outline 0.67 / 0.61; grasp target hidden 0.42 / 0.41; grasp-target error median 0.62 / 0.65 (+29% / +38%, outside the ±15% prediction) | Current |
+| `studies/nd_slip_acc.py` (N6, test_all) | replication | `studies/results/nd_slip_acc_test_all.json` | `studies/nd_slip_acc_test_all_log.txt` | slip ratio 0.62 → 0.58, flat — holds | Current |
+| `studies/nd_revealed.py` (N7, test_all and Tops) | replication | `studies/results/nd_revealed_test_all.json`; `studies/results/nd_revealed_train_top.json` | `studies/nd_revealed_test_all_log.txt`; `studies/nd_revealed_train_top_log.txt` | whole-garment state −13.1% / −5.4% (test), −16.3% / −7.9% (Tops); revealed surface −3.8% / −2.8% (test), −4.5% / −3.6% (Tops) | Current (still post hoc) |
+| `studies/nd_modes.py` (N8, test_all) | replication | `studies/results/nd_modes_test_all.json` | `studies/nd_modes_test_all_log.txt` | 0.45 / 0.17 / 0.35 near 0 / near 1 / between (VR-mid) — holds | Current |
+| `studies/nd_math_gramian.py` (test_all) | Gramian replication | none (log only) | `studies/nd_math_gramian_test_all_log.txt` | 98% of hidden directions < 1% of direct-observation information; CRB median 2.92 (208 windows, 26,556 hidden dims) | Current |
+| `studies/nd_gravity.py` (N9) | gravity of the VR-Folding recorder from coherent downward acceleration of free cloth (dev + test_all) | `studies/results/nd_gravity.json` | `studies/nd_gravity_log.txt` | p99 / p99.9 / max 2.74 / 4.65 / 8.45 m/s² at 10 fps vs 0.99 / 1.67 / 3.04 at 6 fps — INCONCLUSIVE (frame rate unknown) | Current |
+| `studies/nd_handspeed.py` (N9b) | bounds the stored-frame rate with attached-hand speeds and video durations | none (prints only) | `studies/nd_handspeed_log.txt` | median / p99 hand speed 0.70 / 1.42 m/s at 10 fps, 0.42 / 0.85 at 6 fps; 2 fps implausible | Current |
+
+No `*_train_top` runs exist for N1, N2, N4, N6, N8 or the Gramian; no json result file exists for N2 or the Gramian replication.
+
 The earlier research scripts behind DRR (`studies/research_*.py`, `step4_*.py`, `step2_*.py`, `phase5_*.py` and their `studies/results/*.json`) are listed in DRR §12 and in the inventory's "Script / result file" column; they are not repeated here.
 
 ## 8. Where each subject is covered
@@ -132,30 +157,33 @@ The earlier research scripts behind DRR (`studies/research_*.py`, `step4_*.py`, 
 |---|---|
 | Problem statement and current system | `00_project_brief.md`; `README.md`; `PROJECT_REVIEW.md` §1–3; `research/MASTER_RESEARCH_REPORT.md` §1 |
 | Measured results of record | `NEXT_STEPS_RESULTS.md`; `PLAN.md` §5–9 (Phases 0–4); `PHASE5_PLAN.md` §11; `prior_ideas_inventory.md` §5 |
-| Anatomy of hidden error (wrong layer = in-plane drift) | DRR §2; `deep_sft_isometry.md` Facts 1–10; `own_diagnostics.md` N3 |
-| Observability / what the observations contain | DRR §3; `own_diagnostics.md` N1, N2, N6, C2; `data_assimilation_model_error.md` §4; `distributional_dynamics_hybrid_filters.md` §C; `…math deep dive/observability_identifiability.md` |
+| Anatomy of hidden error (wrong layer = in-plane drift) | DRR §2; `deep_sft_isometry.md` Facts 1–10; `own_diagnostics.md` N3; gap round: `own_diagnostics.md` Gap round RESULTS (N3 on test_all and Tops) |
+| Observability / what the observations contain | DRR §3; `own_diagnostics.md` N1, N2, N6, C2; `data_assimilation_model_error.md` §4; `distributional_dynamics_hybrid_filters.md` §C; `…math deep dive/observability_identifiability.md`; `research/MATHEMATICAL_ANALYSIS.md` §5 (Gramian); gap round: `gap_estimation_learning.md` (B) (Krener & Ide original, index = 1/√λ_min), Gramian on test_all in `own_diagnostics.md` Gap round RESULTS |
 | Fundamental limits L1–L5 | `SYNTHESIS_SPINE.md` §A4; `research/MASTER_RESEARCH_REPORT.md` §4; `research/MATHEMATICAL_ANALYSIS.md` |
-| Full-garment state (D2a) | `own_diagnostics.md` N7; `SYNTHESIS_SPINE.md` §D; `research/POTENTIAL_SOLUTIONS.md` |
-| Multi-model ensemble and diversity | NSR (multi-model section); DRR §5; `own_diagnostics.md` C1; `learning_world_models.md` Q4; `data_assimilation_model_error.md` §1 |
-| Distributional dynamics | `distributional_dynamics_hybrid_filters.md` §A; `learning_world_models.md` Q2; `research/POTENTIAL_SOLUTIONS.md` (D4) |
+| Full-garment state (D2a) | `own_diagnostics.md` N7 and Gap round RESULTS (test_all, Tops); `SYNTHESIS_SPINE.md` §D; `research/POTENTIAL_SOLUTIONS.md` |
+| Multi-model ensemble and diversity | NSR (multi-model section); DRR §5; `own_diagnostics.md` C1; `learning_world_models.md` Q4; `data_assimilation_model_error.md` §1; gap round: `gap_estimation_learning.md` (A) inference 8 and (C) negative correlation learning (its ρ = 0.6 arithmetic corrected in RESEARCH_EVIDENCE F28) |
+| Distributional dynamics | `distributional_dynamics_hybrid_filters.md` §A; `learning_world_models.md` Q2; `research/POTENTIAL_SOLUTIONS.md` (D4); gap round: `gap_estimation_learning.md` (A) (Bocquet IEnKF-G full read) |
 | Layer order, folding theory, non-crossing | `topology_folding_representations.md`; DRR §6; `…math deep dive/folding_combinatorics_topology.md`; `lit_cloth_occlusion.md` |
-| Motion modes / carrier latents | `own_diagnostics.md` N8; `distributional_dynamics_hybrid_filters.md` §B; `cross_domain_deformable_tracking.md` §1–2 |
-| Physics, friction, simulators, VR-Folding's physics | `physics_mechanics.md`; `physics_simulators_round2.md`; `own_diagnostics.md` N6 and verification note; `PLAN.md` §8 (Phase 3) |
-| Trackers, re-identification, coded cloth | NSR Step 2, 2e, 2f; `PHASE4_PLAN.md`; `lit_generative_and_trackers.md` Part B; `…estimation research/perception_tracking_sensing.md` |
-| Calibration and honest uncertainty | `PLAN.md` §5l, §6; `PHASE5_PLAN.md` 5a, 5c; `…math deep dive/filtering_calibration_math.md`; re-evaluation §1B |
-| Learned dynamics and training | `reports/Learned dynamics for hidden cloth.md`; `PHASE5_PLAN.md` §11; `learning_world_models.md` |
+| Motion modes / carrier latents | `own_diagnostics.md` N8 (and N8 on test_all, Gap round RESULTS); `distributional_dynamics_hybrid_filters.md` §B; `cross_domain_deformable_tracking.md` §1–2 |
+| Physics, friction, simulators, VR-Folding's physics | `physics_mechanics.md`; `physics_simulators_round2.md`; `own_diagnostics.md` N6 and verification note; `PLAN.md` §8 (Phase 3); gap round: `gap_simulators.md` (simulator accuracy, stacked contact, speed), `gap_tactile_friction_vrfolding.md` Q3 (friction data, Sülar Table 4 resolved) |
+| Trackers, re-identification, coded cloth | NSR Step 2, 2e, 2f; `PHASE4_PLAN.md`; `lit_generative_and_trackers.md` Part B; `…estimation research/perception_tracking_sensing.md`; gap round: `gap_recent_and_datasets.md` Q1 (RoboTrack, PointZero, 2026 tracker titles) |
+| Calibration and honest uncertainty | `PLAN.md` §5l, §6; `PHASE5_PLAN.md` 5a, 5c; `…math deep dive/filtering_calibration_math.md`; re-evaluation §1B; gap round: `gap_estimation_learning.md` (A) (SPPT-style spread for hidden particles; why RTPS/RTPP cannot help); `gap_recent_and_datasets.md` Q2 (ViTrust, a learned observation-trust counterpart of the sceptical gate) |
+| Learned dynamics and training | `reports/Learned dynamics for hidden cloth.md`; `PHASE5_PLAN.md` §11; `learning_world_models.md`; gap round: `gap_recent_and_datasets.md` Q2 (TrackCast, GPWM, PointCast vs ParticleFormer on real cloth, LaGarNet); `gap_simulators.md` (HOOD/ContourCraft physics-loss training) |
 | Smoothing, robust reports, update rules | `lit_filtering_theory.md`; DRR §4; re-evaluation §1H |
 | Geometry, SfT, rigidity | `deep_sft_isometry.md`; DRR §4; `own_diagnostics.md` N1–N2 |
-| Recent cloth literature and SOTA | `lit_recent_cloth_state.md`; `lit_recent_sweep_round2.md`; `deep_vrfolding_sota.md`; `clothatlas_2610.16293.md`; `research/LITERATURE_DATABASE.md` |
-| Manipulation needs, active perception, touch, extra views | `manipulation_task_state.md`; `manipulation_round2.md`; `own_diagnostics.md` N4–N5 |
-| Cross-domain analogues | `cross_domain_deformable_tracking.md`; `data_assimilation_model_error.md` §2–3; `…estimation research/cross_domain_ideas.md` |
-| Datasets, ground truth, metrics, sim-to-real | `datasets_benchmarks.md`; `…estimation research/materials_datasets_tools.md`; `…math deep dive/analogous_tech_sensing.md`; `flatnfold_data_request.md` |
-| Real-cloth evaluation (RGBench) | NSR real-cloth sections; `SDK_DESIGN.md` §4 |
+| Recent cloth literature and SOTA | `lit_recent_cloth_state.md`; `lit_recent_sweep_round2.md`; `deep_vrfolding_sota.md`; `clothatlas_2610.16293.md`; `research/LITERATURE_DATABASE.md` (§16 for gap-round sources); gap round: `gap_recent_and_datasets.md` Q1–Q2 (sweep to 4 Dec 2026) |
+| Manipulation needs, active perception, touch, extra views | `manipulation_task_state.md`; `manipulation_round2.md`; `own_diagnostics.md` N4–N5 (N4 on test_all in Gap round RESULTS); gap round: `gap_tactile_friction_vrfolding.md` Q1–Q2 (tactile layer counting, De Gusseme and Doumanoglou failure counts, pi0.5 / Gemini 1.5) |
+| Cross-domain analogues | `cross_domain_deformable_tracking.md`; `data_assimilation_model_error.md` §2–3; `…estimation research/cross_domain_ideas.md`; gap round: `gap_estimation_learning.md` (A) (weather-model SPPT/SKEB, Mitchell & Carrassi) and (C) (generative DA, diffusion amodal completion) |
+| Datasets, ground truth, metrics, sim-to-real | `datasets_benchmarks.md`; `…estimation research/materials_datasets_tools.md`; `…math deep dive/analogous_tech_sensing.md`; `flatnfold_data_request.md`; gap round: `gap_recent_and_datasets.md` Q3 (availability checked 3 Dec 2026), `gap_simulators.md` Q2 (no simulated-vs-real multi-layer study) |
+| Real-cloth evaluation (RGBench) | NSR real-cloth sections; `SDK_DESIGN.md` §4; gap round: `own_diagnostics.md` Gap round RESULTS (T-shirt model transfers to Tops in simulation, so the real-garment gap is sim-to-real) |
 | Re-evaluation of all earlier ideas | `prior_ideas_inventory.md`; `research/PRIOR_RESEARCH_REEVALUATION.md` |
 | Field map and relationships | `research/RESEARCH_LANDSCAPE.md` |
 | Solution directions and roadmap | `SYNTHESIS_SPINE.md` §D–F; `research/POTENTIAL_SOLUTIONS.md`; `research/EXPERIMENTAL_ROADMAP.md`; DRR §10 |
 | SDK | `SDK_DESIGN.md`; `research/MASTER_RESEARCH_REPORT.md` |
-| Citation checking | `research_notes/verification.md`; `research/LITERATURE_DATABASE.md` |
+| Citation checking | `research_notes/verification.md`; `research/LITERATURE_DATABASE.md`; gap round: the four `gap_*.md` notes (venues confirmed: Tirumala IROS 2022; Krener & Ide opened; De Gusseme opened) |
+| Replication of the own diagnostics (test set, unseen category) | `own_diagnostics.md` Gap round prediction and RESULTS; `studies/nd_gap_cpu.sh`, `studies/nd_gap_gpu.sh`; §7 gap-round table; `research/RESEARCH_EVIDENCE.md` A36–A43, B18 |
+| VR-Folding recording software and settings (gravity, friction, pins, frame rate) | `own_diagnostics.md` verification note and N9; `gap_tactile_friction_vrfolding.md` Q4; `physics_simulators_round2.md` Q1 (gravity part wrong); `research/LITERATURE_DATABASE.md` PH-01, DB-01 |
+| Model-error representation for a shared, unbiased hidden error | `data_assimilation_model_error.md`; `gap_estimation_learning.md` (A); `research/RESEARCH_EVIDENCE.md` C37, C38, B21, D24, D26 |
 
 ## 9. Duplicate or superseded material
 
@@ -168,12 +196,15 @@ The earlier research scripts behind DRR (`studies/research_*.py`, `step4_*.py`, 
 | Error | Files that carry it | Correct position |
 |---|---|---|
 | Real-tracker penalty double-counted in the SOTA comparison ("0.67" treated as simulated-tracker) | `deep_vrfolding_sota.md`; DRR §0 point 6 and §8.1; `00_project_brief.md` | 0.672 / 0.620 are real-tracker numbers (NSR, DRR §5); recompute with a VR-Folding-compatible score (re-evaluation J5, R3, R12) |
-| "Gravity 3 m/s² for all tasks" in VR-Folding | `physics_simulators_round2.md`; motivation of `studies/nd_slip_acc.py` | −3 m/s² only at loading and in an automatic grasp routine, then −9.81 (`own_diagnostics.md` verification note) |
+| "Gravity 3 m/s² for all tasks" in VR-Folding | `physics_simulators_round2.md`; motivation of `studies/nd_slip_acc.py` | −3 m/s² only at loading and in an automatic grasp routine, then −9.81 (`own_diagnostics.md` verification note); gap round: confirmed in the public code (`gap_tactile_friction_vrfolding.md` Q4, also corrected in the header of `gap_simulators.md`), but the repo is probably later than the recorder and N9 could not settle the recorder's gravity |
 | "156 distinct ideas" | `prior_ideas_inventory.md` | 177 rows (re-evaluation R1) |
 | Wrong-layer event split (53–69% vs 4–7% vs 58–66% all-wrong) | `lit_cloth_occlusion.md`, `deep_vrfolding_sota.md`, `lit_filtering_theory.md` | NSR Step 4: all-wrong 58–66% (inventory contradiction 32) |
 | Hagedorn 2005 credited with the √(ρ + (1−ρ)/M) formula | `lit_filtering_theory.md` | Not in that paper (`verification.md`); generic formula (`own_diagnostics.md` C1) |
 | Six wrong citation identifiers | `lit_filtering_theory.md` | Corrected in `verification.md` §1a |
 | 2608.19490 cited as laundry-folding evidence | `manipulation_task_state.md` | Not a folding study (`manipulation_round2.md`) |
+| Unobservability index written as 1/λ_min and condition number as λ_max/λ_min (gap round) | `research/MATHEMATICAL_ANALYSIS.md` §5.2; `distributional_dynamics_hybrid_filters.md` (C); `data_assimilation_model_error.md` §4 | 1/√λ_min and √(λ_max/λ_min) per Krener & Ide (`gap_estimation_learning.md` (B)); §5.5 numbers unaffected |
+| "ρ = 0.6 would give about −17%" (gap round) | `gap_estimation_learning.md` (C) inference 3 | −14.4% with M = 3 (`research/RESEARCH_EVIDENCE.md` F28) |
+| Sülar Table 4 ranges quoted two ways (gap round) | `physics_mechanics.md` (takeaway vs table) | both real: per-direction columns µs 0.57–1.14 / µk 0.12–0.72, mean columns µs 0.67–1.14 / µk 0.15–0.70 (`gap_tactile_friction_vrfolding.md` Q3) |
 
 **Stale headers.** `PHASE4_PLAN.md` and `PHASE5_PLAN.md` say "plan only, nothing run yet"; `IMPLEMENTATION_PLAN.md` says "nothing here is implemented yet"; `NEXT_STEPS_PLAN.md` and `NEXT_STEPS_RESULTS.md` say later steps "have not started". In each, the body records results that supersede the header (inventory contradiction 20).
 

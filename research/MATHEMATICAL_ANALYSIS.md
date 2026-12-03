@@ -559,7 +559,10 @@ The discrete general form, with direction and size sets and with W = Σ_o W_o ad
 Qi, Sun & Kang 2015, Eq. 5 and 7 ([IEEE TPWRS, arXiv 1405.6412](https://arxiv.org/pdf/1405.6412), peer-reviewed).
 
 Measures:
-- Krener & Ide's unobservability index 1/λ_min.
+- Krener & Ide's unobservability index 1/√λ_min (reciprocal of the smallest singular value) and condition number
+  √(λ_max/λ_min). Corrected 3 Dec (gap round) against the original paper (Krener & Ide, IEEE CDC 2009, Eq. 4 and the
+  definitions after it; `gap_estimation_learning.md` B). An earlier draft wrote 1/λ_min; the numbers in §5.5 already
+  used the square-root convention and are unaffected.
 - Qi et al.'s warning that the trace cannot reveal zero eigenvalues, so λ_min must always be checked.
 
 **Interpretation used here (DERIVED).** For a linear Gaussian approximation, W/σ² is the Fisher information about

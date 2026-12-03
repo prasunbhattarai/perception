@@ -10,7 +10,7 @@ Full designs, predictions and pass rules are in `EXPERIMENTAL_ROADMAP.md`.
 
 | # | Experiment | Why first | Cost |
 |---|---|---|---|
-| 1 | **Whole-garment state inside the full 48-member filter** (D2a): filter state = all template particles; never-seen particles initialised from the flat template. Pre-registered pass: ≥ 3% better on VR start (dev 70), VR-mid not worse. | Strongest cheap lead (N7: −6.7% VR start in a perfect-observation rollout), but found post hoc and never run in the filter with a real tracker | ~0.5 day (touches `perception/data/vr.py` node selection, metrics must still score tracked particles) |
+| 1 | **Whole-garment state inside the full 48-member filter** (D2a; rollout effect now replicated on test: −13.1% / −5.4%, and on Tops): filter state = all template particles; never-seen particles initialised from the flat template. Pre-registered pass: ≥ 3% better on VR start (dev 70), VR-mid not worse. | Strongest cheap lead (N7: −6.7% VR start in a perfect-observation rollout), but found post hoc and never run in the filter with a real tracker | ~0.5 day (touches `perception/data/vr.py` node selection, metrics must still score tracked particles) |
 | 2 | Multi-model ensemble on the 208-garment test sets, plus cov95, plus **measured pairwise drift correlation of members** (tests the ρ ≈ 0.78 saturation prediction: M=6 → −9.7%, M→∞ → −11.8%) | Only passed method; dev-only so far | ~2 h |
 | 3 | Non-crossing (layer-side memory) constraint | Passed its go-check (22–23% of hidden error) | 0.5–1 day |
 | 4 | Task metrics in the harness: next-grasp-point error (N4: 40–47% of grasp targets hidden before contact), in-front rate, VR-Folding Dcorr / A3cm; recompute the SOTA comparison without the double-counted tracker penalty | Makes numbers quotable and task-relevant | ~2–3 h |
@@ -23,21 +23,29 @@ Full designs, predictions and pass rules are in `EXPERIMENTAL_ROADMAP.md`.
 
 ## 2. Literature not covered or not opened
 
-Each note's "Gaps" section has the full list. The most decision-relevant:
-- **Simulators:** C-IPC, DiffCloth, Warp/Newton cloth, ARCSim, MPM cloth, Spring-Gaus on cloth, reduced-order and
-  neural-subspace cloth models (`physics_simulators_round2.md`).
-- **Real fabric data:** knit-on-knit friction at 1–5 Pa; fabric-on-table friction; any measurement of slip between
-  stacked garment layers during handling (none found).
-- **Estimation:** SPPT/SKEB, relaxation-to-prior-spread, Houtekamer 2009, Brajard, Bonavita & Laloyaux 2020; the
-  original Krener & Ide 2009 Gramian paper (formula verified only through two secondary sources).
-- **Learning:** HOOD, ContourCraft, GausSim on cloth, SDA successors, amodal diffusion completion, negative
-  correlation learning formula (unverified).
-- **Manipulation:** De Gusseme et al. 2025 (SAGE 403), Doumanoglou T-RO 2016, tactile papers beyond abstracts,
-  Gemini Robotics 1.5, the pi0.5 paper; pi0 / pi0.6 numbers were read from bar charts (approximate).
-- **Recent preprints:** the Sep–Dec 2026 arXiv sweep was cut off (did not reach 1–4 Sep for "cloth"); TrackCast
-  (2611.37954), ViTrust (2611.28815), GPWM (2611.08338), PointCast (2609.28393), LaGarNet (2611.37632) were read at
-  abstract level only. ClothCastBench release link not found.
-- **Data:** link status for ClothesNet, 4D-DRESS, ActorsHQ, cloth-var not checked.
+**Gap round (3 Dec evening) closed most of the earlier list** (simulators C-IPC / DiffCloth / VBD-OGC / HOOD /
+ContourCraft / ARCSim / reduced-order; the Sep–Dec 2026 arXiv sweep; TrackCast, ViTrust, GPWM, PointCast, LaGarNet;
+Krener & Ide 2009; SPPT / SKEB / Mitchell & Carrassi; Bocquet–Finn–Cheng full text; FlowDAS, Appa, amodal completion;
+NCL; DenseTact, RoTipBot, De Gusseme 2025, Doumanoglou 2016, pi0.5, Gemini Robotics 1.5; Rasheed 2020 friction;
+Sülar Table 4; dataset link status). See `MASTER_RESEARCH_REPORT.md` §16 and the four `gap_*.md` notes.
+
+**Still open:**
+- Blocked: Whitaker & Hamill 2012 (RTPS formula unverified), Zhang et al. 2004, Houtekamer et al. 2009,
+  Bonavita & Laloyaux 2020, Buizza et al. 1999 (AMS / Wiley); Rasheed TPAMI (cloth–cloth friction; HAL bot
+  protection); Kilic & Okur 2019 (paywall).
+- Not opened: MPM cloth (Jiang 2017 PDF 404), PhysGaussian thin shells, OGC full text, RGBench paper
+  (arXiv 2511.06434: claims a measured real-garment simulation protocol — worth reading), SDA (Rozet & Louppe),
+  Brajard 2020/2021 beyond abstracts, ViTrust / GPWM appendices (possible code), a FoldNet++ data shard (meshes?),
+  cRVAE / PointZero / RoboTrack full numbers.
+- Never found anywhere: knit fabric-on-fabric friction at 1–10 Pa; fabric-on-wood/laminate friction; any experiment
+  on slip between stacked garment layers; any simulator validated on real stacked/folded cloth.
+- The arXiv sweep is sampled, not exhaustive, where listing pages were truncated (fabric/textile/laundry all-field
+  queries; ~4–9 Nov for "deformable").
+- VR-Folding recorder settings: unknowable from public sources; N9 could not separate g = 9.81 (10 fps) from g ≈ 3
+  (6 fps). Asking the dataset authors for the recording frame rate and Obi settings would settle it.
+
+**Project data now used:** all diagnostics replicated on the 208-garment test set; N3 and N7 also on 70 Tops
+(`own_diagnostics.md`, "Gap round RESULTS"). Not yet used in this research: RGBench real data, trousers and skirts.
 
 ## 3. Open inconsistencies to resolve
 

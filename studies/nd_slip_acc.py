@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT]
 import numpy as np
 from perception.data import vr
-d = vr.load("dev"); rows = []
+d = vr.load(os.environ.get("ND_SPLIT", "dev")); rows = []
 for e in range(len(d["X"])):
     X = d["X"][e].astype(np.float64); V = d["vis"][e]; L = int(d["length"][e]); sp = float(d["spacing"][e])
     G = d["gpos"][e].astype(np.float64); F = d["gflag"][e]
@@ -39,4 +39,4 @@ for a, b in zip(qs[:-1], qs[1:]):
     out["bins"].append(dict(acc_lo=float(a), acc_hi=float(b), n=int(m.sum()), slip_ratio_median=float(np.median(R[m, 1])),
                             slip_ratio_p25=float(np.percentile(R[m, 1], 25)), slip_ratio_p75=float(np.percentile(R[m, 1], 75))))
 print(json.dumps(out, indent=1))
-json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_slip_acc.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_slip_acc" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)

@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT]
 import numpy as np
 from perception.data import vr
-d = vr.load("dev"); out = {}
+d = vr.load(os.environ.get("ND_SPLIT", "dev")); out = {}
 for prot, f0 in (("vr_mid", 0.4), ("vr_start", 0.0)):
     R, A = [], []
     for e in range(len(d["X"])):
@@ -32,4 +32,4 @@ for prot, f0 in (("vr_mid", 0.4), ("vr_start", 0.0)):
                between=float(((R >= 0.2) & (R <= 0.8)).mean()), pct=np.percentile(R, [10, 25, 50, 75, 90]).tolist(),
                across_median=float(np.median(A)), hist=hist.tolist(), edges=edges.tolist())
     out[prot] = res; print(prot, json.dumps({k: v for k, v in res.items() if k != "edges"}), flush=True)
-json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_modes.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_modes" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)

@@ -68,7 +68,7 @@ def stats(R, beta=None):
 
 
 def main(n):
-    d = vr.load("dev")
+    d = vr.load(os.environ.get("ND_SPLIT", "dev"))
     model = particleformer.load("pfs", MODEL, use_vel=particleformer.uses_velocity(MODEL))
     trans = PFTransition(model, "pfs")
     out = {}
@@ -102,7 +102,7 @@ def main(n):
         res["step_scaled_change"] = float(res["step_scaled_err"] / res["all"]["err"] - 1)
         out["vr_" + prot] = res
         print(prot, json.dumps(res, indent=1), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_shrink.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_shrink" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

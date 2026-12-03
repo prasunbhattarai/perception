@@ -77,7 +77,7 @@ def gramian(trans, ep, s, T, eps):
 
 
 def main(n_ep, T, eps):
-    d = vr.load("dev")
+    d = vr.load(os.environ.get("ND_SPLIT", "dev"))
     model = particleformer.load("pfs", MODEL, use_vel=particleformer.uses_velocity(MODEL))
     trans = PFTransition(model, "pfs")
     rows = []; t_start = time.time(); n_roll = 0

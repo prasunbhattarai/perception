@@ -38,7 +38,7 @@ def roll(trans, ep, reset_mask_fn):
 
 
 def main(n):
-    d = vr.load("dev")
+    d = vr.load(os.environ.get("ND_SPLIT", "dev"))
     model = particleformer.load("pfs", MODEL, use_vel=particleformer.uses_velocity(MODEL))
     trans = PFTransition(model, "pfs")
     out = {}
@@ -78,7 +78,7 @@ def main(n):
             pass
         out["vr_" + prot] = res
         print(prot, json.dumps(res), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_revealed.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "studies", "results", "nd_revealed" + ("" if os.environ.get("ND_SPLIT", "dev") == "dev" else "_" + os.environ["ND_SPLIT"]) + ".json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
