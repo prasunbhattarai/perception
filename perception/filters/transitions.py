@@ -37,6 +37,16 @@ class PFTransition:
                     ob = torch.tensor(np.concatenate([np.broadcast_to(seen[None, :, None], (n, len(seen), 1)), d], -1),
                                       dtype=torch.float32, device=DEV)
                 dx = self.m.step(x, ee, u, f, v, None, ob)
+            elif getattr(self.m, "held", False):                                # held-particle input (Step 4 option 1)
+                from ..models.particleformer import held_features, held_track
+                if getattr(self, "_held_ep", None) is not ep:
+                    T = ep.meta["template"]; G = T.surface_distance(np.asarray(ep.meta["nodes"]))
+                    self._G = np.where(np.isfinite(G), G, np.nanmax(np.where(np.isfinite(G), G, np.nan)))
+                    self._held, self._held_ep = None, ep
+                ref = ep.X[t] if getattr(self, "held_oracle", False) else ens.mean(0)   # oracle: diagnostic only
+                self._held = held_track(np.asarray(ep.gf[t]), np.asarray(ep.g[t]), ref, self._held)
+                H = torch.tensor(held_features(self._G, self._held), device=DEV)[None]
+                dx = self.m.step(x, ee, u, f, v, None, None, None, H)
             elif getattr(self.m, "rest", False):                                # flat-garment coordinates (Step 4)
                 if getattr(self, "_rest_ep", None) is not ep:
                     T = ep.meta["template"]; nodes = np.asarray(ep.meta["nodes"])

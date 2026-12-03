@@ -28,10 +28,15 @@ class PFS(_Base):
     the cloth can be kept apart. Gripper tokens are unbiased. Checkpoints with geo store 'geo_raw'."""
     GEO_INIT = (1e-3, 0.3, 1.0, 3.0)
 
+    HELD_TAU = 2.0        # spacings
     REST_SCALE = 0.1      # rest (flat-garment) coordinates are ~ +-10 spacings
 
-    def __init__(self, use_vel=False, geo=False, see=False, rest=False, rest_v2=False, **kw):
-        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0), scale=0.3, **kw)
+    def __init__(self, use_vel=False, geo=False, see=False, rest=False, rest_v2=False, held=False, **kw):
+        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0) + (2 if held else 0),
+                         scale=0.3, **kw)
+        self.held = held
+        if held:   # Step 4 option 1: per gripper, exp(-along-cloth distance to the HELD particle / HELD_TAU), 0 if not holding
+            self.register_buffer("held_on", torch.ones(1))
         self.use_vel, self.geo, self.heads, self.see, self.rest = use_vel, geo, kw.get("heads", 4), see, rest
         if rest:   # Step 4 follow-up 2: each particle's position on the flat garment (template), centred on the garment
             self.register_buffer("rest_on", torch.ones(1))
@@ -49,7 +54,7 @@ class PFS(_Base):
         m[:, :, :n, :n] = -a[None, :, None, None] * Gd[:, None]
         return m.expand(B, -1, -1, -1).reshape(B * self.heads, L, L)
 
-    def step(self, x, ee, u, gf, v=None, Gd=None, ob=None, R=None):
+    def step(self, x, ee, u, gf, v=None, Gd=None, ob=None, R=None, H=None):
         """see=True ("see this frame", Phase 5d): ob (B, n, 4) = [seen flag, observed position at the TARGET frame
         minus x] for particles observed in the target frame, zeros otherwise; None = nothing observed."""
         B, G, n = x.shape[0], ee.shape[1], x.shape[1]
@@ -69,6 +74,8 @@ class PFS(_Base):
             else:
                 feat = self.REST_SCALE * R
             fo.append(feat.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 3, device=x.device))
+        if self.held:      # H (B or 1, n, 2)
+            fo.append(H.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 2, device=x.device))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
         if not self.geo:
             return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
@@ -82,10 +89,11 @@ class PFS(_Base):
             torch.backends.mha.set_fastpath_enabled(fp)
         return self.scale * self.pred(h[:, :n])
 
-    def rollout(self, prev, cur, ee, gf, k=5, Gd=None, R=None):
+    def rollout(self, prev, cur, ee, gf, k=5, Gd=None, R=None, H=None):
         x, xp, out = cur, prev, []
         for j in range(k):
-            dx = self.step(x, ee[:, j], ee[:, j + 1] - ee[:, j], gf[:, j], x - xp if self.use_vel else None, Gd, None, R)
+            dx = self.step(x, ee[:, j], ee[:, j + 1] - ee[:, j], gf[:, j], x - xp if self.use_vel else None, Gd, None, R,
+                           None if H is None else H[:, j])
             xp, x = x, x + dx; out.append(x)
         return torch.stack(out, 1)
 
@@ -110,13 +118,15 @@ class PF2(_Base):
 def uses_velocity(path):
     """True if a PFS checkpoint was trained with velocity input (input width 12, or 16 with see)."""
     sd = torch.load(path, map_location="cpu")
-    return sd["proj.0.weight"].shape[1] - (3 if "rest_on" in sd else 0) in (12, 16)
+    return sd["proj.0.weight"].shape[1] - (3 if "rest_on" in sd else 0) - (2 if "held_on" in sd else 0) in (12, 16)
 
 
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
-    if "rest_on" in sd:                                                       # rest-coordinate checkpoint (Step 4)
+    if "held_on" in sd:                                                       # held-particle checkpoint (Step 4 option 1)
+        extra["held"] = True
+    elif "rest_on" in sd:                                                     # rest-coordinate checkpoint (Step 4)
         extra["rest"] = True
         extra["rest_v2"] = "rest_v2_on" in sd
     elif kind == "pfs" and sd["proj.0.weight"].shape[1] == 16:                 # "see this frame" checkpoint (vel + 4)
@@ -129,3 +139,28 @@ def load(kind, path, use_vel=False):
     m.load_state_dict(sd); m.eval()
     for p in m.parameters(): p.requires_grad_(False)
     return m
+
+
+def held_features(G, held, tau=PFS.HELD_TAU):
+    """G (n, n) along-cloth distances, held (2,) particle index per gripper or -1 -> (n, 2) features."""
+    import numpy as np
+    out = np.zeros((G.shape[0], len(held)), np.float32)
+    for h, i in enumerate(held):
+        if i >= 0:
+            out[:, h] = np.exp(-G[i] / tau)
+    return out
+
+
+def held_track(gf, g, X, prev=None):
+    """One step of the held-particle bookkeeping shared by training and the filter. gf (2,) grasp flags now,
+    g (2, 3) gripper positions now, X (n, 3) particle positions (truth in training, member mean in the filter),
+    prev (2,) last held indices -> (2,) new indices: kept while holding, chosen as the particle nearest the
+    gripper when a grasp starts, -1 when not holding."""
+    import numpy as np
+    out = np.full(len(gf), -1) if prev is None else np.array(prev)
+    for h in range(len(gf)):
+        if not gf[h]:
+            out[h] = -1
+        elif out[h] < 0:
+            out[h] = int(np.linalg.norm(X - g[h], axis=1).argmin())
+    return out

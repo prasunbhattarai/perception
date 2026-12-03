@@ -679,3 +679,30 @@ Open loop: validation 0.2728 (−0.6%), hidden err5 0.3756 (−0.3%). Predicted 
 prediction or filter error. Reading: one-step motion of a particle is already determined by its neighbours' current
 positions; knowing which panel it belongs to does not help the model place it when the observations that would
 anchor it are missing. Wrong-layer errors are therefore not fixed by richer per-particle identity in the motion model.
+
+## Step 4 option 1: tell the motion model which particle each gripper holds (3 Dec 2026)
+
+`studies/step4_held.py`: extra input per particle and gripper, exp(−along-cloth distance to the held particle / 2),
+0 when not holding. Held particle = nearest particle to the gripper when the grasp starts (training: truth; filter:
+ensemble mean). Gripper-to-nearest-particle distance at grasp onset: median 0.22 spacings (well defined).
+Open loop: validation 0.2754 (+0.3%), hidden err5 0.3761 (−0.2%). Predicted −3% to −8%.
+
+| Protocol | Tracker | Held input | Reference | Change | Better on | p |
+|---|---|---|---|---|---|---|
+| VR-mid | simulated | 0.702 | 0.670 | +4.7% | 31% | 0.004 |
+| VR-mid | TAPNext++ + sceptical | 0.699 | 0.672 | +4.0% | 27% | 0.0001 |
+| VR start | simulated | 0.616 | 0.589 | +4.6% | 24% | 3e-5 |
+| VR start | TAPNext++ + sceptical | 0.670 | 0.640 | +4.7% | 29% | 3e-5 |
+
+Diagnostic (`studies/step4_held_oracle.py`, held particle chosen from the TRUE positions): VR-mid real tracker
+**0.675** vs reference 0.672. Even perfect held-particle knowledge gives nothing; the filter's own choice is sometimes
+wrong and that costs ~4%. **Fails; closed after one round** (the oracle shows a second round has no headroom).
+
+### What Step 4 established (3 Dec)
+Three different ways of giving the system more about WHICH part of the cloth a particle is (rest coordinates, an
+upper/lower panel label, the held particle; plus dominant-cluster reporting) all fail, and open-loop prediction does
+not move with any of them (±0.3%). The plan's reading "members all wrong together → the motion model lacks
+information" is not supported: the model's short-term prediction is already as good as these inputs allow. The
+wrong-layer error comes from long hidden stretches where nothing observed anchors a particle; the remaining lever is
+the observation / constraint side (template-graph localisation that ties hidden particles to the visible cloth they
+connect to), not motion-model inputs.
