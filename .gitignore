@@ -35,3 +35,6 @@ studies/results/step2_coded8/
 # Real-data demo intermediates (regenerable with studies/real/build_rgbench.py)
 studies/results/real/*.npz
 studies/results/real/*.npy
+
+# generated SDK viewer pages (1 MB each; regenerate with tools/sdk_viewer.py)
+viewer/
