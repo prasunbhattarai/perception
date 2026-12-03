@@ -3,6 +3,7 @@ Per episode and frame (after the analysis): member mean m (Q,3), member std s (Q
 (what it observed; not the truth), truth X (Q,3) and truth visibility, gripper positions/flags, frames since the
 filter last observed each particle, and the mean at that moment. Saved to studies/results/refine/<tag>.npz as
 flattened frame arrays plus episode/frame indices.
+Resumable: one file per episode in refine/<tag>_parts/, merged into <tag>.npz at the end; reruns skip done work.
 Usage: python -I studies/refine_data.py fold <k> <protocol mid|start>   (training data, out-of-fold model, sim tracker)
        python -I studies/refine_data.py dev <sim|real> <mid|start>      (evaluation: today's reference configs)
 """
@@ -15,6 +16,14 @@ from perception.harness.runner import run
 import step4_layers as S4
 
 OUT = os.path.join(ROOT, "studies", "results", "refine")
+
+
+def obj(lst):
+    """1-D object array of per-frame arrays (works whether or not their shapes agree)."""
+    a = np.empty(len(lst), dtype=object)
+    for i, x in enumerate(lst):
+        a[i] = np.asarray(x, dtype=np.float32)
+    return a
 
 
 def collect(cfg, d, episodes, tag):
@@ -38,15 +47,36 @@ def collect(cfg, d, episodes, tag):
         ep.meta["inspect"] = inspect; ep.meta["inspect_vis"] = True
         return ep
     vr.build = build
+    final = os.path.join(OUT, f"{tag}.npz")
+    if os.path.exists(final):
+        print(f"{tag} exists, skipping", flush=True); vr.build = orig; return
+    part = os.path.join(OUT, f"{tag}_parts"); os.makedirs(part, exist_ok=True)
+    OBJ = ("m", "s", "vf", "X", "V", "since", "last")
     try:
-        run(dataclasses.replace(cfg, name=f"refdata_{tag}", episodes=list(episodes)), data=d)
+        for e in episodes:                                   # resumable: one file per episode
+            f = os.path.join(part, f"{e:04d}.npz")
+            if os.path.exists(f):
+                continue
+            for v in buf.values():
+                v.clear()
+            run(dataclasses.replace(cfg, name=f"refdata_{tag}", episodes=[e]), data=d)
+            np.savez(f + ".tmp.npz", **{k: obj(v) if k in OBJ else np.array(v) for k, v in buf.items()})
+            os.replace(f + ".tmp.npz", f)
+            if e % 25 == 0:
+                print(f"  {tag}: episode {e}", flush=True)
     finally:
         vr.build = orig
-    # ragged Q per episode -> store per-frame object arrays
-    os.makedirs(OUT, exist_ok=True)
-    np.savez_compressed(os.path.join(OUT, f"{tag}.npz"), **{k: np.array(v, dtype=object) if k in ("m", "s", "vf", "X", "V", "since", "last") else np.array(v)
-                                                          for k, v in buf.items()})
-    print(f"saved {tag}: {len(buf['t'])} frames", flush=True)
+    # merge (ragged Q per episode -> per-frame object arrays)
+    allb = {k: [] for k in buf}
+    for f in sorted(os.listdir(part)):
+        if not f.endswith(".npz") or ".tmp" in f:
+            continue
+        z = np.load(os.path.join(part, f), allow_pickle=True)
+        for k in allb:
+            allb[k] += list(z[k])
+    np.savez_compressed(final + ".tmp.npz", **{k: obj(v) if k in OBJ else np.array(v) for k, v in allb.items()})
+    os.replace(final + ".tmp.npz", final)
+    print(f"saved {tag}: {len(allb['t'])} frames", flush=True)
 
 
 def main():

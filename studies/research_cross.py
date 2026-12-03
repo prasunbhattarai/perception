@@ -8,6 +8,7 @@ to its own truth x_i):
      constraint (CDCPD2-style) targets exactly these. Go rule: share of wrong-layer ERROR >= 30%.
 Also the share of ALL hidden error in each class.
 Prediction (written before the run): C1 20-40%; C2 30-50% of wrong-layer error.
+Resumable: per-episode results cached in studies/results/research_cross_cache/.
 Usage: python -I studies/research_cross.py [episodes]
 """
 import dataclasses, json, os, sys
@@ -57,9 +58,16 @@ def main(n):
     for (ds, tag), cfg in S4.configs().items():
         if tag != "TAPNext++ + sceptical":
             continue
-        acc.clear()
-        run(dataclasses.replace(cfg, name=f"rcross_{ds}", episodes=list(range(n))), data=d)
-        A = np.concatenate(acc); e = A[:, 0]; w = A[:, 1] > 0; v = A[:, 2] > 0; c = A[:, 3] > 0
+        cache = os.path.join(ROOT, "studies", "results", "research_cross_cache"); os.makedirs(cache, exist_ok=True)
+        parts = []
+        for e in range(n):                                   # resumable: one cached file per episode
+            f = os.path.join(cache, f"{ds}_{e}.npy")
+            if not os.path.exists(f):
+                acc.clear()
+                run(dataclasses.replace(cfg, name=f"rcross_{ds}", episodes=[e]), data=d)
+                np.save(f + ".tmp.npy", np.concatenate(acc) if acc else np.zeros((0, 4))); os.replace(f + ".tmp.npy", f)
+            parts.append(np.load(f))
+        A = np.concatenate(parts); e = A[:, 0]; w = A[:, 1] > 0; v = A[:, 2] > 0; c = A[:, 3] > 0
         r = dict(wrong_share_of_error=float(e[w].sum() / e.sum()),
                  C1_on_visible_layer_events=float(v[w].mean()), C1_error_share_of_wrong=float(e[w & v].sum() / e[w].sum()),
                  C2_crossed_events=float(c[w].mean()), C2_error_share_of_wrong=float(e[w & c].sum() / e[w].sum()),

@@ -123,6 +123,16 @@ checks above already test its main algorithm family and find no headroom).
 
 ## 5. Exact resume plan
 
+**Everything is resumable** (3 Dec, 13:00): per-episode caches in `research_cross.py` and `refine_data.py`, skip-if-done
++ atomic saves in `refine_folds.py`, per-epoch checkpoints in `refine_train.py`, run folders in `research_mix.py`.
+One command runs the whole refiner chain from wherever it stopped: `python -I studies/refine_pipeline.py`
+(log `studies/refine_pipeline_log.txt`; at most two heavy jobs at once).
+
+Citation verification: done, `verification.md` (6 wrong identifiers in `lit_filtering_theory.md`, the Hagedorn
+multi-model formula is not in that paper, BootsTAP fine-tuning gain is +1–2 AJ not +5–6; VR-Folding SOTA numbers
+confirmed exactly). Learned-correction literature: gains 2–3% over well-tuned baselines, 10–30% over flawed ones;
+use out-of-fold inputs, truth targets, no feedback first.
+
 1. Rerun `studies/research_cross.py 70` (≈ 20 min) and `studies/research_mix.py run && ... table` (≈ 30 min).
 2. Learned refiner (candidate 1):
    - `python -I studies/refine_folds.py 0` and `... 1` (≈ 20 min each): motion models trained on one half of the 672
