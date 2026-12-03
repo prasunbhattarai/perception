@@ -658,5 +658,7 @@ Predicted −3% to −10%: **the model barely uses the new input.**
 
 **Round 1 fails** the pass rule: the median gain with the real tracker is not reliable (better on exactly half the
 garments, p = 1.0) and VR start is reliably worse. The changes look like retraining noise; the open-loop numbers say the
-input was mostly ignored (0.1 scale, frame-0 pose of an already-crumpled garment in many videos is not a clean flat
-layout).
+input was mostly ignored. Checked afterwards: frame 0 IS a flat layout (spread ~5 and ~4 spacings in-plane, ~0.33
+through the thickness), but a flat T-shirt lies front panel on back panel, so two particles on opposite panels have
+nearly the same rest position; the one coordinate that separates them is ~0.03 after the 0.1 scale. The input
+carries least information exactly where wrong-layer errors happen.
