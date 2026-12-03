@@ -28,9 +28,13 @@ class PFS(_Base):
     the cloth can be kept apart. Gripper tokens are unbiased. Checkpoints with geo store 'geo_raw'."""
     GEO_INIT = (1e-3, 0.3, 1.0, 3.0)
 
-    def __init__(self, use_vel=False, geo=False, see=False, **kw):
-        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0), scale=0.3, **kw)
-        self.use_vel, self.geo, self.heads, self.see = use_vel, geo, kw.get("heads", 4), see
+    REST_SCALE = 0.1      # rest (flat-garment) coordinates are ~ +-10 spacings
+
+    def __init__(self, use_vel=False, geo=False, see=False, rest=False, **kw):
+        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0), scale=0.3, **kw)
+        self.use_vel, self.geo, self.heads, self.see, self.rest = use_vel, geo, kw.get("heads", 4), see, rest
+        if rest:   # Step 4 follow-up 2: each particle's position on the flat garment (template), centred on the garment
+            self.register_buffer("rest_on", torch.ones(1))
         if geo:
             a = torch.tensor(self.GEO_INIT[:self.heads], dtype=torch.float32)
             self.geo_raw = nn.Parameter(torch.log(torch.expm1(a)))          # softplus^-1
@@ -42,7 +46,7 @@ class PFS(_Base):
         m[:, :, :n, :n] = -a[None, :, None, None] * Gd[:, None]
         return m.expand(B, -1, -1, -1).reshape(B * self.heads, L, L)
 
-    def step(self, x, ee, u, gf, v=None, Gd=None, ob=None):
+    def step(self, x, ee, u, gf, v=None, Gd=None, ob=None, R=None):
         """see=True ("see this frame", Phase 5d): ob (B, n, 4) = [seen flag, observed position at the TARGET frame
         minus x] for particles observed in the target frame, zeros otherwise; None = nothing observed."""
         B, G, n = x.shape[0], ee.shape[1], x.shape[1]
@@ -55,6 +59,8 @@ class PFS(_Base):
         if self.see:
             fo.append(ob if ob is not None else torch.zeros(B, n, 4, device=x.device))
             fe.append(torch.zeros(B, G, 4, device=x.device))
+        if self.rest:      # R (B or 1, n, 3): rest position minus the garment's rest centroid
+            fo.append(self.REST_SCALE * R.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 3, device=x.device))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
         if not self.geo:
             return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
@@ -68,10 +74,10 @@ class PFS(_Base):
             torch.backends.mha.set_fastpath_enabled(fp)
         return self.scale * self.pred(h[:, :n])
 
-    def rollout(self, prev, cur, ee, gf, k=5, Gd=None):
+    def rollout(self, prev, cur, ee, gf, k=5, Gd=None, R=None):
         x, xp, out = cur, prev, []
         for j in range(k):
-            dx = self.step(x, ee[:, j], ee[:, j + 1] - ee[:, j], gf[:, j], x - xp if self.use_vel else None, Gd)
+            dx = self.step(x, ee[:, j], ee[:, j + 1] - ee[:, j], gf[:, j], x - xp if self.use_vel else None, Gd, None, R)
             xp, x = x, x + dx; out.append(x)
         return torch.stack(out, 1)
 
@@ -95,13 +101,16 @@ class PF2(_Base):
 
 def uses_velocity(path):
     """True if a PFS checkpoint was trained with velocity input (input width 12, or 16 with see)."""
-    return torch.load(path, map_location="cpu")["proj.0.weight"].shape[1] in (12, 16)
+    sd = torch.load(path, map_location="cpu")
+    return sd["proj.0.weight"].shape[1] - (3 if "rest_on" in sd else 0) in (12, 16)
 
 
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
-    if kind == "pfs" and sd["proj.0.weight"].shape[1] == 16:                   # "see this frame" checkpoint (vel + 4)
+    if "rest_on" in sd:                                                       # rest-coordinate checkpoint (Step 4)
+        extra["rest"] = True
+    elif kind == "pfs" and sd["proj.0.weight"].shape[1] == 16:                 # "see this frame" checkpoint (vel + 4)
         extra["see"] = True
     d = sd["proj.0.weight"].shape[0]
     layers = 1 + max(int(k.split(".")[2]) for k in sd if k.startswith("dyn.layers."))

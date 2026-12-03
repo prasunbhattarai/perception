@@ -37,6 +37,12 @@ class PFTransition:
                     ob = torch.tensor(np.concatenate([np.broadcast_to(seen[None, :, None], (n, len(seen), 1)), d], -1),
                                       dtype=torch.float32, device=DEV)
                 dx = self.m.step(x, ee, u, f, v, None, ob)
+            elif getattr(self.m, "rest", False):                                # flat-garment coordinates (Step 4)
+                if getattr(self, "_rest_ep", None) is not ep:
+                    T = ep.meta["template"]; nodes = np.asarray(ep.meta["nodes"])
+                    self._R = torch.tensor(T.rest[nodes] - T.rest.mean(0), dtype=torch.float32, device=DEV)[None]
+                    self._rest_ep = ep
+                dx = self.m.step(x, ee, u, f, v, None, None, self._R)
             elif getattr(self.m, "geo", False):
                 if getattr(self, "_geo_ep", None) is not ep:                   # along-cloth distances of the tracked particles
                     T = ep.meta["template"]

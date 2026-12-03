@@ -625,3 +625,38 @@ LAYER when the member mean's nearest true particle is > 3 spacings away on the c
 - **Second reading:** in 53–69% of wrong-layer events at least 10% of members ARE essentially right but outvoted.
   A cheaper complement is to report the dominant member cluster instead of the mean.
 - Right-layer error (~0.43) is close to the noise floor; nearly all room left is wrong-layer error.
+
+## Step 4 follow-up 1: report the dominant member cluster instead of the mean (3 Dec 2026)
+
+`studies/step4_mode.py`: real tracker (TAPNext++ + sceptical, current noise), 70 dev garments. Reporting only (the
+filter is unchanged); both reports are scored on the same members in one run. Dominant cluster = mean of the members
+within r of the member with most neighbours within r.
+
+| Protocol | Mean (today) | Dominant r = 0.75 | Dominant r = 1.5 |
+|---|---|---|---|
+| VR-mid | 0.672 | 0.822 (+22.3%, better on 0%) | 0.739 (+9.9%, better on 1%) |
+| VR start | 0.640 | 0.749 (+17.0%, better on 0%) | 0.691 (+7.9%, better on 6%) |
+
+**Prediction** (written before): −2% to −5%. **Result: worse on every garment at both radii; fails, idea closed.**
+When the members disagree, the larger group is more often the wrong one, and averaging hedges between the two
+candidates, which beats committing to either. The mean is the right report.
+
+## Step 4 follow-up 2, round 1: give the motion model flat-garment (rest) coordinates (3 Dec 2026)
+
+`studies/step4_rest.py`: same data, recipe and validation as the 672-garment model; the only change is an extra
+input per particle, its frame-0 position minus the garment centroid, scaled by 0.1 (`PFS(rest=True)`).
+
+Open loop: validation 0.2726 vs 0.2745 (−0.7%); hidden err after 5 steps 0.3759 vs 0.3767 (−0.2%).
+Predicted −3% to −10%: **the model barely uses the new input.**
+
+| Protocol | Tracker | Rest input | Reference | Change | Better on | p |
+|---|---|---|---|---|---|---|
+| VR-mid | simulated | 0.657 | 0.670 | −2.0% | 63% | 0.07 |
+| VR-mid | TAPNext++ + sceptical | 0.649 | 0.672 | −3.5% | 50% | 1.0 |
+| VR start | simulated | 0.607 | 0.589 | +3.0% | 39% | 0.06 |
+| VR start | TAPNext++ + sceptical | 0.660 | 0.640 | +3.1% | 40% | 0.04 |
+
+**Round 1 fails** the pass rule: the median gain with the real tracker is not reliable (better on exactly half the
+garments, p = 1.0) and VR start is reliably worse. The changes look like retraining noise; the open-loop numbers say the
+input was mostly ignored (0.1 scale, frame-0 pose of an already-crumpled garment in many videos is not a clean flat
+layout).
