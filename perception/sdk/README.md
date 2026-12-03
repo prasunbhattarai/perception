@@ -78,8 +78,9 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   −3.2% when the template matches the object's first-frame shape (flat start), but **+50% worse** when the object is
   already folded and the template is flat (`studies/results/sdk_fullstate_summary.md`). Use it only when the template
   is placed in the object's actual first-frame shape.
-- **Uncertainty:** the 95% region held 83% of re-observed points on the real fold used in the test (target 95%);
-  re-observations are a biased sample and never-revealed points cannot be certified from data.
+- **Uncertainty is overconfident on real cloth:** across 31 RGBench folds (9 garment types) the 95% region held a
+  median 78% of re-observed points (range 63–90%; target 95%); 83% on the T-shirt fold used in the test.
+  Re-observations are a biased sample and never-revealed points cannot be certified from data.
 - **Speed (measured, RTX 4050 laptop):** 71–75 ms per frame for the filter (recorded tracker input;
   `studies/results/sdk_timing.json`, after capping BLAS threads — before: 267–285 ms); TAPNext++ adds ~59 ms, so
   ≈ 130 ms per frame (≈ 7.5 frames/s) end to end. `gpu_update=True` gives the same accuracy and no further speed-up

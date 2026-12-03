@@ -120,3 +120,22 @@ Measured this evening (dev 70 unless stated; simulated tracker unless stated):
 
 Next candidates: profile the ~270 ms/frame (physics referee vs motion model vs Python overhead); package the SDK
 (pyproject, checkpoint download); viewer pages for all 36 recordings (`tools/sdk_viewer.py --all`, ~1 h).
+
+## 9. SDK speed and packaging (4 Dec 2026)
+
+- NumPy's OpenBLAS defaulted to 12 threads and thrashed: a 270x270 solve took 190–290 ms vs 2.3 ms on 1 thread.
+  `perception/__init__.py` now caps it (threadpoolctl; `PERCEPTION_BLAS_THREADS`). Acceptance checks ran ~5x faster
+  (e.g. 116 s -> 22 s), 6/6 still PASS at 0.000%; SDK equivalence still PASS.
+- Scripts were re-decompressing the whole recorded video on every frame (compressed .npz indexing); fixed.
+- SDK filter time: 267–285 -> 71–75 ms/frame; with TAPNext++ ≈ 130 ms/frame (≈ 7.5 frames/s). gpu_update: no gain.
+- Remaining cost: ~93% is the hybrid physics referee (`filters/pbd.py` HybridTransition: ~12 constraint iterations
+  per frame of small GPU kernels; CUDA-graph replay is explicitly disabled for the hybrid, `"cuda_graph": False`).
+  Next speed step: enable graph capture for the hybrid step and verify bit-identical output in deterministic mode.
+- Packaging: `pyproject.toml` (perception-dom 0.1.0); T-shirt model shipped in `perception/sdk/models/tshirt_v1.pt`;
+  wheel unpacked outside the repo gives exactly the repository's output (0.0 m). Tracker: PERCEPTION_TAPNET_DIR /
+  PERCEPTION_TAPNEXT_CKPT.
+- Viewer pages for all 36 RGBench recordings (`viewer/`, generated, git-ignored; `tools/sdk_viewer.py --all`). Over the
+  31 runs in `studies/sdk_viewer_all_log.txt` (live TAPNext++): median 126 ms/frame; honesty check (share of
+  re-appearing points inside their 95% region, target 0.95) median 0.78, range 0.63–0.90 -> the SDK's uncertainty is
+  OVERCONFIDENT on real cloth, more so on non-T-shirt garments. Calibration on real data is an open item (the
+  research ACI calibration is not part of the validated real-data configuration).
