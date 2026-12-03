@@ -101,3 +101,22 @@ With `torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:40
 (`studies/sdk_determinism_check.py`), and the SDK refactor (enkf.run_iter, runner.make_transition/episode_iter)
 reproduces the original code exactly in that mode. Paired comparisons over 70+ garments are robust to this noise;
 single-garment differences below ~1.5% are not meaningful without deterministic mode.
+
+## 8. Option B (software SDK) — status 3 Dec 2026, 21:30
+
+Done and committed: `perception/sdk/` (streaming DeformableTracker; equivalence test passes: strict 1.8e-15, native
+0.004 spacings), `tools/sdk_viewer.py` (interactive page per recording), task metrics, SDK refactor of the filter loop
+(bit-identical in deterministic mode; acceptance quick 3/3 PASS).
+Measured this evening (dev 70 unless stated; simulated tracker unless stated):
+
+| Item | Result | Decision |
+|---|---|---|
+| Whole-object state | VR start −3.2% (p 8.5e-5); oracle VR-mid −7.2%; realistic folded start +50% | opt-in `whole_object=True` |
+| GPU float32 update | accuracy −0.01% / −0.007% (real tracker); SDK speed 272–277 vs 267–285 ms/frame | opt-in, no speed gain |
+| 3-model ensemble, 208 test garments | VR-mid −2.2% (72% better, p 3e-12); VR start −5.1% (74%, p 9e-16) | rule (≥ 3% VR-mid) failed; config override only |
+| Model-error correlation (3 models) | ρ 0.71 / 0.72 / 0.81, mean 0.75 | √(ρ+(1−ρ)/M) over-predicts the gain (−8.7% vs −2.2%) |
+| SDK speed, live tracker | 302 ms/frame (≈ 3.3 Hz) | profile physics + model next |
+| Honesty on a real fold | 83% inside the 95% region (114 re-appearances) | under-covers; real-tracker effect |
+
+Next candidates: profile the ~270 ms/frame (physics referee vs motion model vs Python overhead); package the SDK
+(pyproject, checkpoint download); viewer pages for all 36 recordings (`tools/sdk_viewer.py --all`, ~1 h).

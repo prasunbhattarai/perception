@@ -1,0 +1,12 @@
+{
+ "sequence": "green_tshirt_fold_2025-07-28-18-21-20",
+ "frames": 49,
+ "tracked": 98,
+ "ms_per_frame_median": 301.6589879989624,
+ "honesty": {
+  "reobservations": 114,
+  "coverage95": 0.8333333333333334,
+  "median_reobs_error_m": 0.026991180668157335,
+  "note": "target coverage 0.95; tracker identity errors inflate misses; never-revealed parts uncertified"
+ }
+}

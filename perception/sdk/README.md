@@ -65,8 +65,13 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   is placed in the object's actual first-frame shape.
 - **Uncertainty:** the 95% region held 83% of re-observed points on the real fold used in the test (target 95%);
   re-observations are a biased sample and never-revealed points cannot be certified from data.
-- **Speed:** tracker ~17 fps on an RTX 4050; the filter's update step runs on the CPU by default (23–129 ms per frame);
-  expect ~3.6–11 Hz end to end on a laptop.
+- **Speed (measured, RTX 4050 laptop, GPU otherwise idle):** 302 ms per frame end to end with the live TAPNext++
+  tracker (≈ 3.3 frames/s; `examples/sdk_rgbench_demo.py`); 267–285 ms per frame without the tracker. `gpu_update=True`
+  gives the same accuracy but no speed-up here (272–277 ms; `studies/results/sdk_timing.json`): with ~100 tracked
+  points the correction step is cheap and most time is spent elsewhere (not yet profiled).
+- **Multi-model forecast (3 T-shirt models), config override `model_mix=[...]`:** on 208 test T-shirts (simulated
+  tracker) hidden error −2.2% (VR-mid, better on 72%) and −5.1% (VR start, 74%); consistent but below the pre-set 3%
+  adoption bar on VR-mid, so it is not a preset (`studies/results/sdk_ensemble.json`).
 - **Other object types:** the interface is object-agnostic, but each category needs its own trained motion model.
 
 ## Presets
