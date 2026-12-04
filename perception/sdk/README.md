@@ -83,8 +83,14 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   predicted points by s (start 1.52 ≈ ranges 23% wider, learned on real folds) and adapts s from every point that
   reappears (adaptive conformal inference). Held-out test, folds split by garment, tuned on one half and scored on the
   other, both directions: median coverage 0.95 / 0.95, every fold ≥ 0.88 (`studies/results/sdk_calib.json`).
-  Re-observations are a biased sample (they include tracker identity errors) and never-revealed points cannot be
-  certified from data.
+  **Correction (review 4 Dec 2026):** that check counted only re-appearances the sceptical gate had accepted; the gate
+  rejects exactly the points that came back far from their forecast, so it hid most misses (simulated T-shirts: check
+  0.97, truth 0.84). Since then the calibration and the honesty check use every re-appearance the tracker reports,
+  judged before the gate (`cal_events="claims"`, default): simulated T-shirts, hidden points inside their 95% region
+  vs truth 0.94 (0.93–0.96 on every fold); typical scale s ≈ 3–4, i.e. hidden-point regions about 1.8× wider than
+  before. The old rule: `cal_events="accepted"`. Evidence: `reports/System review 2026-12-04.md`,
+  `studies/honesty_variants.py`. Re-observations are still a biased sample (tracker identity errors count as misses,
+  so on real cloth the check errs on the cautious side) and never-revealed points cannot be certified from data.
 - **Speed (measured, RTX 4050 laptop):** 88.5 ms per frame end to end with the live TAPNext++ tracker (≈ 11 frames/s;
   `examples/sdk_rgbench_demo.py`); 31–32 ms per frame for the filter alone (`studies/results/sdk_timing.json`).
   History: 267–285 ms -> 71–75 ms (BLAS thread cap) -> 31–32 ms (CUDA-graph replay of the physics referee,

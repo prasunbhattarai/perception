@@ -1,10 +1,13 @@
 """Live mode: frames go through the SDK one at a time, at camera speed, with a window that updates every frame.
 
-    perception live <recording> [--speed 1.0] [--fast] [--save] [--video out.mp4] [--headless]
+    perception live <recording> [--speed 1.0] [--fast] [--drop-late] [--save] [--video out.mp4] [--headless]
 
 Today the frames come from a recording played at its real frame rate (RecordingSource): exactly what the engine would
 see from a camera, one frame at a time with no look-ahead. A live camera plugs in as another FrameSource yielding the
 same LiveFrame objects (see CameraSource below: not implemented, needs an RGB-D camera to test).
+By default every frame is processed, late if the engine is slower than the camera. --drop-late behaves like a
+real camera instead: when a newer frame has already arrived, the stale one is skipped (the engine always works
+on the latest frame); the report then covers the processed frames only and lists how many were dropped.
 
 Window (keys): left = camera image with the estimate drawn on it (green = seen now, red = hidden, estimated; circles =
 1-sd uncertainty), right = top-down view of the whole garment estimate. Status lines: frame, engine time per frame,
@@ -142,7 +145,7 @@ class Display:
 
 
 def live(rec_path, speed=1.0, fast=False, save=False, out=os.path.join("bench", "runs"), video=None, headless=False,
-         preset=None, recorded_tracks=False, whole_object=False, log=print):
+         preset=None, recorded_tracks=False, whole_object=False, drop_late=False, log=print):
     import cv2
     from .runner import make_tracker, finish
     r = rec_io.load(rec_path)
@@ -155,9 +158,13 @@ def live(rec_path, speed=1.0, fast=False, save=False, out=os.path.join("bench", 
     validated = ("T-shirt preset (validated)" if preset == "tshirt" and r.meta.get("object_type") == "tshirt"
                  else f"object type {r.meta.get('object_type')}: NOT validated - experimental")
     period = 1.0 / (src.fps * src.speed)
-    t_start = time.time(); paused_for = 0.0; k = -1; quit_ = False
+    t_start = time.time(); paused_for = 0.0; k = -1; quit_ = False; done = []
+    if recorded_tracks and drop_late:
+        raise ValueError("--drop-late needs the live tracker: recorded tracks cannot skip frames")
     for k, fr in enumerate(src):
         due = t_start + paused_for + k * period
+        if drop_late and not fast and k > 0 and k < T - 1 and time.time() >= due + period:
+            continue                                 # frame k+1 has already arrived: a live system skips frame k
         if not fast:
             while time.time() < due:
                 time.sleep(min(0.005, due - time.time()) if due > time.time() else 0)
@@ -168,7 +175,8 @@ def live(rec_path, speed=1.0, fast=False, save=False, out=os.path.join("bench", 
         if k == 0:                                   # first frame = start-up (tracker / model loading): the clock starts after it
             t_start = time.time() - paused_for; lag = 0.0
         pos[k], cov[k] = o.positions, o.covariance; flags[k] = [FLAG[str(f)] for f in o.flags]
-        st = _status(tr, o, fr, src.fps * src.speed, validated, k, pos, flags, disp)
+        prev = done[-1] if done else None; done.append(k)
+        st = _status(tr, o, fr, src.fps * src.speed, validated, k, prev, r, pos, cov, flags, disp)
         canvas = disp.draw(k, T, fr, o, ms, lag, st)
         if video:
             if writer is None:
@@ -199,16 +207,18 @@ def live(rec_path, speed=1.0, fast=False, save=False, out=os.path.join("bench", 
                     paused_for += time.time() - p0; break
             if quit_:
                 break
-    n = k + 1
+    n = len(done); seen_to = k + 1
     if writer is not None:
         writer.release()
     behind = [t for t in times[1:] if t > period]
-    log(f"{r.name}: {n}/{T} frames, engine median {np.median(times[1:]) * 1000:.0f} ms/frame "
+    log(f"{r.name}: {n}/{T} frames processed" + (f" ({seen_to - n} dropped as late)" if drop_late else "") +
+        f", engine median {np.median(times[1:]) * 1000:.0f} ms/frame "
         f"(camera period {period * 1000:.0f} ms; frames slower than the camera: {len(behind)})")
     d = None
     if save and n > 1:
-        d = finish(r, tr, preset, pos[:n], cov[:n], flags[:n], times, None, out, "TAPNext++ (live)" if not
-                   recorded_tracks else "recorded tracks", whole_object, log)
+        idx = np.array(done)
+        d = finish(r, tr, preset, pos[idx], cov[idx], flags[idx], times, None, out, "TAPNext++ (live)" if not
+                   recorded_tracks else "recorded tracks", whole_object, log, frame_idx=idx)
     if not headless:
         cv2.putText(canvas, "finished - press any key", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.9, YELLOW, 2, cv2.LINE_AA)
         if not quit_:
@@ -217,7 +227,8 @@ def live(rec_path, speed=1.0, fast=False, save=False, out=os.path.join("bench", 
     return d
 
 
-def _status(tr, o, fr, fps, validated, k, pos, flags, disp):
+def _status(tr, o, fr, fps, validated, k, prev, r, pos, cov, flags, disp):
+    """prev: the previously PROCESSED frame (k - 1, or earlier when frames were dropped); None at the first frame."""
     fl = np.array([FLAG[str(f)] for f in o.flags]); est = fl != FLAG["not_estimated"]
     hid = (fl == FLAG["predicted"]) | (fl == FLAG["never_seen"])
     sd = np.sqrt(np.clip(np.trace(np.nan_to_num(o.covariance), axis1=1, axis2=2) / 3, 0, None)) * 100
@@ -230,15 +241,15 @@ def _status(tr, o, fr, fps, validated, k, pos, flags, disp):
         e = np.linalg.norm(o.positions[hid] - fr.truth[tr.pidx][hid], axis=1) * 100
         st["err"] = f"{np.nanmean(e):.1f} cm"
     for h_, (gp, closed) in enumerate(fr.grippers):           # grasp alert at a gripper's closing
-        if k > 0 and closed and gp is not None and flags[k - 1][hid].size >= 0:
-            prev = tr.ep.gf[k - 1, h_] if k - 1 < len(tr.ep.gf) else True
-            if not prev:
-                P = pos[k - 1]; okp = np.isfinite(P[:, 0])
+        if prev is not None and closed and gp is not None:     # same rule as metrics.run_scores, on processed frames
+            if not r.streams["gripper_closed"][prev, h_]:
+                P = pos[prev]; okp = np.isfinite(P[:, 0])
                 if okp.any():
                     d = np.linalg.norm(P - gp, axis=1); d[~okp] = np.inf; i = int(d.argmin())
-                    was_hidden = flags[k - 1, i] in (FLAG["predicted"], FLAG["never_seen"])
-                    s = sd[i]
-                    if was_hidden and s > RISK_SD_CM:
+                    was_hidden = flags[prev, i] in (FLAG["predicted"], FLAG["never_seen"])
+                    c = cov[prev, i]
+                    s = float(np.sqrt(max(np.trace(c) / 3, 0)) * 100) if np.isfinite(c).all() else float("nan")
+                    if was_hidden and np.isfinite(s) and s > RISK_SD_CM:
                         disp.alert = (f"GRASP {h_ + 1}: on HIDDEN cloth, uncertain (+/-{s:.1f} cm) - RISKY", ORANGE)
                     elif was_hidden:
                         disp.alert = (f"GRASP {h_ + 1}: on hidden cloth, estimate +/-{s:.1f} cm", YELLOW)

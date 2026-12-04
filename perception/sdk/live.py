@@ -23,12 +23,25 @@ class LiveObservations(Replay):
         self.last = np.full((Q, 3), np.nan); self.prev_v = np.zeros(Q, bool); self.prev_P = None
         self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0, n_claims=0, n_rej=0, n_rej_bad=0, n_kept_bad=0, n_pseudo=0)
         self.last_used = np.zeros(Q, bool)
+        self.claims = []           # per frame: (accepted (k,), first claim (k,), innovation (k,3), forecast cov (k,3,3))
 
     def push(self, t, P, vis):
         self.P[t] = P; self.V[t] = vis
 
     def __call__(self, t, ens, trans):
+        prev_used = self.last_used
         v, Zt = super().__call__(t, ens, trans)
+        # re-appearance claims for the honesty check / calibration, judged BEFORE the gate (review 4 Dec 2026):
+        # accepted now and not used last frame (the research definition), or the tracker reports the point again
+        # for the first time (not reported and not used last frame) whether or not the gate accepted it
+        if t > 1:
+            raw = self.V[t] & np.isfinite(self.P[t][:, 0]); raw_prev = self.V[t - 1] & np.isfinite(self.P[t - 1][:, 0])
+            acc = v & ~prev_used; first = raw & ~raw_prev & ~prev_used
+            i = np.flatnonzero(acc | first)
+            if len(i):
+                d = ens[:, i] - ens[:, i].mean(0)
+                self.claims.append((acc[i], first[i], self.P[t][i].astype(np.float64) - ens[:, i].mean(0),
+                                    np.einsum("nqi,nqj->qij", d, d) / (len(ens) - 1)))
         self.last_used = v.copy()
         return v, Zt
 

@@ -70,11 +70,12 @@ Keys: space pause, h hidden only, u uncertainty circles, t ground truth, q / Esc
 |---|---|
 | `--speed 2` | play at twice the camera speed |
 | `--fast` | as fast as the engine can go |
+| `--drop-late` | behave like a real camera: when a newer frame has already arrived, skip the stale one (the report then covers the processed frames and gives `frames_dropped`; needs the live tracker) |
 | `--save` | also write the usual report |
 | `--video out.mp4` | record the window |
 | `--headless` | no window |
 
-On this laptop the engine takes about 88 ms per frame (about 11 fps). The recordings arrive at 4–6 fps, so it keeps up in real time with room to spare.
+On this laptop the engine takes about 88 ms per frame (about 11 fps). The recordings arrive at 4–8 fps, so it keeps up in real time with room to spare. Without `--drop-late`, a slower engine still processes every frame, just later and later; a real 30 fps camera would deliver frames the engine has no time for, so use `--drop-late` (or `--speed`) to see that case.
 
 **Live camera:** not built yet. It needs an RGB-D camera to build and test. It plugs in as a frame source in
 `perception/testbench/live.py` (`CameraSource`), and also needs calibration, the garment's starting mesh and the gripper positions (see `RECORDING_FORMAT.md`).

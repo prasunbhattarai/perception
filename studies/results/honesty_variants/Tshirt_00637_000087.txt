@@ -1,0 +1,35 @@
+D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py:1374: UserWarning: nvmlInit_v2 failed; omitting per-process memory info from CUDA out-of-memory messages. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10\cuda\CUDACachingAllocator.cpp:1459.)
+  return t.to(
+Traceback (most recent call last):
+  File "D:\Perception\studies\honesty_variants.py", line 53, in <module>
+    o = tr.step(s["rgb"][k], s["depth"][k], r.grippers(k), mask=s["mask"][k] if "mask" in s else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\sdk\tracker.py", line 199, in step
+    return self.start(rgb, depth, grippers, mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\sdk\tracker.py", line 190, in start
+    self.tracker = TAPNextTracker()
+                   ^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\sdk\tracker.py", line 64, in __init__
+    self.m = TAPNextPP.from_checkpoint(ckpt, device=device, input_resolution=input_resolution)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnextpp\votsp2026\model.py", line 104, in from_checkpoint
+    inner = inner.to(device)
+            ^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 1 more time]
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 4.92 GiB is free. Of the allocated memory 38.67 MiB is allocated by PyTorch, and 3.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

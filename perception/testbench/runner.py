@@ -50,27 +50,32 @@ def run(rec_path, out, preset=None, recorded_tracks=False, whole_object=False, v
                   "recorded tracks" if recorded_tracks else "TAPNext++ (live)", whole_object, log)
 
 
-def finish(r, tr, preset, pos, cov, flags, times, frames, out, tracker_name, whole_object=False, log=print):
-    """Scores, report.md/json, estimates.npz and (if frames is not None) viewer.html for a finished session."""
+def finish(r, tr, preset, pos, cov, flags, times, frames, out, tracker_name, whole_object=False, log=print, frame_idx=None):
+    """Scores, report.md/json, estimates.npz and (if frames is not None) viewer.html for a finished session.
+    frame_idx: recording frame of each row of pos (live mode with dropped frames); default 0 .. len(pos)-1."""
     from perception.sdk import VALIDATED
     s = r.streams; T = len(pos); N = pos.shape[1]; viewer = frames is not None
+    fi = np.arange(T) if frame_idx is None else np.asarray(frame_idx)
     gt = gt_vis = None
     if r.ground_truth is not None:
-        gt = r.ground_truth["verts"][:T, tr.pidx].astype(np.float64)
+        gt = r.ground_truth["verts"][fi][:, tr.pidx].astype(np.float64)
         if "visible" in r.ground_truth and r.ground_truth.get("visible_known", np.ones(len(r.V), bool))[tr.pidx].all():
-            gt_vis = r.ground_truth["visible"][:T, tr.pidx]
-    S = run_scores(pos, cov, flags, s["gripper_pos"][:T].astype(np.float64), s["gripper_closed"][:T].astype(bool),
+            gt_vis = r.ground_truth["visible"][fi][:, tr.pidx]
+    S = run_scores(pos, cov, flags, s["gripper_pos"][fi].astype(np.float64), s["gripper_closed"][fi].astype(bool),
                    tr.honesty_report(), gt, gt_vis)
+    for e in S["grasps"]["events"]:
+        e["frame"] = int(fi[e["frame"]])                       # recording frame number (differs when frames were dropped)
     ms = float(np.median(times[1:]) * 1000) if T > 1 else None
     info = dict(name=r.name, recording=r.path, object_type=r.meta.get("object_type"), source=r.meta.get("source"),
                 preset=preset, validated=preset in VALIDATED and r.meta.get("object_type") == "tshirt",
-                frames=T, seconds=round(T / float(r.meta["fps"]), 2), fps=float(r.meta["fps"]),
+                frames=T, frames_dropped=int(fi[-1] + 1 - T) if T else 0,
+                seconds=round((fi[-1] + 1 if T else 0) / float(r.meta["fps"]), 2), fps=float(r.meta["fps"]),
                 tracker=tracker_name, whole_object=bool(whole_object),
                 ms_per_frame=round(ms, 1) if ms else None, spacing_cm=round(tr.frames.sp * 100, 2),
                 ground_truth=gt is not None, version=VERSION, date=time.strftime("%Y-%m-%d %H:%M"))
     d = os.path.join(out, r.name); os.makedirs(d, exist_ok=True)
     np.savez_compressed(os.path.join(d, "estimates.npz"), positions=pos.astype(np.float32),
-                        covariance=cov.astype(np.float32), flags=flags, vertex_ids=tr.pidx)
+                        covariance=cov.astype(np.float32), flags=flags, vertex_ids=tr.pidx, frame_index=fi)
     if viewer:
         H, W = s["rgb"].shape[1:3]  # noqa
         vinfo = dict(sequence=r.name, garment=r.meta.get("garment", r.meta.get("object_type")), frames=T,

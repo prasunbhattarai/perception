@@ -13,7 +13,7 @@ Two checks:
   native   the SDK computes everything itself in float64 from the mesh, camera and tracker pixels: inputs then differ
            from the stored float32 ones by ~1e-6 spacings and the nonlinear filter amplifies that over the sequence
            (measured: 3e-6 at frame 1 growing to 0.004 spacings = 0.17 mm at frame 47); pass if < 0.01 spacings.
-Usage: CUBLAS_WORKSPACE_CONFIG=:4096:8 python -I -m tests.test_sdk [sequence]
+Usage (from the repository root, with .venv): CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m tests.test_sdk [sequence]
 """
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -4,7 +4,7 @@
     perception run     <recording>... [--out DIR]          run, score, report, viewer page per recording
     perception batch   <folder> [--out DIR] [--force]      every recording in a folder (resumable) + summary
     perception compare <run_dir_a> <run_dir_b>             two runs side by side
-    perception live    <recording> [--speed X] [--fast] [--save] [--video F.mp4] [--headless]
+    perception live    <recording> [--speed X] [--fast] [--drop-late] [--save] [--video F.mp4] [--headless]
                                                            frame-by-frame at camera speed with a live window
     perception convert rgbench   <seq>... | --all  [--out DIR]   (needs this research repository)
     perception convert vrfolding <name>... | --dev N [--out DIR]
@@ -38,6 +38,7 @@ def main(argv=None):
     lv.add_argument("--headless", action="store_true", help="no window (use with --video)")
     lv.add_argument("--preset", default=None); lv.add_argument("--recorded-tracks", action="store_true")
     lv.add_argument("--whole-object", action="store_true")
+    lv.add_argument("--drop-late", action="store_true", help="like a real camera: skip a frame when a newer one has arrived")
     v = sub.add_parser("convert", help="convert a dataset into recordings")
     v.add_argument("source", choices=["rgbench", "vrfolding"]); v.add_argument("names", nargs="*")
     v.add_argument("--all", action="store_true"); v.add_argument("--dev", type=int, default=None)
@@ -80,7 +81,8 @@ def main(argv=None):
         P, W = recording.check(a.path)
         if P:
             print(f"{a.path}: not a usable recording: {'; '.join(P)}"); return 1
-        live(a.path, a.speed, a.fast, a.save, a.out, a.video, a.headless, a.preset, a.recorded_tracks, a.whole_object)
+        live(a.path, a.speed, a.fast, a.save, a.out, a.video, a.headless, a.preset, a.recorded_tracks, a.whole_object,
+             a.drop_late)
         return 0
     if a.cmd == "compare":
         print(R.compare(a.a, a.b)); return 0

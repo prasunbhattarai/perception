@@ -104,15 +104,91 @@ def test_end_to_end():
         R = load_report(out); S = R["scores"]
         e = np.load(os.path.join(out, "estimates.npz"))
         expect(e["positions"].shape == (49, 225, 3) and set(np.unique(e["flags"])) <= {0, 1, 2, 3}, "estimates saved")
-        h = S["honesty"].get("coverage95_calibrated")
-        expect(h is not None and 0.85 <= h <= 1.0, f"honesty coverage plausible ({h})")
+        h = S["honesty"]
+        expect(h.get("events") == "claims" and h.get("reobservations") == 148
+               and abs(h.get("coverage95_calibrated") - 0.8919) < 1e-3 and abs(h.get("calibration_scale") - 3.585) < 1e-2,
+               f"honesty on pre-gate claims = offline replay (studies/honesty_variants.py rule C: 148, 0.892, 3.585; "
+               f"got {h.get('reobservations')}, {h.get('coverage95_calibrated')}, {h.get('calibration_scale')})")
+        from perception.testbench import runner as RN
+        from perception.sdk import DeformableTracker
+        orig = DeformableTracker.__init__
+        DeformableTracker.__init__ = lambda self, *a, **k: orig(self, *a, **{**k, "cal_events": "accepted"})
+        try:
+            d2 = tempfile.mkdtemp(); out2 = RN.run(p, d2, recorded_tracks=True, viewer=False, log=lambda *a: None)
+            h2 = load_report(out2)["scores"]["honesty"]
+            expect(h2["reobservations"] == 114 and abs(h2["coverage95_calibrated"] - 0.9474) < 1e-3,
+                   f"cal_events='accepted' reproduces the old honesty check (114, 0.947; got {h2['reobservations']}, "
+                   f"{h2['coverage95_calibrated']})")
+            e2 = np.load(os.path.join(out2, "estimates.npz"))
+            expect(np.allclose(np.nan_to_num(e2["positions"]), np.nan_to_num(e["positions"]), atol=1e-3),
+                   "calibration rule does not change positions")
+        finally:
+            DeformableTracker.__init__ = orig; shutil.rmtree(d2, ignore_errors=True)
         expect(R["info"]["validated"] and S["grasps"]["n"] >= 1, "validated T-shirt run with grasps")
         expect(os.path.exists(os.path.join(out, "report.md")), "report.md written")
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
+def test_sdk_inputs():
+    """Review fixes (4 Dec): missing depth (0) is no observation; a closed gripper with unknown position holds."""
+    from perception.sdk.geometry import Frames
+    from perception.sdk import DeformableTracker
+    W2C = np.array([[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 1.0], [0, 0, 0, 1.]])
+    g = np.stack(np.meshgrid(np.linspace(-.2, .2, 20), np.linspace(-.2, .2, 20)), -1).reshape(-1, 2)
+    V = np.c_[g, np.full(len(g), 0.01)]
+    fr = Frames(V, W2C, 600, 600, 320, 240)
+    d = np.full((480, 640), 0.99, np.float32); d[240, 320] = 0.0
+    out = fr.backproject(np.array([[320., 240.], [100., 100.]]), d)
+    expect(np.isnan(out[0]).all() and np.isfinite(out[1]).all(), "depth 0 = no observation")
+    F = np.array([[i * 20 + j, i * 20 + j + 1, (i + 1) * 20 + j] for i in range(19) for j in range(19)])
+    tr = DeformableTracker(V, F, (600, 600, 320, 240), W2C, n_particles=100)
+    tr._g_last = np.zeros((2, 3)); tr._g_known = np.zeros(2, bool)
+    gpos, f = tr._grippers([((0.05, 0.0, 0.02), True), (None, True)])
+    expect(f.tolist() == [True, False], "closed gripper with position attaches; never-located one stays unattached")
+    g2, f2 = tr._grippers([(None, True), (None, False)])
+    expect(f2.tolist() == [True, False] and np.allclose(g2[0], gpos[0]), "closed gripper, position lost: holds last position")
+    _, f3 = tr._grippers([((0.05, 0.0, np.nan), True), (None, False)])
+    expect(f3[0], "NaN position counts as unknown (holds)")
+
+
+def test_live():
+    """Live mode, headless: same estimates as the batch runner; --drop-late skips frames like a real camera."""
+    p = os.path.join(ROOT, "bench", "recordings", "green_tshirt_fold_2025-07-28-18-21-20")
+    if not (rec.is_recording(p) and os.path.exists(os.path.join(p, "tracks.npz"))):
+        print("SKIP live"); return
+    from perception.testbench.live import live
+    from perception.testbench.runner import run, load_report
+    d1, d2 = tempfile.mkdtemp(), tempfile.mkdtemp()
+    try:
+        a = run(p, d1, recorded_tracks=True, viewer=False, log=lambda *a: None)
+        b = live(p, fast=True, save=True, out=d2, headless=True, recorded_tracks=True, log=lambda *a: None)
+        ea, eb = np.load(os.path.join(a, "estimates.npz")), np.load(os.path.join(b, "estimates.npz"))
+        dmax = float(np.nanmax(np.abs(ea["positions"] - eb["positions"])))
+        expect(dmax < 1e-3, f"live (headless) = batch runner (max diff {dmax * 1000:.3f} mm)")
+        Ra, Rb = load_report(a), load_report(b)
+        expect([e["frame"] for e in Ra["scores"]["grasps"]["events"]] == [e["frame"] for e in Rb["scores"]["grasps"]["events"]],
+               "live and batch find the same grasps")
+    finally:
+        shutil.rmtree(d1, ignore_errors=True); shutil.rmtree(d2, ignore_errors=True)
+    q = os.path.join(ROOT, "bench", "recordings", "Tshirt_00564_000076")
+    if not rec.is_recording(q):
+        print("SKIP drop-late"); return
+    d3 = tempfile.mkdtemp()
+    try:
+        c = live(q, speed=20.0, save=True, out=d3, headless=True, drop_late=True, log=lambda *a: None)
+        R = load_report(c); e = np.load(os.path.join(c, "estimates.npz")); fi = e["frame_index"]
+        T = rec.load(q).T
+        expect(R["info"]["frames_dropped"] > 0 and fi[0] == 0 and fi[-1] == T - 1 and (np.diff(fi) > 0).all()
+               and R["info"]["frames"] + R["info"]["frames_dropped"] == T,
+               f"drop-late at 20x: {R['info']['frames']} processed, {R['info']['frames_dropped']} dropped of {T}")
+        expect(all(ev["frame"] in set(fi.tolist()) for ev in R["scores"]["grasps"]["events"]),
+               "grasp frames refer to processed recording frames")
+    finally:
+        shutil.rmtree(d3, ignore_errors=True)
+
+
 if __name__ == "__main__":
-    test_format(); test_scores(); test_end_to_end()
+    test_format(); test_scores(); test_sdk_inputs(); test_end_to_end(); test_live()
     print(f"\n{'ALL PASS' if not FAILS else f'{len(FAILS)} FAILED'}")
     sys.exit(1 if FAILS else 0)

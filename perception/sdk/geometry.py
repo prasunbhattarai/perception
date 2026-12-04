@@ -66,14 +66,14 @@ class Frames:
         return C, uv
 
     def backproject(self, xy, depth):
-        """pixels (n, 2) + depth image (H, W) metres (inf / nan = no surface) -> filter-frame points (n, 3), NaN where
+        """pixels (n, 2) + depth image (H, W) metres (inf / nan / <= 0 = no surface) -> filter-frame points (n, 3), NaN where
         off-image or no depth. Pixel lookup by rounding, as the research pipeline."""
         H, Wd = depth.shape
         out = np.full((len(xy), 3), np.nan)
         u = np.round(xy).astype(int)
         ok = np.isfinite(xy).all(1) & (u[:, 0] >= 0) & (u[:, 0] < Wd) & (u[:, 1] >= 0) & (u[:, 1] < H)
         z = np.full(len(xy), np.inf); z[ok] = depth[u[ok, 1], u[ok, 0]]
-        ok &= np.isfinite(z)
+        ok &= np.isfinite(z) & (z > 0)                     # depth cameras mark missing depth with 0
         cam = np.c_[(xy[ok, 0] - self.cu) * z[ok] / self.fx, (xy[ok, 1] - self.cv) * z[ok] / self.fy, z[ok]]
         W = (np.c_[cam, np.ones(len(cam))] @ self.C2W.T)[:, :3]
         out[ok] = self.to_filter(W)

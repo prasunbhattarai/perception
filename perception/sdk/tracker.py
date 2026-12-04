@@ -34,7 +34,7 @@ class TrackerOutput:
     positions: np.ndarray    # (N, 3) metres, table frame; NaN for particles the filter does not estimate
     covariance: np.ndarray   # (N, 3, 3) m^2; NaN where not estimated
     observed: np.ndarray     # (N,) bool: an observation of this particle was USED this frame (after scepticism)
-    flags: np.ndarray        # (N,) str: "observed" | "predicted" | "not_estimated"
+    flags: np.ndarray        # (N,) str: "observed" | "predicted" | "never_seen" | "not_estimated"
     frame: int
 
 
@@ -90,7 +90,7 @@ class ReplayPointTracker(PointTracker):
 class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
-                 calibrate=True, cal_s0=CAL_S0, cal_gamma=CAL_GAMMA, **config_overrides):
+                 calibrate=True, cal_s0=CAL_S0, cal_gamma=CAL_GAMMA, cal_events="claims", **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
@@ -103,6 +103,13 @@ class DeformableTracker:
         that reappear (adaptive conformal inference: log s += cal_gamma * (miss - 0.05) per re-appearance). Without it
         the 95% region held a median 78% of re-appearing points on real cloth; with it 0.95 (held-out folds,
         studies/results/sdk_calib.json). Positions are not affected.
+        cal_events: which re-appearances score the honesty check and drive the calibration.
+            "claims" (default): every re-appearance the tracker reports, judged before the sceptical gate (the gate
+                rejects exactly the points that came back far from their forecast, so excluding them hides misses).
+                Simulated T-shirts, live tracker: hidden points inside their 95% region vs truth 0.94 (0.93-0.96 on
+                every fold), honesty check 0.90.
+            "accepted": only re-appearances the gate accepted (behaviour before 4 Dec 2026): honesty check 0.97 but
+                truth coverage 0.84 (0.71-0.93). Evidence: reports/System review 2026-12-04.md, studies/honesty_variants.py.
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
         draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
@@ -125,6 +132,9 @@ class DeformableTracker:
         self.nodes = None
         self.whole_object = bool(whole_object)
         self.calibrate, self.cal_gamma = bool(calibrate), float(cal_gamma)
+        if cal_events not in ("claims", "accepted"):
+            raise ValueError("cal_events must be 'claims' or 'accepted'")
+        self.cal_events = cal_events; self._cal_nu = []
         self.cal_log_s = float(np.log(cal_s0)) if calibrate else 0.0
         self._cal_seen = 0; self._cal_hits = []; self._raw_hits = []
 
@@ -132,8 +142,11 @@ class DeformableTracker:
     def _grippers(self, grippers):
         g = np.empty((len(grippers), 3)); f = np.zeros(len(grippers), bool)
         for h, (pos, closed) in enumerate(grippers):
-            if closed and pos is not None:
-                self._g_last[h] = self.frames.to_filter(np.asarray(pos, np.float64)); f[h] = True
+            known = pos is not None and np.isfinite(np.asarray(pos, np.float64)).all()
+            if closed and known:
+                self._g_last[h] = self.frames.to_filter(np.asarray(pos, np.float64)); self._g_known[h] = True; f[h] = True
+            elif closed and self._g_known[h]:          # closed, position momentarily unknown: hold the last known one
+                f[h] = True                             # (a gripper never located stays parked and unattached)
             g[h] = self._g_last[h]
         return g, f
 
@@ -170,6 +183,7 @@ class DeformableTracker:
         self._tracked_in_state = np.isin(self.state, self.nodes)               # (S,) observed by the point tracker
         self._trk_rows = np.flatnonzero(self._tracked_in_state)                # rows of tracked particles in the state
         self._g_last = np.tile(self.X0_all.mean(0) + np.array([0, 0, -PARK_UP]), (len(grippers), 1))
+        self._g_known = np.zeros(len(grippers), bool)                          # position ever reported
         obs_rng, f_rng = Streams(self.cfg).for_episode(0)
         template = geodesic_template(self.X0_all, self.geo, self.state)
         g0, f0 = self._grippers(grippers)
@@ -211,32 +225,41 @@ class DeformableTracker:
 
     def _calibrate_update(self):
         """Prequential online calibration from this frame's re-appearances: each event is first scored with the
-        current scale (honesty statistics), then updates it."""
+        current scale (honesty statistics), then updates it. Events: see cal_events."""
         from scipy.stats import chi2
-        re = self.rec.re
-        if not re["nu"]:
-            return
-        nu = np.concatenate(re["nu"]); Cp = np.concatenate(re["Cp"])
+        if self.cal_events == "accepted":                 # research definition: accepted re-appearances (rec.re)
+            re = self.rec.re
+            if not re["nu"] or len(re["nu"]) == self._cal_seen:
+                return
+            new = list(zip(re["nu"][self._cal_seen:], re["Cp"][self._cal_seen:])); self._cal_seen = len(re["nu"])
+        else:                                             # every re-appearance claim, before the gate
+            cl = self.obs.claims
+            if len(cl) == self._cal_seen:
+                return
+            new = [(c[2], c[3]) for c in cl[self._cal_seen:]]; self._cal_seen = len(cl)
         R = self.cfg.r_obs ** 2 * np.eye(3); q = chi2.ppf(0.95, 3)
-        for j in range(self._cal_seen, len(nu)):
-            for scale, hits in ((1.0, self._raw_hits), (np.exp(self.cal_log_s), self._cal_hits)):
-                d2 = nu[j] @ np.linalg.solve(scale * Cp[j] + R, nu[j])
-                hits.append(bool(d2 <= q))
-            if self.calibrate:
-                self.cal_log_s += self.cal_gamma * (float(not self._cal_hits[-1]) - 0.05)
-        self._cal_seen = len(nu)
+        for nus, Cps in new:
+            for nu, Cp in zip(nus, Cps):
+                self._cal_nu.append(nu)
+                for scale, hits in ((1.0, self._raw_hits), (np.exp(self.cal_log_s), self._cal_hits)):
+                    hits.append(bool(nu @ np.linalg.solve(scale * Cp + R, nu) <= q))
+                if self.calibrate:
+                    self.cal_log_s += self.cal_gamma * (float(not self._cal_hits[-1]) - 0.05)
 
     def honesty_report(self):
-        """Truth-free check of the uncertainty: share of re-appearing points (unobserved at t-1, observed at t) that
-        fell inside the 95% region of the filter's PRIOR prediction (observation noise included), scored before the
-        online calibration learned from that point. Re-observations are a biased sample: never-revealed particles
-        cannot be certified from data; tracker identity errors also count as misses."""
+        """Truth-free check of the uncertainty: share of re-appearing points that fell inside the 95% region of the
+        filter's PRIOR prediction (observation noise included), scored before the online calibration learned from
+        that point. Which re-appearances count: cal_events (default: every tracker claim, before the sceptical gate;
+        gate-accepted ones only read optimistic, see reports/System review 2026-12-04.md). Re-observations are a
+        biased sample: never-revealed particles cannot be certified from data; tracker identity errors count as
+        misses, so on real cloth this check errs on the cautious side."""
         n = len(self._raw_hits)
         if not n:
             return dict(reobservations=0, note="no re-observations yet")
-        nu = np.concatenate(self.rec.re["nu"])
+        nu = np.asarray(self._cal_nu)
         return dict(reobservations=n, coverage95_raw=float(np.mean(self._raw_hits)),
                     coverage95_calibrated=float(np.mean(self._cal_hits)) if self.calibrate else None,
                     calibration_scale=float(np.exp(self.cal_log_s)), calibrated=self.calibrate,
                     median_reobs_error_m=float(np.median(np.linalg.norm(nu, axis=1)) * self.frames.sp),
+                    events=self.cal_events,
                     note="target 0.95 (prequential: each point scored before calibration learned from it)")

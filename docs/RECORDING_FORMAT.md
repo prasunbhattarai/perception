@@ -37,8 +37,8 @@ z forward. This is the one calibration you have to get right. A printed ArUco/ch
 | array | shape, type | meaning |
 |---|---|---|
 | `rgb` | (T, H, W, 3) uint8 | colour images |
-| `depth` | (T, H, W) float32 | depth in **metres** along the camera z axis; `inf`, `nan` or 0 = no measurement |
-| `gripper_pos` | (T, G, 3) float32 | gripper positions in the table frame (`nan` when unknown / open) |
+| `depth` | (T, H, W) float32 | depth in **metres** along the camera z axis; `inf`, `nan` or 0 = no measurement. Note: the converted RGBench and VR-Folding recordings have depth **only on the garment** (everything else `inf`); raw camera depth also covers the table and the robot, which the engine has not been tested with yet |
+| `gripper_pos` | (T, G, 3) float32 | gripper positions in the table frame (`nan` when unknown / open; a gripper that is closed with an unknown position keeps its last known position) |
 | `gripper_closed` | (T, G) bool | gripper holding the object |
 | `mask` | (T, H, W) bool, optional | pixels showing the object (default: every pixel with depth) |
 

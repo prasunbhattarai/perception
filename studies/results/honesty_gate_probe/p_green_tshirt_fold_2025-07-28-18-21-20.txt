@@ -1,0 +1,1 @@
+RESULT {"name": "green_tshirt_fold_2025-07-28-18-21-20", "claims": 692, "accepted": 114, "rejected": 578, "sdk_honesty": 0.9473684210526315, "sdk_events": 114, "inside_among_accepted": 0.9210526315789473, "inside_among_all_claims": 0.2023121387283237, "inside_among_rejected": 0.06055363321799308, "first_claims": 79, "first_accepted": 45, "inside_first_all": 0.620253164556962}

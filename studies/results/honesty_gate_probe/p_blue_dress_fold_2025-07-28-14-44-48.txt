@@ -1,0 +1,1 @@
+RESULT {"name": "blue_dress_fold_2025-07-28-14-44-48", "claims": 306, "accepted": 145, "rejected": 161, "sdk_honesty": 1.0, "sdk_events": 145, "inside_among_accepted": 1.0, "inside_among_all_claims": 0.5588235294117647, "inside_among_rejected": 0.16149068322981366, "first_claims": 67, "first_accepted": 52, "inside_first_all": 0.8208955223880597}
