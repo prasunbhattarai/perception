@@ -47,3 +47,22 @@ filter state and the features change. Not yet measured: what each gate actually 
 Implication for RL: a per-observation correctness label does not capture an observation's value to the filter; training
 on the downstream error (DAgger-style retraining under the new gate, or REINFORCE through the filter, NG-RANSAC recipe)
 is the principled next step, but only after measuring in-run acceptance.
+
+## R4 — What does each gate do in its OWN run? (`studies/rl_gate_inrun.py`; fold 0 = 14 dev garments)
+| Gate | VR-mid: hidden / used / precision / correct dropped / spread | VR start: same |
+|---|---|---|
+| GRF (today) | 0.616 / 88.7% / 94.8% / 5.5% / 0.195 | 0.608 / 91.3% / 96.1% / 4.3% / 0.145 |
+| hard | 0.633 / 92.8% / 94.2% / 2.2% / 0.194 | 0.610 / 95.4% / 95.3% / 1.1% / 0.144 |
+| soft2 | 0.650 / 98.8% / 90.7% / 0.0% / 0.197 | 0.607 / 99.4% / 92.6% / 0.0% / 0.145 |
+| cs3 | 0.769 / 73.5% / 99.5% / 16.5% / 0.199 | 0.665 / 84.5% / 99.3% / 8.1% / 0.146 |
+Prediction (spread +10% or more under learned gates; more wrong used in-run than offline): WRONG. Spread is unchanged
+and the hard gate accepts in-run what it accepted offline (92.8% vs 91.5%). Distribution shift is NOT the general
+explanation (only cs3 shifts: in-run it drops 16.5% of correct observations vs fewer offline).
+
+Correctness vs the gate statistic z (distance to the ensemble mean in sd; logged claims): z 0–1: 72–75% of claims, 97–98%
+correct; 1–2: 81–82%; 2–3: 65–67%; **3–6: 5–6% of claims, 47% correct, median distance 1.4 spacings**; > 6: 18–20%.
+Reading (to be confirmed by an attribution oracle): the oracle's ~7% comes from correct observations that DISAGREE with
+the forecast (they correct the largest drifts); judged against the forecast they are indistinguishable from wrong ones
+(coin flip at z 3–6). No gate built on forecast-agreement features — supervised, DAgger or RL — can recover them; it needs
+evidence independent of the forecast (visual re-identification of the tracked patch, tracker confidence, neighbour
+motion). RL through the filter is not justified until such evidence is in the inputs.
