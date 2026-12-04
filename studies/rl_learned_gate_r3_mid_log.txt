@@ -1,0 +1,15 @@
+done rlgate_learned_soft2_f0_vr_mid
+done rlgate_learned_soft2_f1_vr_mid
+done rlgate_learned_soft2_f2_vr_mid
+done rlgate_learned_soft2_f3_vr_mid
+done rlgate_learned_soft2_f4_vr_mid
+done rlgate_learned_cs3_f0_vr_mid
+done rlgate_learned_cs3_f1_vr_mid
+done rlgate_learned_cs3_f2_vr_mid
+done rlgate_learned_cs3_f3_vr_mid
+done rlgate_learned_cs3_f4_vr_mid
+done rlgate_learned_soft4_f0_vr_mid
+done rlgate_learned_soft4_f1_vr_mid
+done rlgate_learned_soft4_f2_vr_mid
+done rlgate_learned_soft4_f3_vr_mid
+done rlgate_learned_soft4_f4_vr_mid

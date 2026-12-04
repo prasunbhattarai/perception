@@ -17,7 +17,16 @@ PREDICTION (written before): classifier AUC 0.90–0.95 (vs GRF rule as a classi
 on VR-mid and −2% to −5% on VR start vs GRF (30–60% of the oracle headroom).
 PASS RULE: >= 3% better on VR-mid (paired Wilcoxon p < 0.05) and VR start not worse -> candidate for the SDK, to be
 checked on real RGBench folds (label-free) before adoption.
-Usage: python -I studies/rl_learned_gate.py collect <vr_mid|vr_start> | train | run <vr_mid|vr_start> | table
+
+R3 (added 4 Dec, after R2 failed; written before running): R2's extra accepts were only 70-75% correct and a wrong
+acceptance costs more than a right one gains. Two fixes, same features, same folds:
+  soft2 / soft4  soft trust: reject only p < 0.2; every accepted observation's noise variance is scaled by (1/p)^k,
+                 k = 2 or 4 (needs the enkf "obs_var_scale" hook; off by default). Standard classifier.
+  cs3            cost-sensitive training: wrong observations weighted 3x in the loss; hard gate p >= 0.5.
+PREDICTION: soft2 −1% to −3%, soft4 −1% to −4%, cs3 −0% to −2% vs GRF on both protocols.
+PASS RULE (as R2): >= 3% better on VR-mid (p < 0.05) and VR start not worse. POSITIVE SIGN (user: worth more
+experiments): better than GRF on both protocols.
+Usage: python -I studies/rl_learned_gate.py collect <vr_mid|vr_start> | train [cs3] | run <vr_mid|vr_start> [variant] | table
 """
 import dataclasses, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +53,7 @@ def _init(self, ep, params=None, D=None, r_obs=0.1):
     self.f_prevP = None; self.f_prevraw = np.zeros(len(self.V[0]), bool); self.f_last_t = np.full(len(self.V[0]), -99)
     self.f_log = []
     self.f_net = None
+    self.soft_k = float(p.get("soft_k", 0.0)); self.reject_below = float(p.get("reject_below", 0.2))
     if self.gate_model:
         self.f_net = load_net(self.gate_model)
 
@@ -86,9 +96,14 @@ def _call(self, t, ens, trans):
     if self.f_net is not None:
         with torch.no_grad():
             p = torch.sigmoid(self.f_net(torch.as_tensor(F, dtype=torch.float32))).numpy()[:, 0]
-        v = raw & (p >= THETA)
+        k_soft = float(getattr(self, "soft_k", 0.0))
+        v = raw & (p >= (getattr(self, "reject_below", 0.2) if k_soft > 0 else THETA))
         Zt = np.where(v[:, None], P, np.nan)
         self.prev_v = v.copy()
+        if k_soft > 0:
+            self.f_prevraw = raw.copy(); self.f_last_t = np.where(raw, t, self.f_last_t)
+            self.f_prevP = np.where(raw[:, None], P, self.f_prevP if self.f_prevP is not None else np.nan)
+            return v, Zt, None, {"obs_var_scale": (1.0 / np.maximum(p, 1e-3)) ** k_soft}
     self.f_prevraw = raw.copy(); self.f_last_t = np.where(raw, t, self.f_last_t)
     self.f_prevP = np.where(raw[:, None], P, self.f_prevP if self.f_prevP is not None else np.nan)
     return v, Zt
@@ -151,7 +166,9 @@ def auc(y, s):
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / max(n1 * n0, 1))
 
 
-def cmd_train():
+def cmd_train(variant=""):
+    w_bad = 3.0 if variant == "cs3" else 1.0
+    sfx = f"_{variant}" if variant else ""
     D = {ds: dict(np.load(os.path.join(DATA, f"features_{ds}.npz"))) for ds in ("vr_mid", "vr_start")}
     res = {}
     for k, test in enumerate(folds()):
@@ -166,9 +183,10 @@ def cmd_train():
             perm = torch.randperm(len(Xt))
             for i in range(0, len(Xt), 4096):
                 b = perm[i:i + 4096]
-                loss = torch.nn.functional.binary_cross_entropy_with_logits(net(Xt[b]), yt[b])
+                wts = torch.where(yt[b] > 0.5, 1.0, w_bad)
+                loss = torch.nn.functional.binary_cross_entropy_with_logits(net(Xt[b]), yt[b], weight=wts)
                 opt.zero_grad(); loss.backward(); opt.step()
-        torch.save(net.state_dict(), os.path.join(DATA, f"gate_fold{k}.pt"))
+        torch.save(net.state_dict(), os.path.join(DATA, f"gate_fold{k}{sfx}.pt"))
         with torch.no_grad():
             s = torch.sigmoid(net(torch.as_tensor(te[:, :NF], dtype=torch.float32))).numpy()[:, 0]
         yte = te[:, NF].astype(int)
@@ -177,21 +195,26 @@ def cmd_train():
                                accept_share=float((s >= THETA).mean()), precision=float(yte[s >= THETA].mean()))
         print(k, json.dumps(res[f"fold{k}"]), flush=True)
     all_ = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    all_["classifier"] = res
+    all_["classifier" + sfx] = res
     json.dump(all_, open(OUT, "w"), indent=1)
 
 
-def gate_configs(ds):
-    return [dataclasses.replace(base(ds), name=f"rlgate_learned_f{k}_{ds}", episodes=f,
+VARIANTS = {"": dict(model="", extra={}), "soft2": dict(model="", extra={"soft_k": 2.0}),
+            "soft4": dict(model="", extra={"soft_k": 4.0}), "cs3": dict(model="_cs3", extra={})}
+
+
+def gate_configs(ds, variant=""):
+    v = VARIANTS[variant]; tag = f"_{variant}" if variant else ""
+    return [dataclasses.replace(base(ds), name=f"rlgate_learned{tag}_f{k}_{ds}", episodes=f,
                                 obs_params={**base(ds).obs_params, "gate_k": 0.0, "front": 0.0,
-                                            "learned_gate": os.path.join(DATA, f"gate_fold{k}.pt")})
+                                            "learned_gate": os.path.join(DATA, f"gate_fold{k}{v['model']}.pt"), **v["extra"]})
             for k, f in enumerate(folds())]
 
 
-def cmd_run(ds):
+def cmd_run(ds, variants=("",)):
     from perception.harness.runner import run
     from perception.harness import store
-    for cfg in gate_configs(ds):
+    for cfg in [c for v in variants for c in gate_configs(ds, v)]:
         d = store.run_dir(cfg)
         if not (d / "meta.json").exists():
             rows, _, _ = run(cfg, resume_dir=d); store.finalize(cfg, d, rows)
@@ -202,10 +225,10 @@ def cmd_table():
     from scipy.stats import wilcoxon
     import phase4_pilot as P
     all_ = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for ds in ("vr_mid", "vr_start"):
+    for ds, variant in [(d_, v_) for d_ in ("vr_mid", "vr_start") for v_ in VARIANTS]:
         b = {r["episode"]: r["err_hidden"] for r in P.load(base(ds))[0]}
         a = {}
-        for cfg in gate_configs(ds):
+        for cfg in gate_configs(ds, variant):
             try:
                 x = P.load(cfg)
                 if x and x[0] is not None:
@@ -216,13 +239,14 @@ def cmd_table():
         if len(k) < 10:
             print(ds, "only", len(k)); continue
         x = np.array([a[e]["err_hidden"] for e in k]); y = np.array([b[e] for e in k])
-        all_[ds] = dict(n=len(k), learned=float(np.median(x)), grf=float(np.median(y)), change=float(np.median(x) / np.median(y) - 1),
+        all_[ds + (f"_{variant}" if variant else "")] = dict(n=len(k), learned=float(np.median(x)), grf=float(np.median(y)), change=float(np.median(x) / np.median(y) - 1),
                         wins=float(np.mean(x < y)), p=float(wilcoxon(x, y).pvalue),
                         obs_share=float(np.mean([a[e].get("replay_obs_share", np.nan) for e in k])))
-        print(ds, json.dumps(all_[ds]))
+        print(ds, variant or "hard", json.dumps(all_[ds + (f"_{variant}" if variant else "")]))
     json.dump(all_, open(OUT, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    {"collect": lambda: cmd_collect(sys.argv[2]), "train": cmd_train, "run": lambda: cmd_run(sys.argv[2]),
+    {"collect": lambda: cmd_collect(sys.argv[2]), "train": lambda: cmd_train(*sys.argv[2:3]),
+     "run": lambda: cmd_run(sys.argv[2], tuple(sys.argv[3:]) or ("",)),
      "table": cmd_table}[sys.argv[1]]()

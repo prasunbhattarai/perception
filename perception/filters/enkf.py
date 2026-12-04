@@ -160,6 +160,8 @@ def run_iter(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, inf
                 if lam > 1:
                     mv = ens[:, idx3].mean(0); ens[:, idx3] = mv + np.sqrt(lam) * (ens[:, idx3] - mv)
             Hx = [ens[:, idx3].reshape(ne, -1)]; zz = [Zt[idx3].ravel()]; rr = [np.full(3 * len(idx3), r_obs ** 2)]
+            if obs is not None and extra.get("obs_var_scale") is not None:     # per-observation trust (RL research R3)
+                rr = [np.repeat(r_obs ** 2 * np.asarray(extra["obs_var_scale"], float)[idx3], 3)]
             if rest is not None:
                 Hx.append(np.linalg.norm(ens[:, a] - ens[:, b], axis=2)); zz.append(rest); rr.append(np.full(len(rest), sig_l ** 2))
             if dob is not None and len(dob[0]):

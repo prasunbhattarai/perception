@@ -29,3 +29,21 @@ correct (part of the oracle's gain no gate reaches yet).
 Next (not run): soft trust (observation noise scaled by the classifier's confidence instead of accept/reject),
 cost-sensitive training (bad acceptances weighted more), threshold sweep, retraining under the new gate (DAgger), then
 REINFORCE fine-tuning through the filter (NG-RANSAC recipe) only if those leave a gap.
+
+## R3 — Soft trust and cost-weighted training (`studies/rl_learned_gate.py` variants soft2 / soft4 / cs3)
+Same folds and features; vs today's gate (GRF), dev 70:
+| Variant | VR-mid (change; better on; p) | VR start (change; better on; p) |
+|---|---|---|
+| hard (R2) | +0.6%; 41%; 0.02 | +4.6%; 44%; 0.04 |
+| soft2: noise x (1/p)^2, reject p < 0.2 | −2.6%; 56%; 0.69 | +4.3%; 41%; 0.04 |
+| soft4: noise x (1/p)^4, reject p < 0.2 | −1.2%; 51%; 0.94 | +2.3%; 41%; 0.24 |
+| cs3: wrong observations weighted 3x, hard gate | +16.8%; 7%; 1e-12 | +8.4%; 40%; 7e-4 |
+Predictions (soft −1 to −4%, cs3 −0 to −2%) WRONG. Pass rule FAILED; "positive sign" (better than GRF on both protocols)
+NOT met by any variant. The cost-weighted classifier is offline MORE precise (96–98%) at GRF-like acceptance yet much worse
+in the filter. Offline it rejects more correct re-found points (88% kept vs GRF 93%), but that is ~0.5% of all claims and
+cannot explain +17%; the hard gate keeps more re-found points than GRF and is still worse. Leading explanation (untested):
+distribution shift — all classifier numbers are computed on observations logged under GRF; under a different gate the
+filter state and the features change. Not yet measured: what each gate actually accepts during its own run.
+Implication for RL: a per-observation correctness label does not capture an observation's value to the filter; training
+on the downstream error (DAgger-style retraining under the new gate, or REINFORCE through the filter, NG-RANSAC recipe)
+is the principled next step, but only after measuring in-run acceptance.
