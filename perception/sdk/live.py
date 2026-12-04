@@ -23,7 +23,9 @@ class LiveObservations(Replay):
         self.last = np.full((Q, 3), np.nan); self.prev_v = np.zeros(Q, bool); self.prev_P = None
         self.stats = dict(n=0, n_obs=0, n_obs_good=0, n_obs_hidden=0, n_claims=0, n_rej=0, n_rej_bad=0, n_kept_bad=0, n_pseudo=0)
         self.last_used = np.zeros(Q, bool)
-        self.claims = []           # per frame: (accepted (k,), first claim (k,), innovation (k,3), forecast cov (k,3,3))
+        self.claims = []           # per frame: (accepted (k,), first claim (k,), innovation (k,3), forecast cov (k,3,3),
+                                   #             state rows (k,), frames hidden incl. this one (k,))
+        self.hidden_for = np.zeros(Q, int)   # frames since the particle's observation was last used (0 = used now)
 
     def push(self, t, P, vis):
         self.P[t] = P; self.V[t] = vis
@@ -41,7 +43,8 @@ class LiveObservations(Replay):
             if len(i):
                 d = ens[:, i] - ens[:, i].mean(0)
                 self.claims.append((acc[i], first[i], self.P[t][i].astype(np.float64) - ens[:, i].mean(0),
-                                    np.einsum("nqi,nqj->qij", d, d) / (len(ens) - 1)))
+                                    np.einsum("nqi,nqj->qij", d, d) / (len(ens) - 1), i, self.hidden_for[i] + 1))
+        self.hidden_for = np.where(v, 0, self.hidden_for + 1)
         self.last_used = v.copy()
         return v, Zt
 

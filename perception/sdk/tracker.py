@@ -24,8 +24,14 @@ from .live import LiveObservations, stream_episode
 from .presets import make_config, VALIDATED
 
 R_OBS0 = 0.1                 # spread of the initial ensemble around the template (as perception.data.real.R_OBS)
-CAL_S0 = 1.517               # covariance scale learned on real RGBench folds (studies/sdk_calib.py: 1.521 / 1.515 halves)
-CAL_GAMMA = 0.1              # online ACI step (chosen on the tuning half in both directions)
+# Online calibration of hidden points' covariance: s_t * tau^-beta (tau = frames hidden), log s += gamma * (miss - (1 - target))
+# per re-appearance claim. Values per event rule (cal_events):
+#   "claims" (default): studies/sdk_calib_tau.py (simulated T-shirts vs truth, tuned on half / scored on the other half,
+#      both ways: s0 14/14, beta 0.6/0.7, gamma 0.05/0.1, target 0.88/0.88 -> mean of the two)
+#   "accepted" (before 4 Dec 2026): studies/sdk_calib.py (real folds; s0 1.521 / 1.515 halves), one scale for all durations
+CAL = {"claims": dict(s0=14.0, gamma=0.075, target=0.88, beta=0.65),
+       "accepted": dict(s0=1.517, gamma=0.1, target=0.95, beta=0.0)}
+CAL_S0, CAL_GAMMA = CAL["claims"]["s0"], CAL["claims"]["gamma"]
 PARK_UP = 10.0               # an unattached gripper before its first grasp is parked this many units above the cloth
 
 
@@ -90,7 +96,8 @@ class ReplayPointTracker(PointTracker):
 class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
-                 calibrate=True, cal_s0=CAL_S0, cal_gamma=CAL_GAMMA, cal_events="claims", **config_overrides):
+                 calibrate=True, cal_s0=None, cal_gamma=None, cal_events="claims", cal_beta=None, cal_target=None,
+                 **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
@@ -98,11 +105,15 @@ class DeformableTracker:
         T-shirts it lowers hidden error by 3.2% when the template matches the object's first-frame shape (flat start),
         but makes it 50% worse when the object is already folded and the template is not (studies/results/
         sdk_fullstate_summary.md). Particles never observed are flagged "never_seen" (prior only).
-        calibrate: online calibration of the reported uncertainty of predicted (hidden) points: the covariance is
-        multiplied by a scale s that starts at cal_s0 (learned on real RGBench folds) and adapts online from points
-        that reappear (adaptive conformal inference: log s += cal_gamma * (miss - 0.05) per re-appearance). Without it
-        the 95% region held a median 78% of re-appearing points on real cloth; with it 0.95 (held-out folds,
-        studies/results/sdk_calib.json). Positions are not affected.
+        calibrate: online calibration of the reported uncertainty of predicted (hidden) points. A point hidden for
+        tau frames gets covariance s_t * tau^-cal_beta * C: points just hidden are far more overconfident than points
+        hidden long (needed widening ~10.6x at 1 frame, ~0.9x at 32+). s_t starts at cal_s0 and adapts online from
+        re-appearing points (adaptive conformal inference: log s += cal_gamma * (miss - (1 - cal_target)) per
+        re-appearance; cal_target < 0.95 because claims include tracker identity errors, which always count as misses).
+        Defaults per cal_events in CAL (module top). Simulated T-shirts, held-out halves: hidden points inside their 95%
+        region vs truth 0.94-0.97 (before: 0.94 overall but 0.75 early in a run, 0.99 late), every hidden-duration bin
+        0.92-0.98 (studies/results/sdk_calib_tau.json). cal_s0 / cal_gamma / cal_beta / cal_target: None = default.
+        Positions are not affected.
         cal_events: which re-appearances score the honesty check and drive the calibration.
             "claims" (default): every re-appearance the tracker reports, judged before the sceptical gate (the gate
                 rejects exactly the points that came back far from their forecast, so excluding them hides misses).
@@ -110,6 +121,8 @@ class DeformableTracker:
                 every fold), honesty check 0.90.
             "accepted": only re-appearances the gate accepted (behaviour before 4 Dec 2026): honesty check 0.97 but
                 truth coverage 0.84 (0.71-0.93). Evidence: reports/System review 2026-12-04.md, studies/honesty_variants.py.
+        cal_beta: shape of the calibration over hidden duration: a predicted point hidden for tau frames gets
+            s * tau^-cal_beta (0 = the same scale for all; studies/sdk_calib_tau.py). Claims mode only.
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
         draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
@@ -131,10 +144,16 @@ class DeformableTracker:
         self.k = -1
         self.nodes = None
         self.whole_object = bool(whole_object)
-        self.calibrate, self.cal_gamma = bool(calibrate), float(cal_gamma)
-        if cal_events not in ("claims", "accepted"):
+        if cal_events not in CAL:
             raise ValueError("cal_events must be 'claims' or 'accepted'")
+        dflt = CAL[cal_events]
+        cal_s0 = dflt["s0"] if cal_s0 is None else cal_s0
+        cal_beta = dflt["beta"] if cal_beta is None else cal_beta
+        cal_target = dflt["target"] if cal_target is None else cal_target
+        self.calibrate, self.cal_gamma = bool(calibrate), float(dflt["gamma"] if cal_gamma is None else cal_gamma)
         self.cal_events = cal_events; self._cal_nu = []
+        self.cal_beta = float(cal_beta) if cal_events == "claims" else 0.0          # events carry tau in claims mode only
+        self.cal_target = float(cal_target)
         self.cal_log_s = float(np.log(cal_s0)) if calibrate else 0.0
         self._cal_seen = 0; self._cal_hits = []; self._raw_hits = []
 
@@ -157,8 +176,9 @@ class DeformableTracker:
         pos[self.state] = self.frames.to_table(m)
         if cov is not None:
             Cs = self.frames.cov_to_table(cov)
-            if self.calibrate:
-                Cs = np.where(used[:, None, None], Cs, Cs * np.exp(self.cal_log_s))   # calibrate predicted points only
+            if self.calibrate:                                                  # calibrate predicted points only
+                f = np.exp(self.cal_log_s) * np.maximum(self.obs.hidden_for, 1).astype(float) ** (-self.cal_beta)                     if self.k > 0 else np.full(len(used), np.exp(self.cal_log_s))
+                Cs = np.where(used[:, None, None], Cs, Cs * f[:, None, None])
             C[self.state] = Cs
         obs = np.zeros(N, bool); obs[self.state] = used
         flags = np.full(N, "not_estimated", dtype=object)
@@ -231,20 +251,22 @@ class DeformableTracker:
             re = self.rec.re
             if not re["nu"] or len(re["nu"]) == self._cal_seen:
                 return
-            new = list(zip(re["nu"][self._cal_seen:], re["Cp"][self._cal_seen:])); self._cal_seen = len(re["nu"])
+            new = [(a, b, np.ones(len(a))) for a, b in zip(re["nu"][self._cal_seen:], re["Cp"][self._cal_seen:])]
+            self._cal_seen = len(re["nu"])
         else:                                             # every re-appearance claim, before the gate
             cl = self.obs.claims
             if len(cl) == self._cal_seen:
                 return
-            new = [(c[2], c[3]) for c in cl[self._cal_seen:]]; self._cal_seen = len(cl)
+            new = [(c[2], c[3], c[5].astype(float) ** (-self.cal_beta)) for c in cl[self._cal_seen:]]
+            self._cal_seen = len(cl)
         R = self.cfg.r_obs ** 2 * np.eye(3); q = chi2.ppf(0.95, 3)
-        for nus, Cps in new:
-            for nu, Cp in zip(nus, Cps):
+        for nus, Cps, fs in new:                          # fs: duration shape tau^-beta per event (1 = none)
+            for nu, Cp, f in zip(nus, Cps, fs):
                 self._cal_nu.append(nu)
-                for scale, hits in ((1.0, self._raw_hits), (np.exp(self.cal_log_s), self._cal_hits)):
+                for scale, hits in ((1.0, self._raw_hits), (np.exp(self.cal_log_s) * f, self._cal_hits)):
                     hits.append(bool(nu @ np.linalg.solve(scale * Cp + R, nu) <= q))
                 if self.calibrate:
-                    self.cal_log_s += self.cal_gamma * (float(not self._cal_hits[-1]) - 0.05)
+                    self.cal_log_s += self.cal_gamma * (float(not self._cal_hits[-1]) - (1 - self.cal_target))
 
     def honesty_report(self):
         """Truth-free check of the uncertainty: share of re-appearing points that fell inside the 95% region of the
@@ -262,4 +284,5 @@ class DeformableTracker:
                     calibration_scale=float(np.exp(self.cal_log_s)), calibrated=self.calibrate,
                     median_reobs_error_m=float(np.median(np.linalg.norm(nu, axis=1)) * self.frames.sp),
                     events=self.cal_events,
-                    note="target 0.95 (prequential: each point scored before calibration learned from it)")
+                    target=self.cal_target,
+                    note=f"target {self.cal_target:.2f} (prequential: each point scored before calibration learned from it)")

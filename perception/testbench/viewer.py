@@ -52,7 +52,7 @@ PAGE = r"""<!DOCTYPE html>
   <h2 style="margin-top:14px">What this can and cannot tell you</h2>
   <div class="note">Hidden points come mostly from the motion model: a camera carries almost no information about cloth
   buried under folds. On simulated T-shirts the hidden error is ≈ 2.5 cm; on real cloth it is unmeasured (no ground
-  truth exists). Honesty check: share of re-appearing points that fell inside their 95% region (target 0.95).
+  truth exists). Honesty check: share of re-appearing points that fell inside their 95% region (target 0.88: tracker errors count as misses).
   See perception/sdk/README.md.</div></div>
 </main>
 <div class="ctrl"><button id="play">▶ Play</button><button id="prev">◀</button><button id="next">▶|</button>

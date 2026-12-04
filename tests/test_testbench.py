@@ -113,10 +113,11 @@ def test_end_to_end():
         e = np.load(os.path.join(out, "estimates.npz"))
         expect(e["positions"].shape == (49, 225, 3) and set(np.unique(e["flags"])) <= {0, 1, 2, 3}, "estimates saved")
         h = S["honesty"]
-        expect(h.get("events") == "claims" and h.get("reobservations") == 148
-               and abs(h.get("coverage95_calibrated") - 0.8919) < 1e-3 and abs(h.get("calibration_scale") - 3.585) < 1e-2,
-               f"honesty on pre-gate claims = offline replay (studies/honesty_variants.py rule C: 148, 0.892, 3.585; "
-               f"got {h.get('reobservations')}, {h.get('coverage95_calibrated')}, {h.get('calibration_scale')})")
+        expect(h.get("events") == "claims" and h.get("reobservations") == 148 and h.get("target") == 0.88
+               and abs(h.get("coverage95_calibrated") - 0.8986) < 1e-3 and abs(h.get("calibration_scale") - 11.382) < 1e-2,
+               f"duration-shaped calibration = offline replay (studies/sdk_calib_tau.py, s0 14, beta 0.65, gamma 0.075, "
+               f"target 0.88: 148, 0.899, 11.382; got {h.get('reobservations')}, {h.get('coverage95_calibrated')}, "
+               f"{h.get('calibration_scale')})")
         from perception.testbench import runner as RN
         from perception.sdk import DeformableTracker
         orig = DeformableTracker.__init__

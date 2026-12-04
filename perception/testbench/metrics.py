@@ -5,7 +5,8 @@ Without ground truth (any real recording):
   uncertainty  1-sd radius of hidden (predicted) points: median over all hidden point-frames (each hidden point counts
                once per frame, so frames with many hidden points weigh more), 90th percentile, and per frame (median
                over the frame's hidden points; frames above a threshold)
-  honesty      the SDK's truth-free coverage check (re-appearing points inside their 95% region; target 0.95)
+  honesty      the SDK's truth-free coverage check (re-appearing points inside their 95% region; target = the SDK's
+               calibration target, 0.88 by default because tracker identity errors count as misses)
   grasps       every gripper closing: the estimated point nearest the grasp, whether it was hidden just before and
                how uncertain it was; "risky" = hidden and 1-sd radius above the threshold
   outcome      shape change first -> last frame from the estimate: footprint (top-down convex-hull area) ratio,

@@ -130,7 +130,7 @@ def report_md(R):
           f"| hidden points, 1-sd radius (median over frames) | {_f(u['hidden_sd_cm_median'], 1, ' cm')} |",
           f"| hidden points, 1-sd radius (90th percentile) | {_f(u['hidden_sd_cm_p90'], 1, ' cm')} |",
           f"| frames where hidden cloth is uncertain (median > {u['threshold_cm']} cm) | {u['frames_above_threshold']} of {i['frames']} |",
-          f"| honesty check: re-appearing points inside their 95% region (target 0.95) | "
+          f"| honesty check: re-appearing points inside their 95% region (target {_f(h.get('target', 0.95), 2)}) | "
           f"{_f(h.get('coverage95_calibrated'), 2)} from {h.get('reobservations', 0)} re-appearances |", "",
           "## Grasps", "",
           f"{g['n']} grasps; target point hidden just before the grasp: {g['hidden_targets']}; risky (hidden and "
@@ -216,7 +216,7 @@ def summary(out):
         L.append(f"| [{d}]({d}/report.md) | " + " | ".join(fmt(fn(r)) for _, fn in ROW) + " |")
     L += ["", "Columns: ever_observed / hidden_share = shares of sampled points; hidden_sd_cm = median 1-sd radius over all "
           "hidden point-frames; uncertain_frames = frames whose hidden 1-sd radius exceeds 3 cm; honesty95 = re-appearing "
-          "points inside their 95% region (target 0.95); risky_grasps = grasps of hidden, uncertain points; "
+          "points inside their 95% region (target 0.88 since 4 Dec 2026: tracker errors count as misses); risky_grasps = grasps of hidden, uncertain points; "
           "footprint_ratio = end/start top-down area; err_hidden_cm = error of hidden points vs ground truth "
           "(simulated recordings only)."]
     open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

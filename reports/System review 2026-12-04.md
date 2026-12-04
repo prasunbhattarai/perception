@@ -220,3 +220,43 @@ scale per run cannot be right at both ends. **Next step (not started):** calibra
 s · τ^−β: learn β and s0 on half the simulated folds, check on the rest by quarter and by duration, and check on real
 folds with the held-out claim protocol. The SDK knows each point's hidden duration, so this is cheap to add. The
 current default (claims, s0 = 1.52) stays until then.
+
+## 8. Duration-shaped calibration (adopted, 4 Dec 2026, night)
+
+**Method** (`studies/sdk_calib_tau.py`, results `studies/results/sdk_calib_tau.json`). A hidden point that has gone τ
+frames without a used observation gets covariance s_t · τ^−β · C. s_t adapts online (ACI) from pre-gate re-appearance
+claims, each tested with its own τ: log s += γ (miss − (1 − h)). The parameters (s0, β, γ, h) were tuned against
+truth on 5 simulated T-shirts and scored on the other 5, both ways. β came out 0.6 / 0.7 (the diagnostic predicted
+about 0.6), s0 14 / 14, h 0.88 / 0.88. Adopted: s0 = 14, β = 0.65, γ = 0.075, h = 0.88
+(`perception/sdk/tracker.py` `CAL`).
+
+**Held-out result.** Mean |coverage − 0.95| over run quarters and duration bins: 0.080 → 0.021 (A→B) and
+0.076 → 0.023 (B→A). Closer to 0.95 than the old setting on 17 of 20 held-out checks; 1 equal; 2 slightly worse, both
+over-covered by 0.007–0.013. **The bar set beforehand (every quarter and bin within [0.90, 0.98]) was missed**: one
+quarter at 0.874 (B→A), and the last quarter at 0.989 (A→B). It was adopted anyway because it beats the old default
+clearly on the same held-out data (worst quarter 0.87 vs 0.75, worst duration bin 0.92 vs 0.77).
+
+**End to end** (full batch `bench/runs_tau`, 46 recordings, live TAPNext++, testbench as shipped):
+
+| | first batch (`runs`) | gate fix (`runs_cal`) | duration-shaped (`runs_tau`) |
+|---|---|---|---|
+| simulated: hidden points inside 95% region vs truth | 0.83 (worst fold 0.71) | 0.94 (0.93) | **0.96 (0.93)** |
+| simulated, by run quarter | 0.74 / 0.73 / 0.83 / 0.91 | 0.76 / 0.86 / 0.97 / 0.99 | **0.93 / 0.92 / 0.96 / 0.98** |
+| simulated: honesty check (target) | 0.97 (0.95) | 0.89 (0.95) | 0.88 (0.88) |
+| simulated: hidden error | 2.63 cm | 2.63 cm | 2.63 cm |
+| simulated: hidden 1-sd radius (all hidden point-frames) | – | – | 2.64 cm |
+| simulated / real: risky grasps flagged | 4 / 4 | 11 / 4 | 10 / 6 |
+| real: honesty check, median | 1.00 | 0.91 | 0.91 |
+| real: hidden 1-sd radius (all hidden point-frames) | 2.64 cm | 3.47 cm | 3.82 cm |
+| speed (median) | 87 ms/frame | 92 | 85 |
+
+**Meaning for users.** The honesty check now targets 0.88, not 0.95, because tracker identity errors count as misses.
+Reports show the target next to the value. The old behaviour is still available: `cal_events="accepted"` restores
+the old rule and its old constants exactly (tested).
+
+**Limits.** All truth evidence is from 10 simulated T-shirts (Obi cloth, rendered texture, live tracker). The
+parameters were tuned on simulation and are used on real cloth, where they cannot be checked against truth. Real
+non-T-shirt folds use the same calibration with the generic preset.
+
+Tests: `tests/test_testbench.py` 29/29 (the SDK reproduces the study's offline replay exactly on a real fold:
+148 events, 0.899, scale 11.38); `tests/test_sdk.py` strict and native PASS (unchanged).

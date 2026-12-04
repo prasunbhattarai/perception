@@ -91,6 +91,13 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   before. The old rule: `cal_events="accepted"`. Evidence: `reports/System review 2026-12-04.md`,
   `studies/honesty_variants.py`. Re-observations are still a biased sample (tracker identity errors count as misses,
   so on real cloth the check errs on the cautious side) and never-revealed points cannot be certified from data.
+  **Duration-shaped calibration (default since 4 Dec 2026, night):** with one scale per run, coverage was 0.72 early in
+  a run and 0.99 late, because the widening a hidden point needs depends on how long it has been hidden (about
+  10.6 × τ^−0.6, τ = frames hidden). A point hidden τ frames now gets s_t · τ^−0.65 · C (s0 = 14, gamma 0.075; ACI
+  steers the claim hit rate to 0.88, since claims include tracker errors). Held-out simulated halves: hidden points
+  inside their 95% region vs truth 0.94–0.97 overall; worst run quarter 0.87 (before 0.75), every duration bin
+  0.92–0.98 (before 0.77–1.00); closer to 0.95 than before on 17 of 20 held-out checks, but short of the bar set
+  beforehand (all within [0.90, 0.98]). The honesty check now reads about 0.88 by design. `studies/sdk_calib_tau.py`.
 - **Speed (measured, RTX 4050 laptop):** 88.5 ms per frame end to end with the live TAPNext++ tracker (≈ 11 frames/s;
   `examples/sdk_rgbench_demo.py`); 31–32 ms per frame for the filter alone (`studies/results/sdk_timing.json`).
   History: 267–285 ms -> 71–75 ms (BLAS thread cap) -> 31–32 ms (CUDA-graph replay of the physics referee,
