@@ -66,3 +66,18 @@ the forecast (they correct the largest drifts); judged against the forecast they
 (coin flip at z 3–6). No gate built on forecast-agreement features — supervised, DAgger or RL — can recover them; it needs
 evidence independent of the forecast (visual re-identification of the tracked patch, tracker confidence, neighbour
 motion). RL through the filter is not justified until such evidence is in the inputs.
+
+## R5 — Which correct observations carry the oracle's gain? (`studies/rl_oracle_gate.py` O3far / O3near; dev 70)
+| Today's gate (GRF) + … | VR-mid (change; better on) | VR start (change; better on) |
+|---|---|---|
+| O1 accept exactly the correct ones | −7.1%; 76% | −6.6%; 90% |
+| **O3far: rescue correct rejected with z > 3** | **−3.5%; 74%** | **−3.0%; 89%** |
+| O3near: rescue correct rejected with z <= 3 | −4.4%; 60% | +0.4%; 49% |
+| O2: drop the wrong ones GRF keeps | −0.9%; 54% | −2.3%; 73% |
+Prediction (O3far >= 60% of O1's gain; O3near <= −2%): WRONG in size — far carries ~45–50% of the gain, but it is the
+only component that holds on BOTH protocols (74–89% of garments better). Near rescue matters on VR-mid only; dropping
+GRF's wrongly kept observations matters on VR start. Reading: (1) correct-but-surprising observations (z > 3, coin-flip
+correctness against the forecast) are a consistent ~3% that no forecast-based gate can recover; (2) in the near zone the
+learned gates did rescue correct observations but also admitted wrong ones, which cost more. Both point to the same
+missing input: evidence independent of the forecast (visual re-identification of the tracked patch). RL through the
+filter is not indicated before that input exists.
