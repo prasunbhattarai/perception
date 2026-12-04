@@ -139,3 +139,13 @@ Next candidates: profile the ~270 ms/frame (physics referee vs motion model vs P
   re-appearing points inside their 95% region, target 0.95) median 0.78, range 0.63–0.90 -> the SDK's uncertainty is
   OVERCONFIDENT on real cloth, more so on non-T-shirt garments. Calibration on real data is an open item (the
   research ACI calibration is not part of the validated real-data configuration).
+
+## 10. Both fixes done (4 Dec 2026)
+- **Real-cloth overconfidence fixed:** online calibration (ACI from re-appearing points, start scale 1.52, gamma 0.1)
+  is the SDK default. Held-out RGBench folds (garment-stratified split, both directions): 95% coverage 0.78 / 0.75 raw
+  -> 0.95 / 0.95, every held-out fold >= 0.88 (`studies/sdk_calib.py`, `studies/results/sdk_calib.json`).
+- **Physics step sped up:** CUDA-graph replay of the hybrid physics referee (`filters/pbd.py` HYBRID_GRAPH, default on),
+  bit-identical to the eager path in deterministic mode on a real fold and 2 VR garments (max difference 0.0).
+  SDK filter 71–75 -> 31–32 ms/frame; harness VR runs ~2x faster; end to end with live TAPNext++ 88.5 ms/frame
+  (≈ 11 fps). Acceptance 6/6 PASS at 0.000%; SDK equivalence PASS.
+- Remaining per-frame time is now mostly the tracker (~59 ms).

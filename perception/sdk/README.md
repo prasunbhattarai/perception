@@ -85,10 +85,10 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   other, both directions: median coverage 0.95 / 0.95, every fold ≥ 0.88 (`studies/results/sdk_calib.json`).
   Re-observations are a biased sample (they include tracker identity errors) and never-revealed points cannot be
   certified from data.
-- **Speed (measured, RTX 4050 laptop):** 71–75 ms per frame for the filter (recorded tracker input;
-  `studies/results/sdk_timing.json`, after capping BLAS threads — before: 267–285 ms); TAPNext++ adds ~59 ms, so
-  ≈ 130 ms per frame (≈ 7.5 frames/s) end to end. `gpu_update=True` gives the same accuracy and no further speed-up
-  (70–72 ms).
+- **Speed (measured, RTX 4050 laptop):** 88.5 ms per frame end to end with the live TAPNext++ tracker (≈ 11 frames/s;
+  `examples/sdk_rgbench_demo.py`); 31–32 ms per frame for the filter alone (`studies/results/sdk_timing.json`).
+  History: 267–285 ms -> 71–75 ms (BLAS thread cap) -> 31–32 ms (CUDA-graph replay of the physics referee,
+  bit-identical to the eager path: `studies/results/sdk_hybrid_graph.json`). `gpu_update=True` adds nothing.
 - **Multi-model forecast (3 T-shirt models), config override `model_mix=[...]`:** on 208 test T-shirts (simulated
   tracker) hidden error −2.2% (VR-mid, better on 72%) and −5.1% (VR start, 74%); consistent but below the pre-set 3%
   adoption bar on VR-mid, so it is not a preset (`studies/results/sdk_ensemble.json`).

@@ -1,0 +1,13 @@
+{
+ "sdk": {
+  "max_abs_diff": 0.0,
+  "eager_ms_per_frame": 133.3,
+  "graph_ms_per_frame": 46.4
+ },
+ "vr": {
+  "max_abs_diff": 0.0,
+  "eager_ms_per_frame": 157.3,
+  "graph_ms_per_frame": 75.7
+ },
+ "passes": true
+}

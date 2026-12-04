@@ -76,6 +76,7 @@ def geodesic_template(rest, geo, nodes, near=1.6, bend=2.6, gravity=(0, 0, 1.0),
 DEFAULT = dict(grav=0.5, sub=10, iters=12, damp=0.98, stiff_scale=1.0, friction=0.6, coll_r=0.45, sor=1.5,
                rest_mode="template", slack_hi=0.0, slack_lo=0.0, vmax=5.0)
 # rest_mode "template": rest lengths from the template; "initial": from each member's state when tracking starts.
+HYBRID_GRAPH = True        # replay the hybrid physics step as a CUDA graph; bit-identical to eager (studies/results/sdk_hybrid_graph.json)
 # vmax: speed limit in units/frame (stability guard: a large filter correction must not become a huge velocity).
 # slack_hi / slack_lo: strain limiting -- an edge is only corrected when longer than L0*(1+slack_hi) or
 # shorter than L0*(1-slack_lo) (0 = classic PBD, always pulled to L0).
@@ -379,26 +380,24 @@ class HybridTransition(PBDTransition):
        alpha = 0 reproduces ParticleFormer exactly for the tracked particles.
     """
 
-    def __init__(self, base, params=None, alpha=0.5, relax_iters=8):
+    def __init__(self, base, params=None, alpha=0.5, relax_iters=8, graph=None):
         super().__init__({**(params or {}), "cuda_graph": False})
         self.base, self.alpha, self.relax_iters = base, alpha, relax_iters
+        self.use_graph = HYBRID_GRAPH if graph is None else bool(graph)      # not a config field: run IDs unchanged
+        self._hgraph = None
 
-    @torch.no_grad()
-    def __call__(self, ens, ensp, ep, t):
-        learned = self.base(ens, ensp, ep, t)                                  # (Ne, Q, 3) numpy
-        if self._ep != ep.name or t == ep.t0 + 1:
-            self._setup(ep, ens, ensp); self.t_start = t
-        else:
-            self.P[:, self.nodes] = torch.as_tensor(ens, dtype=TD, device=DEV)
-        self._adapt(ep, t)
-        Ne = len(ens); Q = len(self.T.nodes)
-        start = self.P[:, self.nodes].clone()
-        end = torch.as_tensor(learned, dtype=TD, device=DEV)
+    def _setup(self, ep, ens, ensp):
+        super()._setup(ep, ens, ensp)
+        self._hgraph = None                                    # tensors re-created per episode -> capture again
+
+    def _hybrid_frame(self, P, V, start, end):
+        """Pure physics part of one hybrid frame (graph-capturable): substeps with the tracked particles driven from
+        `start` to `end`, then the unpinned relaxation and the blend. Returns (P, V) before the finiteness guard."""
+        Ne = P.shape[0]
         p = self.p; S = p["sub"]; h = 1.0 / S
         gacc = self.gmag[:, None, None] * self.gdir
         damp = self.dmp[:, None, None]
         mask = torch.zeros((Ne, self.N, 1), dtype=torch.bool, device=DEV); mask[:, self.nodes] = True
-        P, V = self.P, self.V
         for s in range(S):
             tgt = torch.zeros_like(P); tgt[:, self.nodes] = start + (end - start) * (s + 1) / S
             pin = (mask, tgt)
@@ -418,6 +417,40 @@ class HybridTransition(PBDTransition):
         self.p["iters"] = it
         out = end + self.alpha * (R[:, self.nodes] - end)
         P = P.clone(); P[:, self.nodes] = out
+        return P, V
+
+    def _hcapture(self, Ne, Q):
+        """Record _hybrid_frame as a CUDA graph on static buffers (one replay instead of thousands of launches)."""
+        self.hP, self.hV = self.P.clone(), self.V.clone()
+        self.hs = torch.zeros((Ne, Q, 3), dtype=TD, device=DEV); self.he = torch.zeros_like(self.hs)
+        st = torch.cuda.Stream(); st.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(st):
+            for _ in range(2):
+                self._hybrid_frame(self.hP, self.hV, self.hs, self.he)
+        torch.cuda.current_stream().wait_stream(st)
+        self._hgraph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(self._hgraph):
+            self.hoP, self.hoV = self._hybrid_frame(self.hP, self.hV, self.hs, self.he)
+
+    @torch.no_grad()
+    def __call__(self, ens, ensp, ep, t):
+        learned = self.base(ens, ensp, ep, t)                                  # (Ne, Q, 3) numpy
+        if self._ep != ep.name or t == ep.t0 + 1:
+            self._setup(ep, ens, ensp); self.t_start = t
+        else:
+            self.P[:, self.nodes] = torch.as_tensor(ens, dtype=TD, device=DEV)
+        self._adapt(ep, t)
+        Ne = len(ens); Q = len(self.T.nodes)
+        start = self.P[:, self.nodes].clone()
+        end = torch.as_tensor(learned, dtype=TD, device=DEV)
+        if self.use_graph and DEV == "cuda":
+            if self._hgraph is None:
+                self._hcapture(Ne, Q)
+            self.hP.copy_(self.P); self.hV.copy_(self.V); self.hs.copy_(start); self.he.copy_(end)
+            self._hgraph.replay()
+            P, V = self.hoP.clone(), self.hoV.clone()
+        else:
+            P, V = self._hybrid_frame(self.P, self.V, start, end)
         P, V = self._guard(P, V)
         out = P[:, self.nodes]
         self.P, self.V = P, V
