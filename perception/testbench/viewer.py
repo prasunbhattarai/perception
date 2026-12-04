@@ -1,0 +1,127 @@
+"""Self-contained HTML viewer page for one run: camera images with the estimate drawn on top, a 3-D view, play/slider,
+hidden-only / uncertainty / trails toggles. Shared by `perception run` and tools/sdk_viewer.py."""
+import base64, html, json
+
+
+def jpeg_b64(rgb, q=80):
+    import cv2
+    ok, buf = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, q])
+    return base64.b64encode(buf.tobytes()).decode()
+
+
+def page_html(info, frames):
+    return (PAGE.replace("__TITLE__", html.escape(str(info.get("sequence", "run"))))
+                .replace("__INFO__", json.dumps(info)).replace("__FRAMES__", json.dumps(frames, separators=(",", ":"))))
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SDK viewer — __TITLE__</title>
+<style>
+ body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#f4f5f7;color:#1d2433}
+ header{padding:10px 16px;background:#fff;border-bottom:1px solid #dde1e7;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+ header h1{font-size:17px;margin:0} header a{font-size:13px;color:#3b5bdb}
+ .warn{font-size:12px;color:#8a5a00;background:#fff4d6;border:1px solid #f0d58c;padding:3px 8px;border-radius:4px}
+ main{display:grid;grid-template-columns:auto auto 300px;gap:12px;padding:12px;align-items:start}
+ .card{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:8px}
+ .card h2{font-size:13px;margin:2px 4px 8px;color:#4a5568;font-weight:600}
+ canvas{display:block;border-radius:4px;background:#111}
+ #view3d{background:#fafbfc;cursor:grab}
+ .ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #dde1e7;position:sticky;bottom:0}
+ button{font:inherit;padding:5px 12px;border:1px solid #c5cbd5;background:#fff;border-radius:5px;cursor:pointer}
+ button:hover{background:#eef1f6}
+ input[type=range]{flex:1;min-width:200px}
+ label{font-size:13px;user-select:none}
+ table{border-collapse:collapse;width:100%;font-size:12.5px} td{padding:3px 4px;border-bottom:1px solid #eef0f3;vertical-align:top}
+ td:first-child{color:#5a6475;white-space:nowrap}
+ .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+ .note{font-size:11.5px;color:#5a6475;line-height:1.45}
+</style></head><body>
+<header><h1>Perception SDK viewer — __TITLE__</h1><a href="index.html">all recordings</a>
+<span class="warn">Research-grade · validated for T-shirts only · hidden points are predictions, not measurements</span></header>
+<main>
+ <div class="card"><h2>Camera view with estimated points</h2><canvas id="cam"></canvas></div>
+ <div class="card"><h2>3-D estimate (drag to rotate, wheel to zoom)</h2><canvas id="view3d" width="520" height="520"></canvas></div>
+ <div class="card"><h2>This frame</h2><table id="stats"></table>
+  <h2 style="margin-top:14px">Legend</h2>
+  <div class="note"><span class="dot" style="background:#22a447"></span>observed this frame (tracker point used)<br>
+  <span class="dot" style="background:#e03131"></span>predicted (not observed now — hidden or rejected)<br>
+  <span class="dot" style="background:#f08c00"></span>never seen (whole-object mode: prior only)<br>
+  <span class="dot" style="background:#4263eb"></span>gripper (filled = closed)<br>
+  Circles (uncertainty on) = 1 standard deviation of the estimate.</div>
+  <h2 style="margin-top:14px">Session</h2><table id="session"></table>
+  <h2 style="margin-top:14px">What this can and cannot tell you</h2>
+  <div class="note">Hidden points come mostly from the motion model: a camera carries almost no information about cloth
+  buried under folds. On simulated T-shirts the hidden error is ≈ 2.5 cm; on real cloth it is unmeasured (no ground
+  truth exists). Honesty check: share of re-appearing points that fell inside their 95% region (target 0.95).
+  See perception/sdk/README.md.</div></div>
+</main>
+<div class="ctrl"><button id="play">▶ Play</button><button id="prev">◀</button><button id="next">▶|</button>
+ <input type="range" id="slider" min="0" value="0"><span id="fr" style="font-size:13px;min-width:90px"></span>
+ <label>speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+ <label><input type="checkbox" id="hidonly"> hidden only</label>
+ <label><input type="checkbox" id="unc" checked> uncertainty</label>
+ <label><input type="checkbox" id="trail"> trails</label></div>
+<script>
+const INFO=__INFO__, F=__FRAMES__;
+const COL=["#22a447","#e03131","#f08c00","#9aa3ae"];
+const cam=document.getElementById("cam"), cx=cam.getContext("2d"); cam.width=INFO.width||INFO.size; cam.height=INFO.height||INFO.size;
+const v3=document.getElementById("view3d"), vx=v3.getContext("2d");
+const slider=document.getElementById("slider"); slider.max=F.length-1;
+let k=0, playing=false, timer=null, yaw=-0.6, pitch=0.55, zoom=1.0, drag=null;
+const imgs=F.map(f=>{const i=new Image(); i.src="data:image/jpeg;base64,"+f.img; return i;});
+// 3-D scale from all estimated points
+let lo=[1e9,1e9,1e9], hi=[-1e9,-1e9,-1e9];
+F.forEach(f=>f.p.forEach((p,i)=>{ if(f.f[i]<3) for(let d=0;d<3;d++){lo[d]=Math.min(lo[d],p[d]);hi[d]=Math.max(hi[d],p[d]);} }));
+const ctr=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,0], span=Math.max(hi[0]-lo[0],hi[1]-lo[1],0.2);
+function proj(p){ const x=p[0]-ctr[0], y=p[1]-ctr[1], z=p[2]-ctr[2];
+  const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+  const x1=cy*x-sy*y, y1=sy*x+cy*y; const y2=cp*y1-sp*z, z2=sp*y1+cp*z;
+  const s=0.8*v3.width/span*zoom; return [v3.width/2+s*x1, v3.height/2-s*z2, y2]; }
+function draw(){
+  const f=F[k], hid=document.getElementById("hidonly").checked, unc=document.getElementById("unc").checked, tr=document.getElementById("trail").checked;
+  cx.drawImage(imgs[k],0,0,cam.width,cam.height);
+  if(tr){ for(let j=Math.max(0,k-6);j<k;j++){ const g=F[j]; cx.globalAlpha=0.15+0.1*(j-k+6);
+      g.uv.forEach((u,i)=>{ if(g.f[i]==3||u[0]<0) return; if(hid&&g.f[i]==0) return; cx.fillStyle=COL[g.f[i]]; cx.fillRect(u[0]-1,u[1]-1,2,2);}); } cx.globalAlpha=1; }
+  f.uv.forEach((u,i)=>{ const c=f.f[i]; if(c==3||u[0]<0) return; if(hid&&c==0) return;
+    if(unc&&f.r[i]>0){ const r=f.r[i]; cx.strokeStyle=COL[c]+"88"; cx.beginPath(); cx.arc(u[0],u[1],Math.min(r,60),0,7); cx.stroke(); }
+    cx.fillStyle=COL[c]; cx.beginPath(); cx.arc(u[0],u[1],3,0,7); cx.fill(); });
+  // 3-D
+  vx.clearRect(0,0,v3.width,v3.height);
+  vx.strokeStyle="#e3e7ee"; for(let g=-1;g<=1.001;g+=0.25){ let a=proj([ctr[0]+g*span,ctr[1]-span,0]), b=proj([ctr[0]+g*span,ctr[1]+span,0]);
+    vx.beginPath(); vx.moveTo(a[0],a[1]); vx.lineTo(b[0],b[1]); vx.stroke(); a=proj([ctr[0]-span,ctr[1]+g*span,0]); b=proj([ctr[0]+span,ctr[1]+g*span,0]);
+    vx.beginPath(); vx.moveTo(a[0],a[1]); vx.lineTo(b[0],b[1]); vx.stroke(); }
+  const pts=[]; f.p.forEach((p,i)=>{ const c=f.f[i]; if(c==3) return; if(hid&&c==0) return; const q=proj(p); pts.push([q,c,f.sd[i]]); });
+  pts.sort((a,b)=>b[0][2]-a[0][2]);
+  pts.forEach(([q,c,sd])=>{ if(unc&&sd>0){ const s=0.8*v3.width/span*zoom*sd/100; vx.strokeStyle=COL[c]+"55"; vx.beginPath(); vx.arc(q[0],q[1],Math.min(s,50),0,7); vx.stroke(); }
+    vx.fillStyle=COL[c]; vx.beginPath(); vx.arc(q[0],q[1],3.2,0,7); vx.fill(); });
+  f.g.forEach(g=>{ const q=proj(g); vx.strokeStyle="#4263eb"; vx.fillStyle=g[3]?"#4263eb":"#fff"; vx.lineWidth=2; vx.beginPath(); vx.arc(q[0],q[1],7,0,7); vx.fill(); vx.stroke(); vx.lineWidth=1; });
+  // stats
+  const n=[0,0,0]; f.f.forEach(c=>{ if(c<3) n[c]++; });
+  const sds=f.sd.filter((s,i)=>f.f[i]==1&&s>0); const med=sds.length?sds.sort((a,b)=>a-b)[Math.floor(sds.length/2)]:0;
+  document.getElementById("stats").innerHTML=
+   `<tr><td>frame</td><td>${k+1} / ${F.length}</td></tr><tr><td>observed</td><td>${n[0]}</td></tr>`+
+   `<tr><td>predicted (hidden)</td><td>${n[1]}</td></tr>`+(n[2]?`<tr><td>never seen</td><td>${n[2]}</td></tr>`:"")+
+   `<tr><td>median uncertainty, hidden</td><td>${med.toFixed(1)} cm (1 sd)</td></tr>`+
+   `<tr><td>grippers</td><td>${f.g.map((g,i)=>(i?"right ":"left ")+(g[3]?"closed":"open")).join(", ")}</td></tr>`;
+  document.getElementById("fr").textContent=`frame ${k+1}/${F.length}`; slider.value=k; }
+function session(){ const h=INFO.honesty||{}; document.getElementById("session").innerHTML=
+  `<tr><td>garment</td><td>${INFO.garment}</td></tr><tr><td>frames</td><td>${INFO.frames} (${INFO.seconds?INFO.seconds.toFixed(1)+" s":""})</td></tr>`+
+  `<tr><td>points</td><td>${INFO.points} sampled, ${INFO.tracked} tracked from frame 1</td></tr><tr><td>point spacing</td><td>${INFO.spacing_cm} cm</td></tr>`+
+  `<tr><td>tracker</td><td>${INFO.tracker}</td></tr><tr><td>whole-object mode</td><td>${INFO.whole_object?"on":"off"}</td></tr>`+
+  `<tr><td>SDK time</td><td>${INFO.ms_per_frame??"–"} ms / frame</td></tr>`+
+  `<tr><td>honesty check</td><td>${h.coverage95!==undefined?(h.coverage95*100).toFixed(0)+"% inside 95% region ("+h.reobservations+" re-appearances)":"not enough re-appearances"}</td></tr>`; }
+function step(d){ k=(k+d+F.length)%F.length; draw(); }
+function play(){ playing=!playing; document.getElementById("play").textContent=playing?"⏸ Pause":"▶ Play";
+  clearInterval(timer); if(playing) timer=setInterval(()=>step(1), 1000/(INFO.fps*parseFloat(document.getElementById("speed").value))); }
+document.getElementById("play").onclick=play; document.getElementById("prev").onclick=()=>step(-1); document.getElementById("next").onclick=()=>step(1);
+document.getElementById("speed").onchange=()=>{ if(playing){ play(); play(); } };
+slider.oninput=()=>{ k=+slider.value; draw(); };
+["hidonly","unc","trail"].forEach(id=>document.getElementById(id).onchange=draw);
+v3.onmousedown=e=>{drag=[e.clientX,e.clientY]; v3.style.cursor="grabbing";};
+window.onmouseup=()=>{drag=null; v3.style.cursor="grab";};
+window.onmousemove=e=>{ if(!drag) return; yaw+=(e.clientX-drag[0])*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*0.01)); drag=[e.clientX,e.clientY]; draw(); };
+v3.onwheel=e=>{ e.preventDefault(); zoom*=e.deltaY<0?1.1:1/1.1; draw(); };
+document.onkeydown=e=>{ if(e.key===" "){e.preventDefault(); play();} if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); };
+const m=location.hash.match(/frame=(\d+)/); if(m) k=Math.min(F.length-1,Math.max(0,+m[1]-1));
+imgs[k].onload=draw; session(); draw();
+</script></body></html>"""

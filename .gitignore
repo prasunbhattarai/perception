@@ -43,3 +43,4 @@ viewer/
 dist/
 build/
 *.egg-info/
+bench/

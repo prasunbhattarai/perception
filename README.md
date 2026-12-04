@@ -9,14 +9,38 @@ The system combines three parts:
 
 Uncertainty is calibrated afterwards with quantile recalibration.
 
+## Use it: the testing system (start here)
+
+`perception run <recording>` turns a recorded cloth-manipulation run into a report, scores and a viewer page, including
+the hidden parts of the garment and how sure the estimate is. Guide: [`docs/TESTBENCH.md`](docs/TESTBENCH.md).
+Recording format: [`docs/RECORDING_FORMAT.md`](docs/RECORDING_FORMAT.md). Version 0.1, research grade, T-shirts validated.
+
+```
+pip install -e .[viewer]
+perception convert rgbench --all          # the 36 real robot folds, as recordings
+perception batch bench/recordings --open  # run, score and summarise them
+```
+
+## Repository layout
+
+| path | what |
+|---|---|
+| `perception/` | **the product**: `sdk/` (estimator), `testbench/` (recordings, scores, reports, `perception` command), and the filter / models / harness they run on |
+| `tests/` | SDK, testbench and acceptance tests |
+| `docs/` | testbench guide, recording format; `docs/history/` = earlier plans and reports |
+| `tools/`, `examples/` | viewer tool, SDK example |
+| `research/`, `research_notes/`, `reports/` | research reports and notes (findings: `research/FINDINGS_SUMMARY.md`) |
+| `studies/`, `experiments/` | research experiment scripts and results (not part of the product) |
+| `bench/` | your recordings and runs (not in git) |
+
 ## Documents
 
 | File | Content |
 |---|---|
-| [`REPORT.md`](REPORT.md) | Full investigation report: methods, results, novelty, recommendation |
-| [`PLAN.md`](PLAN.md) | Detailed experiment log: every phase, every number |
-| [`INNOVATION_ROADMAP.md`](INNOVATION_ROADMAP.md) | Research roadmap for the next generation of the system (not yet implemented) |
-| [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | Detailed experiment plan: factors, interaction hypotheses, factorial designs, sample sizes, compute budget |
+| [`REPORT.md`](docs/history/REPORT.md) | Full investigation report: methods, results, novelty, recommendation |
+| [`PLAN.md`](docs/history/PLAN.md) | Detailed experiment log: every phase, every number |
+| [`INNOVATION_ROADMAP.md`](docs/history/INNOVATION_ROADMAP.md) | Research roadmap for the next generation of the system (not yet implemented) |
+| [`IMPLEMENTATION_PLAN.md`](docs/history/IMPLEMENTATION_PLAN.md) | Detailed experiment plan: factors, interaction hypotheses, factorial designs, sample sizes, compute budget |
 
 ## Headline results (26 Nov 2026)
 

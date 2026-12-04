@@ -149,3 +149,19 @@ Next candidates: profile the ~270 ms/frame (physics referee vs motion model vs P
   SDK filter 71–75 -> 31–32 ms/frame; harness VR runs ~2x faster; end to end with live TAPNext++ 88.5 ms/frame
   (≈ 11 fps). Acceptance 6/6 PASS at 0.000%; SDK equivalence PASS.
 - Remaining per-frame time is now mostly the tracker (~59 ms).
+
+## §11 Testing system v1 (4 Dec 2026)
+
+User decision: define the SDK and its usage first (testing system), then improve methods inside it. Built:
+`perception/testbench/` (recording format `perception-recording/1`, converters rgbench/vrfolding, run scores, report.md/json,
+viewer, batch + summary, compare) and the `perception` command (`pip install -e .[viewer]`). Docs: docs/TESTBENCH.md,
+docs/RECORDING_FORMAT.md. Tests: tests/test_testbench.py (18/18 PASS). Old plans moved to docs/history/.
+First batch (bench/runs, 46 runs, 0 failures; bench/ is not in git, regenerate with `perception convert rgbench --all;
+perception convert vrfolding --dev 10; perception batch bench/recordings`):
+- simulated T-shirts (10 dev, ground truth): hidden error median 2.73 cm (all 2.07); hidden 95% regions hold 0.84 of the
+  truth while the truth-free honesty check says 0.97 -> uncertainty too narrow on simulated cloth; 7/20 hidden grasp
+  targets > 5 cm off, only 4 grasps flagged risky; footprint ratio estimate 0.22 vs truth 0.29.
+- real T-shirts (3): honesty 0.95, ~89 ms/frame. Real other garments (33, generic preset, experimental): honesty 1.00
+  (regions too wide), 4/69 risky grasps.
+Method-improvement targets measured by the tool: (1) sim overconfidence of hidden points / grasp-risk flag,
+(2) non-T-shirt garments, (3) a fold-quality score calibrated against human ratings.
