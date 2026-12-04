@@ -26,7 +26,12 @@ acceptance costs more than a right one gains. Two fixes, same features, same fol
 PREDICTION: soft2 −1% to −3%, soft4 −1% to −4%, cs3 −0% to −2% vs GRF on both protocols.
 PASS RULE (as R2): >= 3% better on VR-mid (p < 0.05) and VR start not worse. POSITIVE SIGN (user: worth more
 experiments): better than GRF on both protocols.
-Usage: python -I studies/rl_learned_gate.py collect <vr_mid|vr_start> | train [cs3] | run <vr_mid|vr_start> [variant] | table
+R6 (added 4 Dec, written before running): variants reid (hard gate p >= 0.5) and reid_soft2 add the two appearance
+features (ncc_query, ncc_prev; rl_reid_features.py). Separation check (46 garments): appearance AUC 0.82/0.85 vs forecast
+0.63/0.65 for z 1–3, 0.60/0.74 vs 0.59/0.58 for z 3–6.
+PREDICTION: reid −1% to −3% vs GRF on both protocols; reid_soft2 similar or better.
+POSITIVE SIGN: better than GRF on both protocols. PASS RULE as R2.
+Usage: python -I studies/rl_learned_gate.py collect <vr_mid|vr_start> | train [cs3|reid] | run <vr_mid|vr_start> [variant] | table
 """
 import dataclasses, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +59,11 @@ def _init(self, ep, params=None, D=None, r_obs=0.1):
     self.f_log = []
     self.f_net = None
     self.soft_k = float(p.get("soft_k", 0.0)); self.reject_below = float(p.get("reject_below", 0.2))
+    self.reid = None
+    if p.get("reid"):                                   # R6: forecast-independent appearance features (rl_reid_features.py)
+        prot = "start" if ep.t0 == 0 else "mid"
+        R = np.load(os.path.join(ROOT, "studies", "results", "rl_reid", f"{ep.name}.npz"))
+        self.reid = (R[f"ncc_query_{prot}"], R[f"ncc_prev_{prot}"])
     if self.gate_model:
         self.f_net = load_net(self.gate_model)
 
@@ -81,7 +91,11 @@ def features(self, t, ens, P, raw):
                     nbb = nb[both[nb]]
                     if len(nbb) and both[i]:
                         cons[i] = np.linalg.norm(disp[i] - np.median(disp[nbb], axis=0))
-    return np.stack([z, front, np.sqrt(var), dist, reap.astype(float), since, jump, cons, nshare], 1)
+    F = np.stack([z, front, np.sqrt(var), dist, reap.astype(float), since, jump, cons, nshare], 1)
+    if getattr(self, "reid", None) is not None:
+        k = t - self.ep.t0
+        F = np.c_[F, self.reid[0][k], self.reid[1][k]]
+    return F
 
 
 def _call(self, t, ens, trans):
@@ -116,7 +130,7 @@ class Net(torch.nn.Module):
     def __init__(self, mu, sd):
         super().__init__()
         self.register_buffer("mu", torch.as_tensor(mu, dtype=torch.float32)); self.register_buffer("sd", torch.as_tensor(sd, dtype=torch.float32))
-        self.f = torch.nn.Sequential(torch.nn.Linear(NF, 32), torch.nn.ReLU(), torch.nn.Linear(32, 32), torch.nn.ReLU(), torch.nn.Linear(32, 1))
+        self.f = torch.nn.Sequential(torch.nn.Linear(len(mu), 32), torch.nn.ReLU(), torch.nn.Linear(32, 32), torch.nn.ReLU(), torch.nn.Linear(32, 1))
 
     def forward(self, x):
         return self.f((x - self.mu) / self.sd)
@@ -166,15 +180,37 @@ def auc(y, s):
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / max(n1 * n0, 1))
 
 
+def reid_join(ds):
+    """Logged GRF claims (9 features + label) joined with the appearance features, same claim order."""
+    import rl_reid_check as RC
+    from perception.data import vr
+    prot = "mid" if ds == "vr_mid" else "start"
+    d = vr.load("dev"); F = dict(np.load(os.path.join(DATA, f"features_{ds}.npz"))); out = {}
+    for e in range(len(d["X"])):
+        key, name = f"ep{e}", str(d["names"][e])
+        R = np.load(os.path.join(RC.REID, f"{name}.npz"))
+        obs = np.load(os.path.join(RC.STEP2, f"tapnextpp__{name}__pattern__{prot}_obs.npz"))
+        P, V = obs["P"].astype(np.float64), obs["vis"].astype(bool)
+        q, pv = R[f"ncc_query_{prot}"], R[f"ncc_prev_{prot}"]
+        nq = np.concatenate([q[k, np.flatnonzero(V[k] & np.isfinite(P[k, :, 0]))] for k in range(1, len(V))])
+        npv = np.concatenate([pv[k, np.flatnonzero(V[k] & np.isfinite(P[k, :, 0]))] for k in range(1, len(V))])
+        A = F[key]
+        assert len(A) == len(nq), name
+        out[key] = np.c_[A[:, :NF], nq, npv, A[:, NF]]
+    return out
+
+
 def cmd_train(variant=""):
     w_bad = 3.0 if variant == "cs3" else 1.0
     sfx = f"_{variant}" if variant else ""
-    D = {ds: dict(np.load(os.path.join(DATA, f"features_{ds}.npz"))) for ds in ("vr_mid", "vr_start")}
+    D = ({ds: reid_join(ds) for ds in ("vr_mid", "vr_start")} if variant == "reid"
+         else {ds: dict(np.load(os.path.join(DATA, f"features_{ds}.npz"))) for ds in ("vr_mid", "vr_start")})
+    nf = NF + 2 if variant == "reid" else NF
     res = {}
     for k, test in enumerate(folds()):
         tr = np.concatenate([a for ds in D for e, a in D[ds].items() if int(e[2:]) not in test])
         te = np.concatenate([a for ds in D for e, a in D[ds].items() if int(e[2:]) in test])
-        X, y = tr[:, :NF], tr[:, NF]
+        X, y = tr[:, :nf], tr[:, nf]
         torch.manual_seed(k)
         net = Net(X.mean(0), X.std(0) + 1e-6)
         opt = torch.optim.Adam(net.parameters(), lr=3e-3, weight_decay=1e-4)
@@ -188,8 +224,8 @@ def cmd_train(variant=""):
                 opt.zero_grad(); loss.backward(); opt.step()
         torch.save(net.state_dict(), os.path.join(DATA, f"gate_fold{k}{sfx}.pt"))
         with torch.no_grad():
-            s = torch.sigmoid(net(torch.as_tensor(te[:, :NF], dtype=torch.float32))).numpy()[:, 0]
-        yte = te[:, NF].astype(int)
+            s = torch.sigmoid(net(torch.as_tensor(te[:, :nf], dtype=torch.float32))).numpy()[:, 0]
+        yte = te[:, nf].astype(int)
         res[f"fold{k}"] = dict(n_train=int(len(tr)), n_test=int(len(te)), good_share=float(yte.mean()), auc=auc(yte, s),
                                auc_z_rule=auc(yte, -te[:, 0]), acc_at_theta=float(((s >= THETA) == yte).mean()),
                                accept_share=float((s >= THETA).mean()), precision=float(yte[s >= THETA].mean()))
@@ -200,7 +236,8 @@ def cmd_train(variant=""):
 
 
 VARIANTS = {"": dict(model="", extra={}), "soft2": dict(model="", extra={"soft_k": 2.0}),
-            "soft4": dict(model="", extra={"soft_k": 4.0}), "cs3": dict(model="_cs3", extra={})}
+            "soft4": dict(model="", extra={"soft_k": 4.0}), "cs3": dict(model="_cs3", extra={}),
+            "reid": dict(model="_reid", extra={"reid": True}), "reid_soft2": dict(model="_reid", extra={"reid": True, "soft_k": 2.0})}
 
 
 def gate_configs(ds, variant=""):

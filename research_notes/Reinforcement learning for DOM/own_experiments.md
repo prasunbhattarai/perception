@@ -81,3 +81,14 @@ correctness against the forecast) are a consistent ~3% that no forecast-based ga
 learned gates did rescue correct observations but also admitted wrong ones, which cost more. Both point to the same
 missing input: evidence independent of the forecast (visual re-identification of the tracked patch). RL through the
 filter is not indicated before that input exists.
+
+## R6 (4 Dec 2026): visual re-identification features for the gate: FAILED
+
+Appearance features (studies/rl_reid_features.py: 11x11 RGB NCC vs query patch and vs previous report, best over +-2 px) on the
+rendered pattern videos, all 70 dev garments. Separation (studies/results/rl_reid_check.json), AUC image vs forecast:
+z 1-3: 0.81 vs 0.63 (mid), 0.84 vs 0.65 (start); z 3-6: 0.62 vs 0.58 (mid), 0.72 vs 0.58 (start) -> far-band rule (>=0.75) not met.
+Learned gate with the 2 extra features (5-fold CV, classifier AUC 0.96-0.97 vs 0.87-0.92 forecast stat), full filter vs GRF:
+  reid        VR-mid +4.9% (worse, p 0.0007)   VR start +4.5% (worse, p 0.066)
+  reid_soft2  VR-mid -0.3% (n.s., p 0.37)      VR start +4.5% (worse, p 0.31)
+Verdict: fails the pass rule; prediction (-1% to -3%) wrong. A much better per-observation classifier again gives a worse
+filter: the filter's error is not driven by per-claim correctness ranking. Observation-trust thread closed; RL not indicated.
