@@ -17,9 +17,9 @@ from .viewer import jpeg_b64, page_html
 VERSION = "testbench 0.1"
 
 
-def run(rec_path, out, preset=None, recorded_tracks=False, whole_object=False, viewer=True, log=print):
-    from perception.sdk import DeformableTracker, ReplayPointTracker, VALIDATED
-    r = rec_io.load(rec_path)
+def make_tracker(r, preset=None, recorded_tracks=False, whole_object=False):
+    """SDK tracker for a loaded recording. Returns (tracker, preset)."""
+    from perception.sdk import DeformableTracker, ReplayPointTracker
     preset = preset or ("tshirt" if r.meta.get("object_type") == "tshirt" else "generic")
     pt = None
     if recorded_tracks:
@@ -28,6 +28,12 @@ def run(rec_path, out, preset=None, recorded_tracks=False, whole_object=False, v
         pt = ReplayPointTracker(r.tracks["xy"], r.tracks["vis"])
     tr = DeformableTracker(r.V, r.F, r.K, r.W2C, preset=preset, point_tracker=pt, session=r.name,
                            whole_object=whole_object, warn_unvalidated=False, capacity=max(3000, r.T + 1))
+    return tr, preset
+
+
+def run(rec_path, out, preset=None, recorded_tracks=False, whole_object=False, viewer=True, log=print):
+    r = rec_io.load(rec_path)
+    tr, preset = make_tracker(r, preset, recorded_tracks, whole_object)
     s = r.streams; T = r.T
     N = len(tr.pidx)
     pos = np.full((T, N, 3), np.nan); cov = np.full((T, N, 3, 3), np.nan); flags = np.full((T, N), 3, np.int8)
@@ -40,25 +46,33 @@ def run(rec_path, out, preset=None, recorded_tracks=False, whole_object=False, v
         flags[k] = [FLAG[str(f)] for f in o.flags]
         if viewer:
             frames.append(_viewer_frame(tr, o, s["rgb"][k], k))
+    return finish(r, tr, preset, pos, cov, flags, times, frames if viewer else None, out,
+                  "recorded tracks" if recorded_tracks else "TAPNext++ (live)", whole_object, log)
+
+
+def finish(r, tr, preset, pos, cov, flags, times, frames, out, tracker_name, whole_object=False, log=print):
+    """Scores, report.md/json, estimates.npz and (if frames is not None) viewer.html for a finished session."""
+    from perception.sdk import VALIDATED
+    s = r.streams; T = len(pos); N = pos.shape[1]; viewer = frames is not None
     gt = gt_vis = None
     if r.ground_truth is not None:
-        gt = r.ground_truth["verts"][:, tr.pidx].astype(np.float64)
+        gt = r.ground_truth["verts"][:T, tr.pidx].astype(np.float64)
         if "visible" in r.ground_truth and r.ground_truth.get("visible_known", np.ones(len(r.V), bool))[tr.pidx].all():
-            gt_vis = r.ground_truth["visible"][:, tr.pidx]
-    S = run_scores(pos, cov, flags, s["gripper_pos"].astype(np.float64), s["gripper_closed"].astype(bool),
+            gt_vis = r.ground_truth["visible"][:T, tr.pidx]
+    S = run_scores(pos, cov, flags, s["gripper_pos"][:T].astype(np.float64), s["gripper_closed"][:T].astype(bool),
                    tr.honesty_report(), gt, gt_vis)
     ms = float(np.median(times[1:]) * 1000) if T > 1 else None
     info = dict(name=r.name, recording=r.path, object_type=r.meta.get("object_type"), source=r.meta.get("source"),
                 preset=preset, validated=preset in VALIDATED and r.meta.get("object_type") == "tshirt",
                 frames=T, seconds=round(T / float(r.meta["fps"]), 2), fps=float(r.meta["fps"]),
-                tracker="recorded tracks" if recorded_tracks else "TAPNext++ (live)", whole_object=bool(whole_object),
+                tracker=tracker_name, whole_object=bool(whole_object),
                 ms_per_frame=round(ms, 1) if ms else None, spacing_cm=round(tr.frames.sp * 100, 2),
                 ground_truth=gt is not None, version=VERSION, date=time.strftime("%Y-%m-%d %H:%M"))
     d = os.path.join(out, r.name); os.makedirs(d, exist_ok=True)
     np.savez_compressed(os.path.join(d, "estimates.npz"), positions=pos.astype(np.float32),
                         covariance=cov.astype(np.float32), flags=flags, vertex_ids=tr.pidx)
     if viewer:
-        H, W = s["rgb"].shape[1:3]
+        H, W = s["rgb"].shape[1:3]  # noqa
         vinfo = dict(sequence=r.name, garment=r.meta.get("garment", r.meta.get("object_type")), frames=T,
                      seconds=info["seconds"], spacing_cm=info["spacing_cm"], tracked=int(len(tr.nodes)), points=N,
                      tracker=info["tracker"], whole_object=bool(whole_object), ms_per_frame=info["ms_per_frame"],

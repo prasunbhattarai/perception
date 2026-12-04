@@ -4,6 +4,8 @@
     perception run     <recording>... [--out DIR]          run, score, report, viewer page per recording
     perception batch   <folder> [--out DIR] [--force]      every recording in a folder (resumable) + summary
     perception compare <run_dir_a> <run_dir_b>             two runs side by side
+    perception live    <recording> [--speed X] [--fast] [--save] [--video F.mp4] [--headless]
+                                                           frame-by-frame at camera speed with a live window
     perception convert rgbench   <seq>... | --all  [--out DIR]   (needs this research repository)
     perception convert vrfolding <name>... | --dev N [--out DIR]
 Options for run/batch: --preset tshirt|generic, --recorded-tracks, --whole-object, --no-viewer, --open
@@ -28,6 +30,14 @@ def main(argv=None):
         if name == "batch":
             p.add_argument("--force", action="store_true", help="redo runs that already have a report")
     k = sub.add_parser("compare", help="compare two runs"); k.add_argument("a"); k.add_argument("b")
+    lv = sub.add_parser("live", help="play a recording through the engine at camera speed, with a live window")
+    lv.add_argument("path"); lv.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")
+    lv.add_argument("--fast", action="store_true", help="as fast as the engine can go (no camera pacing)")
+    lv.add_argument("--save", action="store_true", help="also write the run report (bench/runs/<name>)")
+    lv.add_argument("--out", default=os.path.join("bench", "runs")); lv.add_argument("--video", default=None)
+    lv.add_argument("--headless", action="store_true", help="no window (use with --video)")
+    lv.add_argument("--preset", default=None); lv.add_argument("--recorded-tracks", action="store_true")
+    lv.add_argument("--whole-object", action="store_true")
     v = sub.add_parser("convert", help="convert a dataset into recordings")
     v.add_argument("source", choices=["rgbench", "vrfolding"]); v.add_argument("names", nargs="*")
     v.add_argument("--all", action="store_true"); v.add_argument("--dev", type=int, default=None)
@@ -64,6 +74,13 @@ def main(argv=None):
             print("summary:", s)
             if a.open:
                 webbrowser.open("file:///" + os.path.abspath(os.path.join(a.out, "index.html")).replace(os.sep, "/"))
+        return 0
+    if a.cmd == "live":
+        from .live import live
+        P, W = recording.check(a.path)
+        if P:
+            print(f"{a.path}: not a usable recording: {'; '.join(P)}"); return 1
+        live(a.path, a.speed, a.fast, a.save, a.out, a.video, a.headless, a.preset, a.recorded_tracks, a.whole_object)
         return 0
     if a.cmd == "compare":
         print(R.compare(a.a, a.b)); return 0

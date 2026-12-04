@@ -35,6 +35,7 @@ Installing adds the `perception` command; `python -m perception` does the same.
 | `perception run <recording>... [--open]` | runs the SDK and writes `bench/runs/<name>/`: report, viewer, estimates |
 | `perception batch <folder> [--open]` | every recording in a folder, resumable (skips finished runs), plus `summary.md`, `summary.csv`, `index.html` |
 | `perception compare <run_a> <run_b>` | two runs side by side |
+| `perception live <recording> [--save]` | **live mode**: frames go through the engine one at a time at camera speed, with a window that updates every frame |
 | `perception convert rgbench --all` | the 36 RGBench real robot folds → recordings (this repository only) |
 | `perception convert vrfolding --dev 10` | simulated VR-Folding folds with ground truth → recordings (held-out garments) |
 
@@ -47,6 +48,36 @@ Options for `run` and `batch`:
 | `--recorded-tracks` | replay `tracks.npz` instead of the live tracker |
 | `--whole-object` | estimate never-seen points too; only for flat starts, see the SDK README |
 | `--no-viewer` | skip the viewer page |
+
+## Live mode
+
+`perception live bench/recordings/green_tshirt_fold_2025-07-28-18-21-20` opens a window and plays the recording as if it
+were a camera: each frame reaches the engine only when its time comes, and the engine never sees ahead.
+
+**The window:**
+- **Left:** the camera image. Green dots are points seen now, red dots are hidden points (estimated), circles show the 1-sd uncertainty, blue dots are the grippers (filled = closed).
+- **Right:** a top-down view of the whole estimate. Grey crosses are the ground truth, on simulated recordings only.
+- **Status bar:**
+  - engine time per frame and whether it keeps up with the camera ("REAL TIME OK" or "BEHIND by x s");
+  - seen / hidden counts and the hidden points' uncertainty;
+  - the honesty check so far;
+  - hidden error against the truth, on simulated recordings;
+  - a grasp alert whenever a gripper closes: on visible cloth, on hidden cloth, or "RISKY".
+
+Keys: space pause, h hidden only, u uncertainty circles, t ground truth, q / Esc quit.
+
+| option | effect |
+|---|---|
+| `--speed 2` | play at twice the camera speed |
+| `--fast` | as fast as the engine can go |
+| `--save` | also write the usual report |
+| `--video out.mp4` | record the window |
+| `--headless` | no window |
+
+On this laptop the engine takes about 88 ms per frame (about 11 fps). The recordings arrive at 4–6 fps, so it keeps up in real time with room to spare.
+
+**Live camera:** not built yet. It needs an RGB-D camera to build and test. It plugs in as a frame source in
+`perception/testbench/live.py` (`CameraSource`), and also needs calibration, the garment's starting mesh and the gripper positions (see `RECORDING_FORMAT.md`).
 
 ## What a run reports
 
