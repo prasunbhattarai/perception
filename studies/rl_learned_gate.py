@@ -1,0 +1,228 @@
+"""RL research, own experiment R2 (4 Dec 2026): a LEARNED gate for real tracker observations, trained supervised.
+
+R1 (rl_oracle_gate.py) showed headroom: an oracle that accepts exactly the correct tracker observations beats today's
+hand-set sceptical gate (GRF) by 7.1% on VR-mid, mostly because GRF rejects many CORRECT observations. The research
+(research_notes/Reinforcement learning for DOM/) says: when ground-truth labels exist, learn the decision supervised
+first (NG-RANSAC / DSAC needed supervised pre-training; RL policy-gradient only as optional fine-tuning).
+
+Features per tracker claim at frame t (no ground truth): z (distance to ensemble mean / sqrt(member variance + r^2)),
+front (ensemble-mean depth minus report depth, + = in front), ensemble sd, raw distance, reappearing (claimed now, not
+at t-1), frames since last claim (capped 20), tracker jump since its previous report, neighbour consistency (report
+displacement minus median displacement of surface neighbours within 2.5 spacings claimed at t-1 and t), share of
+neighbours claimed. Label: report within 1 spacing of the truth.
+Data: features logged while running today's GRF filter on dev (70 garments, both protocols, TAPNext++ patterned).
+Model: MLP 9-32-32-1 (PyTorch), trained per fold. 5-fold CROSS-VALIDATION BY GARMENT: each garment's episodes are
+filtered with a model that never saw that garment. Gate: no hand rules; accept a claim iff p(correct) >= THETA = 0.5.
+PREDICTION (written before): classifier AUC 0.90–0.95 (vs GRF rule as a classifier ~0.85); learned gate −2% to −4%
+on VR-mid and −2% to −5% on VR start vs GRF (30–60% of the oracle headroom).
+PASS RULE: >= 3% better on VR-mid (paired Wilcoxon p < 0.05) and VR start not worse -> candidate for the SDK, to be
+checked on real RGBench folds (label-free) before adoption.
+Usage: python -I studies/rl_learned_gate.py collect <vr_mid|vr_start> | train | run <vr_mid|vr_start> | table
+"""
+import dataclasses, json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "studies")]
+import numpy as np
+import torch
+import step4_layers as S4
+from perception.filters import observe
+
+OUT = os.path.join(ROOT, "studies", "results", "rl_learned_gate.json")
+DATA = os.path.join(ROOT, "studies", "results", "rl_learned_gate")
+NF = 9
+THETA = 0.5
+NB_R = 2.5
+
+_orig_init, _orig_call = observe.Replay.__init__, observe.Replay.__call__
+
+
+def _init(self, ep, params=None, D=None, r_obs=0.1):
+    _orig_init(self, ep, params, D, r_obs)
+    p = params or {}
+    self.gate_model = p.get("learned_gate")           # path to a trained model (None = no learned gate)
+    self.log_features = bool(p.get("log_features"))
+    self.f_prevP = None; self.f_prevraw = np.zeros(len(self.V[0]), bool); self.f_last_t = np.full(len(self.V[0]), -99)
+    self.f_log = []
+    self.f_net = None
+    if self.gate_model:
+        self.f_net = load_net(self.gate_model)
+
+
+def features(self, t, ens, P, raw):
+    """(Q, NF) features for every claim (rows for unclaimed points are unused)."""
+    m = ens.mean(0); var = ens.var(0, ddof=1).mean(-1)
+    sd = np.sqrt(var + self.r2)
+    dist = np.linalg.norm(np.nan_to_num(P) - m, axis=1)
+    z = dist / sd
+    front = m[:, 2] - np.nan_to_num(P[:, 2], nan=m[:, 2])
+    reap = raw & ~self.f_prevraw
+    since = np.minimum(t - self.f_last_t, 20).astype(float)
+    jump = np.zeros(len(P)); cons = np.zeros(len(P)); nshare = np.zeros(len(P))
+    if self.f_prevP is not None:
+        both = raw & self.f_prevraw
+        disp = np.where(both[:, None], np.nan_to_num(P) - np.nan_to_num(self.f_prevP), np.nan)
+        jump = np.where(both, np.linalg.norm(np.nan_to_num(disp), axis=1), 0.0)
+        if self.Dsurf is not None:
+            Dn = (self.Dsurf <= NB_R) & ~np.eye(len(P), dtype=bool)
+            for i in np.flatnonzero(raw):
+                nb = np.flatnonzero(Dn[i])
+                if len(nb):
+                    nshare[i] = raw[nb].mean()
+                    nbb = nb[both[nb]]
+                    if len(nbb) and both[i]:
+                        cons[i] = np.linalg.norm(disp[i] - np.median(disp[nbb], axis=0))
+    return np.stack([z, front, np.sqrt(var), dist, reap.astype(float), since, jump, cons, nshare], 1)
+
+
+def _call(self, t, ens, trans):
+    k = t - self.ep.t0
+    P = self.P[k].astype(np.float64); raw = self.V[k].astype(bool) & np.isfinite(P[:, 0])
+    F = features(self, t, ens, P, raw) if (self.log_features or self.f_net is not None) else None
+    if self.log_features:
+        err = np.linalg.norm(np.nan_to_num(P) - self.ep.X[t], axis=1)
+        idx = np.flatnonzero(raw)
+        self.f_log.append(np.c_[F[idx], (err[idx] < 1.0).astype(float)])
+    v, Zt = _orig_call(self, t, ens, trans)
+    if self.f_net is not None:
+        with torch.no_grad():
+            p = torch.sigmoid(self.f_net(torch.as_tensor(F, dtype=torch.float32))).numpy()[:, 0]
+        v = raw & (p >= THETA)
+        Zt = np.where(v[:, None], P, np.nan)
+        self.prev_v = v.copy()
+    self.f_prevraw = raw.copy(); self.f_last_t = np.where(raw, t, self.f_last_t)
+    self.f_prevP = np.where(raw[:, None], P, self.f_prevP if self.f_prevP is not None else np.nan)
+    return v, Zt
+
+
+observe.Replay.__init__, observe.Replay.__call__ = _init, _call
+
+
+class Net(torch.nn.Module):
+    def __init__(self, mu, sd):
+        super().__init__()
+        self.register_buffer("mu", torch.as_tensor(mu, dtype=torch.float32)); self.register_buffer("sd", torch.as_tensor(sd, dtype=torch.float32))
+        self.f = torch.nn.Sequential(torch.nn.Linear(NF, 32), torch.nn.ReLU(), torch.nn.Linear(32, 32), torch.nn.ReLU(), torch.nn.Linear(32, 1))
+
+    def forward(self, x):
+        return self.f((x - self.mu) / self.sd)
+
+
+def load_net(path):
+    sd = torch.load(path, map_location="cpu")
+    n = Net(sd["mu"].numpy(), sd["sd"].numpy()); n.load_state_dict(sd); n.eval()
+    return n
+
+
+def base(ds):
+    return S4.configs()[(ds, "TAPNext++ + sceptical")]
+
+
+def folds():
+    """5 folds of dev garments (episode indices 0..69), fixed."""
+    rng = np.random.default_rng(7); e = rng.permutation(70)
+    return [sorted(e[k::5].tolist()) for k in range(5)]
+
+
+def cmd_collect(ds):
+    from perception.harness.runner import run
+    os.makedirs(DATA, exist_ok=True)
+    fn = os.path.join(DATA, f"features_{ds}.npz")
+    if os.path.exists(fn):
+        print("exists", fn); return
+    cfg = dataclasses.replace(base(ds), name=f"rlgate_collect_{ds}", obs_params={**base(ds).obs_params, "log_features": True})
+    logs = {}
+    orig = observe.Replay.summary
+
+    def summ(self):
+        logs[self.ep.name] = np.concatenate(self.f_log) if self.f_log else np.zeros((0, NF + 1))
+        return orig(self)
+    observe.Replay.summary = summ
+    rows, _ = run(cfg)[:2]
+    observe.Replay.summary = orig
+    name2ep = {r["episode_name"]: r["episode"] for r in rows}
+    out = {f"ep{name2ep[n]}": a for n, a in logs.items() if n in name2ep}
+    np.savez_compressed(fn, **out)
+    print(f"collected {sum(len(a) for a in out.values())} claims from {len(out)} episodes ({ds})", flush=True)
+
+
+def auc(y, s):
+    o = np.argsort(s); r = np.empty(len(s)); r[o] = np.arange(1, len(s) + 1)
+    n1 = y.sum(); n0 = len(y) - n1
+    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / max(n1 * n0, 1))
+
+
+def cmd_train():
+    D = {ds: dict(np.load(os.path.join(DATA, f"features_{ds}.npz"))) for ds in ("vr_mid", "vr_start")}
+    res = {}
+    for k, test in enumerate(folds()):
+        tr = np.concatenate([a for ds in D for e, a in D[ds].items() if int(e[2:]) not in test])
+        te = np.concatenate([a for ds in D for e, a in D[ds].items() if int(e[2:]) in test])
+        X, y = tr[:, :NF], tr[:, NF]
+        torch.manual_seed(k)
+        net = Net(X.mean(0), X.std(0) + 1e-6)
+        opt = torch.optim.Adam(net.parameters(), lr=3e-3, weight_decay=1e-4)
+        Xt, yt = torch.as_tensor(X, dtype=torch.float32), torch.as_tensor(y, dtype=torch.float32)[:, None]
+        for ep_ in range(30):
+            perm = torch.randperm(len(Xt))
+            for i in range(0, len(Xt), 4096):
+                b = perm[i:i + 4096]
+                loss = torch.nn.functional.binary_cross_entropy_with_logits(net(Xt[b]), yt[b])
+                opt.zero_grad(); loss.backward(); opt.step()
+        torch.save(net.state_dict(), os.path.join(DATA, f"gate_fold{k}.pt"))
+        with torch.no_grad():
+            s = torch.sigmoid(net(torch.as_tensor(te[:, :NF], dtype=torch.float32))).numpy()[:, 0]
+        yte = te[:, NF].astype(int)
+        res[f"fold{k}"] = dict(n_train=int(len(tr)), n_test=int(len(te)), good_share=float(yte.mean()), auc=auc(yte, s),
+                               auc_z_rule=auc(yte, -te[:, 0]), acc_at_theta=float(((s >= THETA) == yte).mean()),
+                               accept_share=float((s >= THETA).mean()), precision=float(yte[s >= THETA].mean()))
+        print(k, json.dumps(res[f"fold{k}"]), flush=True)
+    all_ = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    all_["classifier"] = res
+    json.dump(all_, open(OUT, "w"), indent=1)
+
+
+def gate_configs(ds):
+    return [dataclasses.replace(base(ds), name=f"rlgate_learned_f{k}_{ds}", episodes=f,
+                                obs_params={**base(ds).obs_params, "gate_k": 0.0, "front": 0.0,
+                                            "learned_gate": os.path.join(DATA, f"gate_fold{k}.pt")})
+            for k, f in enumerate(folds())]
+
+
+def cmd_run(ds):
+    from perception.harness.runner import run
+    from perception.harness import store
+    for cfg in gate_configs(ds):
+        d = store.run_dir(cfg)
+        if not (d / "meta.json").exists():
+            rows, _, _ = run(cfg, resume_dir=d); store.finalize(cfg, d, rows)
+        print(f"done {cfg.name}", flush=True)
+
+
+def cmd_table():
+    from scipy.stats import wilcoxon
+    import phase4_pilot as P
+    all_ = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    for ds in ("vr_mid", "vr_start"):
+        b = {r["episode"]: r["err_hidden"] for r in P.load(base(ds))[0]}
+        a = {}
+        for cfg in gate_configs(ds):
+            try:
+                x = P.load(cfg)
+                if x and x[0] is not None:
+                    a.update({r["episode"]: r for r in x[0]})
+            except Exception:
+                pass
+        k = sorted(set(a) & set(b))
+        if len(k) < 10:
+            print(ds, "only", len(k)); continue
+        x = np.array([a[e]["err_hidden"] for e in k]); y = np.array([b[e] for e in k])
+        all_[ds] = dict(n=len(k), learned=float(np.median(x)), grf=float(np.median(y)), change=float(np.median(x) / np.median(y) - 1),
+                        wins=float(np.mean(x < y)), p=float(wilcoxon(x, y).pvalue),
+                        obs_share=float(np.mean([a[e].get("replay_obs_share", np.nan) for e in k])))
+        print(ds, json.dumps(all_[ds]))
+    json.dump(all_, open(OUT, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    {"collect": lambda: cmd_collect(sys.argv[2]), "train": cmd_train, "run": lambda: cmd_run(sys.argv[2]),
+     "table": cmd_table}[sys.argv[1]]()

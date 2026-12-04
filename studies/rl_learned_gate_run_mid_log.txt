@@ -1,0 +1,5 @@
+done rlgate_learned_f0_vr_mid
+done rlgate_learned_f1_vr_mid
+done rlgate_learned_f2_vr_mid
+done rlgate_learned_f3_vr_mid
+done rlgate_learned_f4_vr_mid
