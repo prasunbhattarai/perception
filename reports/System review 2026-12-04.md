@@ -260,3 +260,33 @@ non-T-shirt folds use the same calibration with the generic preset.
 
 Tests: `tests/test_testbench.py` 29/29 (the SDK reproduces the study's offline replay exactly on a real fold:
 148 events, 0.899, scale 11.38); `tests/test_sdk.py` strict and native PASS (unchanged).
+
+## 9. Raw camera depth (finding 3.2), tested with synthetic raw depth
+
+`studies/raw_depth.py`, results in `studies/results/raw_depth.json` and `studies/results/raw_depth/` (resumable).
+RGBench ships only garment-segmented point clouds, so raw depth was synthesised: every no-depth pixel gets the table
+plane, placed at the cloth's own resting height, so a track slipping off the cloth lands at flat-cloth height, as on
+a real table. The first frame keeps its garment mask. A height-above-table mask was ruled out beforehand: real flat
+cloth lies within ±6 mm of the table (77% of a real T-shirt's depth pixels are below 5 mm).
+
+All 46 recordings × 4 conditions: M = masked depth, R = raw depth, RS = raw + estimate-silhouette mask, MS = masked
++ mask. The mask rejects a tracker report farther than 1 particle spacing from the projected previous estimate
+(threshold fixed beforehand).
+
+| | M | R | RS | MS |
+|---|---|---|---|---|
+| simulated hidden error | 2.626 cm | 2.644 cm (+0.7%) | 2.633 cm | 2.653 cm (+1.0%) |
+| simulated visible error | 1.73 cm | 1.77 cm | 1.74 cm | 1.74 cm |
+| simulated accepted observations ≥ 1 spacing from truth | 739 | 749 | 759 | 746 |
+| real: accepted observations off the garment (of ~128,000) | 0 | 17 | 17 | 0 |
+| real: observations discarded by the mask | 0 | 0 | 2,403 | 2,443 |
+| real: estimate shift vs M, median / max | – | 0.003 / 0.55 cm | 0.31 / 0.99 cm | 0.26 / 0.75 cm |
+
+**Result.** Raw depth barely matters: the sceptical gate already rejects table points (prediction was "a few %"; it
+was 0.7%). The 703 extra off-garment observations accepted in simulation are near-edge points close to the truth
+(wrong accepted observations only 739 → 749). The estimate-silhouette mask **fails** all three adoption conditions
+(recovers 56% of the loss, 75% needed; cuts real off-garment observations by 0%; costs +1.04% on clean depth). It
+stays an off-by-default option marked not recommended.
+
+**Not covered:** robot arms in the depth image (no arm geometry in the data), and real-sensor edge artefacts (flying
+pixels, holes). These are the first things to check with a real camera.

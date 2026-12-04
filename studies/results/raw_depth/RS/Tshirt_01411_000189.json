@@ -1,0 +1,19 @@
+{
+ "cond": "RS",
+ "name": "Tshirt_01411_000189",
+ "sim": true,
+ "object_type": "tshirt",
+ "frames": 94,
+ "z_table_cm": 3.5902891620207456,
+ "accepted": 4647,
+ "accepted_off_garment": 102,
+ "accepted_wrong": 128,
+ "mask_rejected": 26,
+ "honesty": 0.9054726368159204,
+ "hidden_sd_cm": 2.661381017102008,
+ "ms_per_frame": 95.08895874023438,
+ "err_hidden_cm": 2.741089180327947,
+ "err_observed_cm": 1.6890557728370743,
+ "err_all_cm": 2.3382553600320954,
+ "truth_cov95": 0.9503338218531184
+}

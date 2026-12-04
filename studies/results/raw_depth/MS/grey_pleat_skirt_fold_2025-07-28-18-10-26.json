@@ -1,0 +1,15 @@
+{
+ "cond": "MS",
+ "name": "grey_pleat_skirt_fold_2025-07-28-18-10-26",
+ "sim": false,
+ "object_type": "skirt",
+ "frames": 40,
+ "z_table_cm": -0.6953378713168146,
+ "accepted": 1698,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 117,
+ "honesty": 0.93717277486911,
+ "hidden_sd_cm": 1.7339576124990481,
+ "ms_per_frame": 31.6007137298584
+}

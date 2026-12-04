@@ -1,0 +1,15 @@
+{
+ "cond": "R",
+ "name": "blue_dress_fold_2025-07-28-17-47-46",
+ "sim": false,
+ "object_type": "dress",
+ "frames": 62,
+ "z_table_cm": -0.1603472358279101,
+ "accepted": 3479,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 0,
+ "honesty": 0.8392857142857143,
+ "hidden_sd_cm": 5.633624997220141,
+ "ms_per_frame": 31.797170639038086
+}

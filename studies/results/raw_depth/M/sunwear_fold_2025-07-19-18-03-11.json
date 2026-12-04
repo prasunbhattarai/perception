@@ -1,0 +1,15 @@
+{
+ "cond": "M",
+ "name": "sunwear_fold_2025-07-19-18-03-11",
+ "sim": false,
+ "object_type": "unknown",
+ "frames": 111,
+ "z_table_cm": -0.8007456669421974,
+ "accepted": 6655,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 0,
+ "honesty": 0.9017857142857143,
+ "hidden_sd_cm": 3.64993854685868,
+ "ms_per_frame": 31.695008277893066
+}

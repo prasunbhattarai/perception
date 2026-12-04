@@ -1,0 +1,15 @@
+{
+ "cond": "MS",
+ "name": "white_shirt_fold_2025-07-28-18-37-24",
+ "sim": false,
+ "object_type": "shirt",
+ "frames": 54,
+ "z_table_cm": -0.43316392213419874,
+ "accepted": 3569,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 61,
+ "honesty": 0.9146341463414634,
+ "hidden_sd_cm": 4.4802348363424525,
+ "ms_per_frame": 31.935930252075195
+}

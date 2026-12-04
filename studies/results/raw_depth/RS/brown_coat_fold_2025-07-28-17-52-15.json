@@ -1,0 +1,15 @@
+{
+ "cond": "RS",
+ "name": "brown_coat_fold_2025-07-28-17-52-15",
+ "sim": false,
+ "object_type": "coat",
+ "frames": 66,
+ "z_table_cm": -0.8098945282738057,
+ "accepted": 5437,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 165,
+ "honesty": 0.7636363636363637,
+ "hidden_sd_cm": 7.3337023420165055,
+ "ms_per_frame": 40.162086486816406
+}

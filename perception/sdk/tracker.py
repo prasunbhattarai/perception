@@ -97,7 +97,7 @@ class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
                  calibrate=True, cal_s0=None, cal_gamma=None, cal_events="claims", cal_beta=None, cal_target=None,
-                 **config_overrides):
+                 obs_mask=None, obs_mask_spacings=1.0, **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
@@ -123,6 +123,13 @@ class DeformableTracker:
                 truth coverage 0.84 (0.71-0.93). Evidence: reports/System review 2026-12-04.md, studies/honesty_variants.py.
         cal_beta: shape of the calibration over hidden duration: a predicted point hidden for tau frames gets
             s * tau^-cal_beta (0 = the same scale for all; studies/sdk_calib_tau.py). Claims mode only.
+        obs_mask: None, or "estimate": reject a tracker report whose pixel is farther than obs_mask_spacings particle
+            spacings from the image projection of every point of the current estimate (previous frame). Meant for raw
+            camera depth (table and robot visible), where a track that slips off the cloth would otherwise become a
+            3-D point on the table. Experimental and NOT recommended: with synthetic raw depth (table filled in) the
+            sceptical gate already rejects table points (real folds: 17 off-garment observations accepted out of
+            128,000; simulated hidden error +0.7%), and this mask removed none of those 17 while discarding ~2,400
+            good observations and costing +1.0% hidden error on clean depth (studies/raw_depth.py).
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
         draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
@@ -141,6 +148,10 @@ class DeformableTracker:
         self.geo = mesh_geodesic(V, F, self.pidx) / self.frames.sp
         self.tracker = point_tracker
         self.capacity = int(capacity)
+        if obs_mask not in (None, "estimate"):
+            raise ValueError("obs_mask must be None or 'estimate'")
+        self.obs_mask, self.obs_mask_spacings = obs_mask, float(obs_mask_spacings)
+        self._last_pos = None; self.last_track = None
         self.k = -1
         self.nodes = None
         self.whole_object = bool(whole_object)
@@ -185,6 +196,7 @@ class DeformableTracker:
         flags[self.state] = np.where(used, "observed", "predicted")
         never = np.zeros(N, bool); never[self.state] = ~self._tracked_in_state
         flags[never & ~obs] = "never_seen"
+        self._last_pos = pos
         return TrackerOutput(pos, C, obs, flags, self.k)
 
     # ------------------------------------------------------------------ main API
@@ -231,7 +243,18 @@ class DeformableTracker:
         if self.k >= self.capacity:
             raise RuntimeError("session capacity reached; create a new tracker or raise `capacity`")
         xy, v = self.tracker.step(rgb)
-        P = self.frames.backproject(np.asarray(xy, np.float64), depth)
+        xy = np.asarray(xy, np.float64); v = np.asarray(v, bool)
+        off = np.zeros(len(v), bool)
+        if self.obs_mask == "estimate" and self._last_pos is not None and np.isfinite(self._last_pos[:, 0]).sum() >= 3:
+            from scipy.spatial import cKDTree
+            Cc, uv = self.frames.project(self._last_pos[np.isfinite(self._last_pos[:, 0])])
+            spx = self.frames.fx * self.frames.sp / float(np.median(Cc[:, 2]))      # one particle spacing, pixels
+            fin = np.isfinite(xy).all(1)
+            d = np.full(len(xy), np.inf); d[fin] = cKDTree(uv).query(xy[fin])[0]
+            off = d > self.obs_mask_spacings * spx
+        self.last_track = (xy, v, off)                    # raw tracker output and the mask's rejections (diagnostics)
+        v = v & ~off
+        P = self.frames.backproject(xy, depth)
         S = len(self.state)
         Ps = np.full((S, 3), np.nan); Vs = np.zeros(S, bool)
         Ps[self._trk_rows] = P; Vs[self._trk_rows] = np.asarray(v, bool) & np.isfinite(P[:, 0])

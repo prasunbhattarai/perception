@@ -1,0 +1,15 @@
+{
+ "cond": "M",
+ "name": "green_tshirt_fold_2025-07-28-18-29-24",
+ "sim": false,
+ "object_type": "tshirt",
+ "frames": 54,
+ "z_table_cm": -0.5130518056242028,
+ "accepted": 3755,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 0,
+ "honesty": 0.8591549295774648,
+ "hidden_sd_cm": 2.7940537563226946,
+ "ms_per_frame": 31.840085983276367
+}

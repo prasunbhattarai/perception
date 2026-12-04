@@ -1,0 +1,15 @@
+{
+ "cond": "RS",
+ "name": "blazer_fold_2025-07-19-18-31-00",
+ "sim": false,
+ "object_type": "unknown",
+ "frames": 72,
+ "z_table_cm": -1.29139753184082,
+ "accepted": 3630,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 28,
+ "honesty": 0.9054054054054054,
+ "hidden_sd_cm": 3.5114084021937013,
+ "ms_per_frame": 31.790494918823242
+}

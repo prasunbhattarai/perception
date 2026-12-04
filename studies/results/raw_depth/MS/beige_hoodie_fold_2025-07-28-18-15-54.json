@@ -1,0 +1,15 @@
+{
+ "cond": "MS",
+ "name": "beige_hoodie_fold_2025-07-28-18-15-54",
+ "sim": false,
+ "object_type": "hoodie",
+ "frames": 46,
+ "z_table_cm": -0.30443213653117196,
+ "accepted": 2432,
+ "accepted_off_garment": 0,
+ "accepted_wrong": null,
+ "mask_rejected": 110,
+ "honesty": 0.7924528301886793,
+ "hidden_sd_cm": 5.880356636428015,
+ "ms_per_frame": 32.37032890319824
+}

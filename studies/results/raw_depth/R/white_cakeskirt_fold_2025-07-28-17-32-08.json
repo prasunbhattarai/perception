@@ -1,0 +1,15 @@
+{
+ "cond": "R",
+ "name": "white_cakeskirt_fold_2025-07-28-17-32-08",
+ "sim": false,
+ "object_type": "skirt",
+ "frames": 53,
+ "z_table_cm": -0.008060992088584339,
+ "accepted": 2756,
+ "accepted_off_garment": 1,
+ "accepted_wrong": null,
+ "mask_rejected": 0,
+ "honesty": 0.9391304347826087,
+ "hidden_sd_cm": 3.743580575307398,
+ "ms_per_frame": 31.60679340362549
+}
