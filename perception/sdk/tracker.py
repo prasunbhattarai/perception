@@ -24,6 +24,8 @@ from .live import LiveObservations, stream_episode
 from .presets import make_config, VALIDATED
 
 R_OBS0 = 0.1                 # spread of the initial ensemble around the template (as perception.data.real.R_OBS)
+CAL_S0 = 1.517               # covariance scale learned on real RGBench folds (studies/sdk_calib.py: 1.521 / 1.515 halves)
+CAL_GAMMA = 0.1              # online ACI step (chosen on the tuning half in both directions)
 PARK_UP = 10.0               # an unattached gripper before its first grasp is parked this many units above the cloth
 
 
@@ -88,7 +90,7 @@ class ReplayPointTracker(PointTracker):
 class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
-                 **config_overrides):
+                 calibrate=True, cal_s0=CAL_S0, cal_gamma=CAL_GAMMA, **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
@@ -96,6 +98,11 @@ class DeformableTracker:
         T-shirts it lowers hidden error by 3.2% when the template matches the object's first-frame shape (flat start),
         but makes it 50% worse when the object is already folded and the template is not (studies/results/
         sdk_fullstate_summary.md). Particles never observed are flagged "never_seen" (prior only).
+        calibrate: online calibration of the reported uncertainty of predicted (hidden) points: the covariance is
+        multiplied by a scale s that starts at cal_s0 (learned on real RGBench folds) and adapts online from points
+        that reappear (adaptive conformal inference: log s += cal_gamma * (miss - 0.05) per re-appearance). Without it
+        the 95% region held a median 78% of re-appearing points on real cloth; with it 0.95 (held-out folds,
+        studies/results/sdk_calib.json). Positions are not affected.
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
         draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
@@ -117,6 +124,9 @@ class DeformableTracker:
         self.k = -1
         self.nodes = None
         self.whole_object = bool(whole_object)
+        self.calibrate, self.cal_gamma = bool(calibrate), float(cal_gamma)
+        self.cal_log_s = float(np.log(cal_s0)) if calibrate else 0.0
+        self._cal_seen = 0; self._cal_hits = []; self._raw_hits = []
 
     # ------------------------------------------------------------------ helpers
     def _grippers(self, grippers):
@@ -133,7 +143,10 @@ class DeformableTracker:
         pos = np.full((N, 3), np.nan); C = np.full((N, 3, 3), np.nan)
         pos[self.state] = self.frames.to_table(m)
         if cov is not None:
-            C[self.state] = self.frames.cov_to_table(cov)
+            Cs = self.frames.cov_to_table(cov)
+            if self.calibrate:
+                Cs = np.where(used[:, None, None], Cs, Cs * np.exp(self.cal_log_s))   # calibrate predicted points only
+            C[self.state] = Cs
         obs = np.zeros(N, bool); obs[self.state] = used
         flags = np.full(N, "not_estimated", dtype=object)
         flags[self.state] = np.where(used, "observed", "predicted")
@@ -193,19 +206,37 @@ class DeformableTracker:
         self.ep.g[self.k] = g; self.ep.gf[self.k] = f
         t, m, cov, _ = next(self.it)
         assert t == self.k
+        self._calibrate_update()
         return self._output(m, cov, self.obs.last_used)
 
-    def honesty_report(self):
-        """Truth-free checks of the uncertainty: coverage of the 95% region at re-observation (a particle unobserved at
-        t-1 and observed at t, scored against the filter's PRIOR prediction, observation noise included).
-        Re-observations are a biased sample: never-revealed particles cannot be certified from data."""
+    def _calibrate_update(self):
+        """Prequential online calibration from this frame's re-appearances: each event is first scored with the
+        current scale (honesty statistics), then updates it."""
         from scipy.stats import chi2
         re = self.rec.re
-        if not re["t"]:
+        if not re["nu"]:
+            return
+        nu = np.concatenate(re["nu"]); Cp = np.concatenate(re["Cp"])
+        R = self.cfg.r_obs ** 2 * np.eye(3); q = chi2.ppf(0.95, 3)
+        for j in range(self._cal_seen, len(nu)):
+            for scale, hits in ((1.0, self._raw_hits), (np.exp(self.cal_log_s), self._cal_hits)):
+                d2 = nu[j] @ np.linalg.solve(scale * Cp[j] + R, nu[j])
+                hits.append(bool(d2 <= q))
+            if self.calibrate:
+                self.cal_log_s += self.cal_gamma * (float(not self._cal_hits[-1]) - 0.05)
+        self._cal_seen = len(nu)
+
+    def honesty_report(self):
+        """Truth-free check of the uncertainty: share of re-appearing points (unobserved at t-1, observed at t) that
+        fell inside the 95% region of the filter's PRIOR prediction (observation noise included), scored before the
+        online calibration learned from that point. Re-observations are a biased sample: never-revealed particles
+        cannot be certified from data; tracker identity errors also count as misses."""
+        n = len(self._raw_hits)
+        if not n:
             return dict(reobservations=0, note="no re-observations yet")
-        nu = np.concatenate(re["nu"]); Cp = np.concatenate(re["Cp"]) + self.cfg.r_obs ** 2 * np.eye(3)[None]
-        d2 = np.einsum("ni,nij,nj->n", nu, np.linalg.inv(Cp), nu)
-        thr = chi2.ppf(0.95, 3)
-        return dict(reobservations=int(len(d2)), coverage95=float((d2 <= thr).mean()),
+        nu = np.concatenate(self.rec.re["nu"])
+        return dict(reobservations=n, coverage95_raw=float(np.mean(self._raw_hits)),
+                    coverage95_calibrated=float(np.mean(self._cal_hits)) if self.calibrate else None,
+                    calibration_scale=float(np.exp(self.cal_log_s)), calibrated=self.calibrate,
                     median_reobs_error_m=float(np.median(np.linalg.norm(nu, axis=1)) * self.frames.sp),
-                    note="target coverage 0.95; tracker identity errors inflate misses; never-revealed parts uncertified")
+                    note="target 0.95 (prequential: each point scored before calibration learned from it)")

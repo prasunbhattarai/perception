@@ -78,9 +78,13 @@ Reproducibility: GPU runs vary by up to ~1.3% per sequence unless PyTorch determ
   −3.2% when the template matches the object's first-frame shape (flat start), but **+50% worse** when the object is
   already folded and the template is flat (`studies/results/sdk_fullstate_summary.md`). Use it only when the template
   is placed in the object's actual first-frame shape.
-- **Uncertainty is overconfident on real cloth:** across 31 RGBench folds (9 garment types) the 95% region held a
-  median 78% of re-observed points (range 63–90%; target 95%); 83% on the T-shirt fold used in the test.
-  Re-observations are a biased sample and never-revealed points cannot be certified from data.
+- **Uncertainty is calibrated online on real cloth (default `calibrate=True`).** Uncalibrated, the 95% region held a
+  median 75–78% of re-appearing points over 36 RGBench folds (9 garment types). The SDK scales the covariance of
+  predicted points by s (start 1.52 ≈ ranges 23% wider, learned on real folds) and adapts s from every point that
+  reappears (adaptive conformal inference). Held-out test, folds split by garment, tuned on one half and scored on the
+  other, both directions: median coverage 0.95 / 0.95, every fold ≥ 0.88 (`studies/results/sdk_calib.json`).
+  Re-observations are a biased sample (they include tracker identity errors) and never-revealed points cannot be
+  certified from data.
 - **Speed (measured, RTX 4050 laptop):** 71–75 ms per frame for the filter (recorded tracker input;
   `studies/results/sdk_timing.json`, after capping BLAS threads — before: 267–285 ms); TAPNext++ adds ~59 ms, so
   ≈ 130 ms per frame (≈ 7.5 frames/s) end to end. `gpu_update=True` gives the same accuracy and no further speed-up
