@@ -2,7 +2,9 @@
 
 Without ground truth (any real recording):
   visibility   share of sampled points tracked from the first frame, ever observed, and mean share hidden per frame
-  uncertainty  1-sd radius of hidden (predicted) points per frame: median, 90th percentile, frames above a threshold
+  uncertainty  1-sd radius of hidden (predicted) points: median over all hidden point-frames (each hidden point counts
+               once per frame, so frames with many hidden points weigh more), 90th percentile, and per frame (median
+               over the frame's hidden points; frames above a threshold)
   honesty      the SDK's truth-free coverage check (re-appearing points inside their 95% region; target 0.95)
   grasps       every gripper closing: the estimated point nearest the grasp, whether it was hidden just before and
                how uncertain it was; "risky" = hidden and 1-sd radius above the threshold
@@ -55,7 +57,9 @@ def run_scores(pos, cov, flags, grip_pos, grip_closed, honesty, gt=None, gt_vis=
                            mean_hidden_share=float((hid.sum(1) / np.maximum(est.sum(1), 1))[1:].mean()) if T > 1 else 0.0)
     hs = np.array([np.nanmedian(sd[t][hid[t]]) if hid[t].any() else np.nan for t in range(T)])
     ok = np.isfinite(hs)
-    S["uncertainty"] = dict(hidden_sd_cm_median=float(np.nanmedian(hs)) if ok.any() else None,
+    pooled = sd[hid][np.isfinite(sd[hid])]
+    S["uncertainty"] = dict(hidden_sd_cm=float(np.median(pooled)) if len(pooled) else None,
+                            hidden_sd_cm_median=float(np.nanmedian(hs)) if ok.any() else None,
                             hidden_sd_cm_p90=float(np.nanpercentile(sd[hid], 90)) if np.isfinite(sd[hid]).any() else None,
                             frames_above_threshold=int((hs > risk_sd_cm).sum()), threshold_cm=risk_sd_cm,
                             per_frame_hidden_sd_cm=[None if not np.isfinite(x) else round(float(x), 2) for x in hs])

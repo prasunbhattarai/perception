@@ -185,3 +185,38 @@ Notes:
 Tests after the fixes: `tests/test_testbench.py` 28/28 PASS (new: depth 0, gripper hold, live = batch, drop-late,
 calibration rule = offline replay, old rule reproduced exactly, positions unchanged); `tests/test_sdk.py` strict and
 native PASS (unchanged: 1.8e-15 and 0.004 spacings).
+
+## 7. Follow-up: re-learning the calibration (4 Dec 2026, night)
+
+**Report summary fixed.** Run reports and batch summaries now headline the hidden 1-sd radius as the median over all
+hidden point-frames (`uncertainty.hidden_sd_cm`); the old median over frames is kept. With it, the effect of the new
+calibration is visible: real folds 2.64 → 3.47 cm (1.33×; the old summary showed 1.75 → 1.78), simulated folds
+1.77 → 3.45 cm.
+
+**Start value re-learned on real folds** (`studies/sdk_calib_claims.py`, same protocol as `studies/sdk_calib.py`,
+36 RGBench folds split by garment). It **passes** that study's rule in both directions: s0 = 6.25 / 6.96 (prediction
+was 3–4), held-out calibrated coverage median 0.94 / 0.96, every fold ≥ 0.88. **But it is not adopted**, because the
+truth check on the 10 simulated T-shirts shows a problem neither setting fixes:
+
+| hidden points inside 95% region vs truth | whole run | 1st quarter | 2nd | 3rd | 4th |
+|---|---|---|---|---|---|
+| s0 = 1.52 (current default) | 0.94 | 0.72 | 0.86 | 0.96 | 0.99 |
+| s0 = 6.6 (learned on real folds) | 0.99 | 0.90 | 0.98 | 0.99 | 1.00 |
+
+Tuning s0, gamma and the ACI target together on 5 simulated folds and scoring on the other 5
+(`studies/sdk_calib_target.py`) halves the error (mean |coverage − 0.95| over quarters 0.09–0.10 → 0.03–0.05) but
+**fails** the pass rule written beforehand (every quarter within [0.90, 0.98]) in both directions.
+
+**Cause: the uncertainty has the wrong shape over time.** The widening needed for 95% truth coverage depends on how
+long a point has been hidden (raw ensemble covariance, 10 simulated folds, 40,780 hidden point-frames):
+
+| frames hidden so far | 1 | 2–3 | 4–7 | 8–15 | 16–31 | 32+ |
+|---|---|---|---|---|---|---|
+| widening needed | 10.6× | 6.2× | 3.8× | 2.4× | 1.6× | 0.9× |
+
+This is close to 10.6 · τ^−0.6 (τ = frames hidden), within about 15% in every bin. Just-hidden points are very
+overconfident and long-hidden ones slightly too wide. Early in a run every hidden point is recently hidden, so one
+scale per run cannot be right at both ends. **Next step (not started):** calibrate with a duration-shaped scale,
+s · τ^−β: learn β and s0 on half the simulated folds, check on the rest by quarter and by duration, and check on real
+folds with the held-out claim protocol. The SDK knows each point's hidden duration, so this is cheap to add. The
+current default (claims, s0 = 1.52) stays until then.

@@ -126,6 +126,7 @@ def report_md(R):
           f"| average share hidden per frame | {v['mean_hidden_share']:.0%} |", "",
           "## How sure the estimate is", "",
           "| measure | value |", "|---|---|",
+          f"| hidden points, 1-sd radius (median over all hidden point-frames) | {_f(u.get('hidden_sd_cm'), 1, ' cm')} |",
           f"| hidden points, 1-sd radius (median over frames) | {_f(u['hidden_sd_cm_median'], 1, ' cm')} |",
           f"| hidden points, 1-sd radius (90th percentile) | {_f(u['hidden_sd_cm_p90'], 1, ' cm')} |",
           f"| frames where hidden cloth is uncertain (median > {u['threshold_cm']} cm) | {u['frames_above_threshold']} of {i['frames']} |",
@@ -174,7 +175,7 @@ ROW = [("frames", lambda R: R["info"]["frames"]), ("object", lambda R: R["info"]
        ("validated", lambda R: R["info"]["validated"]),
        ("ever_observed", lambda R: R["scores"]["visibility"]["ever_observed"]),
        ("hidden_share", lambda R: R["scores"]["visibility"]["mean_hidden_share"]),
-       ("hidden_sd_cm", lambda R: R["scores"]["uncertainty"]["hidden_sd_cm_median"]),
+       ("hidden_sd_cm", lambda R: R["scores"]["uncertainty"].get("hidden_sd_cm", R["scores"]["uncertainty"]["hidden_sd_cm_median"])),
        ("uncertain_frames", lambda R: R["scores"]["uncertainty"]["frames_above_threshold"]),
        ("honesty95", lambda R: R["scores"]["honesty"].get("coverage95_calibrated")),
        ("grasps", lambda R: R["scores"]["grasps"]["n"]), ("risky_grasps", lambda R: R["scores"]["grasps"]["risky"]),
@@ -213,8 +214,8 @@ def summary(out):
          "|---|" + "---|" * len(ROW)]
     for d, r in zip(runs, R):
         L.append(f"| [{d}]({d}/report.md) | " + " | ".join(fmt(fn(r)) for _, fn in ROW) + " |")
-    L += ["", "Columns: ever_observed / hidden_share = shares of sampled points; hidden_sd_cm = median 1-sd radius of "
-          "hidden points; uncertain_frames = frames whose hidden 1-sd radius exceeds 3 cm; honesty95 = re-appearing "
+    L += ["", "Columns: ever_observed / hidden_share = shares of sampled points; hidden_sd_cm = median 1-sd radius over all "
+          "hidden point-frames; uncertain_frames = frames whose hidden 1-sd radius exceeds 3 cm; honesty95 = re-appearing "
           "points inside their 95% region (target 0.95); risky_grasps = grasps of hidden, uncertain points; "
           "footprint_ratio = end/start top-down area; err_hidden_cm = error of hidden points vs ground truth "
           "(simulated recordings only)."]

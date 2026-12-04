@@ -85,6 +85,14 @@ def test_scores():
            "grasp onset found at the right point, hidden before")
     expect(not S["grasps"]["events"][0]["risky"], "1 cm sd grasp is not risky (threshold 3 cm)")
     expect(abs(S["uncertainty"]["hidden_sd_cm_median"] - 1.0) < 1e-6, "hidden 1-sd radius 1.0 cm")
+    # pooled vs per-frame summary: frame 1 has 1 hidden point (1 cm), frame 2 has 3 (3 cm)
+    fl = np.zeros((3, 4), np.int8); fl[1, 0] = FLAG["predicted"]; fl[2, :3] = FLAG["predicted"]
+    cv = np.zeros((3, 4, 3, 3)); cv[1, 0] = np.eye(3) * 1e-4; cv[2, :3] = np.eye(3) * 9e-4
+    U = run_scores(np.random.default_rng(0).normal(size=(3, 4, 3)), cv, fl, np.zeros((3, 1, 3)), np.zeros((3, 1), bool),
+                   {})["uncertainty"]
+    expect(abs(U["hidden_sd_cm"] - 3.0) < 1e-6 and abs(U["hidden_sd_cm_median"] - 2.0) < 1e-6,
+           f"pooled hidden sd weighs every hidden point (3.0 cm) vs per-frame median (2.0 cm): got {U['hidden_sd_cm']}, "
+           f"{U['hidden_sd_cm_median']}")
     expect(S["ground_truth"]["err_all_cm"] == 0 and S["ground_truth"]["hidden_coverage95"] == 1.0, "zero error, full coverage")
     expect(abs(S["visibility"]["mean_hidden_share"] - 0.4) < 1e-9, "hidden share 0.4")
     cov2 = cov * 1e-6                                                             # tiny covariance + 1 cm error -> outside
