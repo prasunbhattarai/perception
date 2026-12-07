@@ -1,0 +1,130 @@
+{
+ "Rf": {
+  "none_vr_mid": {
+   "median_hidden": 1.1278187628771148,
+   "wrong_layer": 0.2981413627475177,
+   "cover95": 0.43283121379033573
+  },
+  "none_vr_start": {
+   "median_hidden": 2.2943067300743687,
+   "wrong_layer": 0.509257902193561,
+   "cover95": 0.15388054365320566
+  },
+  "pull_0.5_vr_mid": {
+   "median_hidden": 0.8340260274857751,
+   "wrong_layer": 0.21792948949177,
+   "cover95": 0.08272744959665079
+  },
+  "pull_0.5_vr_start": {
+   "median_hidden": 1.5140782826851051,
+   "wrong_layer": 0.353493901346752,
+   "cover95": 0.0164699615707895
+  },
+  "shift_0.5_vr_mid": {
+   "median_hidden": 0.8386175633356245,
+   "wrong_layer": 0.22353008182560324,
+   "cover95": 0.5444049006235347
+  },
+  "shift_0.5_vr_start": {
+   "median_hidden": 1.520009139572895,
+   "wrong_layer": 0.3557086325663198,
+   "cover95": 0.3046692254877669
+  },
+  "shift_1.0_vr_mid": {
+   "median_hidden": 0.8831437157172246,
+   "wrong_layer": 0.2240426784120897,
+   "cover95": 0.5204453817917527
+  },
+  "shift_1.0_vr_start": {
+   "median_hidden": 1.5569088746143036,
+   "wrong_layer": 0.3486247496213787,
+   "cover95": 0.3049951602643041
+  },
+  "shift_1.5_vr_mid": {
+   "median_hidden": 0.947569389308307,
+   "wrong_layer": 0.24676779374632166,
+   "cover95": 0.4370384161158239
+  },
+  "shift_1.5_vr_start": {
+   "median_hidden": 1.7133042726630827,
+   "wrong_layer": 0.38658459133323564,
+   "cover95": 0.21159849062096778
+  },
+  "resample_0.25_vr_mid": {
+   "median_hidden": 0.8308440165702451,
+   "wrong_layer": 0.23444649061188844,
+   "cover95": 0.5485070118379625
+  },
+  "resample_0.25_vr_start": {
+   "median_hidden": 1.5610228363750662,
+   "wrong_layer": 0.37174914911980717,
+   "cover95": 0.3599313170417449
+  },
+  "resample_0.5_vr_mid": {
+   "median_hidden": 0.8383651917295715,
+   "wrong_layer": 0.21935336889867674,
+   "cover95": 0.6048106798473626
+  },
+  "resample_0.5_vr_start": {
+   "median_hidden": 1.4505000729070825,
+   "wrong_layer": 0.34028693797124104,
+   "cover95": 0.47903539575874643
+  },
+  "resample_1.0_vr_mid": {
+   "median_hidden": 0.8820900578334061,
+   "wrong_layer": 0.22191635183110892,
+   "cover95": 0.6350665913413764
+  },
+  "resample_1.0_vr_start": {
+   "median_hidden": 1.5165925660477364,
+   "wrong_layer": 0.3436741739541095,
+   "cover95": 0.6064115324824834
+  },
+  "inflate_0.25_vr_mid": {
+   "median_hidden": 0.8566759065585554,
+   "wrong_layer": 0.23194046285573253,
+   "cover95": 0.5361561210841124
+  },
+  "inflate_0.25_vr_start": {
+   "median_hidden": 1.5909220892226847,
+   "wrong_layer": 0.3727262364225577,
+   "cover95": 0.2601765002442467
+  },
+  "inflate_0.5_vr_mid": {
+   "median_hidden": 0.8144914317056284,
+   "wrong_layer": 0.21979002525012814,
+   "cover95": 0.5247591065248302
+  },
+  "inflate_0.5_vr_start": {
+   "median_hidden": 1.497980547366051,
+   "wrong_layer": 0.3504160763430879,
+   "cover95": 0.22881595314524142
+  },
+  "inflate_1.0_vr_mid": {
+   "median_hidden": 0.8803734676643128,
+   "wrong_layer": 0.22041653218916712,
+   "cover95": 0.1400040804788
+  },
+  "inflate_1.0_vr_start": {
+   "median_hidden": 1.5027876077271596,
+   "wrong_layer": 0.3437393131076262,
+   "cover95": 0.01603639407507803
+  },
+  "chosen": {
+   "mode": "resample",
+   "beta": 0.5
+  }
+ },
+ "Rf5": {
+  "chosen": {
+   "mode": "resample",
+   "beta": 0.5
+  }
+ },
+ "RF": {
+  "chosen": {
+   "mode": "resample",
+   "beta": 0.5
+  }
+ }
+}

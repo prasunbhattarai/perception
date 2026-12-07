@@ -1,0 +1,71 @@
+  converted 25/165 (44s)
+  converted 25/187 (45s)
+  converted 50/187 (80s)
+  converted 75/187 (113s)
+  converted 100/187 (149s)
+  converted 125/187 (184s)
+  converted 150/187 (217s)
+  converted 175/187 (255s)
+flat_train: 117 clips, frames median 94
+flat_val: 38 clips, frames median 82
+flat_test: 32 clips, frames median 109
+  converted 25/504 (22s)
+  converted 75/504 (80s)
+  converted 125/504 (132s)
+  converted 150/504 (152s)
+  converted 275/504 (243s)
+  converted 350/504 (301s)
+  converted 400/504 (339s)
+  converted 450/504 (376s)
+  converted 475/504 (396s)
+flat_train: 313 clips, frames median 93
+flat_val: 102 clips, frames median 92
+flat_test: 89 clips, frames median 102
+=== TRAIN real-only arms 12-06 12:43 ===
+arm Rf: 313 real clips (34018 frames) + 0 sim episodes (0 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 1.4680 | real flattening VAL: hidden err top 1.726 best-of-4 1.260 (stay-where-last-seen 5.595) wrong layer 27.4% | 630s
+  step   8000 loss 1.2353 | real flattening VAL: hidden err top 1.533 best-of-4 1.111 (stay-where-last-seen 5.595) wrong layer 24.4% | 1269s
+  step  12000 loss 1.1226 | real flattening VAL: hidden err top 1.401 best-of-4 1.053 (stay-where-last-seen 5.595) wrong layer 20.7% | 1909s
+  step  16000 loss 0.9785 | real flattening VAL: hidden err top 1.349 best-of-4 1.003 (stay-where-last-seen 5.595) wrong layer 19.7% | 2578s
+  step  20000 loss 0.9730 | real flattening VAL: hidden err top 1.293 best-of-4 0.996 (stay-where-last-seen 5.595) wrong layer 18.8% | 3204s
+  step  24000 loss 0.9910 | real flattening VAL: hidden err top 1.261 best-of-4 0.972 (stay-where-last-seen 5.595) wrong layer 18.3% | 3820s
+  step  28000 loss 0.9136 | real flattening VAL: hidden err top 1.249 best-of-4 0.971 (stay-where-last-seen 5.595) wrong layer 17.8% | 4435s
+  step  30000 loss 1.0681 | real flattening VAL: hidden err top 1.246 best-of-4 0.973 (stay-where-last-seen 5.595) wrong layer 17.8% | 4766s
+arm Rf: trained, best real-val hidden error 1.246 (79 min)
+arm RfRev: 626 real clips (68036 frames) + 0 sim episodes (0 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 1.4331 | real flattening VAL: hidden err top 1.804 best-of-4 1.261 (stay-where-last-seen 5.595) wrong layer 28.6% | 858s
+  step   8000 loss 1.2524 | real flattening VAL: hidden err top 1.574 best-of-4 1.145 (stay-where-last-seen 5.595) wrong layer 24.7% | 1708s
+  step  12000 loss 1.0993 | real flattening VAL: hidden err top 1.482 best-of-4 1.075 (stay-where-last-seen 5.595) wrong layer 22.3% | 2540s
+  step  16000 loss 1.1311 | real flattening VAL: hidden err top 1.389 best-of-4 1.038 (stay-where-last-seen 5.595) wrong layer 20.8% | 3396s
+  step  20000 loss 1.0053 | real flattening VAL: hidden err top 1.330 best-of-4 1.013 (stay-where-last-seen 5.595) wrong layer 19.9% | 4221s
+  step  24000 loss 0.9944 | real flattening VAL: hidden err top 1.295 best-of-4 0.984 (stay-where-last-seen 5.595) wrong layer 18.7% | 5024s
+  step  28000 loss 0.9783 | real flattening VAL: hidden err top 1.292 best-of-4 0.976 (stay-where-last-seen 5.595) wrong layer 18.9% | 5760s
+  step  30000 loss 1.0519 | real flattening VAL: hidden err top 1.296 best-of-4 0.978 (stay-where-last-seen 5.595) wrong layer 19.1% | 6134s
+arm RfRev: trained, best real-val hidden error 1.292 (102 min)
+=== 200 usable sim episodes reached 12-06 20:54: stopping generation + checker ===
+usable sim episodes: 200, rejected: 70
+=== TRAIN C 12-06 20:54 ===
+arm C: 0 real clips (0 frames) + 200 sim episodes (10464 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 1.4180 | real flattening VAL: hidden err top 2.535 best-of-4 2.102 (stay-where-last-seen 5.595) wrong layer 42.4% | 178s
+  step   8000 loss 1.2278 | real flattening VAL: hidden err top 2.352 best-of-4 1.911 (stay-where-last-seen 5.595) wrong layer 39.7% | 356s
+  step  12000 loss 1.1965 | real flattening VAL: hidden err top 2.254 best-of-4 1.827 (stay-where-last-seen 5.595) wrong layer 37.2% | 534s
+  step  16000 loss 1.1954 | real flattening VAL: hidden err top 2.260 best-of-4 1.887 (stay-where-last-seen 5.595) wrong layer 36.8% | 711s
+  step  20000 loss 1.1180 | real flattening VAL: hidden err top 2.211 best-of-4 1.836 (stay-where-last-seen 5.595) wrong layer 36.4% | 889s
+  step  24000 loss 1.0939 | real flattening VAL: hidden err top 2.173 best-of-4 1.837 (stay-where-last-seen 5.595) wrong layer 35.6% | 1067s
+  step  28000 loss 1.0723 | real flattening VAL: hidden err top 2.169 best-of-4 1.827 (stay-where-last-seen 5.595) wrong layer 35.5% | 1244s
+  step  30000 loss 0.9829 | real flattening VAL: hidden err top 2.161 best-of-4 1.826 (stay-where-last-seen 5.595) wrong layer 35.5% | 1333s
+arm C: trained, best real-val hidden error 2.161 (22 min)
+=== FULL RUN (remaining arms, val, beta, test) 12-06 21:59 ===
+arm Rf: model exists
+arm RfRev: model exists
+arm C: model exists
+arm RfC: 313 real clips (34018 frames) + 200 sim episodes (10464 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+=== RfC / RfCnoRev stopped by user 12-06 22:03; not training today ===

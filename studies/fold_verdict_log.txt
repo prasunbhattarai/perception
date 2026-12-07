@@ -1,0 +1,19 @@
+=== folding headline test 12-07 10:25 ===
+VAL none vr_mid: 0.728
+VAL none vr_start: 0.628
+VAL resample_0.25_vr_mid: hidden 0.567 (0.728), wrong layer 28.4% (40.1%), cover95 0.85 (0.78)
+VAL resample_0.25_vr_start: hidden 0.471 (0.628), wrong layer 23.3% (35.7%), cover95 0.80 (0.69)
+VAL resample_0.5_vr_mid: hidden 0.566 (0.728), wrong layer 27.9% (40.1%), cover95 0.85 (0.78)
+VAL resample_0.5_vr_start: hidden 0.471 (0.628), wrong layer 23.3% (35.7%), cover95 0.82 (0.69)
+VAL resample_1.0_vr_mid: hidden 0.597 (0.728), wrong layer 29.3% (40.1%), cover95 0.83 (0.78)
+VAL resample_1.0_vr_start: hidden 0.486 (0.628), wrong layer 24.3% (35.7%), cover95 0.84 (0.69)
+VAL shift_0.5_vr_mid: hidden 0.575 (0.728), wrong layer 27.9% (40.1%), cover95 0.84 (0.78)
+VAL shift_0.5_vr_start: hidden 0.473 (0.628), wrong layer 23.2% (35.7%), cover95 0.80 (0.69)
+VAL shift_1.0_vr_mid: hidden 0.609 (0.728), wrong layer 29.0% (40.1%), cover95 0.80 (0.78)
+VAL shift_1.0_vr_start: hidden 0.486 (0.628), wrong layer 24.4% (35.7%), cover95 0.78 (0.69)
+CHOSEN on folding VAL: resample 0.5
+DEV none_vr_mid: hidden 0.6721 wrong layer 38.3% cover95 0.83 (n=70)
+DEV R_vr_mid: hidden 0.6177 wrong layer 32.6% cover95 0.85 (n=70)
+DEV none_vr_start: hidden 0.6488 wrong layer 38.8% cover95 0.76 (n=70)
+DEV R_vr_start: hidden 0.6482 wrong layer 35.1% cover95 0.79 (n=70)
+HEADLINE RULE (folding dev 70, TAPNext++ + sceptical, R + resample 0.5): VR-mid hidden -8.1% (p=0.00898, better on 74%), wrong layer -14.8%, VR start -0.1%, cover95 drop -0.02 / -0.02 -> WIN

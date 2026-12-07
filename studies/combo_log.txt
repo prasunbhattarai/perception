@@ -1,0 +1,37 @@
+=== RF combined model 12-07 16:16 ===
+RF: 985 real clips (79558 frames: folding + flattening); folding val 20
+  step   4000 | folding VAL: hidden err top 0.940 wrong layer 26.0% (R best 0.600) | 240s
+  step   8000 | folding VAL: hidden err top 0.823 wrong layer 21.7% (R best 0.600) | 483s
+  step  12000 | folding VAL: hidden err top 0.751 wrong layer 19.8% (R best 0.600) | 725s
+  step  16000 | folding VAL: hidden err top 0.729 wrong layer 17.5% (R best 0.600) | 967s
+  step  20000 | folding VAL: hidden err top 0.705 wrong layer 17.4% (R best 0.600) | 1156s
+  step  24000 | folding VAL: hidden err top 0.679 wrong layer 16.6% (R best 0.600) | 1335s
+  step  28000 | folding VAL: hidden err top 0.664 wrong layer 16.1% (R best 0.600) | 1515s
+  step  30000 | folding VAL: hidden err top 0.664 wrong layer 16.1% (R best 0.600) | 1605s
+RF: trained, best folding-val hidden error 0.664 (27 min)
+VAL none vr_mid: 0.723
+VAL none vr_start: 0.627
+VAL resample_0.25_vr_mid: hidden 0.577 (0.723), wrong layer 29.8% (39.7%), cover95 0.84 (0.79)
+VAL resample_0.25_vr_start: hidden 0.497 (0.627), wrong layer 25.2% (35.7%), cover95 0.79 (0.68)
+VAL resample_0.5_vr_mid: hidden 0.575 (0.723), wrong layer 28.9% (39.7%), cover95 0.84 (0.79)
+VAL resample_0.5_vr_start: hidden 0.506 (0.627), wrong layer 25.3% (35.7%), cover95 0.81 (0.68)
+VAL resample_1.0_vr_mid: hidden 0.608 (0.723), wrong layer 30.2% (39.7%), cover95 0.82 (0.79)
+VAL resample_1.0_vr_start: hidden 0.529 (0.627), wrong layer 26.6% (35.7%), cover95 0.82 (0.68)
+VAL shift_0.5_vr_mid: hidden 0.592 (0.723), wrong layer 29.2% (39.7%), cover95 0.82 (0.79)
+VAL shift_0.5_vr_start: hidden 0.515 (0.627), wrong layer 25.8% (35.7%), cover95 0.78 (0.68)
+VAL shift_1.0_vr_mid: hidden 0.629 (0.723), wrong layer 31.6% (39.7%), cover95 0.78 (0.79)
+VAL shift_1.0_vr_start: hidden 0.529 (0.627), wrong layer 26.8% (35.7%), cover95 0.76 (0.68)
+CHOSEN on folding VAL: resample 0.25
+DEV none_vr_mid: hidden 0.6821 wrong layer 38.2% cover95 0.83 (n=70)
+DEV RF_vr_mid: hidden 0.6332 wrong layer 34.1% cover95 0.85 (n=70)
+DEV none_vr_start: hidden 0.6402 wrong layer 38.8% cover95 0.76 (n=70)
+DEV RF_vr_start: hidden 0.6407 wrong layer 36.5% cover95 0.77 (n=70)
+HEADLINE RULE (folding dev 70, TAPNext++ + sceptical, RF + resample 0.25): VR-mid hidden -7.2% (p=0.00388, better on 69%), wrong layer -10.8%, VR start +0.1%, cover95 drop -0.02 / -0.01 -> WIN
+HEADLINE RF vs R vr_mid: 0.6332 vs 0.6177 (+2.5%, p=0.205)
+HEADLINE RF vs R vr_start: 0.6407 vs 0.6482 (-1.1%, p=0.736)
+COMBINED HELPS (pre-set): NO (RF rule: WIN)
+flat_test2 RF_vr_mid: hidden 0.933 wrong layer 22.8% cover95 0.61 (n=90)
+flat_test2 RF_vr_start: hidden 1.539 wrong layer 36.9% cover95 0.48 (n=89)
+RULE RF + resample 0.5 on flat_test2: VR-mid hidden -19.0% (p=4.53e-10), wrong layer -25.4%, VR start -30.3%, cover95 drop mid -0.20 / start -0.30 -> WIN
+FLATTENING RF vs Rf vr_mid: 0.933 vs 0.894 (+4.4%, p=0.000121)
+FLATTENING RF vs Rf vr_start: 1.539 vs 1.465 (+5.0%, p=1.93e-07)

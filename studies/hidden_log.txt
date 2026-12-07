@@ -1,0 +1,29 @@
+start 19:05: train R now; then wait for prep; then S, RS, RSr, standalone, beta, dev eval
+arm R: 672 real episodes (45540 frames) + 0 simulated (0 frames)
+D:\Perception\studies\hidden_model.py:176: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+=== PREVIEW start 12-06 07:44 (8k steps each; RSp uses sim episodes converted so far) ===
+arm Rp: 672 real episodes (45540 frames) + 0 simulated (0 frames)
+D:\Perception\studies\hidden_model.py:176: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 0.6476 | real VR val: hidden err top 0.806 best-of-4 0.581 (stay-where-last-seen 3.873) wrong layer 19.4% | 387s
+  step   8000 loss 0.6123 | real VR val: hidden err top 0.698 best-of-4 0.544 (stay-where-last-seen 3.873) wrong layer 16.8% | 797s
+arm Rp: trained, best real-val hidden error 0.698 (13 min)
+arm RSp: 672 real episodes (45540 frames) + 259 simulated (26689 frames)
+D:\Perception\studies\hidden_model.py:176: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 0.7591 | real VR val: hidden err top 0.869 best-of-4 0.622 (stay-where-last-seen 3.873) wrong layer 22.1% | 400s
+  step   8000 loss 0.6293 | real VR val: hidden err top 0.726 best-of-4 0.561 (stay-where-last-seen 3.873) wrong layer 18.4% | 788s
+arm RSp: trained, best real-val hidden error 0.726 (13 min)
+=== PREVIEW end 12-06 08:10 ===
+arm R: 672 real episodes (45540 frames) + 0 simulated (0 frames)
+D:\Perception\studies\hidden_model.py:176: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 0.6797 | real VR val: hidden err top 0.822 best-of-4 0.598 (stay-where-last-seen 3.873) wrong layer 20.6% | 384s
+  step   8000 loss 0.6295 | real VR val: hidden err top 0.716 best-of-4 0.541 (stay-where-last-seen 3.873) wrong layer 16.7% | 865s
+  step  12000 loss 0.5342 | real VR val: hidden err top 0.662 best-of-4 0.521 (stay-where-last-seen 3.873) wrong layer 15.8% | 1371s
+  step  16000 loss 0.5120 | real VR val: hidden err top 0.657 best-of-4 0.509 (stay-where-last-seen 3.873) wrong layer 15.7% | 1989s
+  step  20000 loss 0.5510 | real VR val: hidden err top 0.623 best-of-4 0.508 (stay-where-last-seen 3.873) wrong layer 15.0% | 2557s
+  step  24000 loss 0.5010 | real VR val: hidden err top 0.607 best-of-4 0.503 (stay-where-last-seen 3.873) wrong layer 14.2% | 3168s
+  step  28000 loss 0.4610 | real VR val: hidden err top 0.600 best-of-4 0.502 (stay-where-last-seen 3.873) wrong layer 14.1% | 3765s
+arm R: trained, best real-val hidden error 0.600 (67 min)

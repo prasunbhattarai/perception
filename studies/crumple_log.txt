@@ -1,0 +1,107 @@
+=== crumple realism check 12-06 10:06 ===
+Traceback (most recent call last):
+  File "D:\Perception\studies\crumple_sim.py", line 254, in <module>
+NameError: name 'realism_check' is not defined
+=== crumple realism check 12-06 10:06 ===
+real flattening clips: 99 train/calibration, 19 test (untouched)
+  episode 1.0 Tshirt_04096_001728_r300_0.npz: 74 frames (pile at 20, lift from 23, fwd 49), lift 161 cm, fully lifted False, stretch vs flat p99/max 2.65/306.0, 94s (total 94s)
+  episode 2.0 Tshirt_06184_000388_r300_0.npz: 48 frames (pile at 21, lift from 25, fwd 37), lift 60 cm, fully lifted True, stretch vs flat p99/max 1.53/6.3, 52s (total 145s)
+  episode 3.0 Tshirt_06443_000612_r300_0.npz: 78 frames (pile at 19, lift from 23, fwd 51), lift 139 cm, fully lifted True, stretch vs flat p99/max 1.51/4.8, 98s (total 243s)
+  episode 4.0 Tshirt_03792_001121_r300_0.npz: 45 frames (pile at 17, lift from 20, fwd 33), lift 61 cm, fully lifted True, stretch vs flat p99/max 5.97/55.2, 103s (total 347s)
+  episode 5.0 Tshirt_01321_000791_r300_0.npz: 79 frames (pile at 19, lift from 22, fwd 51), lift 160 cm, fully lifted False, stretch vs flat p99/max 6.94/101.0, 105s (total 452s)
+=== crumple realism check (clean hanging starts) 12-06 10:16 ===
+real flattening clips: 118 train/calibration, 23 test (untouched)
+  episode 1/16 Tshirt_01376_000181_h301.npz: 38 frames (pile at 16, lift from 19, fwd 29), lift 49 cm, fully lifted True, stretch vs flat p99/max 1.09/1.6, 76s (total 76s)
+  episode 2/16 Tshirt_02871_000360_h301.npz: 54 frames (pile at 17, lift from 19, fwd 37), lift 105 cm, fully lifted True, stretch vs flat p99/max 1.14/2.6, 82s (total 157s)
+  episode 3/16 Tshirt_05913_000764_h301.npz: 55 frames (pile at 19, lift from 22, fwd 39), lift 57 cm, fully lifted True, stretch vs flat p99/max 1.12/2.0, 74s (total 232s)
+  episode 4/16 Tshirt_05748_000748_h301.npz: 58 frames (pile at 20, lift from 23, fwd 41), lift 105 cm, fully lifted True, stretch vs flat p99/max 1.16/3.2, 85s (total 316s)
+  episode 5/16 Tshirt_00659_000089_h301.npz: 53 frames (pile at 19, lift from 22, fwd 38), lift 51 cm, fully lifted True, stretch vs flat p99/max 1.15/2.0, 85s (total 401s)
+  episode 6/16 Tshirt_04244_000536_h301.npz: 51 frames (pile at 20, lift from 24, fwd 38), lift 69 cm, fully lifted True, stretch vs flat p99/max 1.13/1.9, 85s (total 486s)
+  episode 7/16 Tshirt_04672_000601_h301.npz: 50 frames (pile at 19, lift from 21, fwd 36), lift 47 cm, fully lifted True, stretch vs flat p99/max 1.19/2.1, 80s (total 566s)
+=== smoke after review fixes 12-06 10:28 ===
+  episode 1/2 Tshirt_05222_000673_h399.npz: 49 frames (pile at 19, lift from 21, fwd 35), lift 86 cm, fully lifted True, stretch vs flat p99/max 1.32/3.4, 85s (total 85s)
+  episode 2/2 Tshirt_07363_000951_h399.npz: 50 frames (pile at 19, lift from 22, fwd 36), lift 51 cm, fully lifted True, stretch vs flat p99/max 1.44/7.9, 58s (total 143s)
+saved D:\Perception\studies\results\crumple_look.png
+REAL flattening (12 clips): seam p95 0.00 cm (max 0.4), stretch p99 1.52 (max 12.7), visible 0.28, spacing 0.0268-0.0476 m, max height median 106 cm, squash p1 0.63, hanging span median 62 cm, geo finite 1.00
+  Tshirt_05222_000673_h399.npz       FAIL convert_ok | seam p95 0.00 | stretch p99/max 1.34/3.4 | lowest at top 10.9 cm | visible 0.11 | span 83 cm | max h 111 | release 6 cm | squash p1 0.86
+  Tshirt_07363_000951_h399.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 1.48/6.6 | lowest at top 23.4 cm | visible 0.09 | span 35 cm | max h 81 | release 6 cm | squash p1 0.85
+SIM: 0/2 episodes pass every check; failures per check: {'sane': 0, 'seam': 0, 'stretch': 1, 'lifted': 0, 'reverse': 0, 'grip': 0, 'convert_ok': 1, 'spacing_ok': 0, 'camera': 0, 'lowered': 0}
+SIM visible 0.10, hanging span at top median 59 cm
+=== realism check after review fixes 12-06 10:32 ===
+real flattening clips: 155 train/calibration, 32 test (untouched)
+  episode 1/16 Tshirt_07477_000972_h302.npz: 65 frames (pile at 19, lift from 23, fwd 44), lift 106 cm, fully lifted False, stretch vs flat p99/max 1.80/136.2, 117s (total 117s)
+  episode 2/16 Tshirt_01617_000225_h302.npz: 51 frames (pile at 21, lift from 23, fwd 37), lift 95 cm, fully lifted True, stretch vs flat p99/max 1.37/4.9, 76s (total 193s)
+  episode 3/16 Tshirt_03149_000390_h302.npz: 50 frames (pile at 15, lift from 18, fwd 34), lift 91 cm, fully lifted True, stretch vs flat p99/max 1.31/12.0, 97s (total 291s)
+  episode 4/16 Tshirt_01327_000173_h302.npz: 59 frames (pile at 16, lift from 19, fwd 39), lift 107 cm, fully lifted False, stretch vs flat p99/max 4.19/37.2, 125s (total 416s)
+  episode 5/16 Tshirt_06063_000782_h302.npz: 64 frames (pile at 16, lift from 20, fwd 42), lift 105 cm, fully lifted False, stretch vs flat p99/max 2.84/19.7, 91s (total 507s)
+  episode 6/16 Tshirt_05459_000709_h302.npz: 44 frames (pile at 17, lift from 20, fwd 32), lift 73 cm, fully lifted True, stretch vs flat p99/max 1.67/6.5, 94s (total 601s)
+  episode 7/16 Tshirt_05424_000703_h302.npz: 57 frames (pile at 18, lift from 21, fwd 39), lift 100 cm, fully lifted False, stretch vs flat p99/max 2.99/16.7, 101s (total 702s)
+  episode 8/16 Tshirt_06594_000845_h302.npz: 61 frames (pile at 20, lift from 23, fwd 42), lift 99 cm, fully lifted True, stretch vs flat p99/max 1.24/2.9, 101s (total 803s)
+  episode 9/16 Tshirt_06044_000778_h302.npz: 67 frames (pile at 18, lift from 21, fwd 44), lift 88 cm, fully lifted False, stretch vs flat p99/max 11.23/162.6, 173s (total 976s)
+  episode 10/16 Tshirt_01394_000185_h302.npz: 56 frames (pile at 15, lift from 18, fwd 37), lift 81 cm, fully lifted True, stretch vs flat p99/max 1.55/4.7, 84s (total 1061s)
+  episode 11/16 Tshirt_05699_000741_h302.npz: 44 frames (pile at 15, lift from 18, fwd 31), lift 66 cm, fully lifted True, stretch vs flat p99/max 1.21/4.2, 84s (total 1144s)
+  episode 12/16 Tshirt_04639_000595_h302.npz: 43 frames (pile at 15, lift from 17, fwd 30), lift 68 cm, fully lifted True, stretch vs flat p99/max 1.51/10.1, 76s (total 1220s)
+  episode 13/16 Tshirt_02423_000308_h302.npz: 66 frames (pile at 20, lift from 22, fwd 44), lift 106 cm, fully lifted False, stretch vs flat p99/max 2.50/8.6, 105s (total 1325s)
+  episode 14/16 Tshirt_04197_000532_h302.npz: 50 frames (pile at 20, lift from 22, fwd 36), lift 55 cm, fully lifted True, stretch vs flat p99/max 2.11/12.6, 93s (total 1418s)
+  episode 15/16 Tshirt_03523_000440_h302.npz: 49 frames (pile at 20, lift from 21, fwd 35), lift 65 cm, fully lifted True, stretch vs flat p99/max 1.24/3.2, 87s (total 1505s)
+  episode 16/16 Tshirt_05294_000687_h302.npz: 63 frames (pile at 19, lift from 21, fwd 42), lift 82 cm, fully lifted True, stretch vs flat p99/max 1.20/3.0, 100s (total 1605s)
+sim episodes: 16, torn (max stretch > 6x) or not fully lifted: 10
+flat_real_check: 24 clips, mean visible 0.27, frames 95 each
+crumple_check: 16 clips, mean visible 0.12, frames 56 each
+  flat_real_check vr_mid: median hidden 1.277, wrong layer 29.6% (n=24)
+Traceback (most recent call last):
+  File "D:\Perception\studies\crumple_sim.py", line 410, in <module>
+  File "D:\Perception\studies\crumple_sim.py", line 391, in realism_check
+  File "D:\Perception\studies\crumple_sim.py", line 369, in tracker_layers
+  File "D:\Perception\perception\harness\runner.py", line 157, in run
+  File "D:\Perception\perception\filters\enkf.py", line 132, in run_iter
+  File "D:\Perception\perception\camera.py", line 36, in depth_buffer
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 0 but size of corresponding boolean axis is 1
+REAL flattening (20 clips): seam p95 0.00 cm (max 0.2), stretch p99 1.53 (max 19.9), visible 0.27, spacing 0.0280-0.0514 m, max height median 105 cm, squash p1 0.62, hanging span median 57 cm, geo finite 1.00
+  Tshirt_01327_000173_h302.npz       FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 4.67/29.9 | lowest at top 0.2 cm | visible 0.14 | span 112 cm | max h 112 | release 6 cm | squash p1 0.68
+  Tshirt_01394_000185_h302.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 1.65/4.7 | lowest at top 17.5 cm | visible 0.14 | span 72 cm | max h 89 | release 10 cm | squash p1 0.83
+  Tshirt_01617_000225_h302.npz       FAIL lowered | seam p95 0.00 | stretch p99/max 1.40/5.0 | lowest at top 15.3 cm | visible 0.11 | span 89 cm | max h 113 | release 20 cm | squash p1 0.85
+  Tshirt_02423_000308_h302.npz       FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 2.68/8.6 | lowest at top 0.2 cm | visible 0.19 | span 113 cm | max h 113 | release 7 cm | squash p1 0.67
+  Tshirt_03149_000390_h302.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 1.38/12.0 | lowest at top 22.2 cm | visible 0.11 | span 81 cm | max h 112 | release 12 cm | squash p1 0.84
+  Tshirt_03523_000440_h302.npz       PASS | seam p95 0.00 | stretch p99/max 1.25/3.2 | lowest at top 4.6 cm | visible 0.12 | span 68 cm | max h 111 | release 6 cm | squash p1 0.89
+  Tshirt_04197_000532_h302.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 2.18/12.6 | lowest at top 10.4 cm | visible 0.11 | span 51 cm | max h 108 | release 15 cm | squash p1 0.75
+  Tshirt_04639_000595_h302.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 1.56/12.3 | lowest at top 2.4 cm | visible 0.11 | span 74 cm | max h 103 | release 6 cm | squash p1 0.82
+  Tshirt_05294_000687_h302.npz       PASS | seam p95 0.00 | stretch p99/max 1.25/2.6 | lowest at top 10.3 cm | visible 0.10 | span 80 cm | max h 111 | release 8 cm | squash p1 0.89
+  Tshirt_05424_000703_h302.npz       FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 3.50/16.6 | lowest at top 0.2 cm | visible 0.10 | span 112 cm | max h 112 | release 8 cm | squash p1 0.81
+  Tshirt_05459_000709_h302.npz       FAIL stretch | seam p95 0.00 | stretch p99/max 1.69/6.4 | lowest at top 14.4 cm | visible 0.13 | span 66 cm | max h 113 | release 10 cm | squash p1 0.82
+  Tshirt_05699_000741_h302.npz       PASS | seam p95 0.00 | stretch p99/max 1.24/4.1 | lowest at top 17.0 cm | visible 0.12 | span 59 cm | max h 101 | release 8 cm | squash p1 0.90
+  Tshirt_06044_000778_h302.npz       FAIL stretch,lifted,lowered | seam p95 0.00 | stretch p99/max 16.33/169.9 | lowest at top 0.2 cm | visible 0.09 | span 114 cm | max h 114 | release 22 cm | squash p1 0.52
+  Tshirt_06063_000782_h302.npz       FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 3.13/19.6 | lowest at top 0.2 cm | visible 0.10 | span 112 cm | max h 112 | release 5 cm | squash p1 0.74
+  Tshirt_06594_000845_h302.npz       PASS | seam p95 0.00 | stretch p99/max 1.28/3.2 | lowest at top 24.1 cm | visible 0.11 | span 83 cm | max h 107 | release 8 cm | squash p1 0.87
+  Tshirt_07477_000972_h302.npz       FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 2.09/143.5 | lowest at top 0.2 cm | visible 0.10 | span 113 cm | max h 113 | release 9 cm | squash p1 0.80
+SIM: 4/16 episodes pass every check; failures per check: {'sane': 0, 'seam': 0, 'stretch': 11, 'lifted': 6, 'reverse': 0, 'grip': 0, 'convert_ok': 0, 'spacing_ok': 0, 'camera': 0, 'lowered': 2}
+SIM visible 0.12, hanging span at top median 82 cm
+=== validator + realism check, exclusion 0.5, 12-06 12:30 ===
+REAL flattening (20 clips): seam p95 0.00 cm (max 0.8), stretch p99 1.65 (max 31.8), visible 0.28, spacing 0.0234-0.0544 m, max height median 106 cm, squash p1 0.60, hanging span median 53 cm, geo finite 1.00
+  test_excl_Tshirt_01327_000173.npz  FAIL stretch,lifted | seam p95 0.00 | stretch p99/max 3.36/59.8 | lowest at top 0.2 cm | visible 0.05 | span 115 cm | max h 115 | release 5 cm | squash p1 0.84
+  test_excl_Tshirt_01394_000185.npz  PASS | seam p95 0.00 | stretch p99/max 1.20/2.6 | lowest at top 14.5 cm | visible 0.12 | span 74 cm | max h 89 | release 9 cm | squash p1 0.90
+  test_excl_Tshirt_01617_000225.npz  FAIL stretch | seam p95 0.00 | stretch p99/max 2.26/13.8 | lowest at top 4.8 cm | visible 0.09 | span 107 cm | max h 112 | release 13 cm | squash p1 0.81
+  test_excl_Tshirt_02423_000308.npz  FAIL lifted | seam p95 0.00 | stretch p99/max 1.11/1.9 | lowest at top 0.3 cm | visible 0.10 | span 112 cm | max h 112 | release 7 cm | squash p1 0.94
+  test_excl_Tshirt_03149_000390.npz  PASS | seam p95 0.00 | stretch p99/max 1.10/2.5 | lowest at top 15.0 cm | visible 0.10 | span 97 cm | max h 112 | release 5 cm | squash p1 0.92
+  test_excl_Tshirt_03523_000440.npz  PASS | seam p95 0.00 | stretch p99/max 1.13/2.3 | lowest at top 11.1 cm | visible 0.11 | span 99 cm | max h 112 | release 12 cm | squash p1 0.91
+  test_excl_Tshirt_04197_000532.npz  FAIL convert_ok | seam p95 0.00 | stretch p99/max 1.23/2.8 | lowest at top 12.1 cm | visible 0.11 | span 58 cm | max h 99 | release 10 cm | squash p1 0.90
+  test_excl_Tshirt_04639_000595.npz  PASS | seam p95 0.00 | stretch p99/max 1.14/2.9 | lowest at top 12.9 cm | visible 0.12 | span 74 cm | max h 92 | release 11 cm | squash p1 0.91
+  test_excl_Tshirt_05294_000687.npz  FAIL lifted,lowered | seam p95 0.00 | stretch p99/max 1.11/2.3 | lowest at top 0.4 cm | visible 0.10 | span 111 cm | max h 111 | release 17 cm | squash p1 0.94
+  test_excl_Tshirt_05424_000703.npz  PASS | seam p95 0.00 | stretch p99/max 1.08/2.4 | lowest at top 10.1 cm | visible 0.10 | span 89 cm | max h 112 | release 8 cm | squash p1 0.94
+  test_excl_Tshirt_05459_000709.npz  PASS | seam p95 0.00 | stretch p99/max 1.15/4.0 | lowest at top 18.2 cm | visible 0.13 | span 57 cm | max h 110 | release 7 cm | squash p1 0.92
+  test_excl_Tshirt_05699_000741.npz  PASS | seam p95 0.00 | stretch p99/max 1.12/2.2 | lowest at top 12.7 cm | visible 0.12 | span 66 cm | max h 94 | release 9 cm | squash p1 0.93
+  test_excl_Tshirt_06044_000778.npz  PASS | seam p95 0.00 | stretch p99/max 1.24/4.9 | lowest at top 14.3 cm | visible 0.10 | span 73 cm | max h 112 | release 11 cm | squash p1 0.88
+  test_excl_Tshirt_06063_000782.npz  PASS | seam p95 0.00 | stretch p99/max 1.15/2.7 | lowest at top 8.5 cm | visible 0.09 | span 65 cm | max h 95 | release 10 cm | squash p1 0.92
+  test_excl_Tshirt_06594_000845.npz  PASS | seam p95 0.00 | stretch p99/max 1.27/2.9 | lowest at top 11.5 cm | visible 0.08 | span 100 cm | max h 112 | release 5 cm | squash p1 0.91
+  test_excl_Tshirt_07477_000972.npz  PASS | seam p95 0.00 | stretch p99/max 1.14/2.5 | lowest at top 8.0 cm | visible 0.09 | span 93 cm | max h 111 | release 13 cm | squash p1 0.90
+SIM: 11/16 episodes pass every check; failures per check: {'sane': 0, 'seam': 0, 'stretch': 2, 'lifted': 3, 'reverse': 0, 'grip': 0, 'convert_ok': 1, 'spacing_ok': 0, 'camera': 0, 'lowered': 1}
+SIM visible 0.10, hanging span at top median 91 cm
+passing episodes used for the tracker comparison: 11
+crumple_check: 11 clips, mean visible 0.10, frames 53 each
+  flat_real_check vr_mid: median hidden 1.280, wrong layer 29.3% (n=24)
+  flat_real_check vr_start: median hidden 2.439, wrong layer 54.2% (n=24)
+  crumple_check vr_mid: median hidden 2.691, wrong layer 52.3% (n=11)
+  crumple_check vr_start: median hidden 3.211, wrong layer 65.0% (n=11)
+vr_mid: wrong layer real 29.3% vs sim 52.3%; median hidden real 1.280 vs sim 2.691
+vr_start: wrong layer real 54.2% vs sim 65.0%; median hidden real 2.439 vs sim 3.211
+REALISM CHECK: FAIL

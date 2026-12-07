@@ -1,0 +1,27 @@
+=== FINAL ONE-SHOT TEST 12-07 20:18 ===
+Traceback (most recent call last):
+  File "D:\Perception\studies\final_test.py", line 26, in <module>
+    rows, wl = H.tracker_run(a, BETA if a else 0.0, ds, TAG, SPLIT, name_extra="_final")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\hidden_model.py", line 413, in tracker_run
+    cfg = S4.configs()[(ds, tag)]
+          ^^^^^^^^^^^^
+  File "D:\Perception\studies\step4_layers.py", line 36, in configs
+    grf = [c for d_, t_, r_, f_, c in SR.configs("pattern") if d_ == ds and t_ == "GRF"][0]
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_robust.py", line 38, in configs
+    for ds, ref, face in R.configs(TRACKER, texture):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_replay.py", line 50, in configs
+    eps = sorted(idx[g] for g in have)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_replay.py", line 50, in <genexpr>
+    eps = sorted(idx[g] for g in have)
+                 ~~~^^^
+KeyError: 'Tshirt_01162_000149'
+=== FINAL ONE-SHOT TEST (rerun after config-helper fix) 12-07 20:18 ===
+FINAL none_vr_mid: hidden 0.6668 wrong layer 38.5% cover95 0.82 (n=208)
+FINAL R_vr_mid: hidden 0.6098 wrong layer 32.9% cover95 0.85 (n=208)
+FINAL none_vr_start: hidden 0.6495 wrong layer 37.7% cover95 0.75 (n=208)
+FINAL R_vr_start: hidden 0.6053 wrong layer 33.0% cover95 0.79 (n=208)
+FINAL RULE (test_all 208, TAPNext++ + sceptical, R + resample 0.5): VR-mid hidden -8.6% (p=6.69e-05, better on 71%), wrong layer -14.5%, VR start -6.8% (p=0.597), cover95 drop -0.02 / -0.04 -> WIN

@@ -38,6 +38,14 @@ def mesh_geodesic(V, F, sources):
     return dijkstra(G, directed=False, indices=sources)[:, sources]
 
 
+def garment_geodesic(V0, F, pidx):
+    """Geodesic distances between tracked particles over the SEWN mesh (seam vertices of the front / back panels
+    merged, experiments/mesh_weld.py). On the raw 2-piece mesh ~50% of pairs were infinite (6 Dec review)."""
+    import mesh_weld as MW
+    keep, inv = MW.weld_map(V0, F, MW.WELD_M)
+    return mesh_geodesic(V0[keep], MW.welded_faces(F, inv), inv[pidx])
+
+
 def visibility_mesh(Vc, F, Pidx, grips, samples=4, arm_r=1.2):
     a, b, c = Vc[F[:, 0]], Vc[F[:, 1]], Vc[F[:, 2]]
     u = np.linspace(0, 1, samples); uu, vv = np.meshgrid(u, u); m = (uu + vv) <= 1; uu, vv = uu[m], vv[m]
@@ -48,7 +56,7 @@ def visibility_mesh(Vc, F, Pidx, grips, samples=4, arm_r=1.2):
     P = Vc[Pidx]; pp = np.floor(cs.project(P)).astype(int)
     inimg = (pp >= 0).all(1) & (pp < cs.IMG).all(1)
     zb = np.full(len(P), -np.inf); zb[inimg] = zbuf[pp[inimg, 1] * cs.IMG + pp[inimg, 0]]
-    vis = inimg & (P[:, 2] <= zb + EPS_VIS)
+    vis = inimg & (P[:, 2] > 1) & (P[:, 2] <= zb + EPS_VIS)          # behind / above the camera: not visible
     for g in grips:
         d = np.linalg.norm(P[:, :2] - g[:2], axis=1)
         vis &= ~((d < arm_r) & (P[:, 2] > g[2] - 0.5))
@@ -69,7 +77,7 @@ def convert_video(fn, M):
         ok = grip[:, h] >= 0
         gpos[ok, h] = Vc[np.flatnonzero(ok), grip[ok, h]]
     vis = np.stack([visibility_mesh(Vc[t], F, pidx, [g for g in gpos[t] if not np.isnan(g).any()]) for t in range(T)])
-    geo = mesh_geodesic(V[0], F, pidx) / s
+    geo = garment_geodesic(V[0], F, pidx) / s
     return dict(X=X, vis=vis, gpos=gpos, gflag=gflag, geo=geo.astype(np.float32), spacing=s, length=T)
 
 

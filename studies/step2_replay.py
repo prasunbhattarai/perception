@@ -47,7 +47,7 @@ def configs(tracker, texture):
     for ds, ref in ref_configs().items():
         prot = "mid" if ds == "vr_mid" else "start"
         have = {os.path.basename(f).split("__")[1] for f in glob.glob(os.path.join(STEP2, f"{tracker}__*__{texture}__{prot}_obs.npz"))}
-        eps = sorted(idx[g] for g in have)
+        eps = sorted(idx[g] for g in have if g in idx)     # other splits (e.g. test_all, 7 Dec) also have replay files now
         out.append((ds, ref, dataclasses.replace(ref, name=f"s2rep_{tracker}_{texture}_{ds}", episodes=eps, obs_model="replay",
                                                  obs_params=dict(tracker=tracker, texture=texture))))
     return out

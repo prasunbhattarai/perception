@@ -14,12 +14,14 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import numcodecs
 
-URL = "https://huggingface.co/datasets/robotflow/vr-folding/resolve/main/data/folding/"
+TASK = os.environ.get("VRF_TASK", "folding")           # "flattening": the crumpled-garment task (index: vrf_flat_index.py)
+URL = f"https://huggingface.co/datasets/robotflow/vr-folding/resolve/main/data/{TASK}/"
+LAST_DISK = {"folding": 268, "flattening": 706}[TASK]
 BLOSC = numcodecs.Blosc()
 
 
 def part_name(disk):
-    return "folding_dataset.zip" if disk == 268 else f"folding_dataset.z{disk + 1:02d}"
+    return f"{TASK}_dataset.zip" if disk == LAST_DISK else f"{TASK}_dataset.z{disk + 1:02d}"
 
 
 def get_range(disk, lo, hi, tries=4):

@@ -28,6 +28,8 @@ def depth_buffer(P, splat_px=2.5):
     z = np.repeat(P[:, 2], len(off))
     idx = np.repeat(np.arange(len(P)), len(off))
     ok = (pix >= 0).all(1) & (pix < IMG).all(1)
+    if not ok.any():                             # every point projects outside the image (e.g. cloth right under the
+        return D, owner                          # camera): empty depth map instead of an IndexError (6 Dec)
     lin = pix[ok, 1] * IMG + pix[ok, 0]
     z, idx = z[ok], idx[ok]
     order = np.lexsort((z, lin))                 # per pixel, smallest depth first

@@ -1,0 +1,13 @@
+{
+ "vr_mid": {
+  "median_hidden": 0.6951400065208628,
+  "wrong_layer": 0.3667479798749809,
+  "n": 16
+ },
+ "vr_start": {
+  "median_hidden": 0.9393670036653379,
+  "wrong_layer": 0.41292330221490026,
+  "n": 16
+ },
+ "verdict": "PASS"
+}

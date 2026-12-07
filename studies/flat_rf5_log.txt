@@ -1,0 +1,26 @@
+=== Rf5: 5-view conversion + training 12-07 08:06 ===
+  5-view converted 25/313 (336s)
+  5-view converted 50/313 (656s)
+  5-view converted 75/313 (908s)
+  5-view converted 100/313 (1201s)
+  5-view converted 125/313 (1445s)
+  5-view converted 150/313 (1710s)
+  5-view converted 175/313 (2007s)
+  5-view converted 200/313 (2275s)
+  5-view converted 225/313 (2521s)
+  5-view converted 250/313 (2728s)
+  5-view converted 275/313 (2893s)
+  5-view converted 300/313 (3114s)
+REAL5 COMPLETE: 313 train clips with 5 views
+arm Rf5: 313 real clips (34018 frames) + 0 sim episodes (0 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 1.4857 | real flattening VAL: hidden err top 1.806 best-of-4 1.248 (stay-where-last-seen 5.595) wrong layer 29.1% | 189s
+  step   8000 loss 1.4520 | real flattening VAL: hidden err top 1.541 best-of-4 1.128 (stay-where-last-seen 5.595) wrong layer 23.7% | 381s
+  step  12000 loss 1.1947 | real flattening VAL: hidden err top 1.470 best-of-4 1.086 (stay-where-last-seen 5.595) wrong layer 23.3% | 570s
+  step  16000 loss 1.1584 | real flattening VAL: hidden err top 1.378 best-of-4 1.002 (stay-where-last-seen 5.595) wrong layer 20.8% | 761s
+  step  20000 loss 1.1980 | real flattening VAL: hidden err top 1.333 best-of-4 0.971 (stay-where-last-seen 5.595) wrong layer 19.9% | 1077s
+  step  24000 loss 1.0654 | real flattening VAL: hidden err top 1.292 best-of-4 0.950 (stay-where-last-seen 5.595) wrong layer 18.8% | 1451s
+  step  28000 loss 0.9274 | real flattening VAL: hidden err top 1.276 best-of-4 0.940 (stay-where-last-seen 5.595) wrong layer 18.6% | 1815s
+  step  30000 loss 1.1210 | real flattening VAL: hidden err top 1.274 best-of-4 0.942 (stay-where-last-seen 5.595) wrong layer 18.6% | 1998s
+arm Rf5: trained, best real-val hidden error 1.274 (33 min)

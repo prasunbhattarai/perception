@@ -1,0 +1,686 @@
+=== TAPNext++ on test_all (208, pattern, start+mid) 12-07 17:13 ===
+tapnextpp Tshirt_00138_000017 pattern start good(moved) 0.78 missed 0.04 false-vis 0.34 re-ID(moved) 26/32 (10 fps)
+tapnextpp Tshirt_00138_000017 pattern mid   good(moved) 0.84 missed 0.00 false-vis 0.90 re-ID(moved) 1/2 (11 fps)
+Traceback (most recent call last):
+  File "D:\Perception\studies\step2_trackers.py", line 290, in <module>
+    cmd_run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+  File "D:\Perception\studies\step2_trackers.py", line 207, in cmd_run
+    gt = render_video(name, tx)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 225, in render_video
+    return dict(rgb=np.stack(rgb), depth=np.stack(dep).astype(np.float32), stored=np.arange(T) * max(interp, 1),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 466. MiB for an array with shape (466, 512, 512) and data type float32
+=== tracks done 12-07 17:14 ===
+=== attempt 1 17:14 ===
+tapnextpp Tshirt_02350_000298 pattern start good(moved) 0.70 missed 0.06 false-vis 0.34 re-ID(moved) 35/63 (11 fps)
+tapnextpp Tshirt_02350_000298 pattern mid   good(moved) 0.82 missed 0.06 false-vis 0.26 re-ID(moved) 15/24 (11 fps)
+Traceback (most recent call last):
+  File "D:\Perception\studies\step2_trackers.py", line 290, in <module>
+    cmd_run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+  File "D:\Perception\studies\step2_trackers.py", line 207, in cmd_run
+    gt = render_video(name, tx)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 225, in render_video
+    return dict(rgb=np.stack(rgb), depth=np.stack(dep).astype(np.float32), stored=np.arange(T) * max(interp, 1),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 426. MiB for an array with shape (426, 512, 512) and data type float32
+=== attempt 2 17:18 ===
+tapnextpp Tshirt_02796_000355 pattern start good(moved) 0.83 missed 0.06 false-vis 0.26 re-ID(moved) 19/38 (10 fps)
+tapnextpp Tshirt_02796_000355 pattern mid   good(moved) 0.77 missed 0.01 false-vis 0.34 re-ID(moved) 22/35 (11 fps)
+tapnextpp Tshirt_03079_000384 pattern start good(moved) 0.57 missed 0.08 false-vis 0.16 re-ID(moved) 20/37 (11 fps)
+tapnextpp Tshirt_03079_000384 pattern mid   good(moved) 0.78 missed 0.11 false-vis 0.17 re-ID(moved) 11/18 (11 fps)
+tapnextpp Tshirt_03132_000389 pattern start good(moved) 0.66 missed 0.05 false-vis 0.28 re-ID(moved) 21/50 (11 fps)
+tapnextpp Tshirt_03132_000389 pattern mid   good(moved) 0.71 missed 0.09 false-vis 0.22 re-ID(moved) 24/44 (11 fps)
+tapnextpp Tshirt_03846_000479 pattern start good(moved) 0.47 missed 0.10 false-vis 0.10 re-ID(moved) 23/76 (11 fps)
+tapnextpp Tshirt_03846_000479 pattern mid   good(moved) 0.21 missed 0.20 false-vis 0.09 re-ID(moved) 6/24 (11 fps)
+tapnextpp Tshirt_03919_000491 pattern start good(moved) 0.65 missed 0.12 false-vis 0.26 re-ID(moved) 17/37 (11 fps)
+tapnextpp Tshirt_03919_000491 pattern mid   good(moved) 0.62 missed 0.07 false-vis 0.25 re-ID(moved) 21/29 (11 fps)
+tapnextpp Tshirt_03983_000502 pattern start good(moved) 0.54 missed 0.07 false-vis 0.25 re-ID(moved) 17/44 (11 fps)
+tapnextpp Tshirt_03983_000502 pattern mid   good(moved) 0.66 missed 0.09 false-vis 0.16 re-ID(moved) 13/33 (11 fps)
+tapnextpp Tshirt_04466_000557 pattern start good(moved) 0.42 missed 0.08 false-vis 0.22 re-ID(moved) 27/63 (11 fps)
+tapnextpp Tshirt_04466_000557 pattern mid   good(moved) 0.43 missed 0.33 false-vis 0.23 re-ID(moved) 3/17 (11 fps)
+tapnextpp Tshirt_04614_000591 pattern start good(moved) 0.42 missed 0.12 false-vis 0.18 re-ID(moved) 15/44 (11 fps)
+tapnextpp Tshirt_04614_000591 pattern mid   good(moved) 0.87 missed 0.12 false-vis 0.32 re-ID(moved) 6/8 (11 fps)
+Traceback (most recent call last):
+  File "D:\Perception\studies\step2_trackers.py", line 290, in <module>
+    cmd_run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+  File "D:\Perception\studies\step2_trackers.py", line 207, in cmd_run
+    gt = render_video(name, tx)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 225, in render_video
+    return dict(rgb=np.stack(rgb), depth=np.stack(dep).astype(np.float32), stored=np.arange(T) * max(interp, 1),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 416. MiB for an array with shape (416, 512, 512) and data type float32
+=== attempt 3 17:28 ===
+tapnextpp Tshirt_05150_000664 pattern start good(moved) 0.33 missed 0.08 false-vis 0.21 re-ID(moved) 19/59 (18 fps)
+tapnextpp Tshirt_05150_000664 pattern mid   good(moved) 0.42 missed 0.18 false-vis 0.18 re-ID(moved) 22/60 (18 fps)
+tapnextpp Tshirt_05395_000698 pattern start good(moved) 0.45 missed 0.08 false-vis 0.17 re-ID(moved) 13/46 (18 fps)
+tapnextpp Tshirt_05395_000698 pattern mid   good(moved) 0.64 missed 0.06 false-vis 0.19 re-ID(moved) 13/32 (18 fps)
+tapnextpp Tshirt_05659_000731 pattern start good(moved) 0.28 missed 0.09 false-vis 0.24 re-ID(moved) 15/39 (17 fps)
+tapnextpp Tshirt_05659_000731 pattern mid   good(moved) 0.38 missed 0.07 false-vis 0.24 re-ID(moved) 12/21 (18 fps)
+tapnextpp Tshirt_06286_000809 pattern start good(moved) 0.65 missed 0.06 false-vis 0.37 re-ID(moved) 11/26 (17 fps)
+tapnextpp Tshirt_06286_000809 pattern mid   good(moved) 0.54 missed 0.20 false-vis 0.28 re-ID(moved) 7/18 (18 fps)
+tapnextpp Tshirt_06443_000826 pattern start good(moved) 0.53 missed 0.06 false-vis 0.24 re-ID(moved) 23/57 (17 fps)
+tapnextpp Tshirt_06443_000826 pattern mid   good(moved) 0.70 missed 0.06 false-vis 0.28 re-ID(moved) 24/41 (15 fps)
+tapnextpp Tshirt_06492_000832 pattern start good(moved) 0.57 missed 0.03 false-vis 0.31 re-ID(moved) 22/43 (15 fps)
+tapnextpp Tshirt_06492_000832 pattern mid   good(moved) 0.92 missed 0.02 false-vis 0.38 re-ID(moved) 20/26 (14 fps)
+tapnextpp Tshirt_06861_000883 pattern start good(moved) 0.49 missed 0.17 false-vis 0.16 re-ID(moved) 37/170 (15 fps)
+tapnextpp Tshirt_06861_000883 pattern mid   good(moved) 0.70 missed 0.08 false-vis 0.32 re-ID(moved) 21/40 (15 fps)
+tapnextpp Tshirt_06926_000897 pattern start good(moved) 0.70 missed 0.05 false-vis 0.25 re-ID(moved) 22/37 (15 fps)
+tapnextpp Tshirt_06926_000897 pattern mid   good(moved) 0.80 missed 0.04 false-vis 0.19 re-ID(moved) 16/23 (15 fps)
+tapnextpp Tshirt_06972_000903 pattern start good(moved) 0.57 missed 0.06 false-vis 0.16 re-ID(moved) 9/40 (14 fps)
+tapnextpp Tshirt_06972_000903 pattern mid   good(moved) 0.62 missed 0.09 false-vis 0.25 re-ID(moved) 14/31 (14 fps)
+tapnextpp Tshirt_07442_000964 pattern start good(moved) 0.25 missed 0.13 false-vis 0.17 re-ID(moved) 9/63 (14 fps)
+tapnextpp Tshirt_07442_000964 pattern mid   good(moved) 0.37 missed 0.13 false-vis 0.15 re-ID(moved) 14/45 (15 fps)
+tapnextpp Tshirt_00037_000005 pattern start good(moved) 0.39 missed 0.05 false-vis 0.17 re-ID(moved) 10/32 (15 fps)
+tapnextpp Tshirt_00037_000005 pattern mid   good(moved) 0.55 missed 0.08 false-vis 0.16 re-ID(moved) 10/20 (15 fps)
+tapnextpp Tshirt_00150_000020 pattern start good(moved) 0.79 missed 0.02 false-vis 0.25 re-ID(moved) 14/22 (14 fps)
+tapnextpp Tshirt_00150_000020 pattern mid   good(moved) 0.92 missed 0.02 false-vis 0.23 re-ID(moved) 0/2 (16 fps)
+tapnextpp Tshirt_00152_000021 pattern start good(moved) 0.39 missed 0.05 false-vis 0.15 re-ID(moved) 11/27 (15 fps)
+tapnextpp Tshirt_00152_000021 pattern mid   good(moved) 0.78 missed 0.07 false-vis 0.08 re-ID(moved) 5/9 (15 fps)
+tapnextpp Tshirt_00193_000028 pattern start good(moved) 0.73 missed 0.10 false-vis 0.23 re-ID(moved) 19/41 (15 fps)
+tapnextpp Tshirt_00193_000028 pattern mid   good(moved) 0.80 missed 0.07 false-vis 0.24 re-ID(moved) 22/33 (15 fps)
+tapnextpp Tshirt_00333_000047 pattern start good(moved) 0.51 missed 0.09 false-vis 0.18 re-ID(moved) 18/55 (15 fps)
+tapnextpp Tshirt_00333_000047 pattern mid   good(moved) 0.54 missed 0.09 false-vis 0.33 re-ID(moved) 6/15 (18 fps)
+tapnextpp Tshirt_00372_000050 pattern start good(moved) 0.72 missed 0.03 false-vis 0.20 re-ID(moved) 33/50 (18 fps)
+tapnextpp Tshirt_00372_000050 pattern mid   good(moved) 0.80 missed 0.04 false-vis 0.25 re-ID(moved) 24/36 (18 fps)
+tapnextpp Tshirt_00421_000056 pattern start good(moved) 0.70 missed 0.03 false-vis 0.31 re-ID(moved) 23/28 (18 fps)
+tapnextpp Tshirt_00421_000056 pattern mid   good(moved) 0.94 missed 0.00 false-vis 0.93 re-ID(moved) 1/2 (18 fps)
+tapnextpp Tshirt_00425_000057 pattern start good(moved) 0.58 missed 0.08 false-vis 0.19 re-ID(moved) 14/40 (18 fps)
+tapnextpp Tshirt_00425_000057 pattern mid   good(moved) 0.67 missed 0.11 false-vis 0.28 re-ID(moved) 21/29 (18 fps)
+tapnextpp Tshirt_00495_000065 pattern start good(moved) 0.49 missed 0.12 false-vis 0.26 re-ID(moved) 32/67 (18 fps)
+tapnextpp Tshirt_00495_000065 pattern mid   good(moved) 0.56 missed 0.06 false-vis 0.19 re-ID(moved) 18/30 (18 fps)
+tapnextpp Tshirt_00497_000066 pattern start good(moved) 0.60 missed 0.07 false-vis 0.25 re-ID(moved) 21/50 (18 fps)
+tapnextpp Tshirt_00497_000066 pattern mid   good(moved) 0.52 missed 0.08 false-vis 0.22 re-ID(moved) 26/44 (18 fps)
+tapnextpp Tshirt_00519_000068 pattern start good(moved) 0.53 missed 0.05 false-vis 0.37 re-ID(moved) 7/19 (17 fps)
+tapnextpp Tshirt_00519_000068 pattern mid   good(moved) 0.68 missed 0.04 false-vis 0.35 re-ID(moved) 4/12 (18 fps)
+tapnextpp Tshirt_00546_000073 pattern start good(moved) 0.69 missed 0.03 false-vis 0.15 re-ID(moved) 8/16 (18 fps)
+tapnextpp Tshirt_00546_000073 pattern mid   good(moved) 0.64 missed 0.18 false-vis 0.05 re-ID(moved) 2/4 (18 fps)
+tapnextpp Tshirt_00589_000079 pattern start good(moved) 0.44 missed 0.16 false-vis 0.14 re-ID(moved) 24/69 (18 fps)
+tapnextpp Tshirt_00589_000079 pattern mid   good(moved) 0.21 missed 0.08 false-vis 0.15 re-ID(moved) 2/7 (18 fps)
+tapnextpp Tshirt_00686_000091 pattern start good(moved) 0.47 missed 0.09 false-vis 0.20 re-ID(moved) 7/19 (18 fps)
+tapnextpp Tshirt_00686_000091 pattern mid   good(moved) 0.71 missed 0.04 false-vis 0.26 re-ID(moved) 9/17 (18 fps)
+tapnextpp Tshirt_00689_000092 pattern start good(moved) 0.81 missed 0.02 false-vis 0.28 re-ID(moved) 35/44 (17 fps)
+tapnextpp Tshirt_00689_000092 pattern mid   good(moved) 0.77 missed 0.03 false-vis 0.17 re-ID(moved) 9/13 (18 fps)
+tapnextpp Tshirt_00711_000095 pattern start good(moved) 0.77 missed 0.06 false-vis 0.15 re-ID(moved) 25/49 (17 fps)
+tapnextpp Tshirt_00711_000095 pattern mid   good(moved) 0.28 missed 0.16 false-vis 0.13 re-ID(moved) 3/20 (18 fps)
+tapnextpp Tshirt_00742_000098 pattern start good(moved) 0.64 missed 0.07 false-vis 0.07 re-ID(moved) 16/39 (18 fps)
+tapnextpp Tshirt_00742_000098 pattern mid   good(moved) 0.45 missed 0.14 false-vis 0.11 re-ID(moved) 2/21 (18 fps)
+tapnextpp Tshirt_00795_000107 pattern start good(moved) 0.61 missed 0.08 false-vis 0.21 re-ID(moved) 32/67 (18 fps)
+tapnextpp Tshirt_00795_000107 pattern mid   good(moved) 0.67 missed 0.06 false-vis 0.21 re-ID(moved) 25/37 (18 fps)
+tapnextpp Tshirt_00918_000123 pattern start good(moved) 0.33 missed 0.09 false-vis 0.23 re-ID(moved) 14/45 (18 fps)
+tapnextpp Tshirt_00918_000123 pattern mid   good(moved) 0.62 missed 0.05 false-vis 0.30 re-ID(moved) 16/26 (18 fps)
+tapnextpp Tshirt_00920_000124 pattern start good(moved) 0.70 missed 0.01 false-vis 0.39 re-ID(moved) 25/35 (17 fps)
+tapnextpp Tshirt_00920_000124 pattern mid   good(moved) 0.57 missed 0.06 false-vis 0.18 re-ID(moved) 3/5 (18 fps)
+tapnextpp Tshirt_00922_000125 pattern start good(moved) 0.77 missed 0.05 false-vis 0.19 re-ID(moved) 48/77 (18 fps)
+tapnextpp Tshirt_00922_000125 pattern mid   good(moved) 0.67 missed 0.09 false-vis 0.18 re-ID(moved) 34/51 (18 fps)
+tapnextpp Tshirt_00957_000127 pattern start good(moved) 0.60 missed 0.07 false-vis 0.25 re-ID(moved) 15/44 (18 fps)
+tapnextpp Tshirt_00957_000127 pattern mid   good(moved) 0.78 missed 0.09 false-vis 0.28 re-ID(moved) 17/40 (18 fps)
+tapnextpp Tshirt_01028_000132 pattern start good(moved) 0.61 missed 0.13 false-vis 0.23 re-ID(moved) 31/82 (18 fps)
+tapnextpp Tshirt_01028_000132 pattern mid   good(moved) 0.59 missed 0.11 false-vis 0.29 re-ID(moved) 21/48 (18 fps)
+tapnextpp Tshirt_01063_000140 pattern start good(moved) 0.56 missed 0.07 false-vis 0.25 re-ID(moved) 9/26 (18 fps)
+tapnextpp Tshirt_01063_000140 pattern mid   good(moved) 0.83 missed 0.05 false-vis 0.27 re-ID(moved) 12/18 (18 fps)
+tapnextpp Tshirt_01162_000149 pattern start good(moved) 0.66 missed 0.06 false-vis 0.22 re-ID(moved) 29/47 (18 fps)
+tapnextpp Tshirt_01162_000149 pattern mid   good(moved) 0.66 missed 0.08 false-vis 0.25 re-ID(moved) 18/27 (18 fps)
+tapnextpp Tshirt_01163_000150 pattern start good(moved) 0.30 missed 0.05 false-vis 0.17 re-ID(moved) 11/29 (18 fps)
+tapnextpp Tshirt_01163_000150 pattern mid   good(moved) 0.47 missed 0.06 false-vis 0.15 re-ID(moved) 14/24 (18 fps)
+tapnextpp Tshirt_01240_000158 pattern start good(moved) 0.41 missed 0.10 false-vis 0.11 re-ID(moved) 12/49 (18 fps)
+tapnextpp Tshirt_01240_000158 pattern mid   good(moved) 0.64 missed 0.18 false-vis 0.18 re-ID(moved) 28/53 (18 fps)
+tapnextpp Tshirt_01256_000162 pattern start good(moved) 0.58 missed 0.06 false-vis 0.30 re-ID(moved) 15/35 (18 fps)
+tapnextpp Tshirt_01256_000162 pattern mid   good(moved) 0.60 missed 0.07 false-vis 0.24 re-ID(moved) 13/23 (18 fps)
+tapnextpp Tshirt_01272_000165 pattern start good(moved) 0.73 missed 0.01 false-vis 0.31 re-ID(moved) 25/33 (17 fps)
+tapnextpp Tshirt_01272_000165 pattern mid   good(moved) 0.85 missed 0.03 false-vis 0.28 re-ID(moved) 9/13 (18 fps)
+tapnextpp Tshirt_01276_000167 pattern start good(moved) 0.94 missed 0.01 false-vis 0.35 re-ID(moved) 30/30 (17 fps)
+tapnextpp Tshirt_01276_000167 pattern mid   good(moved) 0.84 missed 0.03 false-vis 0.27 re-ID(moved) 17/20 (15 fps)
+Traceback (most recent call last):
+  File "D:\Perception\studies\step2_trackers.py", line 290, in <module>
+    cmd_run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+  File "D:\Perception\studies\step2_trackers.py", line 207, in cmd_run
+    gt = render_video(name, tx)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 225, in render_video
+    # panel of each tracked node: majority panel of its faces
+                                         ^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 536. MiB for an array with shape (536, 512, 512) and data type float32
+=== attempt 4 17:56 ===
+tapnextpp Tshirt_01397_000186 pattern start good(moved) 0.54 missed 0.06 false-vis 0.31 re-ID(moved) 32/69 (15 fps)
+tapnextpp Tshirt_01397_000186 pattern mid   good(moved) 0.55 missed 0.15 false-vis 0.29 re-ID(moved) 22/43 (16 fps)
+tapnextpp Tshirt_01406_000187 pattern start good(moved) 0.62 missed 0.04 false-vis 0.28 re-ID(moved) 25/41 (15 fps)
+tapnextpp Tshirt_01406_000187 pattern mid   good(moved) 0.69 missed 0.05 false-vis 0.23 re-ID(moved) 18/23 (16 fps)
+tapnextpp Tshirt_01450_000193 pattern start good(moved) 0.47 missed 0.10 false-vis 0.23 re-ID(moved) 13/48 (15 fps)
+tapnextpp Tshirt_01450_000193 pattern mid   good(moved) 0.53 missed 0.14 false-vis 0.26 re-ID(moved) 10/26 (16 fps)
+tapnextpp Tshirt_01494_000203 pattern start good(moved) 0.42 missed 0.08 false-vis 0.32 re-ID(moved) 18/50 (15 fps)
+tapnextpp Tshirt_01494_000203 pattern mid   good(moved) 0.45 missed 0.11 false-vis 0.25 re-ID(moved) 14/35 (15 fps)
+Traceback (most recent call last):
+  File "D:\Perception\studies\step2_trackers.py", line 290, in <module>
+    cmd_run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+  File "D:\Perception\studies\step2_trackers.py", line 207, in cmd_run
+    gt = render_video(name, tx)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 221, in render_video
+    a, b = R.frame(Vi[t], F, uvc, g)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 198, in frame
+    dep = np.frombuffer(self.dep.read(), np.float32).reshape(self.size, self.size)[::-1].copy()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.00 MiB for an array with shape (512, 512) and data type float32
+=== stopped by user 12-07 18:01 (resumable: rerun step2_trackers run tapnextpp 208 with STEP2_SPLIT=test_all STEP2_TEXTURES=pattern) ===
+=== resume attempt 1 18:21 ===
+tapnextpp Tshirt_01498_000204 pattern start good(moved) 0.64 missed 0.04 false-vis 0.24 re-ID(moved) 33/53 (17 fps)
+tapnextpp Tshirt_01498_000204 pattern mid   good(moved) 0.76 missed 0.04 false-vis 0.21 re-ID(moved) 14/18 (18 fps)
+tapnextpp Tshirt_01554_000215 pattern start good(moved) 0.80 missed 0.07 false-vis 0.27 re-ID(moved) 16/47 (18 fps)
+tapnextpp Tshirt_01554_000215 pattern mid   good(moved) 0.59 missed 0.10 false-vis 0.23 re-ID(moved) 13/29 (18 fps)
+tapnextpp Tshirt_01700_000234 pattern start good(moved) 0.45 missed 0.07 false-vis 0.27 re-ID(moved) 9/32 (18 fps)
+tapnextpp Tshirt_01700_000234 pattern mid   good(moved) 0.71 missed 0.05 false-vis 0.22 re-ID(moved) 14/21 (18 fps)
+tapnextpp Tshirt_01701_000235 pattern start good(moved) 0.34 missed 0.17 false-vis 0.20 re-ID(moved) 31/99 (18 fps)
+tapnextpp Tshirt_01701_000235 pattern mid   good(moved) 0.36 missed 0.24 false-vis 0.19 re-ID(moved) 5/25 (18 fps)
+tapnextpp Tshirt_01715_000236 pattern start good(moved) 0.52 missed 0.10 false-vis 0.31 re-ID(moved) 28/64 (17 fps)
+tapnextpp Tshirt_01715_000236 pattern mid   good(moved) 0.56 missed 0.06 false-vis 0.30 re-ID(moved) 12/20 (18 fps)
+tapnextpp Tshirt_01738_000237 pattern start good(moved) 0.53 missed 0.06 false-vis 0.23 re-ID(moved) 20/56 (17 fps)
+tapnextpp Tshirt_01738_000237 pattern mid   good(moved) 0.71 missed 0.09 false-vis 0.17 re-ID(moved) 6/10 (18 fps)
+tapnextpp Tshirt_01742_000238 pattern start good(moved) 0.65 missed 0.04 false-vis 0.25 re-ID(moved) 16/38 (18 fps)
+tapnextpp Tshirt_01742_000238 pattern mid   good(moved) 0.52 missed 0.09 false-vis 0.22 re-ID(moved) 14/30 (18 fps)
+tapnextpp Tshirt_01816_000244 pattern start good(moved) 0.56 missed 0.06 false-vis 0.17 re-ID(moved) 24/46 (18 fps)
+tapnextpp Tshirt_01816_000244 pattern mid   good(moved) 0.76 missed 0.04 false-vis 0.21 re-ID(moved) 17/22 (18 fps)
+tapnextpp Tshirt_01830_000246 pattern start good(moved) 0.62 missed 0.08 false-vis 0.31 re-ID(moved) 35/62 (18 fps)
+tapnextpp Tshirt_01830_000246 pattern mid   good(moved) 0.90 missed 0.06 false-vis 0.76 re-ID(moved) 54/60 (18 fps)
+tapnextpp Tshirt_01841_000249 pattern start good(moved) 0.46 missed 0.04 false-vis 0.20 re-ID(moved) 14/44 (18 fps)
+tapnextpp Tshirt_01841_000249 pattern mid   good(moved) 0.52 missed 0.20 false-vis 0.15 re-ID(moved) 9/27 (18 fps)
+tapnextpp Tshirt_01852_000252 pattern start good(moved) 0.53 missed 0.08 false-vis 0.20 re-ID(moved) 24/55 (18 fps)
+tapnextpp Tshirt_01852_000252 pattern mid   good(moved) 0.68 missed 0.08 false-vis 0.17 re-ID(moved) 19/35 (18 fps)
+tapnextpp Tshirt_01883_000256 pattern start good(moved) 0.36 missed 0.09 false-vis 0.17 re-ID(moved) 13/36 (18 fps)
+tapnextpp Tshirt_01883_000256 pattern mid   good(moved) 0.67 missed 0.10 false-vis 0.17 re-ID(moved) 18/27 (18 fps)
+tapnextpp Tshirt_01961_000261 pattern start good(moved) 0.53 missed 0.08 false-vis 0.20 re-ID(moved) 15/49 (18 fps)
+tapnextpp Tshirt_01961_000261 pattern mid   good(moved) 0.54 missed 0.08 false-vis 0.19 re-ID(moved) 24/51 (18 fps)
+tapnextpp Tshirt_02036_000263 pattern start good(moved) 0.16 missed 0.20 false-vis 0.09 re-ID(moved) 12/72 (17 fps)
+tapnextpp Tshirt_02036_000263 pattern mid   good(moved) 0.74 missed 0.05 false-vis 0.30 re-ID(moved) 30/43 (18 fps)
+tapnextpp Tshirt_02133_000272 pattern start good(moved) 0.38 missed 0.08 false-vis 0.11 re-ID(moved) 11/39 (18 fps)
+tapnextpp Tshirt_02133_000272 pattern mid   good(moved) 0.46 missed 0.31 false-vis 0.09 re-ID(moved) 7/23 (18 fps)
+tapnextpp Tshirt_02292_000292 pattern start good(moved) 0.76 missed 0.08 false-vis 0.25 re-ID(moved) 35/67 (17 fps)
+tapnextpp Tshirt_02292_000292 pattern mid   good(moved) 0.70 missed 0.06 false-vis 0.24 re-ID(moved) 15/24 (18 fps)
+tapnextpp Tshirt_02334_000297 pattern start good(moved) 0.71 missed 0.07 false-vis 0.20 re-ID(moved) 30/64 (18 fps)
+tapnextpp Tshirt_02334_000297 pattern mid   good(moved) 0.80 missed 0.06 false-vis 0.26 re-ID(moved) 29/48 (18 fps)
+tapnextpp Tshirt_02394_000305 pattern start good(moved) 0.50 missed 0.09 false-vis 0.22 re-ID(moved) 21/76 (18 fps)
+tapnextpp Tshirt_02394_000305 pattern mid   good(moved) 0.49 missed 0.09 false-vis 0.23 re-ID(moved) 16/38 (18 fps)
+tapnextpp Tshirt_02402_000306 pattern start good(moved) 0.90 missed 0.03 false-vis 0.25 re-ID(moved) 18/34 (18 fps)
+tapnextpp Tshirt_02402_000306 pattern mid   good(moved) 0.85 missed 0.04 false-vis 0.22 re-ID(moved) 14/23 (18 fps)
+tapnextpp Tshirt_02433_000309 pattern start good(moved) 0.69 missed 0.03 false-vis 0.19 re-ID(moved) 19/33 (18 fps)
+tapnextpp Tshirt_02433_000309 pattern mid   good(moved) 0.75 missed 0.06 false-vis 0.16 re-ID(moved) 18/29 (18 fps)
+tapnextpp Tshirt_02443_000310 pattern start good(moved) 0.49 missed 0.08 false-vis 0.18 re-ID(moved) 24/49 (18 fps)
+tapnextpp Tshirt_02443_000310 pattern mid   good(moved) 0.71 missed 0.15 false-vis 0.23 re-ID(moved) 10/22 (18 fps)
+tapnextpp Tshirt_02482_000314 pattern start good(moved) 0.49 missed 0.05 false-vis 0.21 re-ID(moved) 15/41 (18 fps)
+tapnextpp Tshirt_02482_000314 pattern mid   good(moved) 0.73 missed 0.13 false-vis 0.25 re-ID(moved) 5/18 (18 fps)
+tapnextpp Tshirt_02497_000317 pattern start good(moved) 0.53 missed 0.07 false-vis 0.32 re-ID(moved) 28/54 (18 fps)
+tapnextpp Tshirt_02497_000317 pattern mid   good(moved) 0.69 missed 0.04 false-vis 0.44 re-ID(moved) 16/25 (18 fps)
+tapnextpp Tshirt_02511_000323 pattern start good(moved) 0.61 missed 0.06 false-vis 0.31 re-ID(moved) 20/56 (18 fps)
+tapnextpp Tshirt_02511_000323 pattern mid   good(moved) 0.65 missed 0.07 false-vis 0.21 re-ID(moved) 16/32 (18 fps)
+tapnextpp Tshirt_02582_000330 pattern start good(moved) 0.55 missed 0.08 false-vis 0.25 re-ID(moved) 19/38 (18 fps)
+tapnextpp Tshirt_02582_000330 pattern mid   good(moved) 0.64 missed 0.05 false-vis 0.17 re-ID(moved) 11/21 (18 fps)
+tapnextpp Tshirt_02687_000342 pattern start good(moved) 0.70 missed 0.06 false-vis 0.27 re-ID(moved) 9/17 (18 fps)
+tapnextpp Tshirt_02687_000342 pattern mid   good(moved) 0.80 missed 0.04 false-vis 0.44 re-ID(moved) 7/10 (18 fps)
+tapnextpp Tshirt_02734_000349 pattern start good(moved) 0.45 missed 0.06 false-vis 0.28 re-ID(moved) 17/66 (18 fps)
+tapnextpp Tshirt_02734_000349 pattern mid   good(moved) 0.49 missed 0.09 false-vis 0.21 re-ID(moved) 20/45 (18 fps)
+tapnextpp Tshirt_02756_000352 pattern start good(moved) 0.54 missed 0.04 false-vis 0.21 re-ID(moved) 23/41 (18 fps)
+tapnextpp Tshirt_02756_000352 pattern mid   good(moved) 0.51 missed 0.05 false-vis 0.14 re-ID(moved) 23/36 (18 fps)
+tapnextpp Tshirt_02783_000354 pattern start good(moved) 0.51 missed 0.08 false-vis 0.17 re-ID(moved) 16/38 (18 fps)
+tapnextpp Tshirt_02783_000354 pattern mid   good(moved) 0.69 missed 0.06 false-vis 0.22 re-ID(moved) 21/35 (18 fps)
+tapnextpp Tshirt_02922_000362 pattern start good(moved) 0.46 missed 0.20 false-vis 0.13 re-ID(moved) 34/89 (18 fps)
+tapnextpp Tshirt_02922_000362 pattern mid   good(moved) 0.55 missed 0.18 false-vis 0.31 re-ID(moved) 12/18 (18 fps)
+tapnextpp Tshirt_02929_000363 pattern start good(moved) 0.58 missed 0.07 false-vis 0.18 re-ID(moved) 17/42 (17 fps)
+tapnextpp Tshirt_02929_000363 pattern mid   good(moved) 0.55 missed 0.06 false-vis 0.19 re-ID(moved) 14/29 (18 fps)
+tapnextpp Tshirt_02999_000371 pattern start good(moved) 0.65 missed 0.07 false-vis 0.28 re-ID(moved) 61/100 (18 fps)
+tapnextpp Tshirt_02999_000371 pattern mid   good(moved) 0.73 missed 0.04 false-vis 0.33 re-ID(moved) 48/56 (18 fps)
+tapnextpp Tshirt_03004_000372 pattern start good(moved) 0.74 missed 0.07 false-vis 0.18 re-ID(moved) 38/53 (18 fps)
+tapnextpp Tshirt_03004_000372 pattern mid   good(moved) 0.91 missed 0.08 false-vis 0.24 re-ID(moved) 36/42 (18 fps)
+tapnextpp Tshirt_03044_000380 pattern start good(moved) 0.69 missed 0.04 false-vis 0.33 re-ID(moved) 21/41 (18 fps)
+tapnextpp Tshirt_03044_000380 pattern mid   good(moved) 0.83 missed 0.04 false-vis 0.28 re-ID(moved) 30/39 (18 fps)
+tapnextpp Tshirt_03096_000386 pattern start good(moved) 0.30 missed 0.29 false-vis 0.17 re-ID(moved) 24/184 (18 fps)
+tapnextpp Tshirt_03096_000386 pattern mid   good(moved) 0.54 missed 0.18 false-vis 0.15 re-ID(moved) 12/47 (18 fps)
+tapnextpp Tshirt_03207_000396 pattern start good(moved) 0.61 missed 0.06 false-vis 0.34 re-ID(moved) 16/35 (17 fps)
+tapnextpp Tshirt_03207_000396 pattern mid   good(moved) 0.95 missed 0.04 false-vis 0.37 re-ID(moved) 6/10 (18 fps)
+tapnextpp Tshirt_03216_000398 pattern start good(moved) 0.51 missed 0.10 false-vis 0.22 re-ID(moved) 13/44 (18 fps)
+tapnextpp Tshirt_03216_000398 pattern mid   good(moved) 0.76 missed 0.06 false-vis 0.25 re-ID(moved) 29/38 (18 fps)
+tapnextpp Tshirt_03329_000411 pattern start good(moved) 0.87 missed 0.02 false-vis 0.18 re-ID(moved) 18/25 (17 fps)
+tapnextpp Tshirt_03329_000411 pattern mid   good(moved) 0.81 missed 0.06 false-vis 0.12 re-ID(moved) 13/16 (18 fps)
+tapnextpp Tshirt_03343_000413 pattern start good(moved) 0.59 missed 0.04 false-vis 0.42 re-ID(moved) 24/42 (18 fps)
+tapnextpp Tshirt_03343_000413 pattern mid   good(moved) 0.91 missed 0.06 false-vis 0.44 re-ID(moved) 8/10 (18 fps)
+tapnextpp Tshirt_03355_000417 pattern start good(moved) 0.17 missed 0.23 false-vis 0.11 re-ID(moved) 9/59 (18 fps)
+tapnextpp Tshirt_03355_000417 pattern mid   good(moved) 0.85 missed 0.06 false-vis 0.18 re-ID(moved) 6/9 (18 fps)
+tapnextpp Tshirt_03368_000418 pattern start good(moved) 0.72 missed 0.05 false-vis 0.27 re-ID(moved) 19/29 (17 fps)
+tapnextpp Tshirt_03368_000418 pattern mid   good(moved) 0.87 missed 0.11 false-vis 0.22 re-ID(moved) 4/7 (18 fps)
+tapnextpp Tshirt_03382_000420 pattern start good(moved) 0.57 missed 0.09 false-vis 0.10 re-ID(moved) 15/54 (18 fps)
+tapnextpp Tshirt_03382_000420 pattern mid   good(moved) 0.68 missed 0.13 false-vis 0.22 re-ID(moved) 15/30 (18 fps)
+tapnextpp Tshirt_03410_000424 pattern start good(moved) 0.51 missed 0.07 false-vis 0.14 re-ID(moved) 19/41 (18 fps)
+tapnextpp Tshirt_03410_000424 pattern mid   good(moved) 0.77 missed 0.04 false-vis 0.19 re-ID(moved) 29/40 (18 fps)
+tapnextpp Tshirt_03418_000425 pattern start good(moved) 0.55 missed 0.11 false-vis 0.10 re-ID(moved) 21/49 (18 fps)
+tapnextpp Tshirt_03418_000425 pattern mid   good(moved) 0.52 missed 0.13 false-vis 0.13 re-ID(moved) 0/9 (18 fps)
+tapnextpp Tshirt_03458_000429 pattern start good(moved) 0.54 missed 0.05 false-vis 0.25 re-ID(moved) 21/55 (18 fps)
+tapnextpp Tshirt_03458_000429 pattern mid   good(moved) 0.64 missed 0.07 false-vis 0.28 re-ID(moved) 17/38 (18 fps)
+tapnextpp Tshirt_03466_000431 pattern start good(moved) 0.55 missed 0.06 false-vis 0.32 re-ID(moved) 24/36 (18 fps)
+tapnextpp Tshirt_03466_000431 pattern mid   good(moved) 0.77 missed 0.04 false-vis 0.38 re-ID(moved) 21/30 (18 fps)
+tapnextpp Tshirt_03476_000433 pattern start good(moved) 0.57 missed 0.02 false-vis 0.29 re-ID(moved) 23/34 (18 fps)
+tapnextpp Tshirt_03476_000433 pattern mid   good(moved) 0.56 missed 0.09 false-vis 0.27 re-ID(moved) 10/28 (18 fps)
+tapnextpp Tshirt_03484_000434 pattern start good(moved) 0.43 missed 0.08 false-vis 0.36 re-ID(moved) 14/45 (18 fps)
+tapnextpp Tshirt_03484_000434 pattern mid   good(moved) 0.66 missed 0.08 false-vis 0.30 re-ID(moved) 23/41 (18 fps)
+tapnextpp Tshirt_03492_000437 pattern start good(moved) 0.21 missed 0.06 false-vis 0.17 re-ID(moved) 9/36 (18 fps)
+tapnextpp Tshirt_03492_000437 pattern mid   good(moved) 0.43 missed 0.07 false-vis 0.19 re-ID(moved) 8/18 (18 fps)
+tapnextpp Tshirt_03501_000439 pattern start good(moved) 0.47 missed 0.10 false-vis 0.16 re-ID(moved) 19/53 (18 fps)
+tapnextpp Tshirt_03501_000439 pattern mid   good(moved) 0.32 missed 0.12 false-vis 0.24 re-ID(moved) 6/13 (19 fps)
+tapnextpp Tshirt_03685_000457 pattern start good(moved) 0.64 missed 0.06 false-vis 0.33 re-ID(moved) 14/25 (18 fps)
+tapnextpp Tshirt_03685_000457 pattern mid   good(moved) 0.71 missed 0.04 false-vis 0.35 re-ID(moved) 11/14 (18 fps)
+tapnextpp Tshirt_03838_000478 pattern start good(moved) 0.60 missed 0.06 false-vis 0.24 re-ID(moved) 41/64 (18 fps)
+tapnextpp Tshirt_03838_000478 pattern mid   good(moved) 0.64 missed 0.10 false-vis 0.26 re-ID(moved) 31/44 (18 fps)
+tapnextpp Tshirt_03892_000485 pattern start good(moved) 0.63 missed 0.06 false-vis 0.20 re-ID(moved) 19/49 (18 fps)
+tapnextpp Tshirt_03892_000485 pattern mid   good(moved) 0.00 missed 0.96 false-vis 0.00 re-ID(moved) 0/35 (18 fps)
+tapnextpp Tshirt_03927_000493 pattern start good(moved) 0.60 missed 0.05 false-vis 0.19 re-ID(moved) 21/49 (18 fps)
+tapnextpp Tshirt_03927_000493 pattern mid   good(moved) 0.77 missed 0.13 false-vis 0.21 re-ID(moved) 9/19 (18 fps)
+tapnextpp Tshirt_03956_000497 pattern start good(moved) 0.55 missed 0.04 false-vis 0.29 re-ID(moved) 11/25 (18 fps)
+tapnextpp Tshirt_03956_000497 pattern mid   good(moved) 0.81 missed 0.06 false-vis 0.32 re-ID(moved) 3/9 (18 fps)
+tapnextpp Tshirt_03980_000501 pattern start good(moved) 0.50 missed 0.13 false-vis 0.22 re-ID(moved) 18/65 (18 fps)
+tapnextpp Tshirt_03980_000501 pattern mid   good(moved) 0.21 missed 0.22 false-vis 0.10 re-ID(moved) 4/32 (18 fps)
+tapnextpp Tshirt_04032_000508 pattern start good(moved) 0.47 missed 0.08 false-vis 0.19 re-ID(moved) 27/59 (18 fps)
+tapnextpp Tshirt_04032_000508 pattern mid   good(moved) 0.61 missed 0.08 false-vis 0.16 re-ID(moved) 14/40 (18 fps)
+tapnextpp Tshirt_04064_000514 pattern start good(moved) 0.69 missed 0.06 false-vis 0.15 re-ID(moved) 21/38 (18 fps)
+tapnextpp Tshirt_04064_000514 pattern mid   good(moved) 0.79 missed 0.05 false-vis 0.18 re-ID(moved) 26/41 (18 fps)
+tapnextpp Tshirt_04151_000528 pattern start good(moved) 0.50 missed 0.09 false-vis 0.24 re-ID(moved) 33/80 (18 fps)
+tapnextpp Tshirt_04151_000528 pattern mid   good(moved) 0.66 missed 0.10 false-vis 0.15 re-ID(moved) 20/38 (18 fps)
+tapnextpp Tshirt_04184_000530 pattern start good(moved) 0.34 missed 0.11 false-vis 0.13 re-ID(moved) 12/65 (18 fps)
+tapnextpp Tshirt_04184_000530 pattern mid   good(moved) 0.39 missed 0.21 false-vis 0.12 re-ID(moved) 8/28 (18 fps)
+tapnextpp Tshirt_04194_000531 pattern start good(moved) 0.53 missed 0.12 false-vis 0.25 re-ID(moved) 44/102 (17 fps)
+tapnextpp Tshirt_04194_000531 pattern mid   good(moved) 0.70 missed 0.04 false-vis 0.29 re-ID(moved) 14/18 (18 fps)
+tapnextpp Tshirt_04244_000536 pattern start good(moved) 0.55 missed 0.08 false-vis 0.19 re-ID(moved) 27/58 (18 fps)
+tapnextpp Tshirt_04244_000536 pattern mid   good(moved) 0.60 missed 0.05 false-vis 0.21 re-ID(moved) 14/32 (18 fps)
+tapnextpp Tshirt_04255_000538 pattern start good(moved) 0.72 missed 0.07 false-vis 0.36 re-ID(moved) 26/55 (18 fps)
+tapnextpp Tshirt_04255_000538 pattern mid   good(moved) 0.87 missed 0.04 false-vis 0.30 re-ID(moved) 21/30 (18 fps)
+tapnextpp Tshirt_04345_000543 pattern start good(moved) 0.83 missed 0.05 false-vis 0.31 re-ID(moved) 7/26 (18 fps)
+tapnextpp Tshirt_04345_000543 pattern mid   good(moved) 0.74 missed 0.05 false-vis 0.48 re-ID(moved) 11/21 (18 fps)
+tapnextpp Tshirt_04525_000570 pattern start good(moved) 0.34 missed 0.05 false-vis 0.25 re-ID(moved) 15/32 (18 fps)
+tapnextpp Tshirt_04525_000570 pattern mid   good(moved) 0.49 missed 0.05 false-vis 0.44 re-ID(moved) 15/21 (18 fps)
+tapnextpp Tshirt_04527_000571 pattern start good(moved) 0.80 missed 0.05 false-vis 0.13 re-ID(moved) 29/42 (18 fps)
+tapnextpp Tshirt_04527_000571 pattern mid   good(moved) 0.65 missed 0.07 false-vis 0.22 re-ID(moved) 11/18 (18 fps)
+tapnextpp Tshirt_04529_000572 pattern start good(moved) 0.57 missed 0.04 false-vis 0.19 re-ID(moved) 20/36 (18 fps)
+tapnextpp Tshirt_04529_000572 pattern mid   good(moved) 0.70 missed 0.05 false-vis 0.22 re-ID(moved) 16/29 (18 fps)
+tapnextpp Tshirt_04562_000580 pattern start good(moved) 0.46 missed 0.07 false-vis 0.15 re-ID(moved) 20/53 (18 fps)
+tapnextpp Tshirt_04562_000580 pattern mid   good(moved) 0.61 missed 0.08 false-vis 0.21 re-ID(moved) 23/43 (18 fps)
+tapnextpp Tshirt_04569_000582 pattern start good(moved) 0.57 missed 0.10 false-vis 0.16 re-ID(moved) 41/80 (17 fps)
+tapnextpp Tshirt_04569_000582 pattern mid   good(moved) 0.59 missed 0.10 false-vis 0.23 re-ID(moved) 3/14 (18 fps)
+tapnextpp Tshirt_04571_000584 pattern start good(moved) 0.50 missed 0.09 false-vis 0.26 re-ID(moved) 9/32 (18 fps)
+tapnextpp Tshirt_04571_000584 pattern mid   good(moved) 0.60 missed 0.10 false-vis 0.20 re-ID(moved) 19/36 (18 fps)
+tapnextpp Tshirt_04587_000586 pattern start good(moved) 0.49 missed 0.10 false-vis 0.25 re-ID(moved) 23/48 (18 fps)
+tapnextpp Tshirt_04587_000586 pattern mid   good(moved) 0.45 missed 0.12 false-vis 0.15 re-ID(moved) 4/8 (19 fps)
+tapnextpp Tshirt_04602_000589 pattern start good(moved) 0.39 missed 0.07 false-vis 0.25 re-ID(moved) 6/21 (18 fps)
+tapnextpp Tshirt_04602_000589 pattern mid   good(moved) 0.77 missed 0.05 false-vis 0.24 re-ID(moved) 12/18 (18 fps)
+tapnextpp Tshirt_04645_000597 pattern start good(moved) 0.49 missed 0.10 false-vis 0.08 re-ID(moved) 23/57 (18 fps)
+tapnextpp Tshirt_04645_000597 pattern mid   good(moved) 0.53 missed 0.12 false-vis 0.13 re-ID(moved) 6/16 (18 fps)
+tapnextpp Tshirt_04721_000607 pattern start good(moved) 0.31 missed 0.10 false-vis 0.14 re-ID(moved) 12/49 (18 fps)
+tapnextpp Tshirt_04721_000607 pattern mid   good(moved) 0.42 missed 0.12 false-vis 0.12 re-ID(moved) 6/23 (18 fps)
+tapnextpp Tshirt_04733_000610 pattern start good(moved) 0.81 missed 0.05 false-vis 0.40 re-ID(moved) 14/24 (18 fps)
+tapnextpp Tshirt_04733_000610 pattern mid   good(moved) 0.85 missed 0.03 false-vis 0.43 re-ID(moved) 7/13 (18 fps)
+tapnextpp Tshirt_04738_000613 pattern start good(moved) 0.42 missed 0.09 false-vis 0.09 re-ID(moved) 11/51 (18 fps)
+tapnextpp Tshirt_04738_000613 pattern mid   good(moved) 0.41 missed 0.11 false-vis 0.17 re-ID(moved) 6/22 (19 fps)
+tapnextpp Tshirt_04759_000615 pattern start good(moved) 0.58 missed 0.05 false-vis 0.26 re-ID(moved) 31/59 (18 fps)
+tapnextpp Tshirt_04759_000615 pattern mid   good(moved) 0.72 missed 0.11 false-vis 0.19 re-ID(moved) 27/36 (18 fps)
+tapnextpp Tshirt_04774_000617 pattern start good(moved) 0.50 missed 0.10 false-vis 0.15 re-ID(moved) 16/42 (18 fps)
+tapnextpp Tshirt_04774_000617 pattern mid   good(moved) 0.70 missed 0.08 false-vis 0.18 re-ID(moved) 13/22 (18 fps)
+tapnextpp Tshirt_04869_000626 pattern start good(moved) 0.78 missed 0.03 false-vis 0.29 re-ID(moved) 38/48 (18 fps)
+tapnextpp Tshirt_04869_000626 pattern mid   good(moved) 0.92 missed 0.01 false-vis 0.31 re-ID(moved) 13/19 (18 fps)
+tapnextpp Tshirt_04876_000627 pattern start good(moved) 0.64 missed 0.13 false-vis 0.19 re-ID(moved) 23/41 (18 fps)
+tapnextpp Tshirt_04876_000627 pattern mid   good(moved) 0.74 missed 0.08 false-vis 0.17 re-ID(moved) 14/25 (18 fps)
+tapnextpp Tshirt_04956_000637 pattern start good(moved) 0.39 missed 0.08 false-vis 0.22 re-ID(moved) 23/85 (18 fps)
+tapnextpp Tshirt_04956_000637 pattern mid   good(moved) 0.59 missed 0.09 false-vis 0.31 re-ID(moved) 21/38 (18 fps)
+tapnextpp Tshirt_04975_000640 pattern start good(moved) 0.66 missed 0.13 false-vis 0.16 re-ID(moved) 40/77 (18 fps)
+tapnextpp Tshirt_04975_000640 pattern mid   good(moved) 0.69 missed 0.20 false-vis 0.16 re-ID(moved) 21/45 (18 fps)
+tapnextpp Tshirt_05035_000644 pattern start good(moved) 0.59 missed 0.06 false-vis 0.37 re-ID(moved) 19/29 (18 fps)
+tapnextpp Tshirt_05035_000644 pattern mid   good(moved) 0.71 missed 0.29 false-vis 0.28 re-ID(moved) 2/15 (18 fps)
+tapnextpp Tshirt_05056_000648 pattern start good(moved) 0.27 missed 0.12 false-vis 0.13 re-ID(moved) 13/56 (17 fps)
+tapnextpp Tshirt_05056_000648 pattern mid   good(moved) 0.70 missed 0.08 false-vis 0.24 re-ID(moved) 3/11 (19 fps)
+tapnextpp Tshirt_05072_000650 pattern start good(moved) 0.53 missed 0.06 false-vis 0.33 re-ID(moved) 11/30 (18 fps)
+tapnextpp Tshirt_05072_000650 pattern mid   good(moved) 0.64 missed 0.05 false-vis 0.40 re-ID(moved) 7/16 (18 fps)
+tapnextpp Tshirt_05125_000661 pattern start good(moved) 0.65 missed 0.06 false-vis 0.31 re-ID(moved) 15/24 (18 fps)
+tapnextpp Tshirt_05125_000661 pattern mid   good(moved) 0.52 missed 0.12 false-vis 0.26 re-ID(moved) 12/22 (18 fps)
+tapnextpp Tshirt_05203_000668 pattern start good(moved) 0.56 missed 0.09 false-vis 0.17 re-ID(moved) 24/50 (18 fps)
+tapnextpp Tshirt_05203_000668 pattern mid   good(moved) 0.60 missed 0.11 false-vis 0.24 re-ID(moved) 2/17 (18 fps)
+tapnextpp Tshirt_05224_000674 pattern start good(moved) 0.23 missed 0.08 false-vis 0.20 re-ID(moved) 11/34 (18 fps)
+tapnextpp Tshirt_05224_000674 pattern mid   good(moved) 0.48 missed 0.14 false-vis 0.20 re-ID(moved) 10/25 (18 fps)
+tapnextpp Tshirt_05225_000675 pattern start good(moved) 0.51 missed 0.07 false-vis 0.18 re-ID(moved) 13/38 (18 fps)
+tapnextpp Tshirt_05225_000675 pattern mid   good(moved) 0.74 missed 0.06 false-vis 0.15 re-ID(moved) 16/28 (18 fps)
+tapnextpp Tshirt_05298_000689 pattern start good(moved) 0.36 missed 0.09 false-vis 0.17 re-ID(moved) 9/40 (18 fps)
+tapnextpp Tshirt_05298_000689 pattern mid   good(moved) 0.60 missed 0.16 false-vis 0.22 re-ID(moved) 10/20 (18 fps)
+tapnextpp Tshirt_05370_000692 pattern start good(moved) 0.33 missed 0.17 false-vis 0.17 re-ID(moved) 11/70 (17 fps)
+tapnextpp Tshirt_05370_000692 pattern mid   good(moved) 0.76 missed 0.08 false-vis 0.35 re-ID(moved) 12/18 (18 fps)
+tapnextpp Tshirt_05375_000694 pattern start good(moved) 0.41 missed 0.15 false-vis 0.20 re-ID(moved) 14/45 (18 fps)
+tapnextpp Tshirt_05375_000694 pattern mid   good(moved) 0.96 missed 0.06 false-vis 0.36 re-ID(moved) 17/20 (18 fps)
+tapnextpp Tshirt_05399_000699 pattern start good(moved) 0.64 missed 0.09 false-vis 0.22 re-ID(moved) 30/64 (18 fps)
+tapnextpp Tshirt_05399_000699 pattern mid   good(moved) 0.72 missed 0.14 false-vis 0.22 re-ID(moved) 23/32 (18 fps)
+tapnextpp Tshirt_05411_000700 pattern start good(moved) 0.50 missed 0.06 false-vis 0.28 re-ID(moved) 24/41 (17 fps)
+tapnextpp Tshirt_05411_000700 pattern mid   good(moved) 0.65 missed 0.04 false-vis 0.18 re-ID(moved) 3/7 (18 fps)
+tapnextpp Tshirt_05445_000708 pattern start good(moved) 0.27 missed 0.22 false-vis 0.12 re-ID(moved) 31/147 (17 fps)
+tapnextpp Tshirt_05445_000708 pattern mid   good(moved) 0.43 missed 0.19 false-vis 0.20 re-ID(moved) 13/33 (18 fps)
+tapnextpp Tshirt_05509_000715 pattern start good(moved) 0.65 missed 0.05 false-vis 0.15 re-ID(moved) 26/49 (17 fps)
+tapnextpp Tshirt_05509_000715 pattern mid   good(moved) 0.78 missed 0.12 false-vis 0.06 re-ID(moved) 4/12 (19 fps)
+tapnextpp Tshirt_05569_000721 pattern start good(moved) 0.38 missed 0.07 false-vis 0.22 re-ID(moved) 19/51 (18 fps)
+tapnextpp Tshirt_05569_000721 pattern mid   good(moved) 0.71 missed 0.04 false-vis 0.32 re-ID(moved) 12/23 (18 fps)
+tapnextpp Tshirt_05594_000724 pattern start good(moved) 0.16 missed 0.23 false-vis 0.10 re-ID(moved) 19/97 (17 fps)
+tapnextpp Tshirt_05594_000724 pattern mid   good(moved) 0.25 missed 0.19 false-vis 0.17 re-ID(moved) 8/27 (18 fps)
+tapnextpp Tshirt_05661_000733 pattern start good(moved) 0.63 missed 0.03 false-vis 0.42 re-ID(moved) 33/58 (17 fps)
+tapnextpp Tshirt_05661_000733 pattern mid   good(moved) 0.35 missed 0.09 false-vis 0.37 re-ID(moved) 8/11 (18 fps)
+tapnextpp Tshirt_05677_000738 pattern start good(moved) 0.48 missed 0.03 false-vis 0.27 re-ID(moved) 26/47 (17 fps)
+tapnextpp Tshirt_05677_000738 pattern mid   good(moved) 0.65 missed 0.04 false-vis 0.27 re-ID(moved) 9/11 (18 fps)
+tapnextpp Tshirt_05681_000739 pattern start good(moved) 0.60 missed 0.06 false-vis 0.16 re-ID(moved) 30/58 (18 fps)
+tapnextpp Tshirt_05681_000739 pattern mid   good(moved) 0.73 missed 0.12 false-vis 0.18 re-ID(moved) 18/34 (18 fps)
+tapnextpp Tshirt_05683_000740 pattern start good(moved) 0.55 missed 0.05 false-vis 0.28 re-ID(moved) 19/31 (18 fps)
+tapnextpp Tshirt_05683_000740 pattern mid   good(moved) 0.47 missed 0.04 false-vis 0.23 re-ID(moved) 11/18 (18 fps)
+tapnextpp Tshirt_05703_000743 pattern start good(moved) 0.67 missed 0.08 false-vis 0.25 re-ID(moved) 22/58 (18 fps)
+tapnextpp Tshirt_05703_000743 pattern mid   good(moved) 0.65 missed 0.09 false-vis 0.24 re-ID(moved) 27/42 (18 fps)
+tapnextpp Tshirt_05748_000748 pattern start good(moved) 0.65 missed 0.08 false-vis 0.18 re-ID(moved) 25/71 (18 fps)
+tapnextpp Tshirt_05748_000748 pattern mid   good(moved) 0.64 missed 0.14 false-vis 0.31 re-ID(moved) 10/39 (18 fps)
+tapnextpp Tshirt_05763_000750 pattern start good(moved) 0.43 missed 0.10 false-vis 0.19 re-ID(moved) 15/49 (17 fps)
+tapnextpp Tshirt_05763_000750 pattern mid   good(moved) 0.63 missed 0.10 false-vis 0.17 re-ID(moved) 12/32 (18 fps)
+tapnextpp Tshirt_05778_000751 pattern start good(moved) 0.50 missed 0.06 false-vis 0.24 re-ID(moved) 35/55 (18 fps)
+tapnextpp Tshirt_05778_000751 pattern mid   good(moved) 0.51 missed 0.28 false-vis 0.08 re-ID(moved) 6/17 (18 fps)
+tapnextpp Tshirt_05816_000753 pattern start good(moved) 0.67 missed 0.08 false-vis 0.19 re-ID(moved) 17/52 (18 fps)
+tapnextpp Tshirt_05816_000753 pattern mid   good(moved) 0.82 missed 0.07 false-vis 0.24 re-ID(moved) 27/39 (18 fps)
+tapnextpp Tshirt_05820_000754 pattern start good(moved) 0.32 missed 0.08 false-vis 0.14 re-ID(moved) 5/25 (18 fps)
+tapnextpp Tshirt_05820_000754 pattern mid   good(moved) 0.81 missed 0.04 false-vis 0.22 re-ID(moved) 9/13 (18 fps)
+tapnextpp Tshirt_05828_000756 pattern start good(moved) 0.46 missed 0.12 false-vis 0.17 re-ID(moved) 12/38 (18 fps)
+tapnextpp Tshirt_05828_000756 pattern mid   good(moved) 0.68 missed 0.13 false-vis 0.16 re-ID(moved) 18/30 (18 fps)
+tapnextpp Tshirt_05831_000757 pattern start good(moved) 0.74 missed 0.08 false-vis 0.21 re-ID(moved) 16/34 (18 fps)
+tapnextpp Tshirt_05831_000757 pattern mid   good(moved) 0.73 missed 0.12 false-vis 0.32 re-ID(moved) 17/30 (18 fps)
+tapnextpp Tshirt_05919_000765 pattern start good(moved) 0.55 missed 0.05 false-vis 0.35 re-ID(moved) 20/35 (18 fps)
+tapnextpp Tshirt_05919_000765 pattern mid   good(moved) 0.57 missed 0.31 false-vis 0.30 re-ID(moved) 5/19 (18 fps)
+tapnextpp Tshirt_05927_000767 pattern start good(moved) 0.42 missed 0.05 false-vis 0.30 re-ID(moved) 22/69 (18 fps)
+tapnextpp Tshirt_05927_000767 pattern mid   good(moved) 0.41 missed 0.17 false-vis 0.26 re-ID(moved) 20/59 (18 fps)
+tapnextpp Tshirt_05967_000768 pattern start good(moved) 0.45 missed 0.07 false-vis 0.21 re-ID(moved) 25/47 (18 fps)
+tapnextpp Tshirt_05967_000768 pattern mid   good(moved) 0.75 missed 0.08 false-vis 0.23 re-ID(moved) 6/14 (18 fps)
+tapnextpp Tshirt_05991_000770 pattern start good(moved) 0.65 missed 0.06 false-vis 0.30 re-ID(moved) 32/56 (14 fps)
+tapnextpp Tshirt_05991_000770 pattern mid   good(moved) 0.61 missed 0.10 false-vis 0.20 re-ID(moved) 36/65 (14 fps)
+tapnextpp Tshirt_06008_000772 pattern start good(moved) 0.31 missed 0.09 false-vis 0.26 re-ID(moved) 19/56 (14 fps)
+tapnextpp Tshirt_06008_000772 pattern mid   good(moved) 0.88 missed 0.08 false-vis 0.32 re-ID(moved) 10/13 (16 fps)
+tapnextpp Tshirt_06063_000782 pattern start good(moved) 0.24 missed 0.12 false-vis 0.16 re-ID(moved) 20/70 (18 fps)
+tapnextpp Tshirt_06063_000782 pattern mid   good(moved) 0.55 missed 0.07 false-vis 0.12 re-ID(moved) 11/18 (18 fps)
+tapnextpp Tshirt_06068_000783 pattern start good(moved) 0.42 missed 0.07 false-vis 0.26 re-ID(moved) 22/80 (18 fps)
+tapnextpp Tshirt_06068_000783 pattern mid   good(moved) 0.57 missed 0.10 false-vis 0.17 re-ID(moved) 16/49 (18 fps)
+tapnextpp Tshirt_06075_000785 pattern start good(moved) 0.66 missed 0.07 false-vis 0.25 re-ID(moved) 34/68 (18 fps)
+tapnextpp Tshirt_06075_000785 pattern mid   good(moved) 0.74 missed 0.10 false-vis 0.26 re-ID(moved) 40/58 (18 fps)
+tapnextpp Tshirt_06098_000788 pattern start good(moved) 0.65 missed 0.08 false-vis 0.22 re-ID(moved) 31/69 (17 fps)
+tapnextpp Tshirt_06098_000788 pattern mid   good(moved) 0.65 missed 0.09 false-vis 0.23 re-ID(moved) 23/47 (18 fps)
+tapnextpp Tshirt_06184_000796 pattern start good(moved) 0.45 missed 0.14 false-vis 0.08 re-ID(moved) 21/81 (17 fps)
+tapnextpp Tshirt_06184_000796 pattern mid   good(moved) 0.52 missed 0.14 false-vis 0.09 re-ID(moved) 9/17 (18 fps)
+tapnextpp Tshirt_06203_000801 pattern start good(moved) 0.40 missed 0.11 false-vis 0.21 re-ID(moved) 29/78 (14 fps)
+tapnextpp Tshirt_06203_000801 pattern mid   good(moved) 0.61 missed 0.26 false-vis 0.11 re-ID(moved) 10/34 (15 fps)
+tapnextpp Tshirt_06217_000803 pattern start good(moved) 0.73 missed 0.03 false-vis 0.30 re-ID(moved) 24/34 (17 fps)
+tapnextpp Tshirt_06217_000803 pattern mid   good(moved) 0.57 missed 0.14 false-vis 0.18 re-ID(moved) 3/6 (18 fps)
+tapnextpp Tshirt_06237_000805 pattern start good(moved) 0.72 missed 0.03 false-vis 0.48 re-ID(moved) 7/19 (17 fps)
+tapnextpp Tshirt_06237_000805 pattern mid   good(moved) 0.67 missed 0.25 false-vis 0.23 re-ID(moved) 11/20 (17 fps)
+tapnextpp Tshirt_06238_000806 pattern start good(moved) 0.66 missed 0.04 false-vis 0.16 re-ID(moved) 31/52 (16 fps)
+tapnextpp Tshirt_06238_000806 pattern mid   good(moved) 0.70 missed 0.08 false-vis 0.22 re-ID(moved) 6/15 (15 fps)
+tapnextpp Tshirt_06240_000807 pattern start good(moved) 0.45 missed 0.15 false-vis 0.27 re-ID(moved) 37/106 (14 fps)
+tapnextpp Tshirt_06240_000807 pattern mid   good(moved) 0.51 missed 0.14 false-vis 0.26 re-ID(moved) 3/18 (15 fps)
+tapnextpp Tshirt_06291_000810 pattern start good(moved) 0.63 missed 0.09 false-vis 0.15 re-ID(moved) 18/50 (15 fps)
+tapnextpp Tshirt_06291_000810 pattern mid   good(moved) 0.65 missed 0.10 false-vis 0.22 re-ID(moved) 28/47 (18 fps)
+tapnextpp Tshirt_06393_000822 pattern start good(moved) 0.70 missed 0.07 false-vis 0.26 re-ID(moved) 16/42 (17 fps)
+tapnextpp Tshirt_06393_000822 pattern mid   good(moved) 0.84 missed 0.05 false-vis 0.41 re-ID(moved) 22/31 (15 fps)
+tapnextpp Tshirt_06486_000831 pattern start good(moved) 0.70 missed 0.08 false-vis 0.33 re-ID(moved) 43/96 (17 fps)
+tapnextpp Tshirt_06486_000831 pattern mid   good(moved) 0.61 missed 0.12 false-vis 0.37 re-ID(moved) 28/50 (16 fps)
+tapnextpp Tshirt_06499_000833 pattern start good(moved) 0.62 missed 0.08 false-vis 0.21 re-ID(moved) 30/67 (15 fps)
+tapnextpp Tshirt_06499_000833 pattern mid   good(moved) 0.56 missed 0.14 false-vis 0.20 re-ID(moved) 16/39 (14 fps)
+tapnextpp Tshirt_06533_000836 pattern start good(moved) 0.60 missed 0.07 false-vis 0.08 re-ID(moved) 26/51 (14 fps)
+tapnextpp Tshirt_06533_000836 pattern mid   good(moved) 0.40 missed 0.10 false-vis 0.14 re-ID(moved) 7/18 (14 fps)
+tapnextpp Tshirt_06712_000860 pattern start good(moved) 0.68 missed 0.10 false-vis 0.21 re-ID(moved) 30/103 (16 fps)
+tapnextpp Tshirt_06712_000860 pattern mid   good(moved) 0.81 missed 0.06 false-vis 0.37 re-ID(moved) 44/60 (17 fps)
+tapnextpp Tshirt_06779_000870 pattern start good(moved) 0.24 missed 0.29 false-vis 0.13 re-ID(moved) 26/181 (14 fps)
+tapnextpp Tshirt_06779_000870 pattern mid   good(moved) 0.43 missed 0.34 false-vis 0.10 re-ID(moved) 8/29 (14 fps)
+tapnextpp Tshirt_06842_000878 pattern start good(moved) 0.82 missed 0.06 false-vis 0.19 re-ID(moved) 34/69 (15 fps)
+tapnextpp Tshirt_06842_000878 pattern mid   good(moved) 0.51 missed 0.13 false-vis 0.14 re-ID(moved) 26/55 (15 fps)
+tapnextpp Tshirt_06843_000879 pattern start good(moved) 0.48 missed 0.08 false-vis 0.28 re-ID(moved) 15/41 (13 fps)
+tapnextpp Tshirt_06843_000879 pattern mid   good(moved) 0.68 missed 0.06 false-vis 0.21 re-ID(moved) 13/26 (13 fps)
+tapnextpp Tshirt_06852_000881 pattern start good(moved) 0.81 missed 0.07 false-vis 0.10 re-ID(moved) 19/48 (14 fps)
+tapnextpp Tshirt_06852_000881 pattern mid   good(moved) 0.83 missed 0.04 false-vis 0.28 re-ID(moved) 16/19 (14 fps)
+tapnextpp Tshirt_06863_000884 pattern start good(moved) 0.41 missed 0.08 false-vis 0.22 re-ID(moved) 15/36 (14 fps)
+tapnextpp Tshirt_06863_000884 pattern mid   good(moved) 0.22 missed 0.09 false-vis 0.20 re-ID(moved) 6/15 (14 fps)
+tapnextpp Tshirt_06864_000885 pattern start good(moved) 0.75 missed 0.05 false-vis 0.22 re-ID(moved) 29/42 (14 fps)
+tapnextpp Tshirt_06864_000885 pattern mid   good(moved) 0.64 missed 0.05 false-vis 0.19 re-ID(moved) 14/23 (14 fps)
+tapnextpp Tshirt_06934_000899 pattern start good(moved) 0.57 missed 0.08 false-vis 0.28 re-ID(moved) 32/67 (14 fps)
+tapnextpp Tshirt_06934_000899 pattern mid   good(moved) 0.61 missed 0.12 false-vis 0.25 re-ID(moved) 26/44 (14 fps)
+tapnextpp Tshirt_07062_000917 pattern start good(moved) 0.50 missed 0.15 false-vis 0.18 re-ID(moved) 20/58 (14 fps)
+tapnextpp Tshirt_07062_000917 pattern mid   good(moved) 0.63 missed 0.17 false-vis 0.15 re-ID(moved) 11/32 (14 fps)
+tapnextpp Tshirt_07101_000920 pattern start good(moved) 0.52 missed 0.08 false-vis 0.18 re-ID(moved) 19/42 (17 fps)
+tapnextpp Tshirt_07101_000920 pattern mid   good(moved) 0.77 missed 0.04 false-vis 0.19 re-ID(moved) 23/33 (18 fps)
+tapnextpp Tshirt_07135_000924 pattern start good(moved) 0.64 missed 0.05 false-vis 0.23 re-ID(moved) 30/51 (18 fps)
+tapnextpp Tshirt_07135_000924 pattern mid   good(moved) 0.80 missed 0.06 false-vis 0.26 re-ID(moved) 27/48 (15 fps)
+tapnextpp Tshirt_07178_000930 pattern start good(moved) 0.41 missed 0.10 false-vis 0.15 re-ID(moved) 13/61 (14 fps)
+tapnextpp Tshirt_07178_000930 pattern mid   good(moved) 0.27 missed 0.14 false-vis 0.12 re-ID(moved) 9/39 (15 fps)
+tapnextpp Tshirt_07191_000932 pattern start good(moved) 0.69 missed 0.07 false-vis 0.20 re-ID(moved) 30/57 (14 fps)
+tapnextpp Tshirt_07191_000932 pattern mid   good(moved) 0.80 missed 0.07 false-vis 0.30 re-ID(moved) 34/37 (14 fps)
+tapnextpp Tshirt_07256_000940 pattern start good(moved) 0.54 missed 0.06 false-vis 0.35 re-ID(moved) 13/40 (13 fps)
+tapnextpp Tshirt_07256_000940 pattern mid   good(moved) 0.71 missed 0.06 false-vis 0.31 re-ID(moved) 23/35 (14 fps)
+tapnextpp Tshirt_07318_000948 pattern start good(moved) 0.43 missed 0.14 false-vis 0.24 re-ID(moved) 23/64 (14 fps)
+tapnextpp Tshirt_07318_000948 pattern mid   good(moved) 0.44 missed 0.14 false-vis 0.19 re-ID(moved) 9/30 (14 fps)
+tapnextpp Tshirt_07455_000966 pattern start good(moved) 0.78 missed 0.09 false-vis 0.19 re-ID(moved) 25/41 (14 fps)
+tapnextpp Tshirt_07455_000966 pattern mid   good(moved) 0.30 missed 0.20 false-vis 0.12 re-ID(moved) 4/14 (14 fps)
+tapnextpp Tshirt_07457_000967 pattern start good(moved) 0.23 missed 0.15 false-vis 0.11 re-ID(moved) 5/57 (15 fps)
+tapnextpp Tshirt_07457_000967 pattern mid   good(moved) 0.46 missed 0.44 false-vis 0.12 re-ID(moved) 4/23 (14 fps)
+tapnextpp Tshirt_07466_000969 pattern start good(moved) 0.41 missed 0.06 false-vis 0.29 re-ID(moved) 21/36 (16 fps)
+tapnextpp Tshirt_07466_000969 pattern mid   good(moved) 0.73 missed 0.02 false-vis 0.25 re-ID(moved) 20/28 (14 fps)
+tapnextpp Tshirt_07484_000974 pattern start good(moved) 0.70 missed 0.06 false-vis 0.23 re-ID(moved) 27/46 (13 fps)
+tapnextpp Tshirt_07484_000974 pattern mid   good(moved) 0.40 missed 0.15 false-vis 0.11 re-ID(moved) 8/24 (14 fps)
+tapnextpp Tshirt_07488_000976 pattern start good(moved) 0.41 missed 0.11 false-vis 0.12 re-ID(moved) 19/47 (14 fps)
+tapnextpp Tshirt_07488_000976 pattern mid   good(moved) 0.68 missed 0.03 false-vis 0.38 re-ID(moved) 10/22 (14 fps)
+tapnextpp Tshirt_07545_000982 pattern start good(moved) 0.66 missed 0.04 false-vis 0.35 re-ID(moved) 32/42 (15 fps)
+tapnextpp Tshirt_07545_000982 pattern mid   good(moved) 0.91 missed 0.04 false-vis 0.26 re-ID(moved) 4/5 (14 fps)
+tapnextpp Tshirt_07569_000985 pattern start good(moved) 0.53 missed 0.08 false-vis 0.19 re-ID(moved) 21/57 (14 fps)
+tapnextpp Tshirt_07569_000985 pattern mid   good(moved) 0.53 missed 0.06 false-vis 0.26 re-ID(moved) 17/39 (15 fps)
+tapnextpp Tshirt_07619_000989 pattern start good(moved) 0.33 missed 0.08 false-vis 0.17 re-ID(moved) 8/46 (14 fps)
+tapnextpp Tshirt_07619_000989 pattern mid   good(moved) 0.78 missed 0.22 false-vis 0.25 re-ID(moved) 12/21 (14 fps)
+tapnextpp Tshirt_07639_000990 pattern start good(moved) 0.67 missed 0.08 false-vis 0.23 re-ID(moved) 27/57 (15 fps)
+tapnextpp Tshirt_07639_000990 pattern mid   good(moved) 0.71 missed 0.04 false-vis 0.26 re-ID(moved) 25/43 (15 fps)
+obs Tshirt_00037_000005: 2 runs
+obs Tshirt_00138_000017: 2 runs
+obs Tshirt_00150_000020: 2 runs
+obs Tshirt_00152_000021: 2 runs
+obs Tshirt_00193_000028: 2 runs
+obs Tshirt_00333_000047: 2 runs
+obs Tshirt_00372_000050: 2 runs
+obs Tshirt_00421_000056: 2 runs
+obs Tshirt_00425_000057: 2 runs
+obs Tshirt_00495_000065: 2 runs
+obs Tshirt_00497_000066: 2 runs
+obs Tshirt_00519_000068: 2 runs
+obs Tshirt_00546_000073: 2 runs
+obs Tshirt_00589_000079: 2 runs
+obs Tshirt_00686_000091: 2 runs
+obs Tshirt_00689_000092: 2 runs
+obs Tshirt_00711_000095: 2 runs
+obs Tshirt_00742_000098: 2 runs
+obs Tshirt_00795_000107: 2 runs
+obs Tshirt_00918_000123: 2 runs
+obs Tshirt_00920_000124: 2 runs
+obs Tshirt_00922_000125: 2 runs
+obs Tshirt_00957_000127: 2 runs
+obs Tshirt_01028_000132: 2 runs
+obs Tshirt_01063_000140: 2 runs
+obs Tshirt_01162_000149: 2 runs
+obs Tshirt_01163_000150: 2 runs
+obs Tshirt_01240_000158: 2 runs
+obs Tshirt_01256_000162: 2 runs
+obs Tshirt_01272_000165: 2 runs
+obs Tshirt_01276_000167: 2 runs
+obs Tshirt_01397_000186: 2 runs
+obs Tshirt_01406_000187: 2 runs
+obs Tshirt_01450_000193: 2 runs
+obs Tshirt_01494_000203: 2 runs
+obs Tshirt_01498_000204: 2 runs
+obs Tshirt_01554_000215: 2 runs
+obs Tshirt_01700_000234: 2 runs
+obs Tshirt_01701_000235: 2 runs
+obs Tshirt_01715_000236: 2 runs
+obs Tshirt_01738_000237: 2 runs
+obs Tshirt_01742_000238: 2 runs
+obs Tshirt_01816_000244: 2 runs
+obs Tshirt_01830_000246: 2 runs
+obs Tshirt_01841_000249: 2 runs
+obs Tshirt_01852_000252: 2 runs
+obs Tshirt_01883_000256: 2 runs
+obs Tshirt_01961_000261: 2 runs
+obs Tshirt_02036_000263: 2 runs
+obs Tshirt_02133_000272: 2 runs
+obs Tshirt_02292_000292: 2 runs
+obs Tshirt_02334_000297: 2 runs
+obs Tshirt_02350_000298: 2 runs
+obs Tshirt_02394_000305: 2 runs
+obs Tshirt_02402_000306: 2 runs
+obs Tshirt_02433_000309: 2 runs
+obs Tshirt_02443_000310: 2 runs
+obs Tshirt_02482_000314: 2 runs
+obs Tshirt_02497_000317: 2 runs
+obs Tshirt_02511_000323: 2 runs
+obs Tshirt_02582_000330: 2 runs
+obs Tshirt_02687_000342: 2 runs
+obs Tshirt_02734_000349: 2 runs
+obs Tshirt_02756_000352: 2 runs
+obs Tshirt_02783_000354: 2 runs
+obs Tshirt_02796_000355: 2 runs
+obs Tshirt_02922_000362: 2 runs
+obs Tshirt_02929_000363: 2 runs
+obs Tshirt_02999_000371: 2 runs
+obs Tshirt_03004_000372: 2 runs
+obs Tshirt_03044_000380: 2 runs
+obs Tshirt_03079_000384: 2 runs
+obs Tshirt_03096_000386: 2 runs
+obs Tshirt_03132_000389: 2 runs
+obs Tshirt_03207_000396: 2 runs
+obs Tshirt_03216_000398: 2 runs
+obs Tshirt_03329_000411: 2 runs
+obs Tshirt_03343_000413: 2 runs
+obs Tshirt_03355_000417: 2 runs
+obs Tshirt_03368_000418: 2 runs
+obs Tshirt_03382_000420: 2 runs
+obs Tshirt_03410_000424: 2 runs
+obs Tshirt_03418_000425: 2 runs
+obs Tshirt_03458_000429: 2 runs
+obs Tshirt_03466_000431: 2 runs
+obs Tshirt_03476_000433: 2 runs
+obs Tshirt_03484_000434: 2 runs
+obs Tshirt_03492_000437: 2 runs
+obs Tshirt_03501_000439: 2 runs
+obs Tshirt_03685_000457: 2 runs
+obs Tshirt_03838_000478: 2 runs
+obs Tshirt_03846_000479: 2 runs
+obs Tshirt_03892_000485: 2 runs
+obs Tshirt_03919_000491: 2 runs
+obs Tshirt_03927_000493: 2 runs
+obs Tshirt_03956_000497: 2 runs
+obs Tshirt_03980_000501: 2 runs
+obs Tshirt_03983_000502: 2 runs
+obs Tshirt_04032_000508: 2 runs
+obs Tshirt_04064_000514: 2 runs
+obs Tshirt_04151_000528: 2 runs
+obs Tshirt_04184_000530: 2 runs
+obs Tshirt_04194_000531: 2 runs
+obs Tshirt_04244_000536: 2 runs
+obs Tshirt_04255_000538: 2 runs
+obs Tshirt_04345_000543: 2 runs
+obs Tshirt_04466_000557: 2 runs
+obs Tshirt_04525_000570: 2 runs
+obs Tshirt_04527_000571: 2 runs
+obs Tshirt_04529_000572: 2 runs
+obs Tshirt_04562_000580: 2 runs
+obs Tshirt_04569_000582: 2 runs
+obs Tshirt_04571_000584: 2 runs
+obs Tshirt_04587_000586: 2 runs
+obs Tshirt_04602_000589: 2 runs
+obs Tshirt_04614_000591: 2 runs
+obs Tshirt_04645_000597: 2 runs
+obs Tshirt_04721_000607: 2 runs
+obs Tshirt_04733_000610: 2 runs
+obs Tshirt_04738_000613: 2 runs
+obs Tshirt_04759_000615: 2 runs
+obs Tshirt_04774_000617: 2 runs
+obs Tshirt_04869_000626: 2 runs
+obs Tshirt_04876_000627: 2 runs
+obs Tshirt_04956_000637: 2 runs
+obs Tshirt_04975_000640: 2 runs
+obs Tshirt_05035_000644: 2 runs
+obs Tshirt_05056_000648: 2 runs
+obs Tshirt_05072_000650: 2 runs
+obs Tshirt_05125_000661: 2 runs
+obs Tshirt_05150_000664: 2 runs
+obs Tshirt_05203_000668: 2 runs
+obs Tshirt_05224_000674: 2 runs
+obs Tshirt_05225_000675: 2 runs
+obs Tshirt_05298_000689: 2 runs
+obs Tshirt_05370_000692: 2 runs
+obs Tshirt_05375_000694: 2 runs
+obs Tshirt_05395_000698: 2 runs
+obs Tshirt_05399_000699: 2 runs
+obs Tshirt_05411_000700: 2 runs
+obs Tshirt_05445_000708: 2 runs
+obs Tshirt_05509_000715: 2 runs
+obs Tshirt_05569_000721: 2 runs
+obs Tshirt_05594_000724: 2 runs
+obs Tshirt_05659_000731: 2 runs
+obs Tshirt_05661_000733: 2 runs
+obs Tshirt_05677_000738: 2 runs
+obs Tshirt_05681_000739: 2 runs
+obs Tshirt_05683_000740: 2 runs
+obs Tshirt_05703_000743: 2 runs
+obs Tshirt_05748_000748: 2 runs
+obs Tshirt_05763_000750: 2 runs
+obs Tshirt_05778_000751: 2 runs
+obs Tshirt_05816_000753: 2 runs
+obs Tshirt_05820_000754: 2 runs
+obs Tshirt_05828_000756: 2 runs
+obs Tshirt_05831_000757: 2 runs
+obs Tshirt_05919_000765: 2 runs
+obs Tshirt_05927_000767: 2 runs
+obs Tshirt_05967_000768: 2 runs
+obs Tshirt_05991_000770: 2 runs
+obs Tshirt_06008_000772: 2 runs
+obs Tshirt_06063_000782: 2 runs
+obs Tshirt_06068_000783: 2 runs
+obs Tshirt_06075_000785: 2 runs
+obs Tshirt_06098_000788: 2 runs
+obs Tshirt_06184_000796: 2 runs
+obs Tshirt_06203_000801: 2 runs
+obs Tshirt_06217_000803: 2 runs
+obs Tshirt_06237_000805: 2 runs
+obs Tshirt_06238_000806: 2 runs
+obs Tshirt_06240_000807: 2 runs
+obs Tshirt_06286_000809: 2 runs
+obs Tshirt_06291_000810: 2 runs
+obs Tshirt_06393_000822: 2 runs
+obs Tshirt_06443_000826: 2 runs
+obs Tshirt_06486_000831: 2 runs
+obs Tshirt_06492_000832: 2 runs
+obs Tshirt_06499_000833: 2 runs
+obs Tshirt_06533_000836: 2 runs
+obs Tshirt_06712_000860: 2 runs
+obs Tshirt_06779_000870: 2 runs
+obs Tshirt_06842_000878: 2 runs
+obs Tshirt_06843_000879: 2 runs
+obs Tshirt_06852_000881: 2 runs
+obs Tshirt_06861_000883: 2 runs
+obs Tshirt_06863_000884: 2 runs
+obs Tshirt_06864_000885: 2 runs
+obs Tshirt_06926_000897: 2 runs
+obs Tshirt_06934_000899: 2 runs
+obs Tshirt_06972_000903: 2 runs
+obs Tshirt_07062_000917: 2 runs
+obs Tshirt_07101_000920: 2 runs
+obs Tshirt_07135_000924: 2 runs
+obs Tshirt_07178_000930: 2 runs
+obs Tshirt_07191_000932: 2 runs
+obs Tshirt_07256_000940: 2 runs
+obs Tshirt_07318_000948: 2 runs
+obs Tshirt_07442_000964: 2 runs
+obs Tshirt_07455_000966: 2 runs
+obs Tshirt_07457_000967: 2 runs
+obs Tshirt_07466_000969: 2 runs
+obs Tshirt_07484_000974: 2 runs
+obs Tshirt_07488_000976: 2 runs
+obs Tshirt_07545_000982: 2 runs
+obs Tshirt_07569_000985: 2 runs
+obs Tshirt_07619_000989: 2 runs
+obs Tshirt_07639_000990: 2 runs
+=== tracks done (resumed run) 12-07 20:18 ===

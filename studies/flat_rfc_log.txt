@@ -1,0 +1,9 @@
+=== TRAIN RfC (user request) 12-06 22:27 ===
+arm RfC: 313 real clips (34018 frames) + 200 sim episodes (10464 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  step   4000 loss 1.4493 | real flattening VAL: hidden err top 1.835 best-of-4 1.308 (stay-where-last-seen 5.595) wrong layer 30.3% | 312s
+  step   8000 loss 1.2155 | real flattening VAL: hidden err top 1.535 best-of-4 1.119 (stay-where-last-seen 5.595) wrong layer 24.7% | 614s
+  step  12000 loss 1.2339 | real flattening VAL: hidden err top 1.464 best-of-4 1.058 (stay-where-last-seen 5.595) wrong layer 22.1% | 913s
+  step  16000 loss 1.1802 | real flattening VAL: hidden err top 1.382 best-of-4 1.028 (stay-where-last-seen 5.595) wrong layer 20.3% | 1209s
+=== RfC stopped by user 12-06 22:49 (resumable from checkpoint) ===

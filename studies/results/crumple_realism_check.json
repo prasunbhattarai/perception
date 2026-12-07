@@ -1,0 +1,28 @@
+{
+ "real": {
+  "vr_mid": {
+   "median_hidden": 1.2795571719411987,
+   "wrong_layer": 0.2929332600214699,
+   "n": 24
+  },
+  "vr_start": {
+   "median_hidden": 2.43856728478315,
+   "wrong_layer": 0.5419535363204595,
+   "n": 24
+  }
+ },
+ "sim": {
+  "vr_mid": {
+   "median_hidden": 2.690579770430315,
+   "wrong_layer": 0.5231407986323117,
+   "n": 11
+  },
+  "vr_start": {
+   "median_hidden": 3.2107305156744412,
+   "wrong_layer": 0.6501897440887419,
+   "n": 11
+  }
+ },
+ "verdict": "FAIL",
+ "n_sim": 11
+}

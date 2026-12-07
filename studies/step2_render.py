@@ -215,14 +215,17 @@ def render_video(name, texture="pattern", interp=5, size=SIZE):
     tex = make_texture(texture, seed)
     Vi, gi = interp_frames(Vc, grip, interp)
     R = Renderer(size); R.set_texture(tex)
-    rgb, dep = [], []
+    rgb = dep = None                       # preallocated (7 Dec): list + np.stack needed 2x memory on long clips
     for t in range(len(Vi)):
         g = [Vi[t, gi[t, h]] for h in range(2) if gi[t, h] >= 0]
-        a, b = R.frame(Vi[t], F, uvc, g); rgb.append(a); dep.append(b)
+        a, b = R.frame(Vi[t], F, uvc, g)
+        if rgb is None:
+            rgb = np.empty((len(Vi),) + a.shape, a.dtype); dep = np.empty((len(Vi),) + b.shape, np.float32)
+        rgb[t] = a; dep[t] = b
     # panel of each tracked node: majority panel of its faces
     fp = np.zeros(len(Vc[0])); cnt = np.zeros(len(Vc[0]))
     np.add.at(fp, F.ravel(), np.repeat(panel, 3)); np.add.at(cnt, F.ravel(), 1)
-    return dict(rgb=np.stack(rgb), depth=np.stack(dep).astype(np.float32), stored=np.arange(T) * max(interp, 1),
+    return dict(rgb=rgb, depth=dep, stored=np.arange(T) * max(interp, 1),
                 uv=uv.astype(np.float32), vis=vis, X=X.astype(np.float32), pidx=pidx, spacing=s,
                 panel_of_node=(fp[pidx] / np.maximum(cnt[pidx], 1) > 0.5).astype(int))
 

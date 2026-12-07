@@ -1,0 +1,100 @@
+"""Hidden-state model in the SDK (7 Dec 2026).
+
+1. equivalence: perception.models.hidden_state.HiddenStateConstraint (packaged) gives the same output as the research plug-in
+   that passed the pre-set tests (studies/hidden_model.make_constrain), for modes resample / shift / pull, on the shipped
+   weights and random inputs over several frames (tolerance 1e-9 spacings).
+2. sdk: DeformableTracker(hidden_model="tshirt") runs on the recorded real fold (RGBench, recorded TAPNext++ output):
+   every frame finite positions and covariances, hidden particles differ from the default tracker, observed ones are
+   unaffected at frame 1, and the honesty report runs.
+3. misuse: n_particles != 225 is rejected.
+Usage (repository root, .venv): CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m tests.test_hidden_state
+"""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "studies"), os.path.join(ROOT, "studies", "real")]
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+import numpy as np
+import torch
+torch.use_deterministic_algorithms(True); torch.backends.cudnn.benchmark = False
+
+WEIGHTS = os.path.join(ROOT, "perception", "sdk", "models", "hidden_tshirt_v1.pt")
+
+
+def equivalence():
+    import hidden_model as H
+    from perception.models import hidden_state as HS
+    net, dev = HS.load_net(WEIGHTS)
+    rng = np.random.default_rng(0); Q, T, Ne = 180, 6, 48
+    X = np.cumsum(rng.normal(0, 0.3, (T, Q, 3)), 0) + rng.normal(0, 5, (1, Q, 3)); X[..., 2] += 28
+    g = rng.normal(0, 3, (T, 2, 3)); gf = rng.random((T, 2)) < 0.5
+    worst = {}
+    for mode in ("resample", "shift", "pull"):
+        H.PLUG_MODE = mode
+        ref = H.make_constrain(net, X, np.arange(Q), g, gf, 0, X[0].copy(), 0.5)
+        pkg = HS.HiddenStateConstraint(net, dev, X[0], g, gf, 0, X[0].copy(), beta=0.5, mode=mode)
+        d = 0.0
+        for t in range(1, T):
+            vis = rng.random(Q) < 0.6; Zt = np.where(vis[:, None], X[t] + rng.normal(0, 0.1, (Q, 3)), np.nan)
+            ens = X[t][~vis][None] + rng.normal(0, 0.5, (Ne, (~vis).sum(), 3))
+            a = ref(t, ens.copy(), vis, Zt); b = pkg(t, ens.copy(), vis, Zt)
+            d = max(d, float(np.abs(a - b).max()))
+        worst[mode] = d
+    H.PLUG_MODE = "pull"
+    return worst, all(v <= 1e-9 for v in worst.values())
+
+
+def sdk_run(seq="green_tshirt_fold_2025-07-28-18-21-20"):
+    import rgbench_io as io
+    from build_rgbench import INIT
+    from perception.sdk import DeformableTracker, ReplayPointTracker
+    OUT = os.path.join(ROOT, "studies", "results", "real")
+    meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json")))
+    video = dict(np.load(os.path.join(OUT, f"{seq}_video.npz"))); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))
+    obs = np.load(os.path.join(OUT, f"tapnextpp__{seq}__real__start_obs.npz"))
+    V, F = io.read_obj(io.mesh_path(meta["garment"]))
+    gpos, gflag = ep["gpos"][0].astype(np.float64), ep["gflag"][0]
+    outs = {}
+    for hm in (None, "tshirt"):
+        tr = DeformableTracker(V + INIT, F, (meta["f"], meta["f"], meta["cu"], meta["cv"]), np.array(meta["W2C"]),
+                               preset="tshirt", point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq, hidden_model=hm)
+        P, C, O = [], [], []
+        for k in range(int(meta["frames"])):
+            grips = [(tr.frames.to_table(gpos[k, h]) if gflag[k, h] else None, bool(gflag[k, h])) for h in range(gpos.shape[1])]
+            o = tr.step(video["rgb"][k], video["depth"][k], grips, mask=video["mask"][k])
+            P.append(o.positions[tr.nodes]); C.append(o.covariance[tr.nodes]); O.append(o.observed[tr.nodes])
+        outs[hm] = (np.array(P), np.array(C), np.array(O), tr)
+    P0, _, O0, _ = outs[None]; P1, C1, O1, tr1 = outs["tshirt"]
+    finite = bool(np.isfinite(P1[1:]).all() and np.isfinite(C1[1:]).all())
+    hid = ~O1[1:]
+    moved = float(np.nanmax(np.linalg.norm(P1[1:] - P0[1:], axis=-1)[hid])) if hid.any() else 0.0
+    obs1 = O1[1] & O0[1]
+    same_obs_f1 = float(np.abs(P1[1][obs1] - P0[1][obs1]).max()) if obs1.any() else 0.0
+    rep = tr1.honesty_report()
+    ok = finite and moved > 1e-4 and same_obs_f1 < 1e-9
+    return dict(frames=len(P1), finite=finite, max_hidden_change_m=moved, max_observed_change_frame1_m=same_obs_f1,
+                honesty_report=rep), ok
+
+
+def misuse():
+    from perception.sdk import DeformableTracker
+    V = np.random.default_rng(0).normal(0, 0.1, (400, 3)); F = np.array([[0, 1, 2]])
+    try:
+        DeformableTracker(V, F, (500, 500, 320, 240), np.eye(4), n_particles=100, hidden_model="tshirt")
+    except ValueError:
+        return True
+    return False
+
+
+def main():
+    res = {}
+    res["equivalence_max_abs_diff"], e_ok = equivalence()
+    res["sdk"], s_ok = sdk_run()
+    m_ok = misuse(); res["misuse_rejected"] = m_ok
+    ok = e_ok and s_ok and m_ok
+    res["result"] = "PASS" if ok else "FAIL"
+    print(json.dumps(res, indent=1, default=str))
+    return ok
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main() else 1)

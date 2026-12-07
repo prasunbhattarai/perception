@@ -1,0 +1,47 @@
+=== EARLY Rf tracker test 12-06 14:03 ===
+=== EARLY Rf tracker test (tune on 30 val clips) 12-06 14:20 ===
+val Rf_0.1_vr_mid: median hidden 0.955 wrong layer 25.3% (no model 1.139 / 30.2%)
+val Rf_0.1_vr_start: median hidden 1.785 wrong layer 42.1% (no model 2.276 / 50.1%)
+val Rf_0.25_vr_mid: median hidden 0.879 wrong layer 22.7% (no model 1.139 / 30.2%)
+val Rf_0.25_vr_start: median hidden 1.571 wrong layer 37.8% (no model 2.276 / 50.1%)
+val Rf_0.5_vr_mid: median hidden 0.833 wrong layer 21.8% (no model 1.139 / 30.2%)
+val Rf_0.5_vr_start: median hidden 1.531 wrong layer 35.5% (no model 2.276 / 50.1%)
+arm Rf: beta 0.5
+test none_vr_mid: median hidden 1.0303 wrong layer 28.0% cover95 0.44113856198700097 (n=89)
+test Rf_vr_mid: median hidden 0.8680 wrong layer 21.8% cover95 0.08350277704743947 (n=89)
+test none_vr_start: median hidden 2.1242 wrong layer 47.3% cover95 0.18416757221202176 (n=87)
+test Rf_vr_start: median hidden 1.5299 wrong layer 35.7% cover95 0.018636326400835623 (n=87)
+RULE Rf: VR-mid hidden -15.8% (p=3.69e-09), wrong layer -22.1%, VR start -28.0% -> NO WIN
+FLAT MODEL COMPLETE
+=== EARLY C tracker test (89 TEST clips) 12-06 21:17 ===
+val C_0.1_vr_mid: median hidden 1.097 wrong layer 32.0% (no model 1.139 / 30.1%)
+val C_0.1_vr_start: median hidden 2.137 wrong layer 48.3% (no model 2.301 / 49.8%)
+val C_0.25_vr_mid: median hidden 1.204 wrong layer 34.0% (no model 1.139 / 30.1%)
+val C_0.25_vr_start: median hidden 2.104 wrong layer 47.2% (no model 2.301 / 49.8%)
+val C_0.5_vr_mid: median hidden 1.339 wrong layer 36.6% (no model 1.139 / 30.1%)
+val C_0.5_vr_start: median hidden 2.186 wrong layer 47.1% (no model 2.301 / 49.8%)
+arm C: beta 0.1
+test none_vr_mid: median hidden 1.0173 wrong layer 28.1% cover95 0.4426997293885262 (n=89)
+test C_vr_mid: median hidden 1.0482 wrong layer 28.6% cover95 0.2684682211948328 (n=89)
+test none_vr_start: median hidden 2.1242 wrong layer 47.7% cover95 0.1823756355482888 (n=87)
+test C_vr_start: median hidden 2.0759 wrong layer 47.7% cover95 0.06035341775363313 (n=87)
+RULE C: VR-mid hidden +3.0% (p=2.19e-05), wrong layer +1.8%, VR start -2.3% -> NO WIN
+FLAT MODEL COMPLETE
+C vs Rf vr_mid: median hidden 1.048 vs 0.868 (+20.8%, p=2.7e-14); wrong layer 28.6% vs 21.8%
+C vs Rf vr_start: median hidden 2.076 vs 1.530 (+35.7%, p=9.18e-16); wrong layer 47.7% vs 35.7%
+=== EARLY CRf tracker test (89 TEST clips) 12-06 22:03 ===
+val CRf_0.1_vr_mid: median hidden 0.978 wrong layer 26.8% (no model 1.128 / 30.4%)
+val CRf_0.1_vr_start: median hidden 1.817 wrong layer 42.6% (no model 2.341 / 50.5%)
+val CRf_0.25_vr_mid: median hidden 0.885 wrong layer 23.0% (no model 1.128 / 30.4%)
+val CRf_0.25_vr_start: median hidden 1.527 wrong layer 38.0% (no model 2.341 / 50.5%)
+val CRf_0.5_vr_mid: median hidden 0.817 wrong layer 22.3% (no model 1.128 / 30.4%)
+val CRf_0.5_vr_start: median hidden 1.486 wrong layer 35.2% (no model 2.341 / 50.5%)
+arm CRf: beta 0.5
+test none_vr_mid: median hidden 1.0394 wrong layer 28.2% cover95 0.4402203353137268 (n=89)
+test CRf_vr_mid: median hidden 0.8477 wrong layer 21.4% cover95 0.09217021368612452 (n=89)
+test none_vr_start: median hidden 2.1283 wrong layer 47.8% cover95 0.1837343340703169 (n=87)
+test CRf_vr_start: median hidden 1.5504 wrong layer 36.4% cover95 0.01974261444993813 (n=87)
+RULE CRf: VR-mid hidden -18.4% (p=7.49e-10), wrong layer -24.1%, VR start -27.2% -> NO WIN
+FLAT MODEL COMPLETE
+CRf vs Rf vr_mid: median hidden 0.848 vs 0.868 (-2.3%, p=0.137); wrong layer 21.4% vs 21.8%
+CRf vs Rf vr_start: median hidden 1.550 vs 1.530 (+1.3%, p=0.0176); wrong layer 36.4% vs 35.7%

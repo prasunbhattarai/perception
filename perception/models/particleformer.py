@@ -29,12 +29,16 @@ class PFS(_Base):
     GEO_INIT = (1e-3, 0.3, 1.0, 3.0)
 
     HELD_TAU = 2.0        # spacings
+    ZDIM = 4              # stoch=True: random input per sample and step (stage 2, spread-producing forecast)
     REST_SCALE = 0.1      # rest (flat-garment) coordinates are ~ +-10 spacings
 
-    def __init__(self, use_vel=False, geo=False, see=False, rest=False, rest_v2=False, held=False, **kw):
-        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0) + (2 if held else 0),
-                         scale=0.3, **kw)
+    def __init__(self, use_vel=False, geo=False, see=False, rest=False, rest_v2=False, held=False, stoch=False, **kw):
+        super().__init__(3 + 2 + 3 + 1 + (3 if use_vel else 0) + (4 if see else 0) + (3 if rest else 0) + (2 if held else 0)
+                         + (self.ZDIM if stoch else 0), scale=0.3, **kw)
         self.held = held
+        self.stoch = stoch
+        if stoch:  # stage 2: a fresh N(0, I) vector per sample (ensemble member) and step, shared by its particles
+            self.register_buffer("stoch_on", torch.ones(1))
         if held:   # Step 4 option 1: per gripper, exp(-along-cloth distance to the HELD particle / HELD_TAU), 0 if not holding
             self.register_buffer("held_on", torch.ones(1))
         self.use_vel, self.geo, self.heads, self.see, self.rest = use_vel, geo, kw.get("heads", 4), see, rest
@@ -76,6 +80,9 @@ class PFS(_Base):
             fo.append(feat.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 3, device=x.device))
         if self.held:      # H (B or 1, n, 2)
             fo.append(H.expand(B, -1, -1)); fe.append(torch.zeros(B, G, 2, device=x.device))
+        if self.stoch:
+            z = torch.randn(B, 1, self.ZDIM, device=x.device)
+            fo.append(z.expand(B, n, self.ZDIM)); fe.append(torch.zeros(B, G, self.ZDIM, device=x.device))
         tok = torch.cat([torch.cat(fo, -1), torch.cat(fe, -1)], 1)
         if not self.geo:
             return self.scale * self.pred(self.dyn(self.proj(tok))[:, :n])
@@ -118,13 +125,15 @@ class PF2(_Base):
 def uses_velocity(path):
     """True if a PFS checkpoint was trained with velocity input (input width 12, or 16 with see)."""
     sd = torch.load(path, map_location="cpu")
-    return sd["proj.0.weight"].shape[1] - (3 if "rest_on" in sd else 0) - (2 if "held_on" in sd else 0) in (12, 16)
+    return sd["proj.0.weight"].shape[1] - (3 if "rest_on" in sd else 0) - (2 if "held_on" in sd else 0)         - (PFS.ZDIM if "stoch_on" in sd else 0) in (12, 16)
 
 
 def load(kind, path, use_vel=False):
     sd = torch.load(path, map_location=DEV)
     extra = {"geo": True} if "geo_raw" in sd else {}                         # surface-aware attention checkpoint
-    if "held_on" in sd:                                                       # held-particle checkpoint (Step 4 option 1)
+    if "stoch_on" in sd:                                                      # spread-producing checkpoint (stage 2)
+        extra["stoch"] = True
+    elif "held_on" in sd:                                                     # held-particle checkpoint (Step 4 option 1)
         extra["held"] = True
     elif "rest_on" in sd:                                                     # rest-coordinate checkpoint (Step 4)
         extra["rest"] = True

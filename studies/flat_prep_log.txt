@@ -1,0 +1,309 @@
+  prep: 0 sim episodes ready, 0 rejected, 0/290 generated (0s)
+  prep: 0 sim episodes ready, 0 rejected, 0/290 generated (120s)
+  REJECTED Tshirt_07457_000967_h400.npz: ['stretch', 'lifted']
+  prep: 0 sim episodes ready, 1 rejected, 1/290 generated (243s)
+  prep: 1 sim episodes ready, 1 rejected, 2/290 generated (368s)
+  prep: 2 sim episodes ready, 1 rejected, 3/290 generated (495s)
+  prep: 2 sim episodes ready, 1 rejected, 3/290 generated (615s)
+  prep: 3 sim episodes ready, 1 rejected, 4/290 generated (745s)
+  REJECTED Tshirt_04383_000546_h400.npz: ['stretch']
+  prep: 3 sim episodes ready, 2 rejected, 5/290 generated (866s)
+  prep: 3 sim episodes ready, 2 rejected, 5/290 generated (986s)
+  REJECTED Tshirt_03044_000380_h400.npz: ['stretch', 'lifted']
+  prep: 4 sim episodes ready, 3 rejected, 7/290 generated (1115s)
+  prep: 5 sim episodes ready, 3 rejected, 8/290 generated (1238s)
+  REJECTED Tshirt_00533_000072_h400.npz: ['stretch', 'lifted', 'camera']
+  prep: 5 sim episodes ready, 4 rejected, 9/290 generated (1359s)
+  prep: 6 sim episodes ready, 4 rejected, 10/290 generated (1482s)
+  REJECTED Tshirt_00532_000071_h400.npz: ['convert_ok']
+  prep: 6 sim episodes ready, 5 rejected, 11/290 generated (1603s)
+  REJECTED Tshirt_07252_000938_h400.npz: ['stretch', 'convert_ok']
+  prep: 6 sim episodes ready, 6 rejected, 12/290 generated (1725s)
+  prep: 7 sim episodes ready, 6 rejected, 13/290 generated (1852s)
+  prep: 8 sim episodes ready, 6 rejected, 14/290 generated (1977s)
+  prep: 8 sim episodes ready, 6 rejected, 14/290 generated (2097s)
+  prep: 9 sim episodes ready, 6 rejected, 15/290 generated (2225s)
+  prep: 10 sim episodes ready, 6 rejected, 16/290 generated (2351s)
+  prep: 11 sim episodes ready, 6 rejected, 17/290 generated (2474s)
+  prep: 11 sim episodes ready, 6 rejected, 17/290 generated (2594s)
+  prep: 12 sim episodes ready, 6 rejected, 18/290 generated (2719s)
+  REJECTED Tshirt_05342_000691_h400.npz: ['lifted']
+  prep: 12 sim episodes ready, 7 rejected, 19/290 generated (2840s)
+  prep: 14 sim episodes ready, 7 rejected, 21/290 generated (2968s)
+  prep: 14 sim episodes ready, 7 rejected, 21/290 generated (3088s)
+  prep: 15 sim episodes ready, 7 rejected, 22/290 generated (3212s)
+  prep: 16 sim episodes ready, 7 rejected, 23/290 generated (3336s)
+  prep: 17 sim episodes ready, 7 rejected, 24/290 generated (3460s)
+  prep: 18 sim episodes ready, 7 rejected, 25/290 generated (3584s)
+  prep: 19 sim episodes ready, 7 rejected, 26/290 generated (3709s)
+  prep: 20 sim episodes ready, 7 rejected, 27/290 generated (3832s)
+  prep: 21 sim episodes ready, 7 rejected, 28/290 generated (3954s)
+  REJECTED Tshirt_00262_000034_h400.npz: ['stretch']
+  prep: 21 sim episodes ready, 8 rejected, 29/290 generated (4075s)
+  prep: 22 sim episodes ready, 8 rejected, 30/290 generated (4199s)
+  prep: 23 sim episodes ready, 8 rejected, 31/290 generated (4322s)
+  prep: 24 sim episodes ready, 8 rejected, 32/290 generated (4449s)
+  prep: 25 sim episodes ready, 8 rejected, 33/290 generated (4577s)
+  prep: 26 sim episodes ready, 8 rejected, 34/290 generated (4702s)
+  prep: 26 sim episodes ready, 8 rejected, 34/290 generated (4822s)
+  prep: 28 sim episodes ready, 8 rejected, 36/290 generated (4953s)
+  prep: 28 sim episodes ready, 8 rejected, 36/290 generated (5073s)
+  prep: 28 sim episodes ready, 8 rejected, 36/290 generated (5194s)
+  REJECTED Tshirt_03218_000400_h400.npz: ['stretch', 'lifted']
+  REJECTED Tshirt_05287_000686_h400.npz: ['lifted']
+  prep: 28 sim episodes ready, 10 rejected, 38/290 generated (5317s)
+  prep: 28 sim episodes ready, 10 rejected, 38/290 generated (5437s)
+  prep: 28 sim episodes ready, 10 rejected, 38/290 generated (5557s)
+  REJECTED Tshirt_05672_000736_h400.npz: ['lifted']
+  prep: 28 sim episodes ready, 11 rejected, 39/290 generated (5678s)
+  prep: 29 sim episodes ready, 11 rejected, 40/290 generated (5806s)
+  prep: 29 sim episodes ready, 11 rejected, 40/290 generated (5926s)
+  prep: 29 sim episodes ready, 11 rejected, 40/290 generated (6046s)
+  prep: 30 sim episodes ready, 11 rejected, 41/290 generated (6173s)
+  prep: 31 sim episodes ready, 11 rejected, 42/290 generated (6298s)
+  prep: 31 sim episodes ready, 11 rejected, 42/290 generated (6418s)
+  prep: 31 sim episodes ready, 11 rejected, 42/290 generated (6538s)
+  REJECTED Tshirt_03713_000461_h400.npz: ['lifted', 'lowered']
+  prep: 32 sim episodes ready, 12 rejected, 44/290 generated (6668s)
+  prep: 32 sim episodes ready, 12 rejected, 44/290 generated (6788s)
+  prep: 32 sim episodes ready, 12 rejected, 44/290 generated (6908s)
+  prep: 34 sim episodes ready, 12 rejected, 46/290 generated (7038s)
+  prep: 34 sim episodes ready, 12 rejected, 46/290 generated (7158s)
+  prep: 35 sim episodes ready, 12 rejected, 47/290 generated (7281s)
+  prep: 35 sim episodes ready, 12 rejected, 47/290 generated (7401s)
+  prep: 36 sim episodes ready, 12 rejected, 48/290 generated (7524s)
+  prep: 36 sim episodes ready, 12 rejected, 48/290 generated (7644s)
+  REJECTED Tshirt_06404_000824_h400.npz: ['lowered']
+  prep: 36 sim episodes ready, 13 rejected, 49/290 generated (7766s)
+  prep: 36 sim episodes ready, 13 rejected, 49/290 generated (7886s)
+  prep: 38 sim episodes ready, 13 rejected, 51/290 generated (8014s)
+  prep: 38 sim episodes ready, 13 rejected, 51/290 generated (8134s)
+  prep: 38 sim episodes ready, 13 rejected, 51/290 generated (8254s)
+  prep: 39 sim episodes ready, 13 rejected, 52/290 generated (8380s)
+  prep: 40 sim episodes ready, 13 rejected, 53/290 generated (8510s)
+  prep: 40 sim episodes ready, 13 rejected, 53/290 generated (8630s)
+  prep: 41 sim episodes ready, 13 rejected, 54/290 generated (8756s)
+  prep: 42 sim episodes ready, 13 rejected, 55/290 generated (8885s)
+  prep: 42 sim episodes ready, 13 rejected, 55/290 generated (9005s)
+  prep: 44 sim episodes ready, 13 rejected, 57/290 generated (9132s)
+  prep: 44 sim episodes ready, 13 rejected, 57/290 generated (9252s)
+  prep: 44 sim episodes ready, 13 rejected, 57/290 generated (9372s)
+  prep: 45 sim episodes ready, 13 rejected, 58/290 generated (9496s)
+  prep: 46 sim episodes ready, 13 rejected, 59/290 generated (9620s)
+  prep: 47 sim episodes ready, 13 rejected, 60/290 generated (9743s)
+  prep: 48 sim episodes ready, 13 rejected, 61/290 generated (9866s)
+  prep: 48 sim episodes ready, 13 rejected, 61/290 generated (9986s)
+  REJECTED Tshirt_02933_000364_h400.npz: ['lifted']
+  prep: 48 sim episodes ready, 14 rejected, 62/290 generated (10107s)
+  prep: 49 sim episodes ready, 14 rejected, 63/290 generated (10231s)
+  prep: 49 sim episodes ready, 14 rejected, 63/290 generated (10351s)
+  prep: 50 sim episodes ready, 14 rejected, 64/290 generated (10475s)
+  prep: 51 sim episodes ready, 14 rejected, 65/290 generated (10601s)
+  prep: 52 sim episodes ready, 14 rejected, 66/290 generated (10725s)
+  prep: 52 sim episodes ready, 14 rejected, 66/290 generated (10845s)
+  prep: 53 sim episodes ready, 14 rejected, 67/290 generated (10970s)
+  prep: 53 sim episodes ready, 14 rejected, 67/290 generated (11090s)
+  REJECTED Tshirt_07227_000935_h400.npz: ['stretch', 'lifted', 'camera']
+  prep: 54 sim episodes ready, 15 rejected, 69/290 generated (11215s)
+  REJECTED Tshirt_06923_000896_h400.npz: ['stretch', 'grip']
+  prep: 54 sim episodes ready, 16 rejected, 70/290 generated (11336s)
+  prep: 55 sim episodes ready, 16 rejected, 71/290 generated (11460s)
+  prep: 56 sim episodes ready, 16 rejected, 72/290 generated (11585s)
+  prep: 56 sim episodes ready, 16 rejected, 72/290 generated (11705s)
+  prep: 58 sim episodes ready, 16 rejected, 74/290 generated (11834s)
+  prep: 58 sim episodes ready, 16 rejected, 74/290 generated (11954s)
+  prep: 59 sim episodes ready, 16 rejected, 75/290 generated (12078s)
+  prep: 60 sim episodes ready, 16 rejected, 76/290 generated (12203s)
+  prep: 61 sim episodes ready, 16 rejected, 77/290 generated (12327s)
+  prep: 61 sim episodes ready, 16 rejected, 77/290 generated (12450s)
+  prep: 63 sim episodes ready, 16 rejected, 79/290 generated (12581s)
+  prep: 63 sim episodes ready, 16 rejected, 79/290 generated (12702s)
+  prep: 65 sim episodes ready, 16 rejected, 81/290 generated (12828s)
+  prep: 65 sim episodes ready, 16 rejected, 81/290 generated (12948s)
+  REJECTED Tshirt_04148_000527_h400.npz: ['lifted']
+  prep: 66 sim episodes ready, 17 rejected, 83/290 generated (13072s)
+  REJECTED Tshirt_04944_000635_h400.npz: ['lifted']
+  prep: 66 sim episodes ready, 18 rejected, 84/290 generated (13193s)
+  prep: 67 sim episodes ready, 18 rejected, 85/290 generated (13318s)
+  prep: 68 sim episodes ready, 18 rejected, 86/290 generated (13442s)
+  prep: 69 sim episodes ready, 18 rejected, 87/290 generated (13567s)
+  prep: 70 sim episodes ready, 18 rejected, 88/290 generated (13692s)
+  REJECTED Tshirt_00598_000082_h400.npz: ['lifted']
+  prep: 70 sim episodes ready, 19 rejected, 89/290 generated (13814s)
+  REJECTED Tshirt_00142_000019_h400.npz: ['lowered']
+  prep: 70 sim episodes ready, 20 rejected, 90/290 generated (13934s)
+  prep: 71 sim episodes ready, 20 rejected, 91/290 generated (14058s)
+  REJECTED Tshirt_01028_000132_h400.npz: ['stretch', 'lifted']
+  prep: 72 sim episodes ready, 21 rejected, 93/290 generated (14182s)
+  prep: 72 sim episodes ready, 21 rejected, 93/290 generated (14302s)
+  REJECTED Tshirt_06383_000821_h400.npz: ['lifted']
+  prep: 73 sim episodes ready, 22 rejected, 95/290 generated (14430s)
+  prep: 73 sim episodes ready, 22 rejected, 95/290 generated (14550s)
+  prep: 74 sim episodes ready, 22 rejected, 96/290 generated (14675s)
+  prep: 75 sim episodes ready, 22 rejected, 97/290 generated (14801s)
+  prep: 76 sim episodes ready, 22 rejected, 98/290 generated (14925s)
+  REJECTED Tshirt_01327_000173_h400.npz: ['stretch']
+  prep: 76 sim episodes ready, 23 rejected, 99/290 generated (15046s)
+  REJECTED Tshirt_03879_000482_h400.npz: ['stretch', 'lifted']
+  prep: 76 sim episodes ready, 24 rejected, 100/290 generated (15167s)
+  REJECTED Tshirt_03353_000416_h400.npz: ['stretch']
+  prep: 77 sim episodes ready, 25 rejected, 102/290 generated (15292s)
+  REJECTED Tshirt_06679_000855_h400.npz: ['lifted']
+  prep: 78 sim episodes ready, 26 rejected, 104/290 generated (15416s)
+  prep: 79 sim episodes ready, 26 rejected, 105/290 generated (15540s)
+  prep: 80 sim episodes ready, 26 rejected, 106/290 generated (15664s)
+  REJECTED Tshirt_00454_000062_h400.npz: ['lowered']
+  REJECTED Tshirt_03672_000453_h400.npz: ['lifted']
+  prep: 80 sim episodes ready, 28 rejected, 108/290 generated (15787s)
+  prep: 81 sim episodes ready, 28 rejected, 109/290 generated (15910s)
+  REJECTED Tshirt_06203_000801_h400.npz: ['lowered']
+  prep: 81 sim episodes ready, 29 rejected, 110/290 generated (16031s)
+  prep: 83 sim episodes ready, 29 rejected, 112/290 generated (16159s)
+  prep: 85 sim episodes ready, 29 rejected, 114/290 generated (16287s)
+  prep: 87 sim episodes ready, 29 rejected, 116/290 generated (16412s)
+  prep: 88 sim episodes ready, 29 rejected, 117/290 generated (16537s)
+  REJECTED Tshirt_05313_000690_h400.npz: ['stretch', 'lifted']
+  prep: 88 sim episodes ready, 30 rejected, 118/290 generated (16658s)
+  REJECTED Tshirt_06078_000786_h400.npz: ['stretch', 'lifted', 'grip']
+  prep: 88 sim episodes ready, 31 rejected, 119/290 generated (16778s)
+  prep: 90 sim episodes ready, 31 rejected, 121/290 generated (16908s)
+  prep: 92 sim episodes ready, 31 rejected, 123/290 generated (17035s)
+  prep: 93 sim episodes ready, 31 rejected, 124/290 generated (17157s)
+  prep: 94 sim episodes ready, 31 rejected, 125/290 generated (17284s)
+  REJECTED Tshirt_01272_000165_h400.npz: ['stretch']
+  prep: 95 sim episodes ready, 32 rejected, 127/290 generated (17407s)
+  prep: 97 sim episodes ready, 32 rejected, 129/290 generated (17532s)
+  REJECTED Tshirt_02703_000345_h400.npz: ['lowered']
+  prep: 98 sim episodes ready, 33 rejected, 131/290 generated (17656s)
+  prep: 100 sim episodes ready, 33 rejected, 133/290 generated (17783s)
+  prep: 101 sim episodes ready, 33 rejected, 134/290 generated (17908s)
+  prep: 102 sim episodes ready, 33 rejected, 135/290 generated (18032s)
+  prep: 104 sim episodes ready, 33 rejected, 137/290 generated (18161s)
+  prep: 106 sim episodes ready, 33 rejected, 139/290 generated (18287s)
+  prep: 108 sim episodes ready, 33 rejected, 141/290 generated (18413s)
+  prep: 109 sim episodes ready, 33 rejected, 142/290 generated (18539s)
+  REJECTED Tshirt_06068_000783_h400.npz: ['lifted']
+  prep: 109 sim episodes ready, 34 rejected, 143/290 generated (18660s)
+  prep: 111 sim episodes ready, 34 rejected, 145/290 generated (18787s)
+  prep: 112 sim episodes ready, 34 rejected, 146/290 generated (18912s)
+  prep: 113 sim episodes ready, 34 rejected, 147/290 generated (19038s)
+  prep: 115 sim episodes ready, 34 rejected, 149/290 generated (19165s)
+  REJECTED Tshirt_01494_000203_h400.npz: ['lifted', 'lowered']
+  REJECTED Tshirt_05119_000660_h400.npz: ['stretch', 'lifted']
+  prep: 115 sim episodes ready, 36 rejected, 151/290 generated (19287s)
+  prep: 116 sim episodes ready, 36 rejected, 152/290 generated (19410s)
+  prep: 118 sim episodes ready, 36 rejected, 154/290 generated (19537s)
+  prep: 119 sim episodes ready, 36 rejected, 155/290 generated (19662s)
+  REJECTED Tshirt_07569_000985_h400.npz: ['lifted']
+  prep: 119 sim episodes ready, 37 rejected, 156/290 generated (19783s)
+  prep: 121 sim episodes ready, 37 rejected, 158/290 generated (19910s)
+  REJECTED Tshirt_06027_000776_h400.npz: ['stretch', 'lifted']
+  prep: 121 sim episodes ready, 38 rejected, 159/290 generated (20031s)
+  prep: 122 sim episodes ready, 38 rejected, 160/290 generated (20154s)
+  REJECTED Tshirt_01738_000237_h400.npz: ['stretch', 'lifted', 'grip', 'camera']
+  prep: 123 sim episodes ready, 39 rejected, 162/290 generated (20279s)
+  REJECTED Tshirt_05424_000703_h400.npz: ['lifted']
+  prep: 124 sim episodes ready, 40 rejected, 164/290 generated (20405s)
+  prep: 124 sim episodes ready, 40 rejected, 164/290 generated (20525s)
+  REJECTED Tshirt_00009_000001_h400.npz: ['stretch', 'lifted']
+  prep: 125 sim episodes ready, 41 rejected, 166/290 generated (20651s)
+  prep: 127 sim episodes ready, 41 rejected, 168/290 generated (20778s)
+  prep: 127 sim episodes ready, 41 rejected, 168/290 generated (20898s)
+  REJECTED Tshirt_00368_000049_h400.npz: ['lifted']
+  prep: 128 sim episodes ready, 42 rejected, 170/290 generated (21025s)
+  REJECTED Tshirt_01579_000220_h400.npz: ['stretch']
+  prep: 129 sim episodes ready, 43 rejected, 172/290 generated (21150s)
+  prep: 129 sim episodes ready, 43 rejected, 172/290 generated (21270s)
+  REJECTED Tshirt_00909_000121_h400.npz: ['lifted']
+  REJECTED Tshirt_03149_000390_h400.npz: ['lifted']
+  prep: 129 sim episodes ready, 45 rejected, 174/290 generated (21392s)
+  prep: 130 sim episodes ready, 45 rejected, 175/290 generated (21516s)
+  prep: 132 sim episodes ready, 45 rejected, 177/290 generated (21645s)
+  REJECTED Tshirt_02274_000290_h400.npz: ['lifted']
+  prep: 133 sim episodes ready, 46 rejected, 179/290 generated (21769s)
+  REJECTED Tshirt_01614_000224_h400.npz: ['stretch']
+  prep: 133 sim episodes ready, 47 rejected, 180/290 generated (21890s)
+  REJECTED Tshirt_04062_000513_h400.npz: ['stretch', 'lowered']
+  prep: 134 sim episodes ready, 48 rejected, 182/290 generated (22013s)
+  REJECTED Tshirt_04527_000571_h400.npz: ['stretch']
+  REJECTED Tshirt_04994_000641_h400.npz: ['convert_ok']
+  prep: 134 sim episodes ready, 50 rejected, 184/290 generated (22135s)
+  prep: 134 sim episodes ready, 50 rejected, 184/290 generated (22255s)
+  prep: 136 sim episodes ready, 50 rejected, 186/290 generated (22383s)
+  REJECTED Tshirt_04064_000514_h400.npz: ['lowered']
+  prep: 136 sim episodes ready, 51 rejected, 187/290 generated (22504s)
+  prep: 137 sim episodes ready, 51 rejected, 188/290 generated (22629s)
+  prep: 139 sim episodes ready, 51 rejected, 190/290 generated (22759s)
+  prep: 141 sim episodes ready, 51 rejected, 192/290 generated (22887s)
+  prep: 143 sim episodes ready, 51 rejected, 194/290 generated (23013s)
+  prep: 143 sim episodes ready, 51 rejected, 194/290 generated (23133s)
+  prep: 145 sim episodes ready, 51 rejected, 196/290 generated (23263s)
+  prep: 147 sim episodes ready, 51 rejected, 198/290 generated (23390s)
+  prep: 149 sim episodes ready, 51 rejected, 200/290 generated (23518s)
+  prep: 151 sim episodes ready, 51 rejected, 202/290 generated (23644s)
+  REJECTED Tshirt_00189_000027_h400.npz: ['lifted']
+  REJECTED Tshirt_04202_000534_h400.npz: ['lowered']
+  prep: 151 sim episodes ready, 53 rejected, 204/290 generated (23765s)
+  prep: 151 sim episodes ready, 53 rejected, 204/290 generated (23885s)
+  REJECTED Tshirt_01502_000206_h400.npz: ['stretch', 'lifted', 'camera']
+  REJECTED Tshirt_07272_000942_h400.npz: ['stretch', 'lifted']
+  prep: 151 sim episodes ready, 55 rejected, 206/290 generated (24008s)
+  prep: 152 sim episodes ready, 55 rejected, 207/290 generated (24131s)
+  prep: 154 sim episodes ready, 55 rejected, 209/290 generated (24258s)
+  prep: 156 sim episodes ready, 55 rejected, 211/290 generated (24385s)
+  prep: 157 sim episodes ready, 55 rejected, 212/290 generated (24509s)
+  REJECTED Tshirt_07318_000948_h400.npz: ['convert_ok']
+  prep: 158 sim episodes ready, 56 rejected, 214/290 generated (24633s)
+  prep: 160 sim episodes ready, 56 rejected, 216/290 generated (24762s)
+  prep: 160 sim episodes ready, 56 rejected, 216/290 generated (24882s)
+  prep: 162 sim episodes ready, 56 rejected, 218/290 generated (25010s)
+  REJECTED Tshirt_05574_000722_h400.npz: ['lowered']
+  prep: 163 sim episodes ready, 57 rejected, 220/290 generated (25135s)
+  prep: 165 sim episodes ready, 57 rejected, 222/290 generated (25262s)
+  prep: 165 sim episodes ready, 57 rejected, 222/290 generated (25382s)
+  prep: 166 sim episodes ready, 57 rejected, 223/290 generated (25506s)
+  REJECTED Tshirt_02363_000301_h400.npz: ['convert_ok']
+  REJECTED Tshirt_04812_000620_h400.npz: ['stretch', 'lifted']
+  prep: 166 sim episodes ready, 59 rejected, 225/290 generated (25628s)
+  prep: 167 sim episodes ready, 59 rejected, 226/290 generated (25752s)
+  prep: 169 sim episodes ready, 59 rejected, 228/290 generated (25879s)
+  REJECTED Tshirt_03382_000420_h400.npz: ['lowered']
+  prep: 169 sim episodes ready, 60 rejected, 229/290 generated (26000s)
+  prep: 170 sim episodes ready, 60 rejected, 230/290 generated (26125s)
+  prep: 172 sim episodes ready, 60 rejected, 232/290 generated (26254s)
+  prep: 174 sim episodes ready, 60 rejected, 234/290 generated (26383s)
+  prep: 174 sim episodes ready, 60 rejected, 234/290 generated (26503s)
+  REJECTED Tshirt_01572_000217_h400.npz: ['stretch', 'lifted']
+  REJECTED Tshirt_06472_000830_h400.npz: ['stretch', 'lifted']
+  prep: 174 sim episodes ready, 62 rejected, 236/290 generated (26625s)
+  prep: 175 sim episodes ready, 62 rejected, 237/290 generated (26750s)
+  prep: 176 sim episodes ready, 62 rejected, 238/290 generated (26875s)
+  prep: 177 sim episodes ready, 62 rejected, 239/290 generated (27002s)
+  REJECTED Tshirt_04602_000589_h400.npz: ['convert_ok']
+  prep: 178 sim episodes ready, 63 rejected, 241/290 generated (27127s)
+  prep: 180 sim episodes ready, 63 rejected, 243/290 generated (27253s)
+  REJECTED Tshirt_04728_000608_h400.npz: ['lowered']
+  prep: 180 sim episodes ready, 64 rejected, 244/290 generated (27375s)
+  prep: 181 sim episodes ready, 64 rejected, 245/290 generated (27498s)
+  REJECTED Tshirt_06934_000899_h400.npz: ['lifted']
+  prep: 182 sim episodes ready, 65 rejected, 247/290 generated (27623s)
+  prep: 184 sim episodes ready, 65 rejected, 249/290 generated (27751s)
+  prep: 184 sim episodes ready, 65 rejected, 249/290 generated (27871s)
+  REJECTED Tshirt_05444_000707_h400.npz: ['stretch', 'lifted']
+  prep: 185 sim episodes ready, 66 rejected, 251/290 generated (27996s)
+  REJECTED Tshirt_01603_000223_h400.npz: ['lifted']
+  prep: 185 sim episodes ready, 67 rejected, 252/290 generated (28118s)
+  prep: 186 sim episodes ready, 67 rejected, 253/290 generated (28242s)
+  REJECTED Tshirt_07353_000949_h400.npz: ['stretch', 'lifted']
+  prep: 187 sim episodes ready, 68 rejected, 255/290 generated (28366s)
+  prep: 189 sim episodes ready, 68 rejected, 257/290 generated (28492s)
+  prep: 189 sim episodes ready, 68 rejected, 257/290 generated (28612s)
+  prep: 191 sim episodes ready, 68 rejected, 259/290 generated (28740s)
+  prep: 193 sim episodes ready, 68 rejected, 261/290 generated (28868s)
+  REJECTED Tshirt_03402_000423_h400.npz: ['lifted']
+  prep: 194 sim episodes ready, 69 rejected, 263/290 generated (28991s)
+  prep: 196 sim episodes ready, 69 rejected, 265/290 generated (29117s)
+  REJECTED Tshirt_00893_000119_h400.npz: ['lifted']
+  prep: 197 sim episodes ready, 70 rejected, 267/290 generated (29242s)
+  prep: 198 sim episodes ready, 70 rejected, 268/290 generated (29367s)
+  prep: 200 sim episodes ready, 70 rejected, 270/290 generated (29493s)

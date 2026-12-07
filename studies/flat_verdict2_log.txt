@@ -1,0 +1,17 @@
+=== verdict on fresh test batch 12-07 09:10 ===
+flat_test2: 90 clips
+flat_test2 none_vr_mid: hidden 1.151 wrong layer 30.5% cover95 0.41 (n=90)
+flat_test2 Rf_vr_mid: hidden 0.894 wrong layer 21.9% cover95 0.62 (n=90)
+flat_test2 none_vr_start: hidden 2.207 wrong layer 49.7% cover95 0.18 (n=89)
+flat_test2 Rf_vr_start: hidden 1.465 wrong layer 35.1% cover95 0.47 (n=89)
+RULE Rf + resample 0.5 on flat_test2: VR-mid hidden -22.4% (p=2.72e-11), wrong layer -28.3%, VR start -33.6%, cover95 drop mid -0.20 / start -0.30 -> WIN
+flat_test none_vr_mid: hidden 1.033 wrong layer 28.0% cover95 0.44 (n=89)
+flat_test Rf_vr_mid: hidden 0.887 wrong layer 22.4% cover95 0.60 (n=89)
+flat_test none_vr_start: hidden 2.119 wrong layer 48.0% cover95 0.18 (n=87)
+flat_test Rf_vr_start: hidden 1.475 wrong layer 35.1% cover95 0.47 (n=87)
+RULE Rf + resample 0.5 on flat_test: VR-mid hidden -14.1% (p=6.72e-08), wrong layer -19.8%, VR start -30.4%, cover95 drop mid -0.15 / start -0.29 -> WIN
+flat_test2 Rf5_vr_mid: hidden 0.885 wrong layer 21.3% cover95 0.64 (n=90)
+flat_test2 Rf5_vr_start: hidden 1.495 wrong layer 35.9% cover95 0.51 (n=89)
+RULE Rf5 + resample 0.5 on flat_test2: VR-mid hidden -23.1% (p=7.17e-13), wrong layer -30.3%, VR start -32.2%, cover95 drop mid -0.23 / start -0.33 -> WIN
+Rf5 vs Rf vr_mid (fresh test): 0.885 vs 0.894 (-0.9%, p=0.918) -> angles help: no
+Rf5 vs Rf vr_start (fresh test): 1.495 vs 1.465 (+2.1%, p=0.414) -> angles help: no

@@ -48,6 +48,35 @@ deterministic mode = same result), `point_tracker=` (any object with `start(rgb,
 `capacity=` (maximum frames per session), `gpu_update=True` (EnKF correction step in float32 on the GPU; see
 `studies/results/sdk_gpuupdate.json` for its validation status).
 
+## Option: learned hidden-state model (`hidden_model="tshirt"`, 7 Dec 2026, off by default)
+
+```python
+tr = DeformableTracker(V, F, K, W2C, preset="tshirt", hidden_model="tshirt")   # hidden_pull=0.5, hidden_mode="resample"
+```
+
+**What it does.** A small transformer (`perception/sdk/models/hidden_tshirt_v1.pt`, 2.3 MB) looks at:
+- what the camera sees now;
+- where each hidden point was last seen, and how long ago;
+- the template;
+- the hands.
+
+It proposes 4 whole-garment hypotheses with probabilities. After each filter update, every ensemble member draws one hypothesis with those probabilities. Its hidden points then move halfway toward it, keeping the member's own deviation, so the reported uncertainty is not collapsed. Code: `perception/models/hidden_state.py`.
+
+**Evidence** (pre-set rule, set before testing: wrong layer ≤ −10%, VR-mid hidden ≤ −3% with p < 0.05, VR start ≤ +2%, 95% coverage drop ≤ 0.03):
+
+| Test | Hidden error | Wrong layer | 95% coverage | Verdict |
+|---|---|---|---|---|
+| Real folding, 70 dev garments, TAPNext++ + sceptical (headline) | VR-mid **−8.1%** (p = 0.009, better on 74% of garments); VR start −0.1% | **−14.8%** | 0.83 → 0.85 | **WIN** |
+| Real flattening, 90 fresh clips, simulated tracker (separate model trained on flattening) | −22% / −34% | −28% | 0.41 → 0.62 | **WIN** |
+
+**Limits**
+- T-shirts only, and n_particles must be 225.
+- The model was trained on VR-Folding top-down views.
+- It adds one network forward per frame, a few ms on a GPU.
+- Not yet reviewed for default-on.
+
+Evidence files: `studies/fold_verdict.py` and `studies/results/fold_verdict.json`. Tests: `tests/test_hidden_state.py`.
+
 ## What is inside (identical to the validated research pipeline)
 
 | Part | Implementation |

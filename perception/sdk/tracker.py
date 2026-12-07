@@ -97,7 +97,8 @@ class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
                  calibrate=True, cal_s0=None, cal_gamma=None, cal_events="claims", cal_beta=None, cal_target=None,
-                 obs_mask=None, obs_mask_spacings=1.0, **config_overrides):
+                 obs_mask=None, obs_mask_spacings=1.0, hidden_model=None, hidden_pull=0.5, hidden_mode="resample",
+                 **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
@@ -131,7 +132,15 @@ class DeformableTracker:
             128,000; simulated hidden error +0.7%), and this mask removed none of those 17 while discarding ~2,400
             good observations and costing +1.0% hidden error on clean depth (studies/raw_depth.py).
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
-        draws, so the same session name + inputs give the same result (in PyTorch deterministic mode)."""
+        draws, so the same session name + inputs give the same result (in PyTorch deterministic mode).
+        hidden_model: None (default, off) | "tshirt" (shipped model, models/hidden_tshirt_v1.pt) | path to weights.
+            A learned estimate of where hidden cloth is (perception/models/hidden_state.py): after each filter update the
+            hidden particles of every ensemble member move part-way (hidden_pull) toward one of the model's 4 whole-garment
+            hypotheses, drawn with the model's probabilities, keeping the member's own deviation (hidden_mode "resample";
+            "shift" moves all members by the same vector). Requires n_particles = 225 and the tshirt preset.
+            Evidence, pre-set rule (7 Dec 2026): real folding dev 70, TAPNext++ + sceptical, resample 0.5: VR-mid hidden
+            error -8.1% (p = 0.009), wrong layer -14.8%, VR start -0.1%, 95% coverage 0.83 -> 0.85 (studies/fold_verdict.py).
+            Off by default until reviewed."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
         K = np.asarray(K, np.float64)
         fx, fy, cu, cv = (K[0, 0], K[1, 1], K[0, 2], K[1, 2]) if K.shape == (3, 3) else tuple(K)
@@ -167,6 +176,18 @@ class DeformableTracker:
         self.cal_target = float(cal_target)
         self.cal_log_s = float(np.log(cal_s0)) if calibrate else 0.0
         self._cal_seen = 0; self._cal_hits = []; self._raw_hits = []
+        self.hidden_net = None
+        if hidden_model is not None:
+            import os
+            from ..models.hidden_state import load_net, QMAX
+            if n_particles != QMAX:
+                raise ValueError(f"hidden_model needs n_particles={QMAX}")
+            if preset != "tshirt":
+                raise ValueError("hidden_model is trained on T-shirts; use preset='tshirt'")
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "hidden_tshirt_v1.pt") \
+                if hidden_model == "tshirt" else str(hidden_model)
+            self.hidden_net, self.hidden_dev = load_net(path)
+        self.hidden_pull, self.hidden_mode = float(hidden_pull), hidden_mode
 
     # ------------------------------------------------------------------ helpers
     def _grippers(self, grippers):
@@ -224,6 +245,12 @@ class DeformableTracker:
         self.ep.V[0] = self._tracked_in_state                                  # never-seen particles start unobserved
         self.ep.gf[0] = f0
         self.trans = make_transition(self.cfg)
+        if self.hidden_net is not None:                                        # learned hidden-state plug-in (opt-in)
+            from ..models.hidden_state import HiddenStateConstraint
+            self.ep.meta["constrain"] = HiddenStateConstraint(
+                self.hidden_net, self.hidden_dev, self.X0_all[self.state], self.ep.g, self.ep.gf, 0, self.ep.Z[0],
+                beta=self.hidden_pull, mode=self.hidden_mode)
+            self.ep.meta["constrain_obs"] = True
         T_ = self.ep.meta["template"]
         self.obs = LiveObservations(self.ep, self.cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)),
                                     self.cfg.r_obs, self.capacity, S)

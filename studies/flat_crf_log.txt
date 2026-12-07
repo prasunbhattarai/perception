@@ -1,0 +1,10 @@
+=== TRAIN CRf (started early by user request) 12-06 21:43 ===
+arm CRf: 313 real clips (34018 frames) + 0 sim episodes (0 frames); val 102 clips
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+arm CRf: initialised from C
+  step   4000 loss 1.2063 | real flattening VAL: hidden err top 1.384 best-of-4 1.005 (stay-where-last-seen 5.595) wrong layer 20.9% | 302s
+  step   8000 loss 1.0862 | real flattening VAL: hidden err top 1.305 best-of-4 0.971 (stay-where-last-seen 5.595) wrong layer 18.9% | 601s
+  step  12000 loss 1.0540 | real flattening VAL: hidden err top 1.259 best-of-4 0.954 (stay-where-last-seen 5.595) wrong layer 18.1% | 900s
+  step  15000 loss 1.0497 | real flattening VAL: hidden err top 1.258 best-of-4 0.951 (stay-where-last-seen 5.595) wrong layer 18.0% | 1173s
+arm CRf: trained, best real-val hidden error 1.258 (20 min)

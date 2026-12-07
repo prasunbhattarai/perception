@@ -222,7 +222,8 @@ def run_iter(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, inf
         if con is not None and filt:
             hid = np.flatnonzero(~vis)
             if len(hid):
-                ens = ens.copy(); ens[:, hid] = con(t, ens[:, hid])
+                ens = ens.copy()
+                ens[:, hid] = con(t, ens[:, hid], vis, Zt) if ep.meta.get("constrain_obs") else con(t, ens[:, hid])
         insp = ep.meta.get("inspect")                        # read-only diagnostic hook (studies/step4_layers.py)
         if insp is not None:
             insp(t, ens, vis) if ep.meta.get("inspect_vis") else insp(t, ens)
