@@ -48,6 +48,26 @@ deterministic mode = same result), `point_tracker=` (any object with `start(rgb,
 `capacity=` (maximum frames per session), `gpu_update=True` (EnKF correction step in float32 on the GPU; see
 `studies/results/sdk_gpuupdate.json` for its validation status).
 
+## ⚠ Licence status of the shipped models (checked 8 Dec 2026): research use only until cleared
+
+**Both shipped models were trained on VR-Folding:**
+- `tshirt_v1.pt`, the motion model (default);
+- `hidden_tshirt_v1.pt`, the hidden-state model (opt-in).
+
+**What the licences say**
+- The VR-Folding card on Hugging Face says MIT.
+- The VR-Folding paper says its garments were "selected from the CLOTH3D dataset".
+- The ChaLearn garment challenge built on CLOTH3D states that the data "cannot be used for commercial purposes".
+- GIM3D, another CLOTH3D derivative, restricts use to non-commercial research.
+
+So the MIT tag may not cover the garment meshes. **Treat the shipped weights as non-commercial research models.**
+
+**Before any commercial use**
+1. get written confirmation from the CLOTH3D and VR-Folding authors (or a licence); or
+2. retrain on garment meshes and data with a clear commercial licence, and re-verify against the pre-set tests.
+
+Code and the third-party code it uses are commercially usable: TAPNext++, SAM2, Newton and Warp are Apache-2.0.
+
 ## Option: learned hidden-state model (`hidden_model="tshirt"`, 7 Dec 2026, off by default)
 
 ```python
