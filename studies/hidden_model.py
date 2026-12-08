@@ -345,6 +345,12 @@ PLUG_MODE = "pull"     # how the hypotheses enter the ensemble (7 Dec): pull | s
 # model, with no anchor, proposed 2-3.5 spacing moves every frame and errors grew to ~20 cm.
 GATE_MIN_OBS = 0       # skip the model on frames with fewer observed (used) points than this (0 = off)
 GATE_GAP = np.inf      # skip points whose target is farther than this (spacings) from the ensemble mean (inf = off)
+# A2 (8 Dec): veto re-appearance claims (point not used last frame, claimed now) that are far from ALL K model
+# hypotheses (model run with the re-appearing claims masked out). VETO_T in spacings (None = off). VETO_ENS: also
+# require the claim to be far (> VETO_T) from the ensemble mean. VETO_LOG: per-claim diagnostics when a list.
+VETO_T = None
+VETO_ENS = False
+VETO_LOG = None
 
 
 def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
@@ -353,6 +359,35 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
     from perception.models.particleformer import DEV
     tmpl = Xall[0, nodes]; st = dict(last=Z0.copy(), tlast=np.full(len(nodes), float(t0)),   # filter starts from Z[t0]
                                      rng=np.random.default_rng(int(t0) + len(nodes)))
+
+    def hyps(t, Zt, lab):
+        node, hand, c = features(tmpl, np.nan_to_num(Zt), lab, st["last"], t - st["tlast"], g[t], gf[t])
+        with torch.no_grad():
+            NODE = np.zeros((1, QMAX, F_NODE), np.float32); NODE[0, :len(nodes)] = node
+            MASK = np.zeros((1, QMAX), bool); MASK[0, :len(nodes)] = True
+            P, lg = net(torch.from_numpy(NODE).to(DEV), torch.from_numpy(hand[None]).to(DEV), torch.from_numpy(MASK).to(DEV))
+        return P[0, :, :len(nodes)].cpu().numpy() + c, lg
+
+    def veto(t, ens, vis, Zt, lab_prev, truth=None):
+        """A2: returns the claims to drop (bool, Q). Uses the same last-seen state as con (updated by con, after)."""
+        lab = vis & np.isfinite(Zt[:, 0]); new = lab & ~lab_prev
+        if not new.any() or lab.sum() < GATE_MIN_OBS:
+            return None
+        keep = lab & ~new
+        H, _ = hyps(t, np.where(keep[:, None], Zt, np.nan), keep)
+        j = np.flatnonzero(new)
+        dmod = np.linalg.norm(H[:, j] - Zt[j][None], axis=-1).min(0)
+        dens = np.linalg.norm(ens[:, j].mean(0) - Zt[j], axis=-1)
+        if VETO_LOG is not None and truth is not None:
+            err = np.linalg.norm(Zt[j] - truth[j], axis=-1)
+            VETO_LOG.extend(zip(dmod.tolist(), dens.tolist(), err.tolist()))
+        if VETO_T is None:
+            return None
+        bad = dmod > VETO_T
+        if VETO_ENS:
+            bad &= dens > VETO_T
+        drop = np.zeros(len(lab), bool); drop[j[bad]] = True
+        return drop
 
     def con(t, ens_h, vis, Zt):
         lab = vis & np.isfinite(Zt[:, 0])
@@ -387,6 +422,7 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
             out[:, far] = ens_h[:, far]
         st["last"] = np.where(lab[:, None], Zt, st["last"]); st["tlast"] = np.where(lab, t, st["tlast"])
         return out
+    con.veto = veto
     return con
 
 
@@ -411,6 +447,9 @@ def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
         nodes = np.asarray(ep.meta["nodes"]); Xf = dd["X"][e].astype(np.float64); Ds = dd["geo"][e].astype(np.float64)
         if net is not None:
             ep.meta["constrain"] = make_constrain(net, Xf, nodes, ep.g, ep.gf, ep.t0, ep.Z[ep.t0], beta); ep.meta["constrain_obs"] = True
+            if VETO_T is not None or VETO_LOG is not None:
+                cv = ep.meta["constrain"].veto
+                ep.meta["veto"] = lambda t, ens, vis, Zt, lp, _cv=cv: _cv(t, ens, vis, Zt, lp, Xf[t][nodes])
 
         sp_cm = float(dd["spacing"][e]) * 100.0                          # 1 spacing in cm (benchmark metrics)
 

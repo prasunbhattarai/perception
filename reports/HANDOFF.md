@@ -138,7 +138,14 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
 
 **Next (awaiting the user's go):**
 1. (DONE) Port A1 + gates into the SDK (`perception/models/hidden_state.py` gates; weights; README; tests).
-2. A2 (veto bad reappearances; reliability gap 88–93% vs EPFL's 98% of frames < 5 cm).
+2. **A2 DONE, NOT ADOPTED (8 Dec 19:51): `studies/a2_veto.py`, `studies/results/a2_veto.json`, log `studies/a2_veto_log.txt`.**
+   - **Diag (dev 70):** only 4.2% (mid) / 3.6% (start) of reappearance claims are bad (> 1.5 spacings). The model separates them well (median distance to the nearest hypothesis 1.11 vs 0.27 spacings).
+   - **Tune:** the pre-set pick was T = 0.5 (it vetoes 93% of bad claims but also 28% of good ones).
+     - model-only: median +10% / +8%, wrong layer +6% / +10%, both WORSE;
+     - with the ensemble check: +7% / +5%, wrong layer +5% / +5%, WORSE.
+   - **Stopped on dev; test_fold2 NOT opened for A2.**
+   - **Lesson:** bad reappearances are not what drives wrong layer. Wrong layer comes from hidden points drifting while unseen.
+   - **Code kept:** the enkf `veto` hook (a no-op when absent; `tests.test_sdk` PASS after it); `VETO_*` in `hidden_model`.
 3. C1 / C4 confidence.
 
 ## 3. Code map (what lives where)
@@ -146,7 +153,7 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
   - **resample (default):** each member draws a hypothesis by probability and moves halfway toward it, keeping its own deviation;
   - shift;
   - pull (collapses the ensemble; reference only).
-- `perception/sdk/tracker.py`: `DeformableTracker(..., hidden_model=None | "tshirt" | path, hidden_pull=0.5, hidden_mode="resample")`. **Off by default.** Weights: `perception/sdk/models/hidden_tshirt_v1.pt` (= `experiments/results/hidden_R.pt`).
+- `perception/sdk/tracker.py`: `DeformableTracker(..., hidden_model=None | "tshirt" | path, hidden_pull=0.25, hidden_mode="resample", hidden_min_obs=10, hidden_gap=1.0)`. **Off by default.** Weights: `perception/sdk/models/hidden_tshirt_v2.pt` (= `experiments/results/acc_A1.pt`; v1 = `hidden_R.pt` kept).
 - `studies/hidden_model.py`: research version (training, `tracker_run`, `PLUG_MODE` global). Used by every study script.
 - `studies/flat_model.py`: flattening arms and the plug-in tuning (`tune_plugin`).
 - `studies/fold_verdict.py`: dev headline test.

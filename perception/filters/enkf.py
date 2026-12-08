@@ -105,7 +105,12 @@ def run_iter(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, inf
             vis, Zt = out[0], out[1]
             dob = out[2] if len(out) > 2 else None
             extra = out[3] if len(out) > 3 else {}
-            idx = np.flatnonzero(vis)                           # observed in any way (noise growth, free space)
+            vet = ep.meta.get("veto")                           # A2 (8 Dec 2026): learned model vetoes implausible
+            if vet is not None:                                 # re-appearance claims (None elsewhere: unchanged)
+                drop = vet(t, ens, vis, Zt, lab_prev)
+                if drop is not None and drop.any():
+                    vis = vis & ~drop; Zt = np.where(drop[:, None], np.nan, Zt)
+            idx = np.flatnonzero(vis)                          # observed in any way (noise growth, free space)
             lab = vis & np.isfinite(Zt[:, 0])                   # observed with a 3-D position (label or match)
             idx3 = np.flatnonzero(lab)
             new = np.flatnonzero(lab & ~lab_prev)               # observed now, not last frame
