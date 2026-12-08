@@ -1,0 +1,12 @@
+flat lift: 100 trials done, 40 s
+flat lift+move: 100 trials done, 153 s
+folded lift: 100 trials done, 246 s
+folded lift+move: 100 trials done, 463 s
+
+=== Reversed clip vs real put-down (100 trials per cell; spacings) ===
+  start   path       gap hidden med    p90  gap all  end gap end >1sp new fold  hidden  verdict
+  flat    lift                0.665   1.01    1.060    1.093    52.6%    14.0%    6.3%  PARTIAL
+  flat    lift+move           2.054   3.42    2.740    3.516    88.0%    68.0%   19.8%  POOR
+  folded  lift                1.048   1.73    1.150    1.805    61.8%     0.0%   29.9%  POOR
+  folded  lift+move           2.313   4.03    2.497    3.701    90.3%     3.0%   33.4%  POOR
+REV1 COMPLETE

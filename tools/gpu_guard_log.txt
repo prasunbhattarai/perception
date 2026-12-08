@@ -1,0 +1,6 @@
+12-08 05:41:59 guard start: hot >= 87 C for 120s -> suspend, resume <= 75 C; watching ['tests', 'studies']
+12-08 05:41:59 gpu 39 C 0% 0/6141 MiB | ram free 5.8 GB
+12-08 05:42:29 gpu 51 C 82% 491/6141 MiB | ram free 5.0 GB
+12-08 05:43:00 gpu 56 C 79% 499/6141 MiB | ram free 5.0 GB
+12-08 05:43:30 gpu 58 C 0% 491/6141 MiB | ram free 6.4 GB
+12-08 05:44:01 gpu 53 C 0% 0/6141 MiB | ram free 7.5 GB

@@ -1,0 +1,8 @@
+A: 5-step error 0.2695
+B: 5-step error 0.2623
+C: 5-step error 0.2613
+S1: one sample 0.4652 | mean of 16 samples 0.3004 | spread 0.3376 | energy score 0.2081
+S1 mean-of-16 vs A: +11.5%
+S1 mean-of-16 vs B: +14.5%
+S1 mean-of-16 vs C: +15.0%
+COMPARE COMPLETE

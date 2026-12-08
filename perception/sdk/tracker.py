@@ -97,7 +97,8 @@ class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
                  calibrate=True, cal_s0=None, cal_gamma=None, cal_events="claims", cal_beta=None, cal_target=None,
-                 obs_mask=None, obs_mask_spacings=1.0, hidden_model=None, hidden_pull=0.5, hidden_mode="resample",
+                 obs_mask=None, obs_mask_spacings=1.0, hidden_model=None, hidden_pull=0.25, hidden_mode="resample",
+                 hidden_min_obs=10, hidden_gap=1.0,
                  **config_overrides):
         """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
@@ -133,14 +134,20 @@ class DeformableTracker:
             good observations and costing +1.0% hidden error on clean depth (studies/raw_depth.py).
         session: session name. It keys the random streams (with seed) and the physics referee's per-member material
         draws, so the same session name + inputs give the same result (in PyTorch deterministic mode).
-        hidden_model: None (default, off) | "tshirt" (shipped model, models/hidden_tshirt_v1.pt) | path to weights.
+        hidden_model: None (default, off) | "tshirt" (shipped model, models/hidden_tshirt_v2.pt) | path to weights.
             A learned estimate of where hidden cloth is (perception/models/hidden_state.py): after each filter update the
             hidden particles of every ensemble member move part-way (hidden_pull) toward one of the model's 4 whole-garment
             hypotheses, drawn with the model's probabilities, keeping the member's own deviation (hidden_mode "resample";
             "shift" moves all members by the same vector). Requires n_particles = 225 and the tshirt preset.
-            Evidence, pre-set rule (7 Dec 2026): real folding dev 70, TAPNext++ + sceptical, resample 0.5: VR-mid hidden
-            error -8.1% (p = 0.009), wrong layer -14.8%, VR start -0.1%, 95% coverage 0.83 -> 0.85 (studies/fold_verdict.py).
-            Off by default until reviewed."""
+            hidden_min_obs / hidden_gap: tail-fix gates - skip the model on frames with fewer used observations than
+            hidden_min_obs, and skip points it would move more than hidden_gap particle spacings in one frame. Without
+            them the model blew up about 1 garment in 10 (up to 3x error); every blow-up began with (almost) nothing
+            observed. None disables a gate (not recommended).
+            Evidence (8 Dec 2026, studies/acc_plan.py, untouched folding test set test_fold2, 70 garments, TAPNext++ +
+            sceptical; model hidden_tshirt_v2 = acc_A1, trained on real TAPNext++ outputs; resample 0.25 + gates; pre-set
+            rule incl. tail guard): VR-mid hidden error -8.1% (p = 1e-7), wrong layer -10.2%, VR start -11.0%, mean
+            per-garment error -5.8% / -9.7%, 0 of 70 garments more than 50% worse, 95% coverage better -> WIN.
+            Off by default until reviewed; licence of the training data unresolved (see README)."""
         V = np.asarray(template_vertices, np.float64); F = np.asarray(template_faces, int)
         K = np.asarray(K, np.float64)
         fx, fy, cu, cv = (K[0, 0], K[1, 1], K[0, 2], K[1, 2]) if K.shape == (3, 3) else tuple(K)
@@ -184,10 +191,11 @@ class DeformableTracker:
                 raise ValueError(f"hidden_model needs n_particles={QMAX}")
             if preset != "tshirt":
                 raise ValueError("hidden_model is trained on T-shirts; use preset='tshirt'")
-            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "hidden_tshirt_v1.pt") \
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "hidden_tshirt_v2.pt") \
                 if hidden_model == "tshirt" else str(hidden_model)
             self.hidden_net, self.hidden_dev = load_net(path)
         self.hidden_pull, self.hidden_mode = float(hidden_pull), hidden_mode
+        self.hidden_min_obs, self.hidden_gap = hidden_min_obs, hidden_gap
 
     # ------------------------------------------------------------------ helpers
     def _grippers(self, grippers):
@@ -249,7 +257,7 @@ class DeformableTracker:
             from ..models.hidden_state import HiddenStateConstraint
             self.ep.meta["constrain"] = HiddenStateConstraint(
                 self.hidden_net, self.hidden_dev, self.X0_all[self.state], self.ep.g, self.ep.gf, 0, self.ep.Z[0],
-                beta=self.hidden_pull, mode=self.hidden_mode)
+                beta=self.hidden_pull, mode=self.hidden_mode, min_obs=self.hidden_min_obs, gap=self.hidden_gap)
             self.ep.meta["constrain_obs"] = True
         T_ = self.ep.meta["template"]
         self.obs = LiveObservations(self.ep, self.cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)),

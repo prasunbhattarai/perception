@@ -1,0 +1,57 @@
+arm B: 41508 VR + 25763 simulated windows (38% simulated)
+  ep  0 loss 0.3615 val_err(5-step mean) 0.4402  175s
+  ep  1 loss 0.1905 val_err(5-step mean) 0.3557  175s
+  ep  2 loss 0.2636 val_err(5-step mean) 0.3294  175s
+  ep  3 loss 0.2553 val_err(5-step mean) 0.3284  175s
+  ep  4 loss 0.1403 val_err(5-step mean) 0.3024  175s
+  ep  5 loss 0.5048 val_err(5-step mean) 0.2981  175s
+  ep  6 loss 0.1948 val_err(5-step mean) 0.2945  175s
+  ep  7 loss 0.2195 val_err(5-step mean) 0.2934  175s
+  ep  8 loss 0.0729 val_err(5-step mean) 0.2877  175s
+  ep  9 loss 0.1515 val_err(5-step mean) 0.2808  175s
+  ep 10 loss 0.2036 val_err(5-step mean) 0.2801  174s
+  ep 11 loss 0.0677 val_err(5-step mean) 0.2732  175s
+  ep 12 loss 0.1191 val_err(5-step mean) 0.2740  174s
+  ep 13 loss 0.0915 val_err(5-step mean) 0.2697  177s
+  ep 14 loss 0.0896 val_err(5-step mean) 0.2702  176s
+  ep 15 loss 0.1291 val_err(5-step mean) 0.2675  175s
+  ep 16 loss 0.1186 val_err(5-step mean) 0.2691  174s
+  ep 17 loss 0.0798 val_err(5-step mean) 0.2689  175s
+  ep 18 loss 0.1673 val_err(5-step mean) 0.2691  174s
+  ep 19 loss 0.0794 val_err(5-step mean) 0.2685  174s
+arm B: trained in 58 min
+arm C: 41508 VR + 25692 simulated windows (38% simulated)
+  ep  0 loss 0.6880 val_err(5-step mean) 0.4151  175s
+  ep  1 loss 0.2843 val_err(5-step mean) 0.3348  174s
+  ep  2 loss 0.2234 val_err(5-step mean) 0.3200  174s
+  ep  3 loss 0.2034 val_err(5-step mean) 0.3034  176s
+  ep  4 loss 0.2063 val_err(5-step mean) 0.3050  175s
+  ep  5 loss 0.1731 val_err(5-step mean) 0.2986  174s
+  ep  6 loss 0.2204 val_err(5-step mean) 0.2895  174s
+  ep  7 loss 0.2024 val_err(5-step mean) 0.2906  174s
+  ep  8 loss 0.1963 val_err(5-step mean) 0.2936  174s
+  ep  9 loss 0.1488 val_err(5-step mean) 0.2816  174s
+  ep 10 loss 0.1561 val_err(5-step mean) 0.2786  174s
+  ep 11 loss 0.1661 val_err(5-step mean) 0.2779  175s
+  ep 12 loss 0.1309 val_err(5-step mean) 0.2737  174s
+  ep 13 loss 0.1117 val_err(5-step mean) 0.2705  174s
+  ep 14 loss 0.1349 val_err(5-step mean) 0.2701  175s
+  ep 15 loss 0.1501 val_err(5-step mean) 0.2701  174s
+  ep 16 loss 0.1348 val_err(5-step mean) 0.2673  175s
+  ep 17 loss 0.1056 val_err(5-step mean) 0.2669  174s
+  ep 18 loss 0.1387 val_err(5-step mean) 0.2676  174s
+  ep 19 loss 0.1173 val_err(5-step mean) 0.2676  174s
+arm C: trained in 58 min
+vr_mid arm A: median hidden 0.6719
+vr_mid arm B: median hidden 0.6995
+vr_mid arm C: median hidden 0.6895
+vr_mid arm B vs A: +4.1% (p=2.97e-05, better on 29% of garments)
+vr_mid arm C vs A: +2.6% (p=3.83e-06, better on 20% of garments)
+vr_start arm A: median hidden 0.6401
+vr_start arm B: median hidden 0.6351
+vr_start arm C: median hidden 0.6537
+vr_start arm B vs A: -0.8% (p=0.937, better on 49% of garments)
+vr_start arm C vs A: +2.1% (p=0.313, better on 44% of garments)
+RULE arm B: VR-mid +4.1% (p=2.97e-05), VR start -0.8% -> NO WIN
+RULE arm C: VR-mid +2.6% (p=3.83e-06), VR start +2.1% -> NO WIN
+REV2 COMPLETE

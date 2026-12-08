@@ -1,0 +1,134 @@
+=== tests after SDK v2 + gates 12-08 16:16 ===
+--- test_hidden_state
+{
+ "equivalence_max_abs_diff": {
+  "resample_b0.5_minobs0_gapNone": 0.0,
+  "shift_b0.5_minobs0_gapNone": 0.0,
+  "pull_b0.5_minobs0_gapNone": 0.0,
+  "resample_b0.25_minobs10_gap1.0": 0.0
+ },
+ "sdk": {
+  "frames": 49,
+  "finite": true,
+  "max_hidden_change_m": 0.1477239052766813,
+  "max_observed_change_frame1_m": 0.0,
+  "honesty_report": {
+   "reobservations": 155,
+   "coverage95_raw": 0.7032258064516129,
+   "coverage95_calibrated": 0.9032258064516129,
+   "calibration_scale": 10.68731292071607,
+   "calibrated": true,
+   "median_reobs_error_m": 0.0318309524705585,
+   "events": "claims",
+   "target": 0.88,
+   "note": "target 0.88 (prequential: each point scored before calibration learned from it)"
+  }
+ },
+ "misuse_rejected": true,
+ "result": "PASS"
+}
+exit: 0
+--- test_sdk
+{
+ "sequence": "green_tshirt_fold_2025-07-28-18-21-20",
+ "strict": {
+  "frames": 48,
+  "same_tracked_particles": true,
+  "max_abs_diff_spacings": 1.7763568394002505e-15,
+  "tolerance": 1e-12,
+  "result": "PASS"
+ },
+ "native": {
+  "frames": 48,
+  "same_tracked_particles": true,
+  "max_abs_diff_spacings": 0.003938957791926434,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ "honesty_report_native": {
+  "reobservations": 148,
+  "coverage95_raw": 0.6554054054054054,
+  "coverage95_calibrated": 0.8986486486486487,
+  "calibration_scale": 11.382275099826119,
+  "calibrated": true,
+  "median_reobs_error_m": 0.03324557147491781,
+  "events": "claims",
+  "target": 0.88,
+  "note": "target 0.88 (prequential: each point scored before calibration learned from it)"
+ },
+ "result": "PASS"
+}
+exit: 0
+--- test_robustness
+PASS  none            hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 46 ms
+PASS  none            hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  depth_nan30     hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 45 ms
+PASS  depth_nan30     hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 48 ms
+PASS  depth_dropout   hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 46 ms
+PASS  depth_dropout   hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  depth_zero      hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 47 ms
+PASS  depth_zero      hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 51 ms
+PASS  track_nan       hidden=None   frames  49  finite True  plausible True (worst 0.53 m)  psd True  p95 47 ms
+PASS  track_nan       hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 49 ms
+PASS  track_jumps     hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 46 ms
+PASS  track_jumps     hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 49 ms
+PASS  track_offimage  hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 46 ms
+PASS  track_offimage  hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  grip_none       hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 46 ms
+PASS  grip_none       hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  grip_nan        hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 46 ms
+PASS  grip_nan        hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  grip_teleport   hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 47 ms
+PASS  grip_teleport   hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 50 ms
+PASS  frozen          hidden=None   frames  49  finite True  plausible True (worst 0.53 m)  psd True  p95 46 ms
+PASS  frozen          hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 49 ms
+PASS  all_hidden      hidden=None   frames  49  finite True  plausible True (worst 0.54 m)  psd True  p95 45 ms
+PASS  all_hidden      hidden=tshirt frames  49  finite True  plausible True (worst 0.53 m)  psd True  p95 48 ms
+PASS  capacity end raises the documented RuntimeError
+ROBUSTNESS PASS
+exit: 0
+--- test_testbench
+PASS round trip save/load
+PASS good recording passes check (problems: [])
+PASS gripper list
+PASS check reports 'missing template' (['missing template.obj'])
+PASS check reports 'behind camera' (['part of the template is behind the camera: check W2C'])
+PASS check reports 'depth shape' (['depth shape (5, 10, 256) does not match rgb (5, 256, 256)'])
+PASS check reports 'bad K' (['camera.K must be [fx, fy, cu, cv]'])
+PASS footprint ratio 0.25 (0.25)
+PASS grasp onset found at the right point, hidden before
+PASS 1 cm sd grasp is not risky (threshold 3 cm)
+PASS hidden 1-sd radius 1.0 cm
+PASS pooled hidden sd weighs every hidden point (3.0 cm) vs per-frame median (2.0 cm): got 3.0000000000000004, 2.0
+PASS zero error, full coverage
+PASS hidden share 0.4
+PASS overconfident estimate detected against truth
+PASS depth 0 = no observation
+PASS closed gripper with position attaches; never-located one stays unattached
+PASS closed gripper, position lost: holds last position
+PASS NaN position counts as unknown (holds)
+PASS estimates saved
+PASS duration-shaped calibration = offline replay (studies/sdk_calib_tau.py, s0 14, beta 0.65, gamma 0.075, target 0.88: 148, 0.899, 11.382; got 148, 0.8986486486486487, 11.382275099826119)
+PASS cal_events='accepted' reproduces the old honesty check (114, 0.947; got 114, 0.9473684210526315)
+PASS calibration rule does not change positions
+PASS validated T-shirt run with grasps
+PASS report.md written
+PASS live (headless) = batch runner (max diff 0.169 mm)
+PASS live and batch find the same grasps
+PASS drop-late at 20x: 3 processed, 52 dropped of 55
+PASS grasp frames refer to processed recording frames
+
+ALL PASS
+exit: 0
+--- acceptance
+PASS  sim_ccc_pf_enkf          expected 0.4383  got 0.4383  rel.diff 0.000%  (78s, n=50)
+PASS  sim_knn_pf_enkf          expected 0.5009  got 0.5009  rel.diff 0.000%  (86s, n=50)
+PASS  sim_hu_ccc               expected 0.5669  got 0.5669  rel.diff 0.000%  (20s, n=50)
+PASS  sim_pf_alone             expected 0.5586  got 0.5586  rel.diff 0.000%  (27s, n=50)
+PASS  vr_start_knn_pf_enkf     expected 0.7121  got 0.7121  rel.diff 0.000%  (13s, n=20)
+PASS  vr_mid_ccc_pf_enkf       expected 0.8672  got 0.8672  rel.diff 0.000%  (5s, n=20)
+PASS  dot_knn_pf_enkf          expected 0.4690  got 0.4690  rel.diff 0.000%  (80s, n=4)
+PASS  dot_ccc_inext            expected 0.3617  got 0.3617  rel.diff 0.000%  (267s, n=4)
+PASS  dot_hu_p1                expected 0.2475  got 0.2475  rel.diff 0.000%  (20s, n=4)
+ACCEPTANCE PASSED
+exit: 0

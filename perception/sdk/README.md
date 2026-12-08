@@ -52,7 +52,7 @@ deterministic mode = same result), `point_tracker=` (any object with `start(rgb,
 
 **Both shipped models were trained on VR-Folding:**
 - `tshirt_v1.pt`, the motion model (default);
-- `hidden_tshirt_v1.pt`, the hidden-state model (opt-in).
+- `hidden_tshirt_v2.pt` (and the older `hidden_tshirt_v1.pt`), the hidden-state model (opt-in).
 
 **What the licences say**
 - The VR-Folding card on Hugging Face says MIT.
@@ -68,34 +68,55 @@ So the MIT tag may not cover the garment meshes. **Treat the shipped weights as 
 
 Code and the third-party code it uses are commercially usable: TAPNext++, SAM2, Newton and Warp are Apache-2.0.
 
-## Option: learned hidden-state model (`hidden_model="tshirt"`, 7 Dec 2026, off by default)
+## Option: learned hidden-state model (`hidden_model="tshirt"`, v2 8 Dec 2026, off by default)
 
 ```python
-tr = DeformableTracker(V, F, K, W2C, preset="tshirt", hidden_model="tshirt")   # hidden_pull=0.5, hidden_mode="resample"
+tr = DeformableTracker(V, F, K, W2C, preset="tshirt", hidden_model="tshirt")
+# defaults: hidden_pull=0.25, hidden_mode="resample", hidden_min_obs=10, hidden_gap=1.0
 ```
 
-**What it does.** A small transformer (`perception/sdk/models/hidden_tshirt_v1.pt`, 2.3 MB) looks at:
+**What it does.** A small transformer (`perception/sdk/models/hidden_tshirt_v2.pt`, 2.3 MB) looks at:
 - what the camera sees now;
 - where each hidden point was last seen, and how long ago;
 - the template;
 - the hands.
 
-It proposes 4 whole-garment hypotheses with probabilities. After each filter update, every ensemble member draws one hypothesis with those probabilities. Its hidden points then move halfway toward it, keeping the member's own deviation, so the reported uncertainty is not collapsed. Code: `perception/models/hidden_state.py`.
+It proposes 4 whole-garment hypotheses with probabilities. After each filter update, every ensemble member draws one hypothesis with those probabilities. Its hidden points then move part-way toward it (`hidden_pull`), keeping the member's own deviation, so the reported uncertainty is not collapsed.
 
-**Evidence** (pre-set rule, set before testing: wrong layer ≤ −10%, VR-mid hidden ≤ −3% with p < 0.05, VR start ≤ +2%, 95% coverage drop ≤ 0.03):
+v2 was trained on the **real point tracker's outputs** (TAPNext++ claims, mistakes included) as well as clean data.
 
-| Test | Hidden error | Wrong layer | 95% coverage | Verdict |
-|---|---|---|---|---|
-| Real folding, 70 dev garments, TAPNext++ + sceptical (headline) | VR-mid **−8.1%** (p = 0.009, better on 74% of garments); VR start −0.1% | **−14.8%** | 0.83 → 0.85 | **WIN** |
-| Real flattening, 90 fresh clips, simulated tracker (separate model trained on flattening) | −22% / −34% | −28% | 0.41 → 0.62 | **WIN** |
+**Two safety gates** (on by default):
+- **`hidden_min_obs`:** skip the model on frames with fewer than 10 used observations;
+- **`hidden_gap`:** don't move any point more than 1 particle spacing in one frame.
+
+Without the gates the v1 model badly hurt about 1 garment in 10: up to 3× the error, mean error worse than no model. Every such blow-up began when the tracker saw (almost) nothing. Code: `perception/models/hidden_state.py`.
+
+**Evidence** (pre-set rule, set before testing: wrong layer ≤ −10%, VR-mid hidden ≤ −3% with p < 0.05, VR start ≤ +2%, 95% coverage drop ≤ 0.03, PLUS the tail guard: mean per-garment error not worse and ≤ 5% of garments more than 50% worse):
+
+| Test | Median hidden error | Mean | Wrong layer | Garments >50% worse | Verdict |
+|---|---|---|---|---|---|
+| **v2 + gates**: untouched folding test set (70 garments, never trained or tuned on), TAPNext++ + sceptical | VR-mid **−8.1%** (p = 1e-7); VR start **−11.0%** | −5.8% / −9.7% | **−10.2%** (a thin pass) | **0 / 0** | **WIN** |
+| *v1 without gates* (7 Dec): reserved folding set, 208 garments | VR-mid −8.6%; start −6.8% | **+1.8% / +15.9%** | −14.5% | **18 / 33** | median-only win, **fails the tail guard** |
+
+**Published-metric benchmark** (VR-Folding style, untouched set): mean error over all tracked points 2.57 cm (mid) / 2.09 cm (start), against 2.66 / 2.26 cm without the model.
+- Frames under 5 cm: 88.1% / 93.3%.
+- Published: GarmentTracking 3.88 cm / 85.8%; EPFL 2024 2.36 cm / 97.9%.
+- The published methods use multi-view point clouds and their own split, so this is not like-for-like.
 
 **Limits**
 - T-shirts only, and n_particles must be 225.
-- The model was trained on VR-Folding top-down views.
+- The model was trained on VR-Folding top-down views (VR motion, simulated cloth).
+- No real-camera test yet beyond one robot recording.
+- Most of the gain comes from the gates. v2 beats the v1 architecture with gates mainly at clip start (−6.1%, p = 0.04).
 - It adds one network forward per frame, a few ms on a GPU.
-- Not yet reviewed for default-on.
+- Not yet reviewed for default-on. **The training data licence is unresolved** (see above).
 
-Evidence files: `studies/fold_verdict.py` and `studies/results/fold_verdict.json`. Tests: `tests/test_hidden_state.py`.
+**Evidence files:**
+- `studies/acc_plan.py` and `studies/results/acc_plan.json` (v2);
+- `studies/tail_fix.py` (gates);
+- `reports/HANDOFF.md`.
+
+Tests: `tests/test_hidden_state.py`, `tests/test_robustness.py`.
 
 ## What is inside (identical to the validated research pipeline)
 

@@ -1,0 +1,180 @@
+start 1/150 done, 48 s elapsed
+start 2/150 done, 97 s elapsed
+start 3/150 done, 146 s elapsed
+start 4/150 done, 190 s elapsed
+start 5/150 done, 250 s elapsed
+start 6/150 done, 321 s elapsed
+start 7/150 done, 394 s elapsed
+start 8/150 done, 477 s elapsed
+start 9/150 done, 552 s elapsed
+start 10/150 done, 621 s elapsed
+start 11/150 done, 701 s elapsed
+start 12/150 done, 759 s elapsed
+start 13/150 done, 814 s elapsed
+start 14/150 done, 899 s elapsed
+start 15/150 done, 973 s elapsed
+start 16/150 done, 1049 s elapsed
+start 17/150 done, 1139 s elapsed
+start 18/150 done, 1216 s elapsed
+start 19/150 done, 1282 s elapsed
+start 20/150 done, 1349 s elapsed
+start 21/150 done, 1432 s elapsed
+start 22/150 done, 1503 s elapsed
+start 23/150 done, 1571 s elapsed
+start 24/150 done, 1643 s elapsed
+start 25/150 done, 1711 s elapsed
+start 26/150 done, 1788 s elapsed
+start 27/150 done, 1869 s elapsed
+start 28/150 done, 1933 s elapsed
+start 29/150 done, 1998 s elapsed
+start 30/150 done, 2057 s elapsed
+start 31/150 done, 2138 s elapsed
+start 32/150 done, 2225 s elapsed
+start 33/150 done, 2290 s elapsed
+start 34/150 done, 2354 s elapsed
+start 35/150 done, 2436 s elapsed
+start 36/150 done, 2504 s elapsed
+start 37/150 done, 2563 s elapsed
+start 38/150 done, 2643 s elapsed
+start 39/150 done, 2697 s elapsed
+start 40/150 done, 2757 s elapsed
+start 41/150 done, 2815 s elapsed
+start 42/150 done, 2894 s elapsed
+start 43/150 done, 2966 s elapsed
+start 44/150 done, 3033 s elapsed
+start 45/150 done, 3110 s elapsed
+start 46/150 done, 3181 s elapsed
+start 47/150 done, 3260 s elapsed
+start 48/150 done, 3331 s elapsed
+start 49/150 done, 3406 s elapsed
+start 50/150 done, 3470 s elapsed
+start 51/150 done, 3535 s elapsed
+start 52/150 done, 3575 s elapsed
+start 53/150 done, 3622 s elapsed
+start 54/150 done, 3669 s elapsed
+start 55/150 done, 3735 s elapsed
+start 56/150 done, 3811 s elapsed
+start 57/150 done, 3884 s elapsed
+start 58/150 done, 3952 s elapsed
+start 59/150 done, 4034 s elapsed
+start 60/150 done, 4103 s elapsed
+start 61/150 done, 4184 s elapsed
+start 62/150 done, 4263 s elapsed
+start 63/150 done, 4343 s elapsed
+start 64/150 done, 4434 s elapsed
+start 65/150 done, 4509 s elapsed
+start 66/150 done, 4583 s elapsed
+start 67/150 done, 4659 s elapsed
+start 68/150 done, 4734 s elapsed
+start 69/150 done, 4794 s elapsed
+start 70/150 done, 4875 s elapsed
+start 71/150 done, 4957 s elapsed
+start 72/150 done, 5032 s elapsed
+start 73/150 done, 5102 s elapsed
+start 74/150 done, 5165 s elapsed
+start 75/150 done, 5233 s elapsed
+start 76/150 done, 5312 s elapsed
+start 77/150 done, 5375 s elapsed
+start 78/150 done, 5446 s elapsed
+start 79/150 done, 5506 s elapsed
+start 80/150 done, 5590 s elapsed
+start 81/150 done, 5665 s elapsed
+start 82/150 done, 5738 s elapsed
+start 83/150 done, 5803 s elapsed
+start 84/150 done, 5862 s elapsed
+start 85/150 done, 5943 s elapsed
+start 86/150 done, 6002 s elapsed
+start 87/150 done, 6048 s elapsed
+start 88/150 done, 6096 s elapsed
+start 89/150 done, 6181 s elapsed
+start 90/150 done, 6238 s elapsed
+start 91/150 done, 6286 s elapsed
+start 92/150 done, 6324 s elapsed
+start 93/150 done, 6373 s elapsed
+start 94/150 done, 6421 s elapsed
+start 95/150 done, 6472 s elapsed
+start 96/150 done, 6528 s elapsed
+start 97/150 done, 6571 s elapsed
+start 98/150 done, 6622 s elapsed
+start 99/150 done, 6662 s elapsed
+start 100/150 done, 6714 s elapsed
+start 101/150 done, 6757 s elapsed
+start 102/150 done, 6798 s elapsed
+start 103/150 done, 6857 s elapsed
+start 104/150 done, 6904 s elapsed
+start 105/150 done, 6957 s elapsed
+start 106/150 done, 7000 s elapsed
+start 107/150 done, 7056 s elapsed
+start 108/150 done, 7098 s elapsed
+start 109/150 done, 7146 s elapsed
+start 110/150 done, 7200 s elapsed
+start 111/150 done, 7243 s elapsed
+start 112/150 done, 7306 s elapsed
+start 113/150 done, 7356 s elapsed
+start 114/150 done, 7401 s elapsed
+start 115/150 done, 7453 s elapsed
+start 116/150 done, 7507 s elapsed
+start 117/150 done, 7550 s elapsed
+start 118/150 done, 7593 s elapsed
+start 119/150 done, 7647 s elapsed
+start 120/150 done, 7687 s elapsed
+start 121/150 done, 7731 s elapsed
+start 122/150 done, 7775 s elapsed
+start 123/150 done, 7833 s elapsed
+start 124/150 done, 7882 s elapsed
+start 125/150 done, 7932 s elapsed
+start 126/150 done, 7979 s elapsed
+start 127/150 done, 8024 s elapsed
+start 128/150 done, 8073 s elapsed
+start 129/150 done, 8118 s elapsed
+start 130/150 done, 8162 s elapsed
+start 131/150 done, 8206 s elapsed
+start 132/150 done, 8249 s elapsed
+start 133/150 done, 8325 s elapsed
+start 134/150 done, 8415 s elapsed
+start 135/150 done, 8466 s elapsed
+start 136/150 done, 8511 s elapsed
+start 137/150 done, 8568 s elapsed
+start 138/150 done, 8623 s elapsed
+start 139/150 done, 8670 s elapsed
+start 140/150 done, 8716 s elapsed
+start 141/150 done, 8777 s elapsed
+start 142/150 done, 8826 s elapsed
+start 143/150 done, 8884 s elapsed
+start 144/150 done, 8935 s elapsed
+start 145/150 done, 8988 s elapsed
+start 146/150 done, 9038 s elapsed
+start 147/150 done, 9084 s elapsed
+start 148/150 done, 9139 s elapsed
+start 149/150 done, 9184 s elapsed
+start 150/150 done, 9233 s elapsed
+
+=== Stage 1: 150 start states x 16 repeats ===
+  condition phase end  buried  multi midpoint layers spread med
+  tiny      lift         7759   0.0%     0.0%   1.4%      0.002
+  tiny      carry       11719   0.1%     0.0%   5.1%      0.003
+  tiny      lower       10509   0.5%     0.0%   7.5%      0.004
+  tiny      settle       9098   1.2%     0.0%  11.1%      0.005
+  hidden    lift         7728   0.3%     0.0%  44.7%      0.145
+  hidden    carry       11729   3.5%     0.2%  48.7%      0.172
+  hidden    lower       10560   6.7%     0.3%  47.4%      0.189
+  hidden    settle       9120   6.5%     0.5%  47.3%      0.204
+  grasp     lift         7736  15.3%     0.3%  51.8%      0.225
+  grasp     carry       11785  44.7%     2.6%  77.7%      0.646
+  grasp     lower       10549  42.8%     3.7%  76.7%      0.605
+  grasp     settle       9027  41.8%     4.5%  73.5%      0.588
+  material  lift         7689   0.1%     0.0%  31.2%      0.051
+  material  carry       11728   4.3%     0.5%  55.2%      0.131
+  material  lower       10564   7.8%     0.8%  57.0%      0.174
+  material  settle       9108   8.7%     0.9%  60.8%      0.190
+  action    lift         7740   0.0%     0.0%  25.9%      0.101
+  action    carry       11741   4.8%     0.1%  68.7%      0.317
+  action    lower       10445  10.3%     0.2%  67.6%      0.303
+  action    settle       9048  12.6%     0.4%  68.2%      0.305
+  all       lift         7620   8.5%     0.1%  65.2%      0.381
+  all       carry       11719  31.8%     1.1%  85.5%      0.824
+  all       lower       10302  31.4%     1.7%  86.4%      0.778
+  all       settle       8851  30.4%     1.9%  85.5%      0.764
+
+GO RULE ('all', end of settle, multi >= 30%): 30.4% -> GO
+STAGE 1 COMPLETE

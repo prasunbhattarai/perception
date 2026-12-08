@@ -44,3 +44,24 @@ dist/
 build/
 *.egg-info/
 bench/
+
+# Training checkpoints (resume state; final weights are the .pt files)
+*.pt.ckpt
+
+# Per-clip study outputs and large replays (regenerable from the study scripts; 8 Dec 2026)
+studies/results/flat/
+studies/results/hidden/
+studies/results/stage1_spread/
+studies/results/rev1/
+studies/results/sdk_calib_tau_sim/
+studies/results/sdk_calib_claims_sim/
+studies/results/garment_sim/
+studies/results/rl_reid/
+studies/results/stage2_simrep.npz
+studies/results/rev2_clips.npz
+experiments/results/vr_assim_vr_start/
+experiments/results/vr_assim_vr_*.npz
+
+# graphify knowledge-graph output (regenerable with /graphify)
+graphify-out/
+perception/graphify-out/

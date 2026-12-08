@@ -1,0 +1,73 @@
+starting stage 2 12:36
+arm S1: 41508 VR + 0 simulated windows
+  ep  0 loss 0.3088 val energy 0.3149  mean-of-2 err 0.5564  spread 0.6606  229s
+  ep  1 loss 0.2187 val energy 0.2709  mean-of-2 err 0.4441  spread 0.4633  228s
+  ep  2 loss 0.2091 val energy 0.2415  mean-of-2 err 0.4077  spread 0.4538  228s
+  ep  3 loss 0.2046 val energy 0.2288  mean-of-2 err 0.3923  spread 0.4511  228s
+  ep  4 loss 0.2019 val energy 0.2263  mean-of-2 err 0.3860  spread 0.4366  228s
+  ep  5 loss 0.1939 val energy 0.2234  mean-of-2 err 0.3775  spread 0.4224  228s
+  ep  6 loss 0.1947 val energy 0.2228  mean-of-2 err 0.3778  spread 0.4242  230s
+  ep  7 loss 0.1913 val energy 0.2263  mean-of-2 err 0.3823  spread 0.4239  228s
+  ep  8 loss 0.1823 val energy 0.2196  mean-of-2 err 0.3817  spread 0.4452  228s
+  ep  9 loss 0.1854 val energy 0.2156  mean-of-2 err 0.3762  spread 0.4419  228s
+  ep 10 loss 0.1814 val energy 0.2146  mean-of-2 err 0.3706  spread 0.4291  228s
+  ep 11 loss 0.1666 val energy 0.2126  mean-of-2 err 0.3740  spread 0.4461  228s
+  ep 12 loss 0.1592 val energy 0.2121  mean-of-2 err 0.3823  spread 0.4716  228s
+  ep 13 loss 0.1607 val energy 0.2112  mean-of-2 err 0.3914  spread 0.4999  228s
+  ep 14 loss 0.1586 val energy 0.2101  mean-of-2 err 0.3916  spread 0.5048  228s
+  ep 15 loss 0.1601 val energy 0.2074  mean-of-2 err 0.3896  spread 0.5082  228s
+  ep 16 loss 0.1543 val energy 0.2102  mean-of-2 err 0.3977  spread 0.5215  228s
+  ep 17 loss 0.1496 val energy 0.2103  mean-of-2 err 0.4012  spread 0.5331  228s
+  ep 18 loss 0.1524 val energy 0.2112  mean-of-2 err 0.4053  spread 0.5411  228s
+  ep 19 loss 0.1511 val energy 0.2112  mean-of-2 err 0.4025  spread 0.5349  228s
+arm S1: trained in 76 min
+arm S2: 41508 VR + 24488 simulated windows
+  ep  0 loss 0.2703 val energy 0.3801  mean-of-2 err 0.7532  spread 0.9938  371s
+  ep  1 loss 0.2649 val energy 0.2595  mean-of-2 err 0.4335  spread 0.4774  362s
+  ep  2 loss 0.2475 val energy 0.2458  mean-of-2 err 0.4220  spread 0.4804  362s
+  ep  3 loss 0.2284 val energy 0.2332  mean-of-2 err 0.4099  spread 0.4903  362s
+  ep  4 loss 0.2155 val energy 0.2317  mean-of-2 err 0.4075  spread 0.4828  362s
+  ep  5 loss 0.1910 val energy 0.2252  mean-of-2 err 0.4072  spread 0.5044  362s
+  ep  6 loss 0.1769 val energy 0.2286  mean-of-2 err 0.4043  spread 0.4844  363s
+  ep  7 loss 0.1605 val energy 0.2235  mean-of-2 err 0.3995  spread 0.4792  362s
+  ep  8 loss 0.1456 val energy 0.2182  mean-of-2 err 0.3841  spread 0.4559  362s
+  ep  9 loss 0.1477 val energy 0.2140  mean-of-2 err 0.3866  spread 0.4772  362s
+  ep 10 loss 0.1474 val energy 0.2149  mean-of-2 err 0.3844  spread 0.4687  362s
+restart 15:04: eval A+S1, then train S2 (from scratch, now checkpointed), then eval S2
+vr_mid A noise x1.0    : median hidden 0.6824  wrong layer 38.1%  cover95 0.8256155959140556
+vr_mid S1 noise x1.0   : median hidden 0.6760  wrong layer 40.3%  cover95 0.8766071183309775
+vr_mid S1 noise x0.5   : median hidden 0.6459  wrong layer 37.7%  cover95 0.8364624660109671
+vr_mid S1 noise x1.0    vs A: hidden -0.9% (p=0.000666, better on 26%), wrong layer +5.6%
+vr_mid S1 noise x0.5    vs A: hidden -5.4% (p=0.518, better on 54%), wrong layer -1.1%
+vr_start A noise x1.0    : median hidden 0.6402  wrong layer 38.9%  cover95 0.7614773625539941
+vr_start S1 noise x1.0   : median hidden 0.6663  wrong layer 41.4%  cover95 0.8572667596810707
+vr_start S1 noise x0.5   : median hidden 0.6560  wrong layer 40.2%  cover95 0.8375103284234492
+vr_start S1 noise x1.0    vs A: hidden +4.1% (p=0.000205, better on 27%), wrong layer +6.4%
+vr_start S1 noise x0.5    vs A: hidden +2.5% (p=0.0859, better on 43%), wrong layer +3.3%
+RULE S1 (S1 noise x0.5): VR-mid hidden -5.4% (p=0.518), wrong layer -1.1%, VR start +2.5% -> NO WIN
+STAGE 2 COMPLETE
+arm S2: 41508 VR + 24488 simulated windows
+  ep  0 loss 0.2499 val energy 0.4506  mean-of-2 err 0.9248  spread 1.2724  363s
+  ep  1 loss 0.2659 val energy 0.2678  mean-of-2 err 0.4317  spread 0.4354  362s
+  ep  2 loss 0.2261 val energy 0.2406  mean-of-2 err 0.3948  spread 0.4163  362s
+  ep  3 loss 0.1968 val energy 0.2297  mean-of-2 err 0.3883  spread 0.4293  362s
+  ep  4 loss 0.1948 val energy 0.2270  mean-of-2 err 0.3835  spread 0.4213  362s
+  ep  5 loss 0.1737 val energy 0.2268  mean-of-2 err 0.3852  spread 0.4301  363s
+  ep  6 loss 0.1600 val energy 0.2189  mean-of-2 err 0.3763  spread 0.4269  362s
+  ep  7 loss 0.1523 val energy 0.2210  mean-of-2 err 0.3832  spread 0.4446  362s
+  ep  8 loss 0.1502 val energy 0.2171  mean-of-2 err 0.3732  spread 0.4275  363s
+  ep  9 loss 0.1454 val energy 0.2166  mean-of-2 err 0.3798  spread 0.4491  362s
+  ep 10 loss 0.1441 val energy 0.2153  mean-of-2 err 0.3822  spread 0.4601  362s
+  ep 11 loss 0.1334 val energy 0.2165  mean-of-2 err 0.3845  spread 0.4619  364s
+  ep 12 loss 0.1257 val energy 0.2146  mean-of-2 err 0.3899  spread 0.4834  363s
+  ep 13 loss 0.1253 val energy 0.2130  mean-of-2 err 0.3865  spread 0.4802  363s
+  ep 14 loss 0.1198 val energy 0.2085  mean-of-2 err 0.3822  spread 0.4822  363s
+  ep 15 loss 0.1134 val energy 0.2071  mean-of-2 err 0.3818  spread 0.4854  363s
+  ep 16 loss 0.1114 val energy 0.2078  mean-of-2 err 0.3885  spread 0.5028  363s
+  ep 17 loss 0.1124 val energy 0.2077  mean-of-2 err 0.3917  spread 0.5135  478s
+vr_mid S1 noise x1.0    vs A: hidden -0.9% (p=0.000666, better on 26%), wrong layer +5.6%
+vr_mid S1 noise x0.5    vs A: hidden -5.4% (p=0.518, better on 54%), wrong layer -1.1%
+vr_start S1 noise x1.0    vs A: hidden +4.1% (p=0.000205, better on 27%), wrong layer +6.4%
+vr_start S1 noise x0.5    vs A: hidden +2.5% (p=0.0859, better on 43%), wrong layer +3.3%
+RULE S1 (S1 noise x0.5): VR-mid hidden -5.4% (p=0.518), wrong layer -1.1%, VR start +2.5% -> NO WIN
+STAGE 2 COMPLETE

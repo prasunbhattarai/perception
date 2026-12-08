@@ -1,0 +1,14 @@
+=== tail fix: tune on dev, test once 12-08 09:33 ===
+DEV N10_Ginf_vr_mid: median -10.4% MEAN -8.3% >50% worse 0% worst +22% wrong layer 33.6% (none 38.3%) cover 0.86
+DEV N10_Ginf_vr_start: median -15.1% MEAN -12.4% >50% worse 0% worst +41% wrong layer 32.4% (none 38.8%) cover 0.83
+DEV N25_Ginf_vr_mid: median -8.7% MEAN -5.3% >50% worse 0% worst +9% wrong layer 35.6% (none 38.3%) cover 0.85
+DEV N25_Ginf_vr_start: median -14.0% MEAN -11.9% >50% worse 0% worst +45% wrong layer 33.7% (none 38.8%) cover 0.82
+DEV N10_G1.0_vr_mid: median -10.1% MEAN -8.5% >50% worse 0% worst +12% wrong layer 33.5% (none 38.3%) cover 0.86
+DEV N10_G1.0_vr_start: median -15.7% MEAN -13.5% >50% worse 0% worst +26% wrong layer 32.2% (none 38.8%) cover 0.83
+=== tail fix resume 12-08 11:44 ===
+DEV N25_G1.0_vr_mid: median -8.1% MEAN -5.4% >50% worse 0% worst +5% wrong layer 35.7% (none 38.3%) cover 0.85
+DEV N25_G1.0_vr_start: median -13.6% MEAN -11.4% >50% worse 0% worst +30% wrong layer 33.9% (none 38.8%) cover 0.82
+CHOSEN on dev: min_obs 10, gap 1.0 (passing the tail guard: [(10, inf), (25, inf), (10, 1.0), (25, 1.0)])
+TEST_FOLD2 vr_mid: median -8.2% (p=0.000295) MEAN -4.7% >50% worse 0% worst +36% wrong layer -8.3% cover drop -0.03 | all-point mean 2.60 cm, <5 cm 88.5%
+TEST_FOLD2 vr_start: median -5.3% (p=7.06e-07) MEAN -8.4% >50% worse 0% worst +35% wrong layer -14.3% cover drop -0.05 | all-point mean 2.14 cm, <5 cm 93.3%
+RULE R0 + resample 0.5 + gates(min_obs 10, gap 1.0) on test_fold2: median rule False, tail guard True -> NO WIN

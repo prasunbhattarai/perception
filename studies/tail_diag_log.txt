@@ -1,0 +1,56 @@
+vr_start ep 35: frames 58, final hidden err none 4.31 vs model 23.70 cm; first frame model >1 cm worse: 32
+   t  30 none 3.09 model 3.34 cm | pmax 0.31 spread 0.11 gap 0.27 | obs 18 hidden 86%
+   t  31 none 3.32 model 3.91 cm | pmax 0.30 spread 0.14 gap 0.46 | obs 11 hidden 92%
+   t  32 none 3.80 model 5.16 cm | pmax 0.30 spread 0.18 gap 0.48 | obs 8 hidden 94%
+   t  33 none 3.80 model 9.28 cm | pmax 0.29 spread 0.16 gap 2.12 | obs 0 hidden 100%
+   t  34 none 3.92 model 13.84 cm | pmax 0.29 spread 0.19 gap 2.34 | obs 0 hidden 100%
+   t  35 none 4.37 model 19.15 cm | pmax 0.29 spread 0.19 gap 1.55 | obs 0 hidden 100%
+vr_start ep 21: frames 60, final hidden err none 3.85 vs model 22.42 cm; first frame model >1 cm worse: 42
+   t  40 none 3.22 model 3.56 cm | pmax 0.27 spread 0.13 gap 0.91 | obs 22 hidden 84%
+   t  41 none 3.34 model 3.78 cm | pmax 0.29 spread 0.19 gap 0.70 | obs 7 hidden 95%
+   t  42 none 3.31 model 8.05 cm | pmax 0.28 spread 0.22 gap 3.50 | obs 0 hidden 100%
+   t  43 none 3.62 model 14.26 cm | pmax 0.27 spread 0.22 gap 3.04 | obs 0 hidden 100%
+   t  44 none 3.20 model 17.21 cm | pmax 0.26 spread 0.21 gap 1.95 | obs 0 hidden 100%
+   t  45 none 3.24 model 19.20 cm | pmax 0.27 spread 0.21 gap 1.31 | obs 0 hidden 100%
+vr_start ep 12: frames 44, final hidden err none 5.37 vs model 25.91 cm; first frame model >1 cm worse: 28
+   t  26 none 2.90 model 2.21 cm | pmax 0.29 spread 0.08 gap 0.26 | obs 22 hidden 80%
+   t  27 none 3.20 model 3.25 cm | pmax 0.29 spread 0.09 gap 0.50 | obs 18 hidden 83%
+   t  28 none 3.59 model 4.68 cm | pmax 0.29 spread 0.12 gap 1.07 | obs 0 hidden 100%
+   t  29 none 4.12 model 6.81 cm | pmax 0.28 spread 0.14 gap 1.54 | obs 0 hidden 100%
+   t  30 none 4.23 model 9.64 cm | pmax 0.27 spread 0.16 gap 2.54 | obs 1 hidden 99%
+   t  31 none 4.07 model 14.12 cm | pmax 0.27 spread 0.20 gap 2.77 | obs 0 hidden 100%
+vr_start ep 17: frames 40, final hidden err none 3.09 vs model 17.30 cm; first frame model >1 cm worse: 30
+   t  28 none 2.00 model 1.56 cm | pmax 0.29 spread 0.12 gap 0.29 | obs 7 hidden 94%
+   t  29 none 2.10 model 2.07 cm | pmax 0.31 spread 0.17 gap 0.65 | obs 0 hidden 100%
+   t  30 none 2.05 model 3.67 cm | pmax 0.31 spread 0.20 gap 1.13 | obs 0 hidden 100%
+   t  31 none 2.27 model 6.97 cm | pmax 0.30 spread 0.18 gap 2.68 | obs 0 hidden 100%
+   t  32 none 3.18 model 13.04 cm | pmax 0.29 spread 0.19 gap 2.46 | obs 0 hidden 100%
+   t  33 none 3.58 model 16.98 cm | pmax 0.31 spread 0.20 gap 1.44 | obs 0 hidden 100%
+vr_start ep 10: frames 78, final hidden err none 8.00 vs model 20.61 cm; first frame model >1 cm worse: 37
+   t  35 none 3.79 model 3.18 cm | pmax 0.29 spread 0.11 gap 0.51 | obs 14 hidden 86%
+   t  36 none 4.12 model 4.09 cm | pmax 0.29 spread 0.18 gap 0.72 | obs 0 hidden 100%
+   t  37 none 4.13 model 6.08 cm | pmax 0.30 spread 0.19 gap 1.38 | obs 0 hidden 100%
+   t  38 none 4.34 model 9.48 cm | pmax 0.30 spread 0.19 gap 2.27 | obs 0 hidden 100%
+   t  39 none 4.55 model 13.64 cm | pmax 0.28 spread 0.21 gap 1.84 | obs 0 hidden 100%
+   t  40 none 5.80 model 19.87 cm | pmax 0.28 spread 0.23 gap 1.24 | obs 0 hidden 100%
+vr_mid ep 17: frames 24, final hidden err none 4.20 vs model 12.29 cm; first frame model >1 cm worse: 31
+   t  29 none 2.17 model 2.04 cm | pmax 0.30 spread 0.16 gap 0.47 | obs 0 hidden 100%
+   t  30 none 2.25 model 2.79 cm | pmax 0.30 spread 0.22 gap 0.41 | obs 0 hidden 100%
+   t  31 none 2.37 model 4.47 cm | pmax 0.30 spread 0.26 gap 1.20 | obs 0 hidden 100%
+   t  32 none 3.15 model 9.45 cm | pmax 0.32 spread 0.27 gap 2.33 | obs 0 hidden 100%
+   t  33 none 3.45 model 14.48 cm | pmax 0.33 spread 0.28 gap 1.73 | obs 0 hidden 100%
+   t  34 none 4.22 model 17.24 cm | pmax 0.34 spread 0.31 gap 0.67 | obs 0 hidden 100%
+vr_mid ep 8: frames 33, final hidden err none 5.62 vs model 16.96 cm; first frame model >1 cm worse: 39
+   t  37 none 3.47 model 3.98 cm | pmax 0.29 spread 0.16 gap 0.39 | obs 17 hidden 64%
+   t  38 none 2.74 model 3.66 cm | pmax 0.31 spread 0.19 gap 0.57 | obs 11 hidden 77%
+   t  39 none 3.72 model 5.83 cm | pmax 0.30 spread 0.29 gap 1.08 | obs 1 hidden 98%
+   t  40 none 4.54 model 8.26 cm | pmax 0.30 spread 0.36 gap 0.94 | obs 0 hidden 100%
+   t  41 none 4.50 model 9.75 cm | pmax 0.30 spread 0.41 gap 1.46 | obs 1 hidden 98%
+   t  42 none 4.81 model 12.01 cm | pmax 0.34 spread 0.44 gap 1.60 | obs 0 hidden 100%
+vr_mid ep 36: frames 71, final hidden err none 7.56 vs model 23.82 cm; first frame model >1 cm worse: 68
+   t  66 none 3.19 model 4.15 cm | pmax 0.26 spread 0.14 gap 0.22 | obs 23 hidden 63%
+   t  67 none 3.09 model 4.01 cm | pmax 0.26 spread 0.14 gap 0.19 | obs 23 hidden 63%
+   t  68 none 3.40 model 4.47 cm | pmax 0.27 spread 0.14 gap 0.25 | obs 25 hidden 60%
+   t  69 none 3.57 model 4.58 cm | pmax 0.28 spread 0.14 gap 0.25 | obs 22 hidden 65%
+   t  70 none 3.66 model 4.71 cm | pmax 0.27 spread 0.14 gap 0.20 | obs 25 hidden 60%
+   t  71 none 3.73 model 5.00 cm | pmax 0.27 spread 0.13 gap 0.20 | obs 26 hidden 58%

@@ -1,0 +1,27 @@
+clips 200/2000, 105 s
+clips 400/2000, 212 s
+clips 600/2000, 315 s
+clips 800/2000, 421 s
+clips 1000/2000, 524 s
+clips 1200/2000, 629 s
+clips 1400/2000, 729 s
+clips 1600/2000, 833 s
+clips 1800/2000, 938 s
+clips 2000/2000, 1042 s
+Traceback (most recent call last):
+  File "D:\Perception\studies\rev2_train.py", line 153, in <module>
+    train_arm("B"); train_arm("C")
+    ^^^^^^^^^^^^^^
+  File "D:\Perception\studies\rev2_train.py", line 100, in train_arm
+    sim = clip_windows(range(N_CLIPS), False) if arm == "B" else clip_windows(range(N_CLIPS // 2), True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\rev2_train.py", line 76, in clip_windows
+    L = int(d["length"][e]); X0, G0 = d["X"][e][:L], d["G"][e][:L]
+                                      ~^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\numpy\lib\_format_impl.py", line 862, in read_array
+    array = numpy.ndarray(count, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 201. MiB for an array with shape (52650000,) and data type float32

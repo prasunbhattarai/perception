@@ -77,13 +77,18 @@ class HiddenStateConstraint:
     tmpl (Q, 3): particle template (frame-0 shape, filter frame); g (T, G, 3), gf (T, G): gripper positions / closed flags
     (may be filled while streaming); t0, Z0 (Q, 3): first frame and its observations; mode: resample | shift | pull."""
 
-    def __init__(self, net, device, tmpl, g, gf, t0, Z0, beta=0.5, mode="resample", seed=None):
+    def __init__(self, net, device, tmpl, g, gf, t0, Z0, beta=0.25, mode="resample", seed=None, min_obs=10, gap=1.0):
         if len(tmpl) > QMAX:
             raise ValueError(f"hidden-state model supports at most {QMAX} particles, got {len(tmpl)}")
         if mode not in ("resample", "shift", "pull"):
             raise ValueError("mode must be resample, shift or pull")
         self.net, self.dev, self.tmpl, self.g, self.gf = net, device, np.asarray(tmpl, np.float64), g, gf
         self.beta, self.mode = float(beta), mode
+        # Tail-fix gates (8 Dec 2026, studies/tail_fix.py): without them the model blew up ~1 in 10 garments (up to 3x
+        # error) - every blow-up began when the tracker had (almost) no observed points and the model, with no anchor,
+        # proposed large moves every frame. min_obs: skip the model on frames with fewer used observations;
+        # gap: skip points the model would move more than this (particle spacings) in one frame. None / 0 disables.
+        self.min_obs = int(min_obs or 0); self.gap = float(gap) if gap else np.inf
         self.last = np.asarray(Z0, np.float64).copy(); self.tlast = np.full(len(tmpl), float(t0))
         self.rng = np.random.default_rng(int(t0) + len(tmpl) if seed is None else seed)
 
@@ -91,6 +96,9 @@ class HiddenStateConstraint:
         import torch
         Q = len(self.tmpl)
         lab = vis & np.isfinite(Zt[:, 0])
+        if lab.sum() < self.min_obs:                              # no anchor: leave the filter alone this frame
+            self.last = np.where(lab[:, None], Zt, self.last); self.tlast = np.where(lab, t, self.tlast)
+            return ens_h
         node, hand, c = features(self.tmpl, np.nan_to_num(Zt), lab, self.last, t - self.tlast, self.g[t], self.gf[t])
         with torch.no_grad():
             NODE = np.zeros((1, QMAX, F_NODE), np.float32); NODE[0, :Q] = node
@@ -111,5 +119,8 @@ class HiddenStateConstraint:
         else:                                                     # "pull" (6 Dec): collapses the spread; reference only
             k = ((ens_h[:, None] - Hh[None]) ** 2).sum(-1).sum(-1).argmin(1)
             out = (1 - b) * ens_h + b * Hh[k]
+        if np.isfinite(self.gap):                                 # points the model would move too far: unchanged
+            far = np.linalg.norm(out.mean(0) - m, axis=1) > self.gap
+            out[:, far] = ens_h[:, far]
         self.last = np.where(lab[:, None], Zt, self.last); self.tlast = np.where(lab, t, self.tlast)
         return out

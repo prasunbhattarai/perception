@@ -341,6 +341,10 @@ def standalone():
 
 # ------------------------------------------------------------------ in the tracker
 PLUG_MODE = "pull"     # how the hypotheses enter the ensemble (7 Dec): pull | shift | resample | inflate
+# Tail fix (8 Dec, studies/tail_diag.py): every blow-up started when the tracker had (almost) no observed points - the
+# model, with no anchor, proposed 2-3.5 spacing moves every frame and errors grew to ~20 cm.
+GATE_MIN_OBS = 0       # skip the model on frames with fewer observed (used) points than this (0 = off)
+GATE_GAP = np.inf      # skip points whose target is farther than this (spacings) from the ensemble mean (inf = off)
 
 
 def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
@@ -352,6 +356,9 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
 
     def con(t, ens_h, vis, Zt):
         lab = vis & np.isfinite(Zt[:, 0])
+        if lab.sum() < GATE_MIN_OBS:                              # tail fix: no anchor -> leave the filter alone
+            st["last"] = np.where(lab[:, None], Zt, st["last"]); st["tlast"] = np.where(lab, t, st["tlast"])
+            return ens_h
         lastp = st["last"]; age = t - st["tlast"]
         node, hand, c = features(tmpl, np.nan_to_num(Zt), lab, lastp, age, g[t], gf[t])
         with torch.no_grad():
@@ -375,9 +382,15 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
             if PLUG_MODE == "inflate":                            # C: pull, then restore each point's pre-pull spread
                 mo = out.mean(0); so = (out - mo).std(0) + 1e-9; sp = dev.std(0)
                 out = mo + (out - mo) * (sp / so)
+        if np.isfinite(GATE_GAP):                                 # tail fix: skip points the model wants to move too far
+            far = np.linalg.norm(out.mean(0) - m, axis=1) > GATE_GAP
+            out[:, far] = ens_h[:, far]
         st["last"] = np.where(lab[:, None], Zt, st["last"]); st["tlast"] = np.where(lab, t, st["tlast"])
         return out
     return con
+
+
+BENCH = {}   # per-frame (episode, t, mean error all tracked points cm, mean error hidden points cm) of the LAST tracker_run
 
 
 def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
@@ -399,7 +412,12 @@ def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
         if net is not None:
             ep.meta["constrain"] = make_constrain(net, Xf, nodes, ep.g, ep.gf, ep.t0, ep.Z[ep.t0], beta); ep.meta["constrain_obs"] = True
 
+        sp_cm = float(dd["spacing"][e]) * 100.0                          # 1 spacing in cm (benchmark metrics)
+
         def inspect(t, ens):
+            if t > ep.t0:                                                # per-frame errors for VR-Folding-style metrics
+                err = np.linalg.norm(ens.mean(0) - Xf[t][nodes], axis=1) * sp_cm
+                BENCH.setdefault("frames", []).append((e, t, float(err.mean()), float(err[~ep.V[t]].mean()) if (~ep.V[t]).any() else np.nan))
             hid = np.flatnonzero(~ep.V[t])
             if not len(hid):
                 return
@@ -409,6 +427,7 @@ def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
         ep.meta["inspect"] = inspect
         return ep
     vr.build = build
+    BENCH.clear()
     try:
         cfg = S4.configs()[(ds, tag)]
         c = dataclasses.replace(cfg, name=f"hidden_{arm}_{beta}_{ds}_{split}{name_extra}",

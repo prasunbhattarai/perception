@@ -1,0 +1,244 @@
+# HANDOFF: start here in a new session
+
+Last updated: 8 Dec 2026, ~06:30. Written so a fresh session (or the user) can continue without the chat history. When anything changes, update this file; the daily audits (`reports/AUDIT_<date>.md`) hold the day-by-day story.
+
+## 0. What this project is
+- **Goal:** a **deformable-object manipulation (DOM) SDK.** It estimates where every point of a deformable object is, including parts hidden under folds, hands or other items, with **calibrated per-point uncertainty**. Inputs: one RGB-D camera, gripper/hand positions and a template mesh. The goal is a product, not papers.
+- **Cloth (T-shirts) is only the first validated case,** because public data with hidden-point truth exists for cloth (VR-Folding). The user said: "it is not cloth perception, we are using cloths because that is the only available shit we have." Never frame the company as a cloth-perception company.
+- **The core pipeline:**
+  - an ensemble Kalman filter (48 members, hybrid learned + physics forecast);
+  - the TAPNext++ point tracker with a "sceptical" observation gate;
+  - online uncertainty calibration;
+  - since 7 Dec, a **learned hidden-state model** plugged into the filter.
+- **The SDK:** `perception/sdk/` (`DeformableTracker`); research scripts are in `studies/`.
+
+## 1. Working rules the user set (also in memory)
+- Frequent time estimates; plain explanations; label every metric.
+- No "proxy" experiments presented as the real thing: test the real version first and validity-check simulators against real data.
+- **Pre-set win rule** for any change, fixed before running: wrong layer ≤ −10%; VR-mid hidden error ≤ −3% (paired Wilcoxon p < 0.05); VR start ≤ +2%; cover95 drop ≤ 0.03.
+- A held-out test is opened once per finalist; tune and select on val/dev only.
+- **VR-mid on real folding garments with the real tracker (TAPNext++ + sceptical) is the headline.**
+- Machine: 15 GB RAM, RTX 4050 laptop GPU. At most about 2 heavy jobs at once (long renders ran out of RAM on 7 Dec). `tools/gpu_guard.py` pauses jobs if the GPU is hot.
+- Every evening write `reports/AUDIT_<YYYY-MM-DD>.md` (found / lost / improving / state).
+- Commit only when the user asks; work on branch `hidden-state-model` (not `main`). Never act externally as the user. Licence emails are drafts only.
+
+## 2. Results so far (all under the pre-set rule)
+
+| Test | Model | Hidden error | Wrong layer | cover95 | Verdict |
+|---|---|---|---|---|---|
+| **test_all, 208 reserved folding garments, TAPNext++** (now SPENT) | R + resample 0.5 | 0.667 → **0.610 (−8.6%, p = 7e-5)** | 38.5% → **32.9% (−14.5%)** | 0.82 → 0.85 | **WIN** |
+| dev, 70 folding garments, TAPNext++ | R + resample 0.5 | −8.1% (p = 0.009) | −14.8% | 0.83 → 0.85 | WIN |
+| fresh flattening, 90 clips, simulated tracker | Rf + resample 0.5 | −22.4% | −28.3% | 0.41 → 0.62 | WIN |
+
+**No extra gain** from any of these, each tested against its pre-set rule:
+- the user's sim (C, CRf);
+- reverse playback (RfRev);
+- 5 camera views (Rf5);
+- folding + flattening mixed (RF). Specialised models win.
+
+**Robustness:** `tests/test_robustness.py` passes 24/24 fault runs (broken depth, tracker garbage, missing or teleporting hands, frozen camera, everything hidden) plus the capacity check. Step time is ~55–66 ms.
+
+## 2b. ⚠ CRITICAL FINDING (8 Dec, 09:30): the hidden-state model has heavy-tail failures
+The pre-set rule judged only the MEDIAN garment, so it missed this.
+
+| Test | Median | MEAN | Garments >50% worse | Worst |
+|---|---|---|---|---|
+| test_all 208, mid | −8.6% | **+1.8%** | 18/208 | +270% |
+| test_all 208, start | −6.8% | **+15.9%** | 33/208 | +276% |
+| dev 70, start | −0.1% | **+31.1%** | 20/70 | +249% |
+| test_fold2 R0, mid | −5.6% (p = 0.92) | **+10.6%** | 4/70 | +193% |
+
+- **R0 on test_fold2:** NO WIN (start +8.2%).
+- **Benchmark** (test_fold2, mean over all tracked points):
+  - no model 2.66 cm, 88.2% of frames < 5 cm;
+  - R0 2.99 cm, 84.5%;
+  - published: EPFL 2.36 cm / 97.9%, GarmentTracking 3.88 cm / 85.8%.
+- **Consequences**
+  - The SDK README now says "not recommended yet".
+  - The 7 Dec "WIN" claims must be read as median-only.
+- **Proposed stricter rule** (awaiting the user's OK): the median rule AND mean error not worse AND at most 5% of garments more than 50% worse.
+- **Priority is now fixing the tail:**
+  - C1: pull only where the hypotheses agree;
+  - A1: train on real tracker errors;
+  - A2: veto bad reappearances.
+
+**Diagnosis** (`studies/tail_diag.py`, log `studies/tail_diag_log.txt`). All 8 worst dev blow-ups began when the tracker had (almost) **no observed points** (obs 0, 100% hidden). With no anchor, the model proposed 2–3.5 spacing moves every frame (top probability ~0.3, i.e. unsure), and the error grew 4 → 20 cm. The plain tracker held ~4 cm.
+
+**Fix being tested** (`studies/tail_fix.py`, log `studies/tail_fix_log.txt`)
+- **Gates** in `hidden_model.make_constrain`:
+  - `GATE_MIN_OBS`: skip the model on frames with fewer used observations than this;
+  - `GATE_GAP`: skip points the model would move more than G spacings in one frame.
+- **Tuning:** on dev, model R, grid N ∈ {10, 25} × G ∈ {inf, 1.0}. Pick the lowest median among settings that pass the tail guard on dev.
+- **Test:** once on test_fold2 with R0, full rule plus the tail guard.
+- **After that,** the same command re-runs `tools/acc_chain.sh` (A1 data → A1 → verdict). Note: A1's verdict should also use the chosen gates. DONE: `acc_plan.verdict` reads the "chosen" gates from `studies/results/tail_fix.json` (for every arm except R0).
+- **Not yet ported to the SDK** (`perception/models/hidden_state.py`); do that if it wins.
+
+**Tail-fix status (stopped by the user, 8 Dec ~10:00):** 6 of 8 dev runs saved in `studies/results/tail_fix.json`. All six pass the tail guard. Before the fix, dev was: mid median −8.1% / mean +0.9%; start median −0.1% / mean +31.1%, with 20/70 garments more than 50% worse.
+
+| dev setting | median | MEAN | >50% worse | worst | wrong layer (none: mid 38.3%, start 38.8%) |
+|---|---|---|---|---|---|
+| N10_G1.0_vr_mid | -10.1% | -8.5% | 0% | +12% | 33.5% |
+| N10_G1.0_vr_start | -15.7% | -13.5% | 0% | +26% | 32.2% |
+| N10_Ginf_vr_mid | -10.4% | -8.3% | 0% | +22% | 33.6% |
+| N10_Ginf_vr_start | -15.1% | -12.4% | 0% | +41% | 32.4% |
+| N25_Ginf_vr_mid | -8.7% | -5.3% | 0% | +9% | 35.6% |
+| N25_Ginf_vr_start | -14.0% | -11.9% | 0% | +45% | 33.7% |
+
+**Tail-fix RESULT (8 Dec, 12:05)**
+- **Dev:** all 4 gate settings pass the tail guard. **Chosen: min_obs 10, gap 1.0.**
+- **One-shot test on test_fold2** (R0 + resample 0.5 + gates, TAPNext++ + sceptical):
+
+| | Mid | Start |
+|---|---|---|
+| Median | −8.2% (p = 3e-4) | −5.3% (p = 7e-7) |
+| MEAN | −4.7% | −8.4% |
+| Garments >50% worse | 0% | 0% |
+| Worst garment | +36% | +35% |
+| Wrong layer | **−8.3%** (bar −10%) | −14.3% |
+| cover95 | +0.03 | +0.05 |
+| All-point mean | 2.60 cm (none 2.66) | 2.14 cm (none 2.26) |
+| Frames < 5 cm | 88.5% (none 88.2%) | 93.3% (none 91.7%) |
+
+- **Verdict: NO WIN** (median rule fails only on mid wrong layer, −8.3% vs −10%; the tail guard PASSES).
+- **Meaning:** the blow-ups are fixed and every accuracy measure improves significantly, but it is not a formal win.
+- **SDK:** the gates are NOT yet ported to `perception/models/hidden_state.py`. The README still says "not recommended".
+- **The A1 chain resumed after this** (`tools/acc_chain.sh`); A1's verdict uses the same gates.
+
+**Remaining:**
+- N25_G1.0 (2 runs), then the automatic choice, then the one-shot test of R0 on test_fold2 (~45 min in total);
+- then the A1 chain: A1 tracker outputs 72/600 done, then train A1, then the A1 verdict (~6.5 h).
+
+**Resume commands:** `python -I studies/tail_fix.py` (skips saved runs), then `bash tools/acc_chain.sh`.
+
+**A1 RESULT (8 Dec, 16:09): WIN.** Strict rule plus tail guard, test_fold2, TAPNext++ + sceptical, A1 + resample 0.25 + gates (min_obs 10, gap 1.0).
+
+| | Mid | Start |
+|---|---|---|
+| Median | −8.1% (p = 1.4e-7) | −11.0% |
+| Wrong layer | −10.2% (bar −10%, a thin pass) | |
+| MEAN | −5.8% | −9.7% |
+| Garments >50% worse | 0 | 0 |
+| cover95 | better | better |
+| All-point mean (benchmark) | 2.57 cm | 2.09 cm |
+| Frames < 5 cm | 88.1% | 93.3% |
+
+- **vs R0 (no gates):** mid −2.7% (p = 3e-4).
+- **vs R0 + gates:** mid +0.1% (n.s.), start −6.1% (p = 0.04). Most of the gain is the gates; A1 adds a little, mainly at clip start.
+- **Model file:** `experiments/results/acc_A1.pt`.
+
+**SDK updated (8 Dec, 16:35; uncommitted).**
+- `hidden_model="tshirt"` now uses `perception/sdk/models/hidden_tshirt_v2.pt` (= `acc_A1.pt`). Defaults: pull 0.25, resample, `hidden_min_obs=10`, `hidden_gap=1.0`; still OFF by default.
+- Gates are in `perception/models/hidden_state.py`. The README has been updated: the v2 evidence plus the tail guard; the licence warning is unchanged.
+- **Tests all PASS** (log `studies/tests_2026-12-08_log.txt`):
+  - hidden-state (packaged = research, incl. gates, diff 0.0);
+  - SDK equivalence;
+  - robustness 24/24 + capacity;
+  - testbench;
+  - acceptance 9/9.
+
+**Next (awaiting the user's go):**
+1. (DONE) Port A1 + gates into the SDK (`perception/models/hidden_state.py` gates; weights; README; tests).
+2. A2 (veto bad reappearances; reliability gap 88–93% vs EPFL's 98% of frames < 5 cm).
+3. C1 / C4 confidence.
+
+## 3. Code map (what lives where)
+- `perception/models/hidden_state.py`: the network (K = 4 whole-garment hypotheses + probabilities), `features()`, and `HiddenStateConstraint`, the enkf "constrain" hook. Modes:
+  - **resample (default):** each member draws a hypothesis by probability and moves halfway toward it, keeping its own deviation;
+  - shift;
+  - pull (collapses the ensemble; reference only).
+- `perception/sdk/tracker.py`: `DeformableTracker(..., hidden_model=None | "tshirt" | path, hidden_pull=0.5, hidden_mode="resample")`. **Off by default.** Weights: `perception/sdk/models/hidden_tshirt_v1.pt` (= `experiments/results/hidden_R.pt`).
+- `studies/hidden_model.py`: research version (training, `tracker_run`, `PLUG_MODE` global). Used by every study script.
+- `studies/flat_model.py`: flattening arms and the plug-in tuning (`tune_plugin`).
+- `studies/fold_verdict.py`: dev headline test.
+- `studies/final_test.py`: test_all one-shot.
+- `studies/combo_model.py`: RF.
+- `studies/flat_verdict2.py`: fresh flattening test.
+- `studies/acc_plan.py`: **the current plan** (R0 / A1 training, test_fold2 verdict).
+- `studies/make_test2_split.py`: builds test_fold2.
+- **Simulation:** `studies/garment_sim.py` (Newton VBD with sewn seams via `experiments/mesh_weld.py`), `studies/crumple_sim.py`, `studies/sim_validate.py`.
+- **Tracker outputs:**
+  - `studies/step2_render.py` + `studies/step2_trackers.py` render VR-Folding clips and run TAPNext++; outputs go to `studies/results/step2/` (git-ignored, regenerable).
+  - Set `STEP2_SPLIT=<split>` and `STEP2_TEXTURES=pattern`, then `run tapnextpp <n>` and `obs`.
+- **Tests:**
+  - `tests/test_sdk.py` (SDK = research pipeline);
+  - `tests/test_hidden_state.py`;
+  - `tests/test_robustness.py`;
+  - `tests/test_testbench.py`;
+  - `tests/acceptance.py` (run with `python -m tests.X`, not `-I`).
+- **Tools:**
+  - `tools/gpu_guard.py` (temperature / RAM guard);
+  - `tools/render_views.py` (5-camera GIF of an episode);
+  - `tools/a1_tracks.sh` (A1 tracker chain).
+
+## 4. Data splits (folding T-shirts, VR-Folding, `experiments/vr/*.npz`, git-ignored)
+
+| Split | Videos | Status |
+|---|---|---|
+| `train_tshirt_big_nodev` | 672 | R was trained on this |
+| `val` | 20 | tuning (no TAPNext replays) |
+| `dev` | 70 | headline benchmark, **used many times** |
+| `test_all` (= test 20 + test_extra 188) | 208 | **SPENT** on 7 Dec (one-shot WIN) |
+| **`test_fold2`** | 70 garments | **NEW (8 Dec), untouched.** Taken out of the 672 |
+| **`train_nodev_v2`** | 602 | the 672 minus test_fold2. **All new models train on this** |
+| `train_a1_subset` | 300 of train_nodev_v2 | gets real TAPNext++ outputs for A1 |
+
+**Flattening** (`flat_*`): train 313 / val 102 / test 89 (seen) / test2 90 (seen). About 212 more test-garment clips can be downloaded (`experiments/vrf_fetch_test2.py`).
+
+All 970 folding T-shirt clips in VR-Folding are already in use; there is no more folding data.
+
+## 5. Current plan (user-approved order, 8 Dec): improve accuracy and confidence
+Details: `reports/Plan 2026-12-08 - accuracy and confidence.md`. Baseline numbers: section 2.
+
+1. **New untouched test set.** DONE (split).
+   - Running: TAPNext++ outputs for test_fold2 (log `studies/test_fold2_tracks_log.txt`).
+   - Running: retrain baseline **R0** on train_nodev_v2 (`python -I studies/acc_plan.py train R0`, log `studies/acc_plan_log.txt`).
+   - Then `python -I studies/acc_plan.py verdict R0` gives R0 vs no model on test_fold2. That is the reference for everything below.
+2. **A1: train on the real tracker's mistakes.**
+   - **Why:** the model gains −22% with the simulated tracker but only −8% with real TAPNext++. TAPNext++ reports 15–34% of hidden points as "visible" and re-identifies only 30–60% of reappearing points correctly. The model never saw such errors in training.
+   - **Design (fixed before training):** for the 300 garments in `train_a1_subset`, model INPUTS come from TAPNext++'s claims (position where it claims visible; last claimed position and age), TARGETS are truth, and the loss weights use TRUE visibility. Each batch is half tracker-claim samples and half standard samples (all 602). Code: `acc_plan.sample_replay` / `a1_batch` / `train_a1`. A dry run on dev passed.
+   - Tracker outputs for the 300 garments run automatically after test_fold2's (`tools/a1_tracks.sh`, log `studies/a1_tracks_log.txt`), ~5.5 h.
+   - **Then:** `python -I studies/acc_plan.py train A1`, then `verdict A1`. A1 is "better" only if it WINS vs no model AND beats R0 on test_fold2 VR-mid (paired p < 0.05).
+3. **C1 + C4: confidence** (not written yet).
+   - **C1:** per-point uncertainty and a "may be on the other layer" probability from disagreement between the model's 4 hypotheses; report it in the SDK output.
+   - **C4:** re-tune the online calibration (`perception/sdk/tracker.py` CAL, target) toward truth cover95 = 0.95 with the model on.
+   - Tune on val/dev, test once on test_fold2.
+2b. **Published-metric benchmark (added 8 Dec, runs alongside A1).**
+   - **Metrics:** VR-Folding-style. Mean error over ALL tracked points (cm), plus % of frames under 3 cm and under 5 cm, plus hidden-only error.
+   - **How:** recorded per frame in the same test_fold2 runs as the R0 / A1 verdicts, so test_fold2 is not opened extra times. Code: `hidden_model.BENCH` (filled by `tracker_run`'s inspect hook) and `acc_plan.summ`.
+   - **Table:** `python -I studies/acc_plan.py bench` prints ours next to GarmentTracking (3.88 cm, 85.8% < 5 cm) and EPFL 2024 (2.36 cm, 97.9% < 5 cm).
+   - **Caveats:** our split, not theirs; one camera + real tracker vs multi-view point clouds; 225 points, no Chamfer.
+   - A smoke test on 2 val garments (no model, simulated tracker) gave 2.91 cm, 84.7% < 5 cm. Plumbing check only.
+4. **A2: the model vetoes bad reappearances** (not written yet). When the tracker claims a hidden point reappeared, check the claim against the model's hypotheses and reject implausible ones in the sceptical gate (`perception/filters/observe.py`). Targets wrong re-identification, the main source of wrong-layer errors.
+5. **Other ideas** in reserve (`reports/AUDIT_2026-12-07.md` and the 8 Dec brainstorm):
+   - A3: give the model memory of recent frames;
+   - A4: mirror/rotate augmentation;
+   - A5: bigger model;
+   - A6: per-point pull by hidden age;
+   - C3: two-place answers for ambiguous points.
+
+## 6. Open issues and risks
+- **LICENCE (blocks any sale):** VR-Folding (MIT on Hugging Face) takes its garments from CLOTH3D, which the ChaLearn challenge terms call non-commercial. **Both shipped SDK models** (`tshirt_v1.pt` motion model, `hidden_tshirt_v1.pt`) are treated as research-only. Draft emails for the USER to send: `reports/Licence request drafts 2026-12-08.md`. The fallback is retraining on commercially licensed garments plus own recordings. Noted in the SDK README.
+- **Untracked / uncommitted** (commit only when asked):
+  - `tests/test_robustness.py`, `tools/gpu_guard.py`, `tools/a1_tracks.sh`, `tools/render_views.py`;
+  - `studies/make_test2_split.py`, `studies/acc_plan.py`;
+  - the 8 Dec plan, this handoff, the licence drafts.
+  - Earlier untracked study files from 1–5 Dec also exist and were never asked to be committed.
+- **Live camera path in the SDK is stubbed** (replay works); it is needed for a real demo.
+- **Business:** `reports/Deformable object SDK market study.md`. In short:
+  - garments first, cables second;
+  - sell an evaluation tool first;
+  - not VC-ready yet;
+  - next real step is a ~$150–400 depth camera plus hand-folding recordings.
+
+## 7. How to check what is running / resume after a crash
+- **The whole remaining plan runs as ONE sequential chain:** `bash tools/acc_chain.sh` (R0 verdict → A1 tracker outputs → train A1 → verdict A1 → benchmark table).
+  - Re-run it after any interruption; every step resumes or skips if done.
+  - Heavy jobs must NOT run in parallel: on 8 Dec a render plus a tracker run exhausted the 15 GB RAM.
+- **Running processes** (PowerShell):
+  `Get-CimInstance Win32_Process -Filter "name='python.exe'" | % { $_.ProcessId, $_.CommandLine }`
+- **Progress:**
+  - `grep -c "tapnextpp Tshirt" studies/test_fold2_tracks_log.txt` (target 140 runs);
+  - `studies/a1_tracks_log.txt` (target 600 runs);
+  - `studies/acc_plan_log.txt` (training checkpoints every 4,000 steps).
+- **Everything resumes:** tracker runs per garment and protocol (skips finished ones); training from `.ckpt` every 4,000 steps; verdict results per key in `studies/results/acc_plan.json`. Just re-run the same command.
+- **Resume commands:** `reports/Plan 2026-12-08 - accuracy and confidence.md`.

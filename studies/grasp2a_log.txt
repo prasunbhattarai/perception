@@ -1,0 +1,43 @@
+
+=== vr_mid | TAPNext++ + sceptical | 70 episodes, 266 grasp events, 2438 held hand-frames ===
+  median_hidden_err            0.6822
+  held_frames                  2438
+  grasp_events                 266
+  median_distinct              3.0
+  mean_frac_right              0.5487
+  frames_covered               0.8523
+  frames_majority_wrong        0.4418
+  frames_all_wrong             0.0513
+  events_covered               0.8647
+  events_majority_wrong        0.4474
+  onset_dist_median            0.6813
+  err_held_majority_right      0.5047
+  err_held_majority_wrong      0.7218
+  wl_held_majority_right       0.2
+  wl_held_majority_wrong       0.3085
+  err_after_release_right      0.7092
+  err_after_release_wrong      0.9898
+  error_ratio                  1.43
+  verdict                      STOP (members already cover the true grasp)
+
+=== vr_start | TAPNext++ + sceptical | 70 episodes, 390 grasp events, 4097 held hand-frames ===
+  median_hidden_err            0.6402
+  held_frames                  4097
+  grasp_events                 390
+  median_distinct              3.0
+  mean_frac_right              0.5027
+  frames_covered               0.7767
+  frames_majority_wrong        0.505
+  frames_all_wrong             0.112
+  events_covered               0.7692
+  events_majority_wrong        0.5333
+  onset_dist_median            0.4135
+  err_held_majority_right      0.5367
+  err_held_majority_wrong      0.7933
+  wl_held_majority_right       0.1971
+  wl_held_majority_wrong       0.3359
+  err_after_release_right      0.6176
+  err_after_release_wrong      1.017
+  error_ratio                  1.4781
+  verdict                      STOP (members already cover the true grasp)
+2a COMPLETE

@@ -1,0 +1,134 @@
+=== train R0 12-08 05:45 ===
+R0: 602 training videos (train_nodev_v2); folding val 20
+=== train R0 (resume) 12-08 07:24 ===
+R0: 602 training videos (train_nodev_v2); folding val 20
+  R0 step   4000 | folding VAL: hidden 0.829 wrong layer 20.6% | 349s
+  R0 step   8000 | folding VAL: hidden 0.720 wrong layer 18.2% | 688s
+  R0 step  12000 | folding VAL: hidden 0.691 wrong layer 16.5% | 1036s
+  R0 step  16000 | folding VAL: hidden 0.643 wrong layer 15.2% | 1374s
+  R0 step  20000 | folding VAL: hidden 0.635 wrong layer 15.1% | 1768s
+  R0 step  24000 | folding VAL: hidden 0.616 wrong layer 14.5% | 2131s
+  R0 step  28000 | folding VAL: hidden 0.612 wrong layer 14.4% | 2524s
+  R0 step  30000 | folding VAL: hidden 0.613 wrong layer 14.4% | 2718s
+R0: trained, best folding-val hidden 0.612 (45 min)
+=== verdict R0 on test_fold2 12-08 08:39 ===
+VAL R0_resample_0.25_vr_mid: hidden 0.569 wrong 29.3% cover 0.84
+VAL R0_resample_0.25_vr_start: hidden 0.466 wrong 23.1% cover 0.80
+VAL R0_resample_0.5_vr_mid: hidden 0.564 wrong 28.9% cover 0.85
+VAL R0_resample_0.5_vr_start: hidden 0.468 wrong 23.0% cover 0.82
+VAL R0_resample_1.0_vr_mid: hidden 0.621 wrong 30.5% cover 0.83
+VAL R0_resample_1.0_vr_start: hidden 0.479 wrong 24.5% cover 0.83
+VAL R0_shift_0.5_vr_mid: hidden 0.570 wrong 28.9% cover 0.83
+Traceback (most recent call last):
+  File "D:\Perception\studies\acc_plan.py", line 211, in <module>
+    verdict(sys.argv[2])
+  File "D:\Perception\studies\acc_plan.py", line 160, in verdict
+    H.PLUG_MODE = mode; T[key] = summ(*H.tracker_run(arm, beta, ds, "simulated tracker", "val", name_extra=f"_acc_{mode}"))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\hidden_model.py", line 426, in tracker_run
+    rows, _ = run(c, data=d)
+              ^^^^^^^^^^^^^^
+  File "D:\Perception\perception\harness\runner.py", line 157, in run
+    for _ in it:
+             ^^
+  File "D:\Perception\perception\filters\enkf.py", line 135, in run_iter
+    dense = cam(t)
+            ^^^^^^
+  File "D:\Perception\perception\data\depth.py", line 30, in __call__
+    D = camera.render_depth(self.frames_fn(t), self.faces, self.samples)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\camera.py", line 49, in render_depth
+    S = (a[:, None] * (1 - uu - vv)[None, :, None] + b[:, None] * uu[None, :, None] + c[:, None] * vv[None, :, None]).reshape(-1, 3)
+         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.53 MiB for an array with shape (11064, 10, 3) and data type float64
+method | mean err all tracked pts (cm) | hidden pts (cm) | frames <3 cm | frames <5 cm
+GarmentTracking (CVPR 2023, published) | 3.88 | - | - | 85.8%
+EPFL 2024 (published) | 2.36 | - | - | 97.9%
+=== chain start 12-08 08:58 ===
+VAL R0_shift_0.5_vr_start: hidden 0.468 wrong 23.8% cover 0.80
+VAL R0_shift_1.0_vr_mid: hidden 0.611 wrong 29.7% cover 0.79
+VAL R0_shift_1.0_vr_start: hidden 0.491 wrong 25.2% cover 0.77
+R0: chosen resample 0.5
+TEST_FOLD2 none_vr_mid: hidden 0.6865 wrong 38.7% cover 0.83 (n=70)
+TEST_FOLD2 R0_vr_mid: hidden 0.6482 wrong 34.5% cover 0.84 (n=70)
+TEST_FOLD2 none_vr_start: hidden 0.6021 wrong 35.5% cover 0.78 (n=70)
+TEST_FOLD2 R0_vr_start: hidden 0.6515 wrong 32.9% cover 0.80 (n=70)
+RULE R0 on test_fold2: VR-mid -5.6% (p=0.918), wrong layer -10.9%, start +8.2%, cover drop -0.01 -> NO WIN
+=== chain start 12-08 12:05 ===
+Traceback (most recent call last):
+  File "D:\Perception\studies\acc_plan.py", line 224, in <module>
+    train_a1() if sys.argv[2] == "A1" else train(sys.argv[2])
+    ^^^^^^^^^^
+  File "D:\Perception\studies\acc_plan.py", line 125, in train_a1
+    assert n >= 250, f"A1 needs tracker outputs for >= 250 training garments, found {n}"
+           ^^^^^^^^
+AssertionError: A1 needs tracker outputs for >= 250 training garments, found 191
+A1: using tail-fix gates min_obs 10, gap 1.0
+Traceback (most recent call last):
+  File "D:\Perception\studies\acc_plan.py", line 226, in <module>
+    verdict(sys.argv[2])
+  File "D:\Perception\studies\acc_plan.py", line 168, in verdict
+    T[key] = summ(*H.tracker_run(arm, beta, ds, "simulated tracker", "val", name_extra=f"_acc_{mode}"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\hidden_model.py", line 404, in tracker_run
+    net = load_net(arm) if arm else None
+          ^^^^^^^^^^^^^
+  File "D:\Perception\studies\hidden_model.py", line 320, in load_net
+    net = make_net().to(DEV); net.load_state_dict(torch.load(MODEL[arm], map_location=DEV)); net.eval()
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Perception\\experiments\\results\\acc_A1.pt'
+method | mean err all tracked pts (cm) | hidden pts (cm) | frames <3 cm | frames <5 cm
+GarmentTracking (CVPR 2023, published) | 3.88 | - | - | 85.8%
+EPFL 2024 (published) | 2.36 | - | - | 97.9%
+ours R0_vr_mid | 2.99 | 3.32 | 63.6% | 84.5%
+ours R0_vr_start | 2.84 | 3.10 | 72.5% | 86.2%
+ours none_vr_mid | 2.66 | 3.01 | 63.8% | 88.2%
+ours none_vr_start | 2.26 | 2.63 | 73.0% | 91.7%
+=== chain end 12-08 15:17 ===
+=== chain start 12-08 15:17 ===
+=== chain start 12-08 15:21 ===
+A1: 300 training videos have real TAPNext++ outputs
+A1: 602 training videos (train_nodev_v2); folding val 20
+  A1 step   4000 | folding VAL: hidden 0.967 wrong layer 25.5% | 189s
+  A1 step   8000 | folding VAL: hidden 0.821 wrong layer 20.7% | 377s
+  A1 step  12000 | folding VAL: hidden 0.759 wrong layer 18.6% | 566s
+  A1 step  16000 | folding VAL: hidden 0.722 wrong layer 18.9% | 755s
+  A1 step  20000 | folding VAL: hidden 0.695 wrong layer 17.1% | 944s
+  A1 step  24000 | folding VAL: hidden 0.689 wrong layer 17.2% | 1129s
+  A1 step  28000 | folding VAL: hidden 0.684 wrong layer 17.0% | 1319s
+  A1 step  30000 | folding VAL: hidden 0.684 wrong layer 17.0% | 1415s
+A1: trained, best folding-val hidden 0.684 (24 min)
+A1: using tail-fix gates min_obs 10, gap 1.0
+VAL A1_resample_0.25_vr_mid: hidden 0.649 wrong 35.0% cover 0.82
+VAL A1_resample_0.25_vr_start: hidden 0.502 wrong 26.6% cover 0.78
+VAL A1_resample_0.5_vr_mid: hidden 0.666 wrong 34.8% cover 0.82
+VAL A1_resample_0.5_vr_start: hidden 0.507 wrong 26.5% cover 0.81
+VAL A1_resample_1.0_vr_mid: hidden 0.709 wrong 35.4% cover 0.80
+VAL A1_resample_1.0_vr_start: hidden 0.530 wrong 27.6% cover 0.81
+VAL A1_shift_0.5_vr_mid: hidden 0.658 wrong 34.8% cover 0.81
+VAL A1_shift_0.5_vr_start: hidden 0.512 wrong 26.8% cover 0.78
+VAL A1_shift_1.0_vr_mid: hidden 0.697 wrong 36.3% cover 0.77
+VAL A1_shift_1.0_vr_start: hidden 0.540 wrong 28.1% cover 0.75
+A1: chosen resample 0.25
+TEST_FOLD2 A1_vr_mid: hidden 0.6306 wrong 34.7% cover 0.85 (n=70)
+TEST_FOLD2 A1_vr_start: hidden 0.5356 wrong 30.0% cover 0.83 (n=70)
+RULE A1 on test_fold2: VR-mid -8.1% (p=1.37e-07), wrong layer -10.2%, start -11.0%, cover drop -0.02 | MEAN mid -5.8% start -9.7%, >50% worse mid 0% start 0% (median rule True, tail guard True) -> WIN | vs R0 mid -2.7% (p=0.000316)
+method | mean err all tracked pts (cm) | hidden pts (cm) | frames <3 cm | frames <5 cm
+GarmentTracking (CVPR 2023, published) | 3.88 | - | - | 85.8%
+EPFL 2024 (published) | 2.36 | - | - | 97.9%
+ours A1_vr_mid | 2.57 | 2.86 | 67.2% | 88.1%
+ours A1_vr_start | 2.09 | 2.38 | 75.8% | 93.3%
+ours R0_vr_mid | 2.99 | 3.32 | 63.6% | 84.5%
+ours R0_vr_start | 2.84 | 3.10 | 72.5% | 86.2%
+ours none_vr_mid | 2.66 | 3.01 | 63.8% | 88.2%
+ours none_vr_start | 2.26 | 2.63 | 73.0% | 91.7%
+=== chain end 12-08 16:09 ===

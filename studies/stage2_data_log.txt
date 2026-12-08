@@ -1,0 +1,12 @@
+sim starts 25/300, 124 s
+sim starts 50/300, 263 s
+sim starts 75/300, 407 s
+sim starts 100/300, 550 s
+sim starts 125/300, 697 s
+sim starts 150/300, 841 s
+sim starts 175/300, 982 s
+sim starts 200/300, 1129 s
+sim starts 225/300, 1269 s
+sim starts 250/300, 1413 s
+sim starts 275/300, 1554 s
+sim starts 300/300, 1701 s

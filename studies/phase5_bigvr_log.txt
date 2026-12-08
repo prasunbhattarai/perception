@@ -1,0 +1,5 @@
+[wider (d 256, 3 layers)] training on 10470 VR windows
+  ep  0 loss 1.0017 val_err(5-step mean) 0.7418  79s
+  ep  1 loss 0.4565 val_err(5-step mean) 0.4677  85s
+  ep  2 loss 0.3506 val_err(5-step mean) 0.4219  88s
+  ep  3 loss 0.3179 val_err(5-step mean) 0.3749  78s

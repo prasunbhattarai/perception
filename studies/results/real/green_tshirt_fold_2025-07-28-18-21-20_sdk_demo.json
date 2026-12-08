@@ -1,0 +1,15 @@
+{
+ "sequence": "green_tshirt_fold_2025-07-28-18-21-20",
+ "frames": 49,
+ "tracked": 98,
+ "ms_per_frame_median": 88.50991725921631,
+ "honesty": {
+  "reobservations": 114,
+  "coverage95_raw": 0.8333333333333334,
+  "coverage95_calibrated": 0.9473684210526315,
+  "calibration_scale": 1.563199528007484,
+  "calibrated": true,
+  "median_reobs_error_m": 0.026991024516225117,
+  "note": "target 0.95 (prequential: each point scored before calibration learned from it)"
+ }
+}

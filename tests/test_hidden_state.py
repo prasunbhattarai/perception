@@ -17,7 +17,7 @@ import numpy as np
 import torch
 torch.use_deterministic_algorithms(True); torch.backends.cudnn.benchmark = False
 
-WEIGHTS = os.path.join(ROOT, "perception", "sdk", "models", "hidden_tshirt_v1.pt")
+WEIGHTS = os.path.join(ROOT, "perception", "sdk", "models", "hidden_tshirt_v2.pt")
 
 
 def equivalence():
@@ -28,18 +28,21 @@ def equivalence():
     X = np.cumsum(rng.normal(0, 0.3, (T, Q, 3)), 0) + rng.normal(0, 5, (1, Q, 3)); X[..., 2] += 28
     g = rng.normal(0, 3, (T, 2, 3)); gf = rng.random((T, 2)) < 0.5
     worst = {}
-    for mode in ("resample", "shift", "pull"):
-        H.PLUG_MODE = mode
-        ref = H.make_constrain(net, X, np.arange(Q), g, gf, 0, X[0].copy(), 0.5)
-        pkg = HS.HiddenStateConstraint(net, dev, X[0], g, gf, 0, X[0].copy(), beta=0.5, mode=mode)
+    # every mode without gates, and the shipped setting (resample 0.25 + gates min_obs 10, gap 1.0); some frames with
+    # almost nothing observed so the min_obs gate is exercised
+    cases = [(m, 0.5, 0, None) for m in ("resample", "shift", "pull")] + [("resample", 0.25, 10, 1.0)]
+    for mode, beta, mo, gp in cases:
+        H.PLUG_MODE = mode; H.GATE_MIN_OBS, H.GATE_GAP = mo, (gp if gp else np.inf)
+        ref = H.make_constrain(net, X, np.arange(Q), g, gf, 0, X[0].copy(), beta)
+        pkg = HS.HiddenStateConstraint(net, dev, X[0], g, gf, 0, X[0].copy(), beta=beta, mode=mode, min_obs=mo, gap=gp)
         d = 0.0
         for t in range(1, T):
-            vis = rng.random(Q) < 0.6; Zt = np.where(vis[:, None], X[t] + rng.normal(0, 0.1, (Q, 3)), np.nan)
+            vis = rng.random(Q) < (0.6 if t % 3 else 0.03); Zt = np.where(vis[:, None], X[t] + rng.normal(0, 0.1, (Q, 3)), np.nan)
             ens = X[t][~vis][None] + rng.normal(0, 0.5, (Ne, (~vis).sum(), 3))
             a = ref(t, ens.copy(), vis, Zt); b = pkg(t, ens.copy(), vis, Zt)
             d = max(d, float(np.abs(a - b).max()))
-        worst[mode] = d
-    H.PLUG_MODE = "pull"
+        worst[f"{mode}_b{beta}_minobs{mo}_gap{gp}"] = d
+    H.PLUG_MODE = "pull"; H.GATE_MIN_OBS, H.GATE_GAP = 0, np.inf
     return worst, all(v <= 1e-9 for v in worst.values())
 
 
