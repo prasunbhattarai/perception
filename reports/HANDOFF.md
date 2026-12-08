@@ -126,7 +126,7 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
 - **vs R0 + gates:** mid +0.1% (n.s.), start −6.1% (p = 0.04). Most of the gain is the gates; A1 adds a little, mainly at clip start.
 - **Model file:** `experiments/results/acc_A1.pt`.
 
-**SDK updated (8 Dec, 16:35; uncommitted).**
+**SDK updated (8 Dec, 16:35; committed 090657f on hidden-state-model, not pushed).**
 - `hidden_model="tshirt"` now uses `perception/sdk/models/hidden_tshirt_v2.pt` (= `acc_A1.pt`). Defaults: pull 0.25, resample, `hidden_min_obs=10`, `hidden_gap=1.0`; still OFF by default.
 - Gates are in `perception/models/hidden_state.py`. The README has been updated: the v2 evidence plus the tail guard; the licence warning is unchanged.
 - **Tests all PASS** (log `studies/tests_2026-12-08_log.txt`):
