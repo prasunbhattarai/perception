@@ -42,6 +42,9 @@ class TrackerOutput:
     observed: np.ndarray     # (N,) bool: an observation of this particle was USED this frame (after scepticism)
     flags: np.ndarray        # (N,) str: "observed" | "predicted" | "never_seen" | "not_estimated"
     frame: int
+    # (N,) metres: layer-ambiguity score of predicted points (hidden_model only; NaN elsewhere / when off). How much the
+    # learned model's hypotheses disagree: high = the point may be on another layer. Information only (8 Dec 2026).
+    ambiguity: np.ndarray = None
 
 
 class PointTracker:
@@ -226,7 +229,13 @@ class DeformableTracker:
         never = np.zeros(N, bool); never[self.state] = ~self._tracked_in_state
         flags[never & ~obs] = "never_seen"
         self._last_pos = pos
-        return TrackerOutput(pos, C, obs, flags, self.k)
+        amb = None
+        con = self.ep.meta.get("constrain") if getattr(self, "ep", None) is not None else None
+        if con is not None and hasattr(con, "ambiguity"):
+            amb = np.full(N, np.nan)
+            if self.k > 0:
+                amb[self.state] = np.where(used, np.nan, con.ambiguity * self.frames.sp)
+        return TrackerOutput(pos, C, obs, flags, self.k, amb)
 
     # ------------------------------------------------------------------ main API
     def start(self, rgb, depth, grippers, mask=None):

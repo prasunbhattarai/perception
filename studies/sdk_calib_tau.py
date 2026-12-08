@@ -13,6 +13,13 @@ has truth coverage in [0.90, 0.98], in both directions.
 Real check (report only, no truth): 36 RGBench folds (recorded tracks), prequential claim coverage with the chosen
 parameters vs the current default.
 Usage: python studies/sdk_calib_tau.py collect | simlog | analyse
+
+C4 (8 Dec 2026): with env CAL_HIDDEN_MODEL=tshirt the same protocol runs with the learned hidden-state model ON (SDK
+defaults: v2 + resample 0.25 + gates): separate result dirs/files (suffix _hm), and "current" = the shipping claims
+defaults (s0 14, beta 0.65, gamma 0.075, target 0.88). Pre-set (written before running): if the current defaults pass
+the PASS rule above with the model on in both directions, keep them. Otherwise adopt the retuned constants for
+hidden_model on if they pass; if neither passes, adopt them only if their objective is lower on both scoring halves.
+The real-fold check (collect) is also run with the model on.
 """
 import glob, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +35,10 @@ BINS = ((1, 2), (2, 4), (4, 8), (8, 16), (16, 32), (32, 10 ** 6))
 S0 = (1.5, 3.0, 5.0, 7.0, 10.0, 14.0, 20.0); BETA = (0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0)
 GAM = (0.05, 0.1); H = (0.95, 0.92, 0.90, 0.88)
 CURRENT = (1.517, 0.0, 0.1, 0.95)
+HM = os.environ.get("CAL_HIDDEN_MODEL") or None
+if HM:
+    REALDIR += "_hm"; SIMDIR += "_hm"; OUT = OUT[:-5] + "_hm.json"
+    CURRENT = (14.0, 0.65, 0.075, 0.88)
 
 
 def _events(tr, n0):
@@ -52,7 +63,7 @@ def cmd_collect():
         obs = np.load(os.path.join(base.REAL, f"tapnextpp__{seq}__real__start_obs.npz"))
         V, F = io.read_obj(io.mesh_path(meta["garment"]))
         tr = DeformableTracker(V + INIT, F, (meta["f"], meta["f"], meta["cu"], meta["cv"]), np.array(meta["W2C"]),
-                               point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq, warn_unvalidated=False)
+                               point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq, warn_unvalidated=False, hidden_model=HM)
         gpos, gflag = ep["gpos"][0].astype(np.float64), ep["gflag"][0]
         t, nu, Cp, tau = [], [], [], []
         for k in range(int(meta["frames"])):
@@ -79,7 +90,7 @@ def cmd_simlog1(path, fn):
     from perception.testbench import recording as rec_io
     from perception.sdk import DeformableTracker
     r = rec_io.load(path)
-    tr = DeformableTracker(r.V, r.F, r.K, r.W2C, preset="tshirt", session=r.name, warn_unvalidated=False,
+    tr = DeformableTracker(r.V, r.F, r.K, r.W2C, preset="tshirt", session=r.name, warn_unvalidated=False, hidden_model=HM,
                            calibrate=False, capacity=max(3000, r.T + 1))
     s = r.streams; pos, cov, hid, tauo = [], [], [], []; et, enu, eCp, etau = [], [], [], []
     for k in range(r.T):

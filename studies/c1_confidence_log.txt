@@ -1,0 +1,19 @@
+=== C1 confidence 12-08 20:00 ===
+vr_mid: 35778 hidden point-frames logged (median hidden 0.583, wrong layer 33.4%)
+vr_start: 96670 hidden point-frames logged (median hidden 0.558, wrong layer 31.8%)
+
+vr_mid: 16553 / 19225 point-frames (A / B), bad 6.3%
+  E    a=-    g=0.0: cover B 0.970 sharp B 0.688 sp AUROC 0.756 | cover by tau quartile 0.90 0.97 0.99 1.00
+  ED   a=-    g=0.6: cover B 0.971 sharp B 0.580 sp AUROC 0.766 | cover by tau quartile 0.97 0.97 0.98 0.97
+  EH   a=4.0  g=0.0: cover B 0.967 sharp B 0.615 sp AUROC 0.772 | cover by tau quartile 0.90 0.97 0.99 0.99
+  EHD  a=4.0  g=0.5: cover B 0.971 sharp B 0.557 sp AUROC 0.786 | cover by tau quartile 0.96 0.98 0.98 0.97
+  flag AUROC (B): nearest_hypothesis_dist 0.761, hypothesis_spread 0.817, ensemble_spread 0.760
+
+vr_start: 48413 / 48257 point-frames (A / B), bad 6.8%
+  E    a=-    g=0.0: cover B 0.951 sharp B 0.610 sp AUROC 0.732 | cover by tau quartile 0.88 0.96 0.97 0.99
+  ED   a=-    g=0.5: cover B 0.955 sharp B 0.520 sp AUROC 0.740 | cover by tau quartile 0.95 0.95 0.96 0.97
+  EH   a=4.0  g=0.0: cover B 0.952 sharp B 0.544 sp AUROC 0.761 | cover by tau quartile 0.89 0.96 0.97 0.98
+  EHD  a=4.0  g=0.4: cover B 0.957 sharp B 0.495 sp AUROC 0.772 | cover by tau quartile 0.95 0.96 0.96 0.97
+  flag AUROC (B): nearest_hypothesis_dist 0.797, hypothesis_spread 0.828, ensemble_spread 0.740
+
+VERDICT C1: {'EH_beats_E': False, 'EHD_beats_ED': False, 'adopt': False, 'flag_informative': True}

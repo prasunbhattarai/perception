@@ -5,7 +5,8 @@
    weights and random inputs over several frames (tolerance 1e-9 spacings).
 2. sdk: DeformableTracker(hidden_model="tshirt") runs on the recorded real fold (RGBench, recorded TAPNext++ output):
    every frame finite positions and covariances, hidden particles differ from the default tracker, observed ones are
-   unaffected at frame 1, and the honesty report runs.
+   unaffected at frame 1, the honesty report runs, and the layer-ambiguity score is NaN on observed points and
+   present on predicted ones (None without the model).
 3. misuse: n_particles != 225 is rejected.
 Usage (repository root, .venv): CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m tests.test_hidden_state
 """
@@ -60,22 +61,29 @@ def sdk_run(seq="green_tshirt_fold_2025-07-28-18-21-20"):
     for hm in (None, "tshirt"):
         tr = DeformableTracker(V + INIT, F, (meta["f"], meta["f"], meta["cu"], meta["cv"]), np.array(meta["W2C"]),
                                preset="tshirt", point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq, hidden_model=hm)
-        P, C, O = [], [], []
+        P, C, O, AM = [], [], [], []
         for k in range(int(meta["frames"])):
             grips = [(tr.frames.to_table(gpos[k, h]) if gflag[k, h] else None, bool(gflag[k, h])) for h in range(gpos.shape[1])]
             o = tr.step(video["rgb"][k], video["depth"][k], grips, mask=video["mask"][k])
             P.append(o.positions[tr.nodes]); C.append(o.covariance[tr.nodes]); O.append(o.observed[tr.nodes])
-        outs[hm] = (np.array(P), np.array(C), np.array(O), tr)
-    P0, _, O0, _ = outs[None]; P1, C1, O1, tr1 = outs["tshirt"]
+            AM.append(None if o.ambiguity is None else o.ambiguity[tr.nodes])
+        outs[hm] = (np.array(P), np.array(C), np.array(O), tr, AM)
+    P0, _, O0, _, AM0 = outs[None]; P1, C1, O1, tr1, AM1 = outs["tshirt"]
     finite = bool(np.isfinite(P1[1:]).all() and np.isfinite(C1[1:]).all())
     hid = ~O1[1:]
     moved = float(np.nanmax(np.linalg.norm(P1[1:] - P0[1:], axis=-1)[hid])) if hid.any() else 0.0
     obs1 = O1[1] & O0[1]
     same_obs_f1 = float(np.abs(P1[1][obs1] - P0[1][obs1]).max()) if obs1.any() else 0.0
     rep = tr1.honesty_report()
-    ok = finite and moved > 1e-4 and same_obs_f1 < 1e-9
+    # layer-ambiguity score: None without the model; with it, NaN on observed points, finite >= 0 on some predicted ones
+    A1 = np.array(AM1[1:]); hidA = ~O1[1:]
+    amb_ok = (all(a is None for a in AM0) and np.isnan(A1[~hidA]).all() and np.isfinite(A1[hidA]).any()
+              and (A1[np.isfinite(A1)] >= 0).all())
+    amb = dict(ok=bool(amb_ok), predicted_with_score=float(np.isfinite(A1[hidA]).mean()) if hidA.any() else 0.0,
+               median_m=float(np.nanmedian(A1)) if np.isfinite(A1).any() else None)
+    ok = finite and moved > 1e-4 and same_obs_f1 < 1e-9 and amb_ok
     return dict(frames=len(P1), finite=finite, max_hidden_change_m=moved, max_observed_change_frame1_m=same_obs_f1,
-                honesty_report=rep), ok
+                honesty_report=rep, ambiguity=amb), ok
 
 
 def misuse():

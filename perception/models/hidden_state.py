@@ -91,11 +91,18 @@ class HiddenStateConstraint:
         self.min_obs = int(min_obs or 0); self.gap = float(gap) if gap else np.inf
         self.last = np.asarray(Z0, np.float64).copy(); self.tlast = np.full(len(tmpl), float(t0))
         self.rng = np.random.default_rng(int(t0) + len(tmpl) if seed is None else seed)
+        # Layer-ambiguity score (C1, 8 Dec 2026): per particle, sqrt(trace) of the model's probability-weighted
+        # covariance of its K hypotheses (filter units), for the hidden particles of the last call; NaN where not
+        # computed (observed particles, or frames the min_obs gate skipped). Information only: it changes nothing.
+        # Dev 70, real tracker: ranks bad hidden points (error > 1.5 spacings) with AUROC 0.82 / 0.83 vs 0.76 / 0.74
+        # for the ensemble's own spread (studies/c1_confidence.py).
+        self.ambiguity = np.full(len(tmpl), np.nan)
 
     def __call__(self, t, ens_h, vis, Zt):
         import torch
         Q = len(self.tmpl)
         lab = vis & np.isfinite(Zt[:, 0])
+        self.ambiguity = np.full(Q, np.nan)
         if lab.sum() < self.min_obs:                              # no anchor: leave the filter alone this frame
             self.last = np.where(lab[:, None], Zt, self.last); self.tlast = np.where(lab, t, self.tlast)
             return ens_h
@@ -109,6 +116,9 @@ class HiddenStateConstraint:
         hid = np.flatnonzero(~vis); Hh = H[:, hid]                # (K, h, 3)
         m = ens_h.mean(0); dev = ens_h - m
         b = self.beta
+        pa = torch.softmax(lg[0], 0).cpu().numpy().astype(np.float64); pa /= pa.sum()     # read-only (no RNG)
+        mh = np.einsum("k,kqi->qi", pa, Hh)
+        self.ambiguity[hid] = np.sqrt(np.einsum("k,kqi->q", pa, (Hh - mh[None]) ** 2))
         if self.mode == "resample":
             pr = torch.softmax(lg[0], 0).cpu().numpy().astype(np.float64); pr /= pr.sum()
             k = self.rng.choice(len(pr), size=len(ens_h), p=pr)

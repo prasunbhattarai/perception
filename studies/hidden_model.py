@@ -351,9 +351,14 @@ GATE_GAP = np.inf      # skip points whose target is farther than this (spacings
 VETO_T = None
 VETO_ENS = False
 VETO_LOG = None
+# C1 (8 Dec): per hidden point-frame diagnostics after the plug-in (list = on): garment, t, error of the ensemble mean
+# (3), ensemble covariance (6: xx yy zz xy xz yz), the model's probability-weighted hypothesis covariance (6), and the
+# distance from the ensemble mean to the nearest hypothesis, frames since last seen. Every C1_EVERY-th frame.
+C1_LOG = None
+C1_EVERY = 2
 
 
-def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
+def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta, truth=None, gid=-1):
     """enkf 'constrain' hook: pull each member's hidden points part-way toward the model hypothesis nearest to it."""
     import torch
     from perception.models.particleformer import DEV
@@ -420,6 +425,14 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta):
         if np.isfinite(GATE_GAP):                                 # tail fix: skip points the model wants to move too far
             far = np.linalg.norm(out.mean(0) - m, axis=1) > GATE_GAP
             out[:, far] = ens_h[:, far]
+        if C1_LOG is not None and truth is not None and t % C1_EVERY == 0:
+            pr = torch.softmax(lg[0], 0).cpu().numpy().astype(np.float64); pr /= pr.sum()
+            mo = out.mean(0); do = out - mo; Ce = np.einsum("nqi,nqj->qij", do, do) / (len(out) - 1)
+            mh = np.einsum("k,kqi->qi", pr, Hh); dh = Hh - mh[None]; Ch = np.einsum("k,kqi,kqj->qij", pr, dh, dh)
+            iu = ([0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2])
+            err = mo - truth(t)[hid]; dn = np.linalg.norm(Hh - mo[None], axis=-1).min(0)
+            C1_LOG.append(np.concatenate([np.full((len(hid), 1), gid), np.full((len(hid), 1), t), err,
+                                          Ce[:, iu[0], iu[1]], Ch[:, iu[0], iu[1]], dn[:, None], (t - st["tlast"][hid])[:, None]], 1).astype(np.float32))
         st["last"] = np.where(lab[:, None], Zt, st["last"]); st["tlast"] = np.where(lab, t, st["tlast"])
         return out
     con.veto = veto
@@ -446,7 +459,8 @@ def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
         torch.manual_seed(1000 + e)
         nodes = np.asarray(ep.meta["nodes"]); Xf = dd["X"][e].astype(np.float64); Ds = dd["geo"][e].astype(np.float64)
         if net is not None:
-            ep.meta["constrain"] = make_constrain(net, Xf, nodes, ep.g, ep.gf, ep.t0, ep.Z[ep.t0], beta); ep.meta["constrain_obs"] = True
+            ep.meta["constrain"] = make_constrain(net, Xf, nodes, ep.g, ep.gf, ep.t0, ep.Z[ep.t0], beta,
+                                                  truth=lambda t: Xf[t][nodes], gid=e); ep.meta["constrain_obs"] = True
             if VETO_T is not None or VETO_LOG is not None:
                 cv = ep.meta["constrain"].veto
                 ep.meta["veto"] = lambda t, ens, vis, Zt, lp, _cv=cv: _cv(t, ens, vis, Zt, lp, Xf[t][nodes])

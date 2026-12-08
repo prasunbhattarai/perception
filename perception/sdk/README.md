@@ -37,6 +37,7 @@ for rgb, depth, grippers in stream:                # rgb (H,W,3) uint8 RGB, dept
     out.covariance     # (225, 3, 3) m^2
     out.observed       # (225,) bool: an observation was used this frame
     out.flags          # "observed" | "predicted" | "never_seen" | "not_estimated"
+    out.ambiguity      # (225,) m, hidden_model only: layer-ambiguity score of predicted points (else NaN / None)
 print(tr.honesty_report())                         # coverage of the 95% region at re-observations
 ```
 
@@ -97,6 +98,12 @@ Without the gates the v1 model badly hurt about 1 garment in 10: up to 3× the e
 |---|---|---|---|---|---|
 | **v2 + gates**: untouched folding test set (70 garments, never trained or tuned on), TAPNext++ + sceptical | VR-mid **−8.1%** (p = 1e-7); VR start **−11.0%** | −5.8% / −9.7% | **−10.2%** (a thin pass) | **0 / 0** | **WIN** |
 | *v1 without gates* (7 Dec): reserved folding set, 208 garments | VR-mid −8.6%; start −6.8% | **+1.8% / +15.9%** | −14.5% | **18 / 33** | median-only win, **fails the tail guard** |
+
+**Layer-ambiguity score** (`out.ambiguity`, 8 Dec 2026, information only).
+- **What it is:** how much the model's 4 hypotheses disagree about each predicted point, in metres. High means the point may be on another layer; prefer not to grasp it blind.
+- **Evidence:** on dev (70 garments, real tracker) it ranks bad hidden points (more than 1.5 spacings off) with AUROC 0.82 / 0.83, against 0.76 / 0.74 for the filter's own spread.
+- **What it does not do:** it changes no position or covariance. Folding it into the covariance narrowly missed its pre-set bar (`studies/c1_confidence.py`).
+- **When it is NaN:** on observed points, and on frames where the `hidden_min_obs` gate skips the model.
 
 **Published-metric benchmark** (VR-Folding style, untouched set): mean error over all tracked points 2.57 cm (mid) / 2.09 cm (start), against 2.66 / 2.26 cm without the model.
 - Frames under 5 cm: 88.1% / 93.3%.

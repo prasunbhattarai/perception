@@ -146,7 +146,21 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
    - **Stopped on dev; test_fold2 NOT opened for A2.**
    - **Lesson:** bad reappearances are not what drives wrong layer. Wrong layer comes from hidden points drifting while unseen.
    - **Code kept:** the enkf `veto` hook (a no-op when absent; `tests.test_sdk` PASS after it); `VETO_*` in `hidden_model`.
-3. C1 / C4 confidence.
+3. **C1 DONE, NOT ADOPTED by the pre-set rule (8 Dec 20:07): `studies/c1_confidence.py`, `studies/results/c1_confidence.json`, log `studies/c1_confidence_log.txt`.**
+   - **Setup:** dev 70, hidden point-frames. Fit on half the garments, score on the other half.
+   - **Sharpness:** adding the model's hypothesis spread (Ce + 4·Ch) gives about 10% tighter 95% regions than the ensemble alone (EH vs E). Duration-shaped: only 4–5% tighter (EHD vs ED; the bar was 5%).
+   - **AUROC (bad-point ranking):**
+     - EH vs E: +0.016 mid (needed +0.02), +0.029 start;
+     - EHD vs ED: +0.020 / +0.032.
+   - **Verdict:** near misses on 2 of 3 bars → NOT adopted. The best a = 4 sat at the grid edge, but half B has now been seen, so a larger-a retry needs fresh data.
+   - **Flag finding (information only):** hypothesis spread ranks bad points (error > 1.5 spacings) with AUROC 0.82 / 0.83, against 0.76 / 0.74 for the ensemble spread. It is a useful per-point "layer-ambiguity" score.
+   - **Confirmed:** duration shaping (as in the SDK) flattens coverage across hidden duration (0.95–0.98 in every quartile, against 0.88–1.00 without).
+   - **Shipped as information:** `out.ambiguity` (m, per predicted point; NaN on observed points and on gated frames). Code: `HiddenStateConstraint.ambiguity`. Tests PASS (hidden-state, SDK, robustness).
+4. **C4 DONE: NO CHANGE (8 Dec 20:19).** `CAL_HIDDEN_MODEL=tshirt python -I studies/sdk_calib_tau.py simlog|collect|analyse`; results `studies/results/sdk_calib_tau_hm.json`, log `studies/c4_calib_log.txt`.
+   - **Current claims defaults, model ON, simulated truth coverage:** 0.98 / 0.97 whole run on the two scoring halves. Slightly too WIDE (conservative), not overconfident. Strictly it fails the [0.90, 0.98] band in a few cells.
+   - **Retuned:** fails too. It has a lower objective on only one of the two scoring halves (0.030 vs 0.036; 0.033 vs 0.016), so it is not adopted under the pre-set rule.
+   - **Real folds (honesty, no truth):** current median 0.90, against 0.87 retuned.
+   - **Decision:** keep the current calibration with the model on.
 
 ## 3. Code map (what lives where)
 - `perception/models/hidden_state.py`: the network (K = 4 whole-garment hypotheses + probabilities), `features()`, and `HiddenStateConstraint`, the enkf "constrain" hook. Modes:
