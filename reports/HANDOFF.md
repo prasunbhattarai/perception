@@ -161,6 +161,20 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
    - **Retuned:** fails too. It has a lower objective on only one of the two scoring halves (0.030 vs 0.036; 0.033 vs 0.016), so it is not adopted under the pre-set rule.
    - **Real folds (honesty, no truth):** current median 0.90, against 0.87 retuned.
    - **Decision:** keep the current calibration with the model on.
+5. **Motion ceiling test DONE (8 Dec 22:23): `studies/ceiling_motion.py`, `studies/results/ceiling_motion.json`, log `studies/ceiling_motion_log.txt`.**
+   - **Setup:** dev 70, real tracker. The learned transition is replaced by the TRUE displacement; everything else unchanged.
+
+     | Arm | Median hidden vs base, mid / start | Wrong layer |
+     |---|---|---|
+     | base (A1 + gates) | — | 33.5% / 31.8% |
+     | P0 (perfect motion) | **−36% / −36%** | **20.2% / 20.5%** |
+     | P1 (perfect + noise 0.1) | −35% / −32% | 21% / 22% |
+     | P0M (perfect motion + hidden model) | −30% / −30% (the model slightly HURTS when motion is perfect) | — |
+     | none (no model, learned motion) | +15% / +16% | — |
+
+   - **Reading (pre-set):** ceiling ≥ 25% → **a better motion model is worth pursuing.** A very good but imperfect model (noise 0.1) keeps almost all of it.
+   - **Wrong-layer floor:** even with perfect motion it stays ~20%; that remainder is observations, tracker claims and the start state.
+   - **Next (awaiting the user's go):** deep research on candidate motion models and a keep / replace / augment decision document (5 Dec note: MeshGraphNets/HOOD/ContourCraft-style contact graph, physics + learned residual (PGRD), grid model (PGND); lighter geodesic attention already failed).
 
 ## 3. Code map (what lives where)
 - `perception/models/hidden_state.py`: the network (K = 4 whole-garment hypotheses + probabilities), `features()`, and `HiddenStateConstraint`, the enkf "constrain" hook. Modes:

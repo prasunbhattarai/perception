@@ -1,0 +1,24 @@
+=== ceiling test (motion) 12-08 22:01 ===
+P0_vr_mid: median hidden 0.373 wrong layer 20.2% cover 0.91
+P0_vr_start: median hidden 0.359 wrong layer 20.5% cover 0.90
+P1_vr_mid: median hidden 0.381 wrong layer 20.7% cover 0.92
+P1_vr_start: median hidden 0.382 wrong layer 21.9% cover 0.92
+P0M_vr_mid: median hidden 0.406 wrong layer 21.4% cover 0.91
+P0M_vr_start: median hidden 0.395 wrong layer 22.0% cover 0.90
+
+=== vr_mid (dev 70, TAPNext++ + sceptical) ===
+  none (learned motion, no model)    median 0.672 (+15.2% vs base)  mean 0.726  wrong layer 38.3% (+14.1%)
+  base (A1 + gates)                  median 0.583 (+0.0% vs base)  mean 0.660  wrong layer 33.5% (+0.0%)
+  P0                                 median 0.373 (-36.1% vs base)  mean 0.403  wrong layer 20.2% (-39.8%)
+  P1                                 median 0.381 (-34.6% vs base)  mean 0.412  wrong layer 20.7% (-38.4%)
+  P0M                                median 0.406 (-30.3% vs base)  mean 0.437  wrong layer 21.4% (-36.2%)
+
+=== vr_start (dev 70, TAPNext++ + sceptical) ===
+  none (learned motion, no model)    median 0.649 (+15.9% vs base)  mean 0.691  wrong layer 38.8% (+21.9%)
+  base (A1 + gates)                  median 0.560 (+0.0% vs base)  mean 0.593  wrong layer 31.8% (+0.0%)
+  P0                                 median 0.359 (-35.8% vs base)  mean 0.369  wrong layer 20.5% (-35.5%)
+  P1                                 median 0.382 (-31.7% vs base)  mean 0.391  wrong layer 21.9% (-31.4%)
+  P0M                                median 0.395 (-29.5% vs base)  mean 0.416  wrong layer 22.0% (-30.9%)
+
+READING: better motion model worth pursuing (ceiling >= 25%)
+=== done 22:23
