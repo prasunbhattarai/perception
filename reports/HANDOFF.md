@@ -251,6 +251,19 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
 All 970 folding T-shirt clips in VR-Folding are already in use; there is no more folding data.
 
 ## 5. Current plan (user-approved order, 8 Dec): improve accuracy and confidence
+
+> **DONE 9 Dec 15:53, official head-to-head:** +model 2.21 cm (start) / 2.36 cm (mid), A5 92.7 / 91.6%; no model 2.55 / 2.57; model −12.8% / −9.5% (p < 1e-12). EPFL 2024 2.36 cm / 97.9%, GarmentTracking 3.88 / 85.8%. Full table: `reports/AUDIT_2026-12-09.md` section 5.
+> **Task #3, the official-split head-to-head (user-approved):**
+> - **Official split reproduced exactly:** `experiments/vrf_official_split.py`, 989 instances / 66,830 samples. Our old splits shared 61 of the 98 official test garments with the motion model's training set.
+> - **Data files:** `experiments/vrf_official_data.py` builds `official_train` (781 videos / 779 garments), `official_val20` (20 videos, model selection) and `official_test` (95 / 98 garments).
+> - **Replays:** TAPNext++ replays exist for all 95 test videos.
+> - **DONE:** motion model on official train only → `experiments/results/pfvr_official.pt` (42 min).
+> - **TODO** (both runs were stopped twice for low memory, so free RAM first):
+>   - `python -I studies/official_bench.py a1` (~1 h, checkpoints every 4,000 steps);
+>   - then `run` (~1 h; prints the table with their metric: moving frames, mean cm, A3 / A5).
+>   - Or just run `sh studies/official_bench_chain2.sh`, optionally with DEADLINE_AT=HH:MM.
+> - **Settings were fixed beforehand:** shipped resample 0.25, gates 10 / 1.0, TAPNext++ + sceptical.
+> - **Caveats to state with the result:** 225 tracked points vs their ~6,000; 1 camera vs 4; scalar settings were tuned on dev, which includes 10 official-test garments (no learned weights saw them).
 Details: `reports/Plan 2026-12-08 - accuracy and confidence.md`. Baseline numbers: section 2.
 
 1. **New untouched test set.** DONE (split).

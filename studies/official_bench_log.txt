@@ -1,0 +1,161 @@
+== Wed Dec  9 12:07:02 NST 2026 replays for official-test videos without them
+tapnextpp Tshirt_00402_000053 pattern start good(moved) 0.64 missed 0.11 false-vis 0.15 re-ID(moved) 28/58 (13 fps)
+tapnextpp Tshirt_00402_000053 pattern mid   good(moved) 0.61 missed 0.11 false-vis 0.26 re-ID(moved) 11/18 (13 fps)
+tapnextpp Tshirt_00598_000082 pattern start good(moved) 0.37 missed 0.10 false-vis 0.17 re-ID(moved) 15/54 (15 fps)
+tapnextpp Tshirt_00598_000082 pattern mid   good(moved) 0.61 missed 0.07 false-vis 0.25 re-ID(moved) 25/41 (14 fps)
+tapnextpp Tshirt_00970_000128 pattern start good(moved) 0.32 missed 0.06 false-vis 0.28 re-ID(moved) 22/51 (14 fps)
+tapnextpp Tshirt_00970_000128 pattern mid   good(moved) 0.56 missed 0.07 false-vis 0.23 re-ID(moved) 17/42 (14 fps)
+tapnextpp Tshirt_01357_000177 pattern start good(moved) 0.89 missed 0.02 false-vis 0.24 re-ID(moved) 25/30 (14 fps)
+tapnextpp Tshirt_01357_000177 pattern mid   good(moved) 0.90 missed 0.07 false-vis 0.25 re-ID(moved) 16/20 (15 fps)
+tapnextpp Tshirt_02047_000265 pattern start good(moved) 0.40 missed 0.06 false-vis 0.21 re-ID(moved) 24/45 (16 fps)
+tapnextpp Tshirt_02047_000265 pattern mid   good(moved) 0.58 missed 0.05 false-vis 0.26 re-ID(moved) 23/33 (17 fps)
+tapnextpp Tshirt_02266_000288 pattern start good(moved) 0.60 missed 0.07 false-vis 0.27 re-ID(moved) 25/60 (16 fps)
+tapnextpp Tshirt_02266_000288 pattern mid   good(moved) 0.72 missed 0.05 false-vis 0.23 re-ID(moved) 26/49 (17 fps)
+tapnextpp Tshirt_02508_000321 pattern start good(moved) 0.87 missed 0.01 false-vis 0.35 re-ID(moved) 32/36 (16 fps)
+tapnextpp Tshirt_02508_000321 pattern mid   good(moved) 0.58 missed 0.13 false-vis 0.17 re-ID(moved) 8/14 (17 fps)
+tapnextpp Tshirt_02643_000335 pattern start good(moved) 0.47 missed 0.07 false-vis 0.23 re-ID(moved) 30/51 (15 fps)
+tapnextpp Tshirt_02643_000335 pattern mid   good(moved) 0.80 missed 0.03 false-vis 0.24 re-ID(moved) 28/36 (15 fps)
+tapnextpp Tshirt_03121_000388 pattern start good(moved) 0.60 missed 0.08 false-vis 0.13 re-ID(moved) 18/44 (15 fps)
+tapnextpp Tshirt_03121_000388 pattern mid   good(moved) 0.73 missed 0.07 false-vis 0.24 re-ID(moved) 8/15 (16 fps)
+tapnextpp Tshirt_03402_000423 pattern start good(moved) 0.40 missed 0.07 false-vis 0.16 re-ID(moved) 8/39 (16 fps)
+tapnextpp Tshirt_03402_000423 pattern mid   good(moved) 0.55 missed 0.08 false-vis 0.25 re-ID(moved) 11/32 (15 fps)
+tapnextpp Tshirt_03545_000443 pattern start good(moved) 0.42 missed 0.18 false-vis 0.09 re-ID(moved) 25/83 (16 fps)
+tapnextpp Tshirt_03545_000443 pattern mid   good(moved) 0.36 missed 0.11 false-vis 0.21 re-ID(moved) 11/23 (16 fps)
+tapnextpp Tshirt_03707_000460 pattern start good(moved) 0.64 missed 0.05 false-vis 0.20 re-ID(moved) 19/41 (16 fps)
+tapnextpp Tshirt_03707_000460 pattern mid   good(moved) 0.79 missed 0.06 false-vis 0.21 re-ID(moved) 12/23 (16 fps)
+tapnextpp Tshirt_03791_000473 pattern start good(moved) 0.50 missed 0.06 false-vis 0.24 re-ID(moved) 29/58 (15 fps)
+tapnextpp Tshirt_03791_000473 pattern mid   good(moved) 0.52 missed 0.10 false-vis 0.15 re-ID(moved) 14/38 (15 fps)
+tapnextpp Tshirt_04369_000545 pattern start good(moved) 0.59 missed 0.05 false-vis 0.32 re-ID(moved) 13/37 (14 fps)
+tapnextpp Tshirt_04369_000545 pattern mid   good(moved) 0.90 missed 0.06 false-vis 0.36 re-ID(moved) 9/12 (15 fps)
+tapnextpp Tshirt_04423_000552 pattern start good(moved) 0.31 missed 0.12 false-vis 0.19 re-ID(moved) 14/53 (15 fps)
+tapnextpp Tshirt_04423_000552 pattern mid   good(moved) 0.42 missed 0.15 false-vis 0.26 re-ID(moved) 2/15 (16 fps)
+tapnextpp Tshirt_04657_000600 pattern start good(moved) 0.62 missed 0.07 false-vis 0.24 re-ID(moved) 7/23 (16 fps)
+tapnextpp Tshirt_04657_000600 pattern mid   good(moved) 0.68 missed 0.06 false-vis 0.21 re-ID(moved) 14/25 (16 fps)
+tapnextpp Tshirt_04672_000601 pattern start good(moved) 0.49 missed 0.11 false-vis 0.22 re-ID(moved) 15/33 (15 fps)
+tapnextpp Tshirt_04672_000601 pattern mid   good(moved) 0.60 missed 0.10 false-vis 0.21 re-ID(moved) 2/10 (15 fps)
+tapnextpp Tshirt_04903_000630 pattern start good(moved) 0.52 missed 0.09 false-vis 0.14 re-ID(moved) 29/69 (15 fps)
+tapnextpp Tshirt_04903_000630 pattern mid   good(moved) 0.51 missed 0.10 false-vis 0.20 re-ID(moved) 8/20 (15 fps)
+tapnextpp Tshirt_05119_000660 pattern start good(moved) 0.51 missed 0.07 false-vis 0.32 re-ID(moved) 15/34 (15 fps)
+tapnextpp Tshirt_05119_000660 pattern mid   good(moved) 0.73 missed 0.03 false-vis 0.50 re-ID(moved) 6/14 (16 fps)
+tapnextpp Tshirt_05254_000678 pattern start good(moved) 0.59 missed 0.05 false-vis 0.21 re-ID(moved) 22/38 (14 fps)
+tapnextpp Tshirt_05254_000678 pattern mid   good(moved) 0.64 missed 0.05 false-vis 0.21 re-ID(moved) 27/34 (14 fps)
+tapnextpp Tshirt_05294_000687 pattern start good(moved) 0.51 missed 0.09 false-vis 0.24 re-ID(moved) 24/64 (14 fps)
+tapnextpp Tshirt_05294_000687 pattern mid   good(moved) 0.73 missed 0.06 false-vis 0.19 re-ID(moved) 21/34 (15 fps)
+tapnextpp Tshirt_05483_000710 pattern start good(moved) 0.62 missed 0.06 false-vis 0.15 re-ID(moved) 24/42 (15 fps)
+tapnextpp Tshirt_05483_000710 pattern mid   good(moved) 0.83 missed 0.03 false-vis 0.23 re-ID(moved) 28/38 (15 fps)
+tapnextpp Tshirt_05502_000712 pattern start good(moved) 0.50 missed 0.08 false-vis 0.19 re-ID(moved) 14/53 (15 fps)
+tapnextpp Tshirt_05502_000712 pattern mid   good(moved) 0.65 missed 0.08 false-vis 0.24 re-ID(moved) 11/19 (15 fps)
+tapnextpp Tshirt_05542_000718 pattern start good(moved) 0.52 missed 0.10 false-vis 0.19 re-ID(moved) 21/63 (14 fps)
+tapnextpp Tshirt_05542_000718 pattern mid   good(moved) 0.75 missed 0.06 false-vis 0.30 re-ID(moved) 11/23 (15 fps)
+tapnextpp Tshirt_06060_000781 pattern start good(moved) 0.63 missed 0.10 false-vis 0.29 re-ID(moved) 32/105 (16 fps)
+tapnextpp Tshirt_06060_000781 pattern mid   good(moved) 0.87 missed 0.05 false-vis 0.49 re-ID(moved) 91/111 (15 fps)
+tapnextpp Tshirt_06553_000839 pattern start good(moved) 0.74 missed 0.04 false-vis 0.21 re-ID(moved) 35/66 (16 fps)
+tapnextpp Tshirt_06553_000839 pattern mid   good(moved) 0.36 missed 0.08 false-vis 0.25 re-ID(moved) 4/19 (16 fps)
+tapnextpp Tshirt_06652_000851 pattern start good(moved) 0.61 missed 0.06 false-vis 0.29 re-ID(moved) 32/60 (16 fps)
+tapnextpp Tshirt_06652_000851 pattern mid   good(moved) 0.85 missed 0.04 false-vis 0.25 re-ID(moved) 37/51 (16 fps)
+tapnextpp Tshirt_06803_000874 pattern start good(moved) 0.76 missed 0.06 false-vis 0.25 re-ID(moved) 21/38 (16 fps)
+tapnextpp Tshirt_06803_000874 pattern mid   good(moved) 0.56 missed 0.14 false-vis 0.24 re-ID(moved) 18/30 (16 fps)
+tapnextpp Tshirt_06976_000905 pattern start good(moved) 0.49 missed 0.05 false-vis 0.23 re-ID(moved) 25/47 (16 fps)
+tapnextpp Tshirt_06976_000905 pattern mid   good(moved) 0.72 missed 0.08 false-vis 0.15 re-ID(moved) 3/8 (16 fps)
+tapnextpp Tshirt_07038_000914 pattern start good(moved) 0.37 missed 0.15 false-vis 0.17 re-ID(moved) 26/69 (16 fps)
+tapnextpp Tshirt_07038_000914 pattern mid   good(moved) 0.46 missed 0.15 false-vis 0.19 re-ID(moved) 10/30 (16 fps)
+tapnextpp Tshirt_07391_000959 pattern start good(moved) 0.48 missed 0.07 false-vis 0.35 re-ID(moved) 23/52 (16 fps)
+tapnextpp Tshirt_07391_000959 pattern mid   good(moved) 0.64 missed 0.09 false-vis 0.35 re-ID(moved) 23/46 (16 fps)
+obs Tshirt_00402_000053: 2 runs
+obs Tshirt_00598_000082: 2 runs
+obs Tshirt_00970_000128: 2 runs
+obs Tshirt_01357_000177: 2 runs
+obs Tshirt_02047_000265: 2 runs
+obs Tshirt_02266_000288: 2 runs
+obs Tshirt_02508_000321: 2 runs
+obs Tshirt_02643_000335: 2 runs
+obs Tshirt_03121_000388: 2 runs
+obs Tshirt_03402_000423: 2 runs
+obs Tshirt_03545_000443: 2 runs
+obs Tshirt_03707_000460: 2 runs
+obs Tshirt_03791_000473: 2 runs
+obs Tshirt_04369_000545: 2 runs
+obs Tshirt_04423_000552: 2 runs
+obs Tshirt_04657_000600: 2 runs
+obs Tshirt_04672_000601: 2 runs
+obs Tshirt_04903_000630: 2 runs
+obs Tshirt_05119_000660: 2 runs
+obs Tshirt_05254_000678: 2 runs
+obs Tshirt_05294_000687: 2 runs
+obs Tshirt_05483_000710: 2 runs
+obs Tshirt_05502_000712: 2 runs
+obs Tshirt_05542_000718: 2 runs
+obs Tshirt_06060_000781: 2 runs
+obs Tshirt_06553_000839: 2 runs
+obs Tshirt_06652_000851: 2 runs
+obs Tshirt_06803_000874: 2 runs
+obs Tshirt_06976_000905: 2 runs
+obs Tshirt_07038_000914: 2 runs
+obs Tshirt_07391_000959: 2 runs
+== Wed Dec  9 12:32:45 NST 2026 motion model
+motion: training on 781 official-train videos, 48402 windows
+  ep  0 loss 0.4341 val_err(5-step mean) 0.3809  125s
+== Wed Dec  9 14:04:23 NST 2026 motion
+motion: training on official-train videos, 48402 windows
+  ep  0 loss 0.4430 val_err(5-step mean) 0.4230  127s
+  ep  1 loss 0.2082 val_err(5-step mean) 0.3172  126s
+  ep  2 loss 0.2418 val_err(5-step mean) 0.2988  127s
+  ep  3 loss 0.2462 val_err(5-step mean) 0.2850  126s
+  ep  4 loss 0.1391 val_err(5-step mean) 0.2761  125s
+  ep  5 loss 0.1504 val_err(5-step mean) 0.2675  125s
+  ep  6 loss 0.1430 val_err(5-step mean) 0.2718  125s
+  ep  7 loss 0.1800 val_err(5-step mean) 0.2677  125s
+  ep  8 loss 0.1779 val_err(5-step mean) 0.2697  126s
+  ep  9 loss 0.2615 val_err(5-step mean) 0.2646  126s
+  ep 10 loss 0.1972 val_err(5-step mean) 0.2637  124s
+  ep 11 loss 0.1544 val_err(5-step mean) 0.2602  124s
+  ep 12 loss 0.1963 val_err(5-step mean) 0.2641  124s
+  ep 13 loss 0.1693 val_err(5-step mean) 0.2612  124s
+  ep 14 loss 0.1143 val_err(5-step mean) 0.2575  124s
+  ep 15 loss 0.1358 val_err(5-step mean) 0.2591  124s
+  ep 16 loss 0.1369 val_err(5-step mean) 0.2575  124s
+  ep 17 loss 0.1032 val_err(5-step mean) 0.2586  125s
+  ep 18 loss 0.0967 val_err(5-step mean) 0.2574  126s
+  ep 19 loss 0.1255 val_err(5-step mean) 0.2574  126s
+motion: done in 42 min
+== Wed Dec  9 14:46:51 NST 2026 a1
+A1off: 520 of 781 official-train videos have real TAPNext++ outputs
+A1off: 781 training videos (official_train); folding val 20
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+== Wed Dec  9 15:11:01 NST 2026 motion
+motion model exists
+== Wed Dec  9 15:11:07 NST 2026 a1
+A1off: 520 of 781 official-train videos have real TAPNext++ outputs
+A1off: 781 training videos (official_train); folding val 20
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+  A1off step   4000 | folding VAL: hidden 0.814 wrong layer 20.8% | 178s
+  A1off step   8000 | folding VAL: hidden 0.704 wrong layer 16.9% | 357s
+  A1off step  12000 | folding VAL: hidden 0.664 wrong layer 16.8% | 535s
+  A1off step  16000 | folding VAL: hidden 0.640 wrong layer 15.5% | 714s
+  A1off step  20000 | folding VAL: hidden 0.614 wrong layer 14.7% | 892s
+  A1off step  24000 | folding VAL: hidden 0.597 wrong layer 14.5% | 1070s
+  A1off step  28000 | folding VAL: hidden 0.589 wrong layer 14.1% | 1249s
+  A1off step  30000 | folding VAL: hidden 0.588 wrong layer 14.1% | 1338s
+A1off: trained, best folding-val hidden 0.588 (22 min)
+== Wed Dec  9 15:33:32 NST 2026 run
+run: 95 of 95 official-test videos have replays
+none_vr_start: moving frames 6014: mean 2.55 cm, hidden 3.02 cm, A3 68.7%, A5 90.2% | wrong layer 37.5% | 6 min
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+A1off_vr_start: moving frames 6014: mean 2.21 cm, hidden 2.53 cm, A3 76.0%, A5 92.7% | wrong layer 29.6% | 6 min
+none_vr_mid: moving frames 3932: mean 2.57 cm, hidden 2.94 cm, A3 67.6%, A5 89.6% | wrong layer 38.7% | 4 min
+A1off_vr_mid: moving frames 3932: mean 2.36 cm, hidden 2.65 cm, A3 72.2%, A5 91.6% | wrong layer 33.3% | 4 min
+
+OFFICIAL VR-Folding Tshirt-folding TEST split (moving frames; cm)
+method | input | mean err | A3cm | A5cm
+GarmentTracking (CVPR 2023, published) | 4-view point cloud | 3.88 | - | 85.8%
+EPFL 2024 (published) | 4-view point cloud | 2.36 | - | 97.9%
+ours A1off_vr_mid (n=95) | 1 camera + TAPNext++, 225 tracked pts | 2.36 | 72.2% | 91.6%   [all frames 2.35 / 72.2% / 91.6%; hidden pts 2.65; wrong layer 33.3%]
+ours A1off_vr_start (n=95) | 1 camera + TAPNext++, 225 tracked pts | 2.21 | 76.0% | 92.7%   [all frames 2.05 / 78.0% / 93.3%; hidden pts 2.53; wrong layer 29.6%]
+ours none_vr_mid (n=95) | 1 camera + TAPNext++, 225 tracked pts | 2.57 | 67.6% | 89.6%   [all frames 2.56 / 67.7% / 89.7%; hidden pts 2.94; wrong layer 38.7%]
+ours none_vr_start (n=95) | 1 camera + TAPNext++, 225 tracked pts | 2.55 | 68.7% | 90.2%   [all frames 2.36 / 71.3% / 91.1%; hidden pts 3.02; wrong layer 37.5%]
+vr_start: hidden-state model vs none, per-video mean error -12.8% (Wilcoxon p=5.09e-15)
+vr_mid: hidden-state model vs none, per-video mean error -9.5% (Wilcoxon p=9.22e-13)
+== Wed Dec  9 15:52:53 NST 2026 DONE
