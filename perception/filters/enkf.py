@@ -229,6 +229,9 @@ def run_iter(ep, trans, rng, rec, q, E_noise=None, E_inext=None, sig_l=0.15, inf
             if len(hid):
                 ens = ens.copy()
                 ens[:, hid] = con(t, ens[:, hid], vis, Zt) if ep.meta.get("constrain_obs") else con(t, ens[:, hid])
+        nc = ep.meta.get("noncross")                         # non-crossing constraint (9 Dec 2026; None elsewhere)
+        if nc is not None and filt:
+            ens = nc(t, ens, vis)
         insp = ep.meta.get("inspect")                        # read-only diagnostic hook (studies/step4_layers.py)
         if insp is not None:
             insp(t, ens, vis) if ep.meta.get("inspect_vis") else insp(t, ens)

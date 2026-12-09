@@ -1,0 +1,59 @@
+=== ceiling parts 12-08 23:23 ===
+EARLY_vr_mid: median hidden 0.569 wrong layer 33.2%
+EARLY_vr_start: median hidden 0.563 wrong layer 34.8%
+LATE_vr_mid: median hidden 0.550 wrong layer 31.6%
+LATE_vr_start: median hidden 0.519 wrong layer 30.0%
+RIGID_vr_mid: median hidden 0.549 wrong layer 31.3%
+RIGID_vr_start: median hidden 0.522 wrong layer 32.3%
+Traceback (most recent call last):
+  File "D:\Perception\studies\ceiling_parts.py", line 140, in <module>
+    print(f"  {a:6s} median {m:.3f} ({m / n - 1:+.1%} vs none)  captures {share:.0%} of the ceiling  wrong layer {res[f'{a}_{ds}']['wrong_layer']:.1%}")
+^^^^^^^^^
+  File "D:\Perception\studies\ceiling_parts.py", line 106, in run_all
+    
+  File "D:\Perception\studies\hidden_model.py", line 489, in tracker_run
+    rows, _ = run(c, data=d)
+              ^^^^^^^^^^^^^^
+  File "D:\Perception\perception\harness\runner.py", line 157, in run
+    for _ in it:
+             ^^
+  File "D:\Perception\perception\filters\enkf.py", line 80, in run_iter
+    nxt = trans(ens, ensp, ep, t)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\filters\pbd.py", line 437, in __call__
+    learned = self.base(ens, ensp, ep, t)                                  # (Ne, Q, 3) numpy
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\ceiling_parts.py", line 82, in _patched
+    if hid.sum() >= 3:
+        ^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 97 but size of corresponding boolean axis is 82
+=== done 23:46
+=== ceiling parts resume (cache fix, + LAP6V) 12-08 23:47 ===
+LAP6_vr_mid: median hidden 0.435 wrong layer 22.5%
+LAP6_vr_start: median hidden 0.421 wrong layer 24.3%
+LAP24_vr_mid: median hidden 0.262 wrong layer 8.7%
+LAP24_vr_start: median hidden 0.255 wrong layer 9.5%
+LAP6V_vr_mid: median hidden 0.836 wrong layer 47.2%
+LAP6V_vr_start: median hidden 0.894 wrong layer 52.0%
+
+=== vr_mid: none 0.672, perfect motion 0.373 (ceiling -44.5%) ===
+  EARLY  median 0.569 (-15.3% vs none)  captures 34% of the ceiling  wrong layer 33.2%
+  LATE   median 0.550 (-18.2% vs none)  captures 41% of the ceiling  wrong layer 31.6%
+  RIGID  median 0.549 (-18.4% vs none)  captures 41% of the ceiling  wrong layer 31.3%
+  LAP6   median 0.435 (-35.2% vs none)  captures 79% of the ceiling  wrong layer 22.5%
+  LAP24  median 0.262 (-61.1% vs none)  captures 137% of the ceiling  wrong layer 8.7%
+  LAP6V  median 0.836 (+24.4% vs none)  captures -55% of the ceiling  wrong layer 47.2%
+
+=== vr_start: none 0.649, perfect motion 0.359 (ceiling -44.6%) ===
+  EARLY  median 0.563 (-13.2% vs none)  captures 30% of the ceiling  wrong layer 34.8%
+  LATE   median 0.519 (-20.0% vs none)  captures 45% of the ceiling  wrong layer 30.0%
+  RIGID  median 0.522 (-19.6% vs none)  captures 44% of the ceiling  wrong layer 32.3%
+  LAP6   median 0.421 (-35.1% vs none)  captures 79% of the ceiling  wrong layer 24.3%
+  LAP24  median 0.255 (-60.6% vs none)  captures 136% of the ceiling  wrong layer 9.5%
+  LAP6V  median 0.894 (+37.9% vs none)  captures -85% of the ceiling  wrong layer 52.0%
+
+READING: missing correction is LOW-dimensional
+=== done 00:07

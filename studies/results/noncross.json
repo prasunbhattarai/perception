@@ -1,0 +1,40 @@
+{
+ "status": "ruled out before the dev grid (9 Dec)",
+ "smoke_3_garments": {
+  "base": [
+   0.502,
+   0.699,
+   0.64
+  ],
+  "T01_R10": [
+   0.552,
+   0.7,
+   0.655
+  ],
+  "T03_R15": [
+   0.735,
+   0.784,
+   0.712
+  ]
+ },
+ "side_memory_agreement_with_truth": {
+  "pairs": 1261,
+  "agree": 0.837,
+  "garments": 8
+ },
+ "oracle_true_side_8_garments_vr_mid": {
+  "T01": {
+   "median": 0.035,
+   "mean": 0.035,
+   "better_on": 0.0,
+   "wrong_layer": "0.311 -> 0.323"
+  },
+  "T03": {
+   "median": 0.127,
+   "mean": 0.082,
+   "better_on": 0.0,
+   "wrong_layer": "0.311 -> 0.331"
+  }
+ },
+ "reading": "even with the TRUE side remembered, enforcing it makes every garment worse: the error is in-plane sliding, and a side correction relative to the filter's own (wrong) estimate of the other layer moves points the wrong way. The 3 Dec go-check measured the share of error in crossed estimates, not whether un-crossing them helps."
+}

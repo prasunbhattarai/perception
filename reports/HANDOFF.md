@@ -174,7 +174,18 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
 
    - **Reading (pre-set):** ceiling ≥ 25% → **a better motion model is worth pursuing.** A very good but imperfect model (noise 0.1) keeps almost all of it.
    - **Wrong-layer floor:** even with perfect motion it stays ~20%; that remainder is observations, tracker claims and the start state.
-   - **Next (awaiting the user's go):** deep research on candidate motion models and a keep / replace / augment decision document (5 Dec note: MeshGraphNets/HOOD/ContourCraft-style contact graph, physics + learned residual (PGRD), grid model (PGND); lighter geodesic attention already failed).
+   - **Ceiling breakdown + research DONE (9 Dec 00:07): see `reports/Motion model decision 2026-12-09.md`.**
+     - **EARLY / LATE motion oracles:** 34% / 41% of the ceiling.
+     - **RIGID (6 numbers):** 41%. **LAP6 (18 numbers):** 79%. Both are state-correction oracles.
+     - **LAP6V (fitted on visible cloth): +24% / +38% WORSE.** The global low-mode correction from visible cloth is ruled out.
+     - **No published model is better on buried cloth.**
+     - **Decision: keep + augment.**
+     - **Non-crossing constraint RULED OUT (9 Dec):** even with true sides it is worse on 8/8 garments (+3.5% / +12.7%). See decision doc §5 and `studies/noncross.py`.
+     - **Next builds (awaiting the user's go):**
+       1. non-crossing constraint (~1 day);
+       2. learned low-dimensional corrector (~1–2 days);
+       3. learned-target-then-physics;
+       4. licence-clean data (Style3D T-shirt in Newton, BSD).
 
 ## 3. Code map (what lives where)
 - `perception/models/hidden_state.py`: the network (K = 4 whole-garment hypotheses + probabilities), `features()`, and `HiddenStateConstraint`, the enkf "constrain" hook. Modes:
