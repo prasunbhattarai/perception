@@ -1,0 +1,34 @@
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+vr_start: 6014 moving frames, mean 2.212 cm (official run: 6014 frames, 2.211 cm)
+vr_mid: 3932 moving frames, mean 2.356 cm (official run: 3932 frames, 2.355 cm)
+
+=== start: 6014 moving frames, A5 92.7%, 442 frames >= 5 cm (mean 6.5 cm)
+  error in bad frames: visible points contribute 0.72 cm, hidden 5.79 cm
+  bad frames in 42 of 95 garments; worst 5 garments hold 37%, worst 10 55%
+  A5 without worst 5 garments 95.0%, without worst 10 96.1%
+  bookkeeping: A5 if bad frames' VISIBLE error were typical 94.7%; if HIDDEN error were typical 100.0%
+  hid_share    bad 0.905  good 0.585
+  bad_claim    bad 0.129  good 0.049
+  false_vis    bad 0.072  good 0.294
+  missed       bad 0.634  good 0.226
+  hand         bad 0.231  good 0.572
+  motion       bad 0.230  good 0.281
+  wrong_layer  bad 0.626  good 0.210
+  k            bad 75.676  good 39.756
+  worst garments (bad frames / moving frames): [('Tshirt_03905_000487', 53, 109), ('Tshirt_00533_000072', 33, 89), ('Tshirt_04903_000630', 30, 50), ('Tshirt_06060_000781', 25, 136), ('Tshirt_05445_000708', 23, 51), ('Tshirt_05542_000718', 18, 53), ('Tshirt_06068_000783', 16, 109), ('Tshirt_06203_000801', 16, 67)]
+
+=== mid: 3932 moving frames, A5 91.7%, 326 frames >= 5 cm (mean 6.5 cm)
+  error in bad frames: visible points contribute 0.63 cm, hidden 5.88 cm
+  bad frames in 35 of 95 garments; worst 5 garments hold 37%, worst 10 60%
+  A5 without worst 5 garments 94.3%, without worst 10 96.1%
+  bookkeeping: A5 if bad frames' VISIBLE error were typical 93.6%; if HIDDEN error were typical 100.0%
+  hid_share    bad 0.892  good 0.569
+  bad_claim    bad 0.192  good 0.067
+  false_vis    bad 0.092  good 0.341
+  missed       bad 0.416  good 0.195
+  hand         bad 0.212  good 0.534
+  motion       bad 0.269  good 0.314
+  wrong_layer  bad 0.653  good 0.238
+  k            bad 45.660  good 21.947
+  worst garments (bad frames / moving frames): [('Tshirt_04975_000640', 36, 68), ('Tshirt_00289_000042', 27, 50), ('Tshirt_01494_000203', 19, 61), ('Tshirt_05445_000708', 19, 34), ('Tshirt_06060_000781', 19, 88), ('Tshirt_02277_000291', 16, 59), ('Tshirt_06203_000801', 16, 46), ('Tshirt_06949_000900', 15, 58)]

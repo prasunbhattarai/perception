@@ -109,11 +109,26 @@ Without the gates the v1 model badly hurt about 1 garment in 10: up to 3× the e
 > **⚠ Correction (9 Dec 2026):** the motion model was trained on garments that include all 70 test_fold2 garments, so the test_fold2 row above is not fully held out.
 > The clean re-test on the 208-garment reserved set (unseen by every model) replaces it as the headline. Its result is larger, not smaller.
 
-**Published-metric benchmark** (VR-Folding style; clean reserved set, 208 garments, v2 + gates):
-- **Mean error over all tracked points:** 2.53 cm (mid) / 2.21 cm (start).
-- **Frames under 3 cm:** 68.9% / 76.4%. **Under 5 cm:** 88.2% / 91.2%.
-- **Published:** GarmentTracking 3.88 cm / 85.8%; EPFL 2024 2.36 cm / 97.9%.
-- **Not like-for-like:** the published methods use multi-view point clouds, the full mesh and their own split. Ours is one top-down camera, 225 tracked points and the real TAPNext++ tracker.
+**Head-to-head on the OFFICIAL VR-Folding test split** (9 Dec 2026; T-shirt folding; 95 of the 98 official test garments)
+- **Split:** GarmentTracking's own, reproduced exactly (`experiments/vrf_official_split.py`).
+- **Training:** the motion model and the hidden-state model were retrained on official-train garments only; no learned weight saw a test garment.
+- **Scoring:** the papers' convention: per-frame mean error, moving frames only, A3cm / A5cm = share of frames under 3 / 5 cm.
+- **Reproduce:** `python -I studies/official_bench.py table`.
+
+| Method | Input | Mean error | Under 3 cm | Under 5 cm |
+|---|---|---|---|---|
+| GarmentTracking (CVPR 2023) | 4-view point clouds | 3.88 cm | – | 85.8% |
+| EPFL 2024 | 4-view point clouds | 2.36 cm | – | 97.9% |
+| Ours, no hidden-state model (start / mid) | 1 top-down camera + TAPNext++ | 2.55 / 2.57 cm | 68.7 / 67.6% | 90.2 / 89.6% |
+| **Ours + hidden-state model (start / mid)** | 1 top-down camera + TAPNext++ | **2.21 / 2.36 cm** | **76.0 / 72.2%** | **92.7 / 91.6%** |
+
+- **Effect of the hidden-state model:** per-video mean error −12.8% / −9.5% (paired Wilcoxon p < 1e-12); wrong layer 37.5% → 29.6% and 38.7% → 33.3%.
+- **Not like-for-like:**
+  - we score the 225 tracked points, not ~6,000 points over the whole surface (including never-seen parts);
+  - one camera instead of four;
+  - a few scalar settings were tuned on our dev set, which includes 10 official-test garments.
+- **Fair summary:** with one camera we match the best published mean error; the share of frames under 5 cm is still behind EPFL 2024.
+- The earlier numbers on our own split (2.53 / 2.21 cm on 208 garments) are superseded by this table.
 
 **Limits**
 - T-shirts only, and n_particles must be 225.
