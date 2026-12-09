@@ -46,6 +46,10 @@ def _floor(q: wp.array(dtype=wp.vec3), qd: wp.array(dtype=wp.vec3), h: float):
 
 
 def load_rest(name):
+    if name.startswith("style3d:"):           # licence-clean Style3D garment (BSD-3; experiments/style3d_mesh.py), 9 Dec 2026
+        sys.path.insert(0, os.path.join(ROOT, "experiments"))
+        import style3d_mesh
+        return style3d_mesh.load(name.split(":", 1)[1])
     for sub in ("videos", "videos_extra", "videos_more"):
         f = os.path.join(RAW, sub, name + ".npz")
         if os.path.exists(f):
@@ -163,16 +167,17 @@ def to_unity(Pcm):
     return np.stack([P[..., 0], P[..., 2], P[..., 1]], -1)
 
 
-def smoke(name="Tshirt_00016_000002"):
+def smoke(name="Tshirt_00016_000002", settle_s=1, pinch_geo=None):
+    """pinch_geo: pinch radius in cm ALONG THE CLOTH (geo_patch) instead of the 1.5 cm Euclidean default (9 Dec)."""
     V, F = load_rest(name)
     t0 = time.time(); sim = GarmentSim(V, F); print(f"built {name}: {sim.nv} vertices, {len(F)} faces, {time.time() - t0:.1f}s", flush=True)
     frames, grip = [], []
     t0 = time.time()
-    for _ in range(FPS):                                                     # settle 1 s
+    for _ in range(int(FPS * settle_s)):                                     # settle
         frames.append(sim.frame()); grip.append(-1)
-    print(f"settle 1 s: {time.time() - t0:.1f}s wall  max height {frames[-1][:, 2].max():.1f} cm", flush=True)
+    print(f"settle {settle_s} s: {time.time() - t0:.1f}s wall  max height {frames[-1][:, 2].max():.1f} cm", flush=True)
     q = frames[-1]; g = int(np.argmin(np.linalg.norm(q[:, :2] - q[:, :2].mean(0) - [15.0, 10.0], axis=1)))
-    patch = np.flatnonzero(np.linalg.norm(q - q[g], axis=1) < 1.5)          # pinch ~3 cm across
+    patch = sim.geo_patch(g, pinch_geo) if pinch_geo else np.flatnonzero(np.linalg.norm(q - q[g], axis=1) < 1.5)   # pinch
     sim.grab(patch); p0 = q[patch].copy(); t0 = time.time(); print(f"grasp patch: {len(patch)} vertices", flush=True)
     lift = 40.0; n_up = int(1.5 * FPS)
     for k in range(n_up):                                                    # lift 40 cm in 1.5 s
@@ -193,22 +198,22 @@ def smoke(name="Tshirt_00016_000002"):
     X = np.array(frames)
     print(f"sanity: any NaN {np.isnan(X).any()}  max speed {np.abs(np.diff(X, axis=0)).max():.2f} cm/frame  "
           f"below table {(X[..., 2] < -0.5).mean():.2%}", flush=True)
-    rev = X[FPS:top][::-1]; real = X[top - 1:top - 1 + len(rev)]
+    rev = X[int(FPS * settle_s):top][::-1]; real = X[top - 1:top - 1 + len(rev)]
     print(f"reverse vs real put-down, final frame: mean gap {np.linalg.norm(rev[-1] - X[-1], axis=1).mean():.2f} cm", flush=True)
     os.makedirs(OUTD, exist_ok=True)
-    np.savez_compressed(os.path.join(OUTD, f"smoke_{name}.npz"), verts=to_unity(X).astype(np.float32), faces=F,
+    np.savez_compressed(os.path.join(OUTD, f"smoke_{name.replace(':', '_')}.npz"), verts=to_unity(X).astype(np.float32), faces=F,
                         grip=np.stack([np.array(grip), -np.ones(len(grip), int)], 1).astype(np.int32),
                         frame_ids=np.arange(len(X)), scale=np.float64(1.0))
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 4, figsize=(16, 4))
-    for a, (t, lab) in zip(ax, ((FPS - 1, "settled"), (top - 1, "lifted (side view)"), (top + n_up - 1, "put down"), (len(X) - 1, "after release"))):
+    for a, (t, lab) in zip(ax, ((int(FPS * settle_s) - 1, "settled"), (top - 1, "lifted (side view)"), (top + n_up - 1, "put down"), (len(X) - 1, "after release"))):
         P = X[t]
         if "side" in lab:
             a.scatter(P[:, 0], P[:, 2], s=0.3, c=P[:, 1], cmap="viridis"); a.set_ylabel("height cm")
         else:
             a.scatter(P[:, 0], P[:, 1], s=0.3, c=P[:, 2], cmap="viridis")
         a.set_title(lab); a.set_aspect("equal")
-    fig.savefig(os.path.join(OUTD, f"smoke_{name}.png"), dpi=90); print("saved", os.path.join(OUTD, f"smoke_{name}.png"))
+    fig.savefig(os.path.join(OUTD, f"smoke_{name.replace(':', '_')}.png"), dpi=90); print("saved", os.path.join(OUTD, f"smoke_{name.replace(':', '_')}.png"))
 
 
 # ------------------------------------------------------------------ episodes (VR-like, real physics put-downs)

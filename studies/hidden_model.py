@@ -355,6 +355,7 @@ VETO_LOG = None
 # (3), ensemble covariance (6: xx yy zz xy xz yz), the model's probability-weighted hypothesis covariance (6), and the
 # distance from the ensemble mean to the nearest hypothesis, frames since last seen. Every C1_EVERY-th frame.
 C1_LOG = None
+MODEL_MIX = None       # 9 Dec: extra motion-model paths for the multi-model ensemble (config model_mix); None = off
 C1_EVERY = 2
 
 
@@ -485,6 +486,7 @@ def tracker_run(arm, beta, ds, tag, split, episodes=None, name_extra=""):
         cfg = S4.configs()[(ds, tag)]
         c = dataclasses.replace(cfg, name=f"hidden_{arm}_{beta}_{ds}_{split}{name_extra}",
                                 model_path=os.path.relpath(R2.MODEL["A"], ROOT).replace("\\", "/"),
+                                model_mix=list(MODEL_MIX) if MODEL_MIX else cfg.model_mix,
                                 episodes=list(range(len(d["X"]))) if episodes is None else episodes)
         rows, _ = run(c, data=d)
     finally:

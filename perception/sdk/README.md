@@ -96,7 +96,8 @@ Without the gates the v1 model badly hurt about 1 garment in 10: up to 3× the e
 
 | Test | Median hidden error | Mean | Wrong layer | Garments >50% worse | Verdict |
 |---|---|---|---|---|---|
-| **v2 + gates**: untouched folding test set (70 garments, never trained or tuned on), TAPNext++ + sceptical | VR-mid **−8.1%** (p = 1e-7); VR start **−11.0%** | −5.8% / −9.7% | **−10.2%** (a thin pass) | **0 / 0** | **WIN** |
+| **v2 + gates**: folding test set test_fold2 (70 garments the hidden-state models never saw; ⚠ the MOTION model did train on them, see note), TAPNext++ + sceptical | VR-mid **−8.1%** (p = 1e-7); VR start **−11.0%** | −5.8% / −9.7% | **−10.2%** (a thin pass) | **0 / 0** | **WIN** |
+| **v2 + gates, CLEAN re-test (9 Dec): reserved folding set test_all, 208 garments unseen by EVERY model (motion model included)**, TAPNext++ + sceptical | VR-mid **−10.0%** (p = 2e-27, better on 86%); VR start **−17.5%** (p = 2e-33, 95%) | −9.6% / −14.4% | **−13.0% / −18.5%** | 1 / 0 (worst +63%) | **WIN** |
 | *v1 without gates* (7 Dec): reserved folding set, 208 garments | VR-mid −8.6%; start −6.8% | **+1.8% / +15.9%** | −14.5% | **18 / 33** | median-only win, **fails the tail guard** |
 
 **Layer-ambiguity score** (`out.ambiguity`, 8 Dec 2026, information only).
@@ -105,10 +106,14 @@ Without the gates the v1 model badly hurt about 1 garment in 10: up to 3× the e
 - **What it does not do:** it changes no position or covariance. Folding it into the covariance narrowly missed its pre-set bar (`studies/c1_confidence.py`).
 - **When it is NaN:** on observed points, and on frames where the `hidden_min_obs` gate skips the model.
 
-**Published-metric benchmark** (VR-Folding style, untouched set): mean error over all tracked points 2.57 cm (mid) / 2.09 cm (start), against 2.66 / 2.26 cm without the model.
-- Frames under 5 cm: 88.1% / 93.3%.
-- Published: GarmentTracking 3.88 cm / 85.8%; EPFL 2024 2.36 cm / 97.9%.
-- The published methods use multi-view point clouds and their own split, so this is not like-for-like.
+> **⚠ Correction (9 Dec 2026):** the motion model was trained on garments that include all 70 test_fold2 garments, so the test_fold2 row above is not fully held out.
+> The clean re-test on the 208-garment reserved set (unseen by every model) replaces it as the headline. Its result is larger, not smaller.
+
+**Published-metric benchmark** (VR-Folding style; clean reserved set, 208 garments, v2 + gates):
+- **Mean error over all tracked points:** 2.53 cm (mid) / 2.21 cm (start).
+- **Frames under 3 cm:** 68.9% / 76.4%. **Under 5 cm:** 88.2% / 91.2%.
+- **Published:** GarmentTracking 3.88 cm / 85.8%; EPFL 2024 2.36 cm / 97.9%.
+- **Not like-for-like:** the published methods use multi-view point clouds, the full mesh and their own split. Ours is one top-down camera, 225 tracked points and the real TAPNext++ tracker.
 
 **Limits**
 - T-shirts only, and n_particles must be 225.

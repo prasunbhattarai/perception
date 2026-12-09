@@ -1,0 +1,19 @@
+{
+ "check": {
+  "vr_mid": {
+   "R2": 0.11951096261611205,
+   "sq_err_removed_pred": 0.06573575693558285,
+   "sq_err_removed_oracle": 0.5613681353822959,
+   "median_err_change_once": -0.000474265076635616,
+   "frames": 1418
+  },
+  "vr_start": {
+   "R2": 0.06607202190097805,
+   "sq_err_removed_pred": 0.04111437019817301,
+   "sq_err_removed_oracle": 0.5608926873216485,
+   "median_err_change_once": -0.011615275244431622,
+   "frames": 2357
+  }
+ },
+ "go": false
+}

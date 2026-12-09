@@ -68,3 +68,5 @@ perception/graphify-out/
 studies/results/c1_logs_*.npz
 studies/results/sdk_calib_tau_sim_hm/
 studies/results/sdk_calib_tau_real_hm/
+studies/results/ldc_logs/
+studies/results/ldc_logs_smoke/

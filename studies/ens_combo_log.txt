@@ -1,0 +1,37 @@
+=== ensemble combo + clean re-validation 12-09 08:12 ===
+DEV MIX vs BASE vr_mid: median -1.6% (p=0.00051, better on 69%) mean -2.5% >50% 0% worst +8% wrong layer -1.6% cover drop -0.01
+DEV MIX vs BASE vr_start: median -3.3% (p=2e-06, better on 76%) mean -2.5% >50% 0% worst +7% wrong layer -3.0% cover drop -0.01
+DEV RULE (MIX stacked on BASE): FAIL
+Traceback (most recent call last):
+  File "D:\Perception\studies\ens_combo.py", line 115, in <module>
+    cmd_test()
+  File "D:\Perception\studies\ens_combo.py", line 91, in cmd_test
+    T[k] = run("test_all", ds, arm == "MIX"); json.dump(res, open(RES, "w"), indent=1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\ens_combo.py", line 34, in run
+    rows, wl = H.tracker_run(ARM, BETA, ds, TAG, split, name_extra=f"_ens_{'mix' if mix else 'base'}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\hidden_model.py", line 491, in tracker_run
+    rows, _ = run(c, data=d)
+              ^^^^^^^^^^^^^^
+  File "D:\Perception\perception\harness\runner.py", line 157, in run
+    for _ in it:
+             ^^
+  File "D:\Perception\perception\filters\enkf.py", line 140, in run_iter
+    dense = cam(t)
+            ^^^^^^
+  File "D:\Perception\perception\data\depth.py", line 30, in __call__
+    D = camera.render_depth(self.frames_fn(t), self.faces, self.samples)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\perception\camera.py", line 53, in render_depth
+    np.minimum.at(D, px[ok, 1] * IMG + px[ok, 0], S[ok, 2])
+                                                  ~^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.00 MiB for an array with shape (131120,) and data type float64
+=== done 08:23
+=== clean re-validation on test_all (resume) 12-09 09:37 ===
+TEST_ALL BASE vs none vr_mid: median -10.0% (p=2.4e-27, better on 86%) mean -9.6% >50% 0% worst +63% wrong layer -13.0% cover drop -0.03
+   benchmark BASE vr_mid: all-point mean 2.53 cm, < 3 cm 68.9%, < 5 cm 88.2%
+TEST_ALL BASE vs none vr_start: median -17.5% (p=2.1e-33, better on 95%) mean -14.4% >50% 0% worst +15% wrong layer -18.5% cover drop -0.06
+   benchmark BASE vr_start: all-point mean 2.21 cm, < 3 cm 76.4%, < 5 cm 91.2%
+RULE BASE vs none on test_all: rule True, tail guard True -> WIN
+=== done 10:04

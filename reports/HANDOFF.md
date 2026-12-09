@@ -136,6 +136,23 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
   - testbench;
   - acceptance 9/9.
 
+**9 Dec, IMPORTANT, leak found and fixed by a clean re-test.**
+- **The leak:** the motion model `pfvr_p5_train_tshirt_nodev.pt` (672 garments) was trained on ALL 70 test_fold2 garments. The test_fold2 numbers are therefore not fully held out, and their benchmark is withdrawn.
+- **Clean re-test** (`studies/ens_combo.py test`; test_all 208, unseen by every model): v2 + gates vs none.
+  - VR-mid **−10.0%** (p = 2e-27, better on 86%); start **−17.5%** (p = 2e-33, 95%).
+  - Wrong layer **−13.0% / −18.5%**; mean −9.6% / −14.4%; 1/208 garments > 50% worse; cover95 better.
+  - **WIN.**
+- **Clean benchmark:** 2.53 / 2.21 cm all-point mean; < 5 cm 88.2% / 91.2%. The README is updated.
+- **Clean splits now:** dev 70 and test_all 208 are clean for the motion model; test_all has been used twice (v1 on 7 Dec, v2 on 9 Dec). **New honest test data is needed for any future final claim.**
+
+**Also 9 Dec:**
+- **v2 + 3-model ensemble:** dev −1.6% / −3.3%, misses the −3% bar → not adopted.
+- **Licence-clean data:**
+  - Style3D garments downloaded to `data_dl/style3d/` (BSD-3); usd-core installed;
+  - `experiments/style3d_mesh.py` (decimated to ~5.6k vertices, one sewn piece);
+  - `garment_sim.load_rest("style3d:Female_T_Shirt")` works; smoke OK (no NaN, stretch median 1.007);
+  - **BUT the crumple sim failed its realism check on 6 Dec** (sim wrong layer 52% vs real 29%). A licence-clean generator needs a sim that passes a real-cloth check first, ~2–3 days.
+
 **Next (awaiting the user's go):**
 1. (DONE) Port A1 + gates into the SDK (`perception/models/hidden_state.py` gates; weights; README; tests).
 2. **A2 DONE, NOT ADOPTED (8 Dec 19:51): `studies/a2_veto.py`, `studies/results/a2_veto.json`, log `studies/a2_veto_log.txt`.**
@@ -181,7 +198,8 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
      - **No published model is better on buried cloth.**
      - **Decision: keep + augment.**
      - **Non-crossing constraint RULED OUT (9 Dec):** even with true sides it is worse on 8/8 garments (+3.5% / +12.7%). See decision doc §5 and `studies/noncross.py`.
-     - **Next builds (awaiting the user's go):**
+     - **Learned low-dimensional corrector STOPPED (9 Dec 08:08):** go-check R² 0.12 / 0.07 (needed 0.30). Motion-model round closed; see decision doc §6–7. Accuracy now needs new information: real camera, licence-clean data, task-level outputs.
+     - (old) **Next builds:**
        1. non-crossing constraint (~1 day);
        2. learned low-dimensional corrector (~1–2 days);
        3. learned-target-then-physics;

@@ -107,3 +107,35 @@ The 3 Dec go-check measured how much error sits in crossed estimates. It did not
 The pre-set dev grid was not run (the oracle bound made it pointless); test_fold2 was not opened. The `noncross` hook stays in enkf as a no-op when absent.
 
 **Next:** rank 2, the learned low-dimensional corrector. Its go-check must test the fix itself: open-loop, predicted mode coefficients vs truth on val, R² ≥ 0.3, then in-filter.
+
+## 6. Update 9 Dec (08:10): rank 2, the learned low-dimensional corrector, STOPPED at its go-check
+Script `studies/lowdim_corrector.py`; log `studies/lowdim_corrector_log.txt`; results `studies/results/lowdim_corrector.json`.
+
+**Setup**
+- The network sees the filter's estimate, the used observations, last-used positions and their age, the grippers and the template.
+- It predicts the K = 6 smooth (18-number) part of the hidden error.
+- Training data: base filter (learned motion, no v2) on 300 training garments with real TAPNext++ replays; 14,006 frames.
+
+**Results**
+- **Held-out training garments:** R² peaked at **0.07**. Training loss fell from 0.45 to 0.01, so it memorised and did not generalise.
+- **Dev 70 go-check** (pre-set GO if R² ≥ 0.30 on both): **R² 0.12 (mid) / 0.07 (start) → STOP.**
+- **Hidden squared error removed:** predicted 6.6% / 4.1%, against 56% for the true smooth part. Median per-frame hidden error if applied once: −0.0% / −1.2%.
+
+**Reading.** Together with LAP6V (the visible-cloth fit made it worse), the smooth part of the hidden error is predictable neither from the camera nor, at this data scale, from the filter state, the history and the grippers.
+- That matches the 3 Dec information analysis.
+- The shipped v2 model (~13% vs no model) already extracts most of what the available inputs carry.
+- Caveat: 300 garments / 14k frames is small, and v2 trained on far more samples. A larger log would help somewhat, but an R² of 0.07 rising to 0.30 is unlikely.
+
+## 7. Overall conclusion of the motion-model round (9 Dec)
+- The perfect-motion ceiling (−36%) is real, but it is built from information the system does not have.
+- **Four ways to get at it have now failed with data:**
+  - global low-mode correction from the visible cloth (LAP6V);
+  - non-crossing constraint (even with true sides);
+  - learned low-dimensional corrector (R² 0.07–0.12);
+  - and, from 29 Nov–3 Dec, extra motion-model inputs, smoothing, and rigid / ARAP geometry.
+- Rank 3 (learned target, then physics) would use the same information, so it is not expected to break this wall. Not recommended without new information.
+
+**Where accuracy can still come from:** new INFORMATION, not better processing of the same inputs.
+1. **A real camera:** different noise and viewpoints; the ~20% wrong-layer floor is on the observation side.
+2. **More, and licence-clean, training data:** Style3D / GarmentCode in Newton (needed for commercial use anyway).
+3. **Task-level choices that avoid relying on buried cloth:** the ambiguity score, decide-in-sim.
