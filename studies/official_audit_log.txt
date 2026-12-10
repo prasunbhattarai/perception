@@ -1,0 +1,17 @@
+ABLATION hands_noise1_vr_start: mean 2.269 cm, A3 75.2%, A5 92.2%, wrong layer 30.6% (9.4 min)
+ABLATION hands_noise1_vr_mid: mean 2.428 cm, A3 71.2%, A5 90.8%, wrong layer 34.5% (5.7 min)
+ABLATION hands_noise2_vr_start: mean 2.457 cm, A3 71.9%, A5 89.9%, wrong layer 33.1% (8.8 min)
+ABLATION hands_noise2_vr_mid: mean 2.592 cm, A3 67.4%, A5 88.9%, wrong layer 36.7% (5.7 min)
+ABLATION hands_off_vr_start: mean 6.163 cm, A3 29.8%, A5 52.5%, wrong layer 52.1% (8.9 min)
+ABLATION hands_off_vr_mid: mean 6.460 cm, A3 33.0%, A5 48.9%, wrong layer 56.0% (5.5 min)
+
+official test, with hidden-state model (moving frames): mean cm / A3 / A5
+  vr_start true hands (reported): 2.21 / 76.0% / 92.7%
+  vr_start hands_noise1 : 2.27 / 75.2% / 92.2%
+  vr_start hands_noise2 : 2.46 / 71.9% / 89.9%
+  vr_start hands_off    : 6.16 / 29.8% / 52.5%
+  vr_mid true hands (reported): 2.36 / 72.2% / 91.6%
+  vr_mid hands_noise1 : 2.43 / 71.2% / 90.8%
+  vr_mid hands_noise2 : 2.59 / 67.4% / 88.9%
+  vr_mid hands_off    : 6.46 / 33.0% / 48.9%
+== exit 0

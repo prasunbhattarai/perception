@@ -20,6 +20,12 @@ import mono_depth_obs as MD
 
 OUT = os.path.join(ROOT, "studies", "results", "step2_mono_self")
 Z_TABLE = 30.0
+# Software fixes (9 Dec evening, user-approved), all default OFF = the measured "self" setting:
+#   slope_ema  weight of the previous slope in the time smoothing of a (0.5 = original)
+#   res_ema    per-point smoothing over time of the residual r = z_mono - z_forecast (0 = off)
+#   shrink     use z = z_forecast + shrink * r_smoothed (1 = off; < 1 trusts the depth model less)
+FIX = dict(slope_ema=0.5, res_ema=0.0, shrink=1.0)   # ADOPTED 10 Dec for plain-camera use: shrink=0.5 (studies/mono_fixes.py)
+ADOPTED = dict(slope_ema=0.5, res_ema=0.0, shrink=0.5)
 
 
 def obs():
@@ -27,7 +33,7 @@ def obs():
     from step2_render import render_video
     from mono_depth_check import model, predict
     os.makedirs(OUT, exist_ok=True)
-    names = [str(x) for x in np.load(os.path.join(ROOT, "experiments", "vr", f"{MD.SPLIT}.npz"))["names"]]
+    names = [str(x) for x in np.load(os.path.join(ROOT, "experiments", "vr", f"{os.environ.get('MONO_SPLIT', MD.SPLIT)}.npz"))["names"]]
     proc, net = model()
     for i, nm in enumerate(names):
         prots = [p for p in ("start", "mid") if not os.path.exists(os.path.join(OUT, f"tapnextpp__{nm}__pattern__{p}_obs.npz"))]
@@ -63,6 +69,7 @@ def make_mono_replay():
             z = np.load(os.path.join(OUT, f"tapnextpp__{ep.name}__pattern__{prot}_obs.npz"))
             self.xy, self.dpix, self.dtab, self.size = z["xy"], z["dpix"], z["dtab"], int(z["size"])
             self.P = self.P.copy(); self.a = None; self.f = FOCAL * self.size / SIZE
+            self.r = np.full(len(self.V[0]), np.nan)
 
         def __call__(self, t, ens, trans):
             k = t - self.ep.t0
@@ -78,10 +85,16 @@ def make_mono_replay():
                 r = np.abs(a_new * x - y); mad = np.median(r[sel]) + 1e-12
                 sel = sel & (r <= 3 * 1.4826 * mad)
             if a_new is not None and np.isfinite(a_new) and a_new > 0:
-                self.a = a_new if self.a is None else 0.5 * self.a + 0.5 * a_new
+                self.a = a_new if self.a is None else FIX["slope_ema"] * self.a + (1 - FIX["slope_ema"]) * a_new
             P = np.full((len(d), 3), np.nan)
             if self.a is not None:
                 zz = 1.0 / np.clip(self.a * x + 1.0 / Z_TABLE, 1.0 / 60, 1.0 / 5)
+                if FIX["res_ema"] > 0 or FIX["shrink"] < 1:
+                    r = zz - mz
+                    b = FIX["res_ema"]
+                    rs = np.where(np.isfinite(self.r) & np.isfinite(r), b * self.r + (1 - b) * r, r)
+                    self.r = np.where(np.isfinite(r), rs, np.nan)
+                    zz = mz + FIX["shrink"] * rs
                 ok = np.isfinite(zz) & np.isfinite(self.xy[k]).all(1)
                 P[ok] = np.c_[(self.xy[k][ok] - self.size / 2) * zz[ok, None] / self.f, zz[ok]]
             self.P[k] = P
@@ -95,16 +108,17 @@ def evaluate():
     import step4_layers as S4
     import settle_mode as SM
     res = json.load(open(MD.RES)); E = res.setdefault("eval", {})
+    split = os.environ.get("MONO_SPLIT", MD.SPLIT); tag = os.environ.get("MONO_TAG", "self")
     orig_cfg, orig_rep = S4.configs, observe.Replay
     S4.configs = lambda: {k: (dataclasses.replace(c, obs_params={**c.obs_params, "dir": OUT}) if c.obs_model == "replay" else c)
                           for k, c in orig_cfg().items()}
     observe.Replay = make_mono_replay()
     try:
         for ds in ("vr_start", "vr_mid"):
-            key = f"self_{ds}"
+            key = f"{tag}_{ds}" if split == "dev" else f"{split}__{tag}_{ds}"
             if key in E:
                 continue
-            E[key] = SM.evaluate(MD.SPLIT, None, ds, "A1"); json.dump(res, open(MD.RES, "w"), indent=1)
+            E[key] = SM.evaluate(split, None, ds, "A1"); json.dump(res, open(MD.RES, "w"), indent=1)
             r = E[key]
             print(f"{key}: mean {r['mean_cm']:.3f} cm, A3 {r['a3']:.1%}, A5 {r['a5']:.1%}, median hidden {r['median_hidden']:.3f}, "
                   f"wrong layer {r['wrong_layer']:.1%} ({r['minutes']:.1f} min)", flush=True)

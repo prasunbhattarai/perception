@@ -1,0 +1,10 @@
+ESTIMATED HANDS [official_val20 v1] A1off_vr_start: mean 2.199 cm, A3 78.6%, A5 92.9%, wrong layer 31.5% (n=14, 1.1 min)
+ESTIMATED HANDS [official_val20 v1] A1off_vr_mid: mean 2.295 cm, A3 71.9%, A5 92.3%, wrong layer 32.9% (n=14, 0.6 min)
+HAND TRACKER vs truth: hand count right on 82.5% of frames (797 estimated vs 1066 true hand-frames); position error median 0.13 cm, mean 2.50, p90 9.14, p99 30.06
+ESTIMATED HANDS [official_val20 v2] A1off_vr_start: mean 2.638 cm, A3 72.4%, A5 83.3%, wrong layer 36.0% (n=14, 0.9 min)
+ESTIMATED HANDS [official_val20 v2] A1off_vr_mid: mean 3.059 cm, A3 59.3%, A5 77.6%, wrong layer 40.0% (n=14, 0.5 min)
+== exit 0
+HAND TRACKER vs truth: hand count right on 93.6% of frames (990 estimated vs 1066 true hand-frames); position error median 0.21 cm, mean 2.87, p90 9.75, p99 26.41
+ESTIMATED HANDS [official_val20 v3] A1off_vr_start: mean 2.209 cm, A3 78.7%, A5 92.5%, wrong layer 31.6% (n=14, 0.9 min)
+ESTIMATED HANDS [official_val20 v3] A1off_vr_mid: mean 2.301 cm, A3 71.9%, A5 92.5%, wrong layer 33.1% (n=14, 0.6 min)
+== exit 0
