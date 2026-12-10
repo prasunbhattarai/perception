@@ -494,5 +494,17 @@
    ],
    "minutes": 0.6358698209126791
   }
+ },
+ "accuracy_official_train": {
+  "frames": 8730,
+  "hand_count_correct": 0.9432989690721649,
+  "true_hand_frames": 7208,
+  "est_hand_frames": 6712,
+  "err_cm": {
+   "median": 0.19100096821784973,
+   "mean": 2.575218915939331,
+   "p90": 8.527122497558594,
+   "p99": 25.11113929748535
+  }
  }
 }

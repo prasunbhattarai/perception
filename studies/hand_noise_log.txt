@@ -1,0 +1,188 @@
+1/781 Tshirt_00007_000000: 32/73 frames with a hand (14s)
+2/781 Tshirt_00009_000001: 48/109 frames with a hand (21s)
+3/781 Tshirt_00016_000002: 59/87 frames with a hand (23s)
+4/781 Tshirt_00017_000003: 35/90 frames with a hand (15s)
+5/781 Tshirt_00029_000004: 44/79 frames with a hand (19s)
+6/781 Tshirt_00037_000005: 35/72 frames with a hand (14s)
+7/781 Tshirt_00041_000006: 52/105 frames with a hand (21s)
+8/781 Tshirt_00044_000007: 63/115 frames with a hand (25s)
+9/781 Tshirt_00046_000008: 43/84 frames with a hand (17s)
+10/781 Tshirt_00051_000010: 96/162 frames with a hand (38s)
+11/781 Tshirt_00068_000012: 23/52 frames with a hand (9s)
+12/781 Tshirt_00074_000013: 57/91 frames with a hand (21s)
+13/781 Tshirt_00087_000014: 77/142 frames with a hand (29s)
+14/781 Tshirt_00105_000015: 37/78 frames with a hand (15s)
+15/781 Tshirt_00112_000016: 30/64 frames with a hand (13s)
+16/781 Tshirt_00138_000017: 14/55 frames with a hand (7s)
+17/781 Tshirt_00141_000018: 49/99 frames with a hand (21s)
+18/781 Tshirt_00150_000020: 20/43 frames with a hand (9s)
+19/781 Tshirt_00152_000021: 21/34 frames with a hand (9s)
+20/781 Tshirt_00157_000022: 53/102 frames with a hand (21s)
+21/781 Tshirt_00162_000024: 25/47 frames with a hand (11s)
+22/781 Tshirt_00165_000025: 35/68 frames with a hand (15s)
+23/781 Tshirt_00187_000026: 47/103 frames with a hand (19s)
+24/781 Tshirt_00189_000027: 37/79 frames with a hand (14s)
+25/781 Tshirt_00217_000029: 37/85 frames with a hand (14s)
+26/781 Tshirt_00231_000030: 45/85 frames with a hand (15s)
+27/781 Tshirt_00238_000031: 34/72 frames with a hand (13s)
+28/781 Tshirt_00258_000033: 15/32 frames with a hand (7s)
+29/781 Tshirt_00262_000034: 70/110 frames with a hand (28s)
+30/781 Tshirt_00263_000035: 37/73 frames with a hand (14s)
+31/781 Tshirt_00268_000037: 53/94 frames with a hand (22s)
+32/781 Tshirt_00271_000038: 27/56 frames with a hand (11s)
+33/781 Tshirt_00273_000039: 10/31 frames with a hand (6s)
+34/781 Tshirt_00280_000040: 40/66 frames with a hand (15s)
+35/781 Tshirt_00312_000044: 77/116 frames with a hand (32s)
+36/781 Tshirt_00320_000045: 34/61 frames with a hand (19s)
+37/781 Tshirt_00324_000046: 44/96 frames with a hand (23s)
+38/781 Tshirt_00355_000048: 30/50 frames with a hand (17s)
+39/781 Tshirt_00368_000049: 43/79 frames with a hand (22s)
+40/781 Tshirt_00372_000050: 36/78 frames with a hand (20s)
+41/781 Tshirt_00380_000051: 36/95 frames with a hand (16s)
+42/781 Tshirt_00387_000052: 29/58 frames with a hand (12s)
+43/781 Tshirt_00409_000054: 38/79 frames with a hand (16s)
+44/781 Tshirt_00417_000055: 60/99 frames with a hand (23s)
+45/781 Tshirt_00421_000056: 11/46 frames with a hand (7s)
+46/781 Tshirt_00431_000059: 46/80 frames with a hand (16s)
+47/781 Tshirt_00448_000060: 34/84 frames with a hand (13s)
+48/781 Tshirt_00453_000061: 36/74 frames with a hand (15s)
+49/781 Tshirt_00454_000062: 46/92 frames with a hand (18s)
+50/781 Tshirt_00468_000063: 13/31 frames with a hand (6s)
+51/781 Tshirt_00471_000064: 13/31 frames with a hand (6s)
+52/781 Tshirt_00495_000065: 44/90 frames with a hand (16s)
+53/781 Tshirt_00497_000066: 48/105 frames with a hand (19s)
+54/781 Tshirt_00499_000067: 28/54 frames with a hand (17s)
+55/781 Tshirt_00519_000068: 25/61 frames with a hand (14s)
+56/781 Tshirt_00521_000069: 33/69 frames with a hand (18s)
+57/781 Tshirt_00532_000071: 12/31 frames with a hand (9s)
+58/781 Tshirt_00546_000073: 11/40 frames with a hand (9s)
+59/781 Tshirt_00555_000074: 64/105 frames with a hand (37s)
+60/781 Tshirt_00557_000075: 33/70 frames with a hand (18s)
+61/781 Tshirt_00564_000076: 20/55 frames with a hand (13s)
+62/781 Tshirt_00584_000077: 24/56 frames with a hand (14s)
+63/781 Tshirt_00588_000078: 39/96 frames with a hand (24s)
+64/781 Tshirt_00589_000079: 25/48 frames with a hand (16s)
+65/781 Tshirt_00597_000081: 28/63 frames with a hand (17s)
+66/781 Tshirt_00611_000083: 28/53 frames with a hand (18s)
+67/781 Tshirt_00623_000085: 38/82 frames with a hand (27s)
+68/781 Tshirt_00639_000088: 30/74 frames with a hand (18s)
+69/781 Tshirt_00659_000089: 11/51 frames with a hand (11s)
+70/781 Tshirt_00683_000090: 37/83 frames with a hand (23s)
+71/781 Tshirt_00689_000092: 20/41 frames with a hand (12s)
+72/781 Tshirt_00698_000093: 45/86 frames with a hand (25s)
+73/781 Tshirt_00723_000096: 44/87 frames with a hand (24s)
+74/781 Tshirt_00732_000097: 39/77 frames with a hand (23s)
+75/781 Tshirt_00765_000100: 26/46 frames with a hand (17s)
+76/781 Tshirt_00772_000101: 35/77 frames with a hand (22s)
+77/781 Tshirt_00773_000102: 35/62 frames with a hand (22s)
+78/781 Tshirt_00775_000103: 31/75 frames with a hand (20s)
+79/781 Tshirt_00781_000104: 27/58 frames with a hand (17s)
+80/781 Tshirt_00784_000105: 27/73 frames with a hand (17s)
+81/781 Tshirt_00793_000106: 31/68 frames with a hand (19s)
+82/781 Tshirt_00795_000107: 44/81 frames with a hand (25s)
+83/781 Tshirt_00806_000108: 11/30 frames with a hand (8s)
+84/781 Tshirt_00819_000109: 34/63 frames with a hand (20s)
+85/781 Tshirt_00828_000110: 34/82 frames with a hand (20s)
+86/781 Tshirt_00838_000111: 21/63 frames with a hand (15s)
+87/781 Tshirt_00843_000112: 41/109 frames with a hand (26s)
+88/781 Tshirt_00845_000113: 40/71 frames with a hand (24s)
+89/781 Tshirt_00851_000114: 32/60 frames with a hand (17s)
+90/781 Tshirt_00871_000116: 32/61 frames with a hand (17s)
+91/781 Tshirt_00874_000117: 39/74 frames with a hand (21s)
+92/781 Tshirt_00878_000118: 22/59 frames with a hand (14s)
+93/781 Tshirt_00895_000120: 52/99 frames with a hand (33s)
+94/781 Tshirt_00909_000121: 41/72 frames with a hand (20s)
+95/781 Tshirt_00910_000122: 55/91 frames with a hand (31s)
+96/781 Tshirt_00920_000124: 15/36 frames with a hand (11s)
+97/781 Tshirt_00922_000125: 45/89 frames with a hand (27s)
+98/781 Tshirt_00938_000126: 17/55 frames with a hand (12s)
+99/781 Tshirt_00957_000127: 47/95 frames with a hand (28s)
+100/781 Tshirt_00987_000129: 43/88 frames with a hand (27s)
+101/781 Tshirt_01028_000132: 62/96 frames with a hand (39s)
+102/781 Tshirt_01029_000133: 34/61 frames with a hand (20s)
+103/781 Tshirt_01035_000134: 31/54 frames with a hand (18s)
+104/781 Tshirt_01038_000135: 42/80 frames with a hand (23s)
+105/781 Tshirt_01049_000136: 33/78 frames with a hand (21s)
+106/781 Tshirt_01051_000137: 37/99 frames with a hand (23s)
+107/781 Tshirt_01052_000138: 24/50 frames with a hand (16s)
+108/781 Tshirt_01063_000140: 30/59 frames with a hand (17s)
+109/781 Tshirt_01066_000141: 32/67 frames with a hand (19s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\hand_tracker.py", line 207, in <module>
+    {"estimate": estimate, "run": run, "table": table, "accuracy": accuracy}[sys.argv[1]]()
+  File "D:\Perception\studies\hand_tracker.py", line 105, in estimate
+    hs = detect(v["rgb"][st[k]], v["depth"][st[k]], FOCAL * v["rgb"].shape[1] / SIZE, v["rgb"].shape[1])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\hand_tracker.py", line 58, in detect
+    n, lab = connected_components(A, directed=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/sparse/csgraph/_traversal.pyx", line 113, in scipy.sparse.csgraph._traversal.connected_components
+  File "D:\Perception\.venv\Lib\site-packages\scipy\sparse\_csc.py", line 50, in tocsr
+    data = np.empty(self.nnz, dtype=upcast(self.dtype))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 40.8 MiB for an array with shape (5348403,) and data type float64
+Traceback (most recent call last):
+  File "D:\Perception\studies\hand_noise_train.py", line 227, in <module>
+    {"lib": lib, "hidden": hidden, "motion": motion, "val": val, "test": test}[sys.argv[1]]()
+  File "D:\Perception\studies\hand_noise_train.py", line 41, in lib
+    subprocess.run([sys.executable, "-u", "-I", os.path.join(ROOT, "studies", "hand_tracker.py"), "estimate"], env=env, check=True)
+  File "C:\Users\victus\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Perception\\.venv\\Scripts\\python.exe', '-u', '-I', 'D:\\Perception\\studies\\hand_tracker.py', 'estimate']' returned non-zero exit status 1.
+== exit 1
+110/781 Tshirt_01085_000142: 33/58 frames with a hand (18s)
+111/781 Tshirt_01126_000144: 75/103 frames with a hand (36s)
+112/781 Tshirt_01132_000145: 12/35 frames with a hand (8s)
+113/781 Tshirt_01141_000146: 21/45 frames with a hand (12s)
+114/781 Tshirt_01162_000149: 35/73 frames with a hand (18s)
+115/781 Tshirt_01163_000150: 35/81 frames with a hand (20s)
+116/781 Tshirt_01172_000152: 32/54 frames with a hand (18s)
+117/781 Tshirt_01184_000153: 24/43 frames with a hand (14s)
+118/781 Tshirt_01204_000154: 38/70 frames with a hand (21s)
+119/781 Tshirt_01208_000155: 30/55 frames with a hand (16s)
+120/781 Tshirt_01238_000157: 32/69 frames with a hand (19s)
+HAND TRACKER vs truth: hand count right on 94.3% of frames (6712 estimated vs 7208 true hand-frames); position error median 0.19 cm, mean 2.58, p90 8.53, p99 25.11
+LIB: 240 hand sequences, 7208 held hand-frames; missed 6.9%; error (sp) median 0.047, p90 2.06, share > 1.2 sp 17.0%
+hidden: 520 of 781 official-train videos have replays; noisy hands share 0.8
+A1offN: 781 training videos (official_train); folding val 20
+  A1offN step   4000 | folding VAL: hidden 0.806 wrong layer 20.0% | 192s
+  A1offN step   8000 | folding VAL: hidden 0.690 wrong layer 17.0% | 384s
+  A1offN step  12000 | folding VAL: hidden 0.672 wrong layer 16.9% | 576s
+  A1offN step  16000 | folding VAL: hidden 0.642 wrong layer 15.6% | 764s
+  A1offN step  20000 | folding VAL: hidden 0.614 wrong layer 14.8% | 956s
+  A1offN step  24000 | folding VAL: hidden 0.596 wrong layer 14.4% | 1144s
+  A1offN step  28000 | folding VAL: hidden 0.594 wrong layer 14.3% | 1329s
+  A1offN step  30000 | folding VAL: hidden 0.594 wrong layer 14.3% | 1423s
+A1offN: trained, best folding-val hidden 0.594 (24 min)
+motion: 48402 windows (hand noise on 80% of videos)
+  ep  0 loss 0.3806 val_err(5-step mean) 0.3939  126s
+  ep  1 loss 0.2451 val_err(5-step mean) 0.3228  127s
+  ep  2 loss 0.3161 val_err(5-step mean) 0.3083  126s
+  ep  3 loss 0.3222 val_err(5-step mean) 0.2982  125s
+  ep  4 loss 0.1637 val_err(5-step mean) 0.2859  125s
+  ep  5 loss 0.2259 val_err(5-step mean) 0.2801  124s
+  ep  6 loss 0.1432 val_err(5-step mean) 0.2831  125s
+  ep  7 loss 0.1918 val_err(5-step mean) 0.2829  125s
+  ep  8 loss 0.1930 val_err(5-step mean) 0.2729  125s
+  ep  9 loss 0.2725 val_err(5-step mean) 0.2768  124s
+  ep 10 loss 0.1843 val_err(5-step mean) 0.2742  124s
+  ep 11 loss 0.1838 val_err(5-step mean) 0.2671  125s
+  ep 12 loss 0.2376 val_err(5-step mean) 0.2697  125s
+  ep 13 loss 0.2080 val_err(5-step mean) 0.2681  125s
+  ep 14 loss 0.1429 val_err(5-step mean) 0.2653  125s
+  ep 15 loss 0.1497 val_err(5-step mean) 0.2663  125s
+  ep 16 loss 0.1633 val_err(5-step mean) 0.2646  125s
+  ep 17 loss 0.1094 val_err(5-step mean) 0.2656  125s
+  ep 18 loss 0.1031 val_err(5-step mean) 0.2641  125s
+  ep 19 loss 0.1618 val_err(5-step mean) 0.2643  125s
+motion: done in 42 min
+[official_val20] H_vr_start: mean 2.167 cm, A3 78.9%, A5 93.8%, wrong layer 31.7% (n=14)
+[official_val20] H_vr_mid: mean 2.346 cm, A3 70.3%, A5 90.0%, wrong layer 34.3% (n=14)
+[official_val20] HM_vr_start: mean 2.089 cm, A3 81.0%, A5 95.3%, wrong layer 30.8% (n=14)
+[official_val20] HM_vr_mid: mean 2.191 cm, A3 72.1%, A5 94.3%, wrong layer 33.6% (n=14)
+VAL: base 2.247 | H 2.256 | HM 2.140 -> best HM (+4.7%) -> GO to official test
+[official_test] HM_vr_start: mean 2.348 cm, A3 73.5%, A5 91.3%, wrong layer 31.7% (n=95)
+[official_test] HM_vr_mid: mean 2.520 cm, A3 69.7%, A5 90.0%, wrong layer 35.8% (n=95)
+OFFICIAL vr_start: estimated hands, current models 2.525 cm -> hand-noise-trained 2.348 cm (A3 73.5%, A5 91.3%); per-video -7.7% (p=9.1e-10) | EPFL 2024: 2.36 / 84.7% / 97.9%
+OFFICIAL vr_mid: estimated hands, current models 2.632 cm -> hand-noise-trained 2.520 cm (A3 69.7%, A5 90.0%); per-video -4.8% (p=0.00011) | EPFL 2024: 2.36 / 84.7% / 97.9%
+== exit 0

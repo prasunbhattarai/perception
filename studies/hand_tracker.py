@@ -52,10 +52,16 @@ def detect(rgb, depth, f, size):
     from scipy.spatial import cKDTree
     if len(P) > 4000:
         P = P[np.random.default_rng(0).choice(len(P), 4000, replace=False)]
-    pairs = cKDTree(P[:, :2]).query_pairs(1.0, output_type="ndarray")
     import scipy.sparse as sps
-    A = sps.coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(P), len(P)))
-    n, lab = connected_components(A, directed=False)
+    try:
+        pairs = cKDTree(P[:, :2]).query_pairs(1.0, output_type="ndarray")
+        A = sps.coo_matrix((np.ones(len(pairs), np.float32), (pairs[:, 0], pairs[:, 1])), shape=(len(P), len(P)))
+        n, lab = connected_components(A, directed=False)
+    except MemoryError:                                    # 10 Dec: a huge arm blob (millions of pairs) on a low-memory
+        P = P[np.random.default_rng(1).choice(len(P), min(len(P), 1500), replace=False)]   # machine: fewer points,
+        pairs = cKDTree(P[:, :2]).query_pairs(1.0, output_type="ndarray")              # only for such frames
+        A = sps.coo_matrix((np.ones(len(pairs), np.float32), (pairs[:, 0], pairs[:, 1])), shape=(len(P), len(P)))
+        n, lab = connected_components(A, directed=False)
     hands = []
     for k in range(n):
         Q = P[lab == k]

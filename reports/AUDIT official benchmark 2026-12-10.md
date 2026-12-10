@@ -188,3 +188,41 @@ That is larger than with true hands (−12.8% / −9.5%): the model makes the sy
 **Verdict:** no variant beats v1 end-to-end. A missed hand costs more than an occasionally wrong position. v1 remains the hand tracker, and the official result with estimated hands stays at **2.52 / 2.63 cm** (section 8).
 
 **Interpretation:** the remaining hand errors come largely from the renderer's idealised vertical arms. Real arms enter from the side, and gloves with coloured fingertips mark the grasp point directly. Further work on hand tracking should happen on real recordings, not on these renders.
+
+## 10. Option 1: models trained to expect imperfect hands (10 Dec; `studies/hand_noise_train.py`, `studies/results/hand_noise.json`, log `studies/hand_noise_log.txt`)
+**Hand-error library:**
+- source: tracker v1 on 120 official-TRAIN videos;
+- missed 6.9% of held hand-frames;
+- error median 0.047 sp, p90 2.06 sp;
+- 17% of hand-frames more than 1.2 sp off.
+
+**Training:** both models were retrained on official_train with library error stretches injected into the hand inputs of 80% of videos; targets unchanged.
+- Hidden-state model: `experiments/results/acc_A1offN.pt`, best val 0.594.
+- Motion model: `experiments/results/pfvr_officialN.pt`, val 0.264.
+
+**Rule** (written before the runs): pick on official_val20 with v1 estimated hands; the winner must be ≥ 3% better than the current models; then one official-test run.
+
+**Validation** (14 garments, mean of start and mid):
+
+| Arm | Score (cm) |
+|---|---|
+| Current models | 2.247 |
+| H (hidden-state model only) | 2.256 |
+| **HM (both models)** | **2.140 (−4.7%)** → GO |
+
+**Official test, estimated hands, HM, opened once:**
+
+| Measure | Start | Mid |
+|---|---|---|
+| Mean error | **2.35 cm** (2.348) | 2.52 cm |
+| A3cm | 73.5% | 69.7% |
+| A5cm | 91.3% | 90.0% |
+| Per-video change vs the current models with the same hands | **−7.7%, p = 9.1e-10** | −4.8%, p = 1.1e-4 |
+
+The current models with estimated hands scored 2.52 / 2.63 cm.
+
+**Reading:**
+- With a realistic vision hand tracker, the start-protocol mean error now **ties EPFL 2024** (2.35 vs 2.36 cm).
+- EPFL still leads clearly on A3 (84.7%) and A5 (97.9%).
+- The remaining caveats still hold: we score start-visible points only, assume an ideal depth camera, and get grasp timing from the render.
+- Mid is not comparable (ground-truth restart).
