@@ -252,6 +252,13 @@ All 970 folding T-shirt clips in VR-Folding are already in use; there is no more
 
 ## 5. Current plan (user-approved order, 8 Dec): improve accuracy and confidence
 
+> **10 Dec status (read first).**
+> - **Audit:** `reports/AUDIT official benchmark 2026-12-10.md`. No leaks. The official 2.21 cm uses GT grasp points + start-visible points + ideal depth; no hands = 6.16 cm.
+> - **With estimated hands + hand-noise-trained models** (`acc_A1offN.pt`, `pfvr_officialN.pt`): official start **2.35 cm**, which ties EPFL's 2.36 cm on mean error. EPFL leads on A3 / A5.
+> - **Plain camera:** 3.13 / 3.67 cm (test_all).
+> - **Technical record:** `docs/WINNING_MODEL_TECHNICAL_DOCUMENTATION.md`.
+> - **Next:** the real-world plan (`reports/Real-world plan - test then fine-tune 2026-12-10.md`) — stage A phone + marker shirt, then the stereo rig — and the camera software.
+
 > **DONE 9 Dec 15:53, official head-to-head:** +model 2.21 cm (start) / 2.36 cm (mid), A5 92.7 / 91.6%; no model 2.55 / 2.57; model −12.8% / −9.5% (p < 1e-12). EPFL 2024 2.36 cm / 97.9%, GarmentTracking 3.88 / 85.8%. Full table: `reports/AUDIT_2026-12-09.md` section 5.
 > **Task #3, the official-split head-to-head (user-approved):**
 > - **Official split reproduced exactly:** `experiments/vrf_official_split.py`, 989 instances / 66,830 samples. Our old splits shared 61 of the 98 official test garments with the motion model's training set.
