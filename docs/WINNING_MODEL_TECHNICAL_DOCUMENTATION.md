@@ -1,6 +1,6 @@
 # Winning model: technical documentation
 
-*Hidden garment state estimation, folding T-shirts (VR-Folding). Written 10 Dec 2026 from the repository at commit `eaa8583`, plus the uncommitted audit files listed in §9.6. This is a documentation-only record: no code, result, checkpoint or research file was changed to write it.*
+*Hidden garment state estimation, folding T-shirts (VR-Folding). Written 10 Dec 2026 from the repository at commit `eaa8583`. **Updated 11 Dec 2026 to commit `217ac49`** with the estimated-hand results, the vision hand tracker and the hand-noise-trained models (§12). This is a documentation-only record: no code, result, checkpoint or research file was changed to write it.*
 
 **Conventions.**
 
@@ -18,8 +18,9 @@ Every number below carries its source file. "Verified" means I re-read it from t
 
 | Question | Answer |
 |---|---|
+| Headline (updated 11 Dec) | **Two settings, both on the official VR-Folding test (start protocol):**<br>(a) **robot setting** (exact grasp points): **2.21 cm**;<br>(b) **realistic setting** (our vision hand tracker + models retrained for hand errors, §12): **2.35 cm**, tying EPFL 2024's 2.36 cm on mean error.<br>EPFL still leads on A3cm / A5cm (84.7% / 97.9% against our 73.5% / 91.3% in (b)). |
 | Winning configuration | **"v2 + gates"**: the shipped real-tracker pipeline (TAPNext++ point tracker → sceptical gate → 48-member ensemble Kalman filter with a hybrid learned + physics motion model) plus the **hidden-state model v2 ("A1")**. A1 is a 4-hypothesis transformer trained on the real tracker's outputs, plugged in by **resample, β = 0.25**, with two safety gates (**min_obs = 10**, **gap = 1.0 sp**). |
-| Code revision | model v2 + gates introduced in `090657f`. Clean re-test in `77af9aa`. Official-split head-to-head in `74d117e`. |
+| Code revision | model v2 + gates introduced in `090657f`. Clean re-test in `77af9aa`. Official-split head-to-head in `74d117e`. Audit `6da78fc`. Estimated-hand setting: hand tracker `6da78fc`, hand-noise models `c6eb8b9`. |
 | Strongest verified results | **Official VR-Folding test split** (95 of 98 garments, every model retrained on official-train garments only): **2.21 cm** per-frame mean error (start), A3cm 76.0%, A5cm 92.7%, against 2.55 cm without the hidden-state model (per-video −12.8%, p = 5e-15). **Clean internal test set** (208 garments unseen by every model): median hidden error −10.0% (mid, p = 2e-27) / −17.5% (start, p = 2e-33), wrong layer −13.0% / −18.5%. |
 | Against the best published method | **Not a like-for-like win.** The 2.21 cm uses ground-truth hand grasp positions and scores only the ~49% of each garment visible at the start; the papers score the whole surface with no hand input. With a 1 cm hand error: 2.27 cm. **Without hand information: 6.16 cm.** EPFL 2024 reports 2.36 cm, A3cm 84.7%, A5cm 97.9% (4 views, whole garment, no template). |
 | What is genuinely supported | (1) The hidden-state model gives a large, statistically very strong, tail-safe improvement over the same pipeline without it, on three independent test sets. (2) In the robot setting (known grasp points, one ideal depth camera), mean error on the start-visible part of the garment is at the level of the best published whole-garment mean error. |
@@ -414,6 +415,7 @@ Verified from `official_audit.json` `ablations`.
 - **Demonstrated:**
   - The hidden-state model improves the same pipeline by 10–18% median (test_all) and 9.5–12.8% mean (official), with no heavy tail.
   - In the robot setting (known grasp points), the official-split start error on the start-visible particles is 2.21 cm (2.27 cm with a 1 cm hand error).
+  - **(added 11 Dec)** With a vision hand tracker instead of ground-truth hands, plus both models retrained on that tracker's error patterns, the official start error is **2.35 cm**, a tie with EPFL 2024's 2.36 cm on mean error (§12).
 - **Not demonstrated:**
   - A like-for-like win over EPFL 2024: whole surface, no hand input. On A3cm and A5cm EPFL leads in every one of our conditions (84.7% / 97.9% against 76.0% / 92.7%).
   - Any real-camera result: everything is rendered.
@@ -491,12 +493,10 @@ tr = DeformableTracker(V, F, K, W2C, preset="tshirt", hidden_model="tshirt")
 ```
 Weights: `perception/sdk/models/hidden_tshirt_v2.pt` (= `acc_A1.pt`); motion `tshirt_v1.pt`. Equivalence with the research code: `tests/test_hidden_state.py`.
 
-### 9.6 Files not yet committed at writing time
-- `studies/official_audit.py`, `official_audit_log.txt`, `studies/results/official_audit.json`
-- `reports/AUDIT official benchmark 2026-12-10.md`
-- the plain-camera fix files (`studies/mono_fixes.py`, the `mono_self.py` changes)
-- `studies/dot_real_occlusion.py`
-- the scratch script that built `official_test_missing.npz`
+### 9.6 Files not committed
+- **Update 11 Dec:** everything listed here before has now been committed (`6da78fc`, `c6eb8b9`, `217ac49`).
+- **Still uncommitted:** the scratch script that built `official_test_missing.npz` (the subset of `official_test` lacking replay files).
+- **Git-ignored outputs, regenerable by the scripts:** `studies/results/hands_est*/` and `studies/results/step2_mono_*/`.
 
 ---
 
@@ -548,3 +548,162 @@ Weights: `perception/sdk/models/hidden_tshirt_v2.pt` (= `acc_A1.pt`); motion `ts
   - performance with estimated hands;
   - other garment categories;
   - commercial usability (licence).
+
+---
+
+## 12. Update 11 Dec 2026: the realistic setting (estimated hands) and the hand-noise-trained models
+
+**Why.** The audit (§7.4) showed the 2.21 cm depends on ground-truth grasp positions. The published methods get no hand input, and with none our error is 6.16 cm. A fair comparison needs hands that the system **estimates** from the camera.
+
+### 12.1 Pipeline in the realistic setting
+
+```mermaid
+flowchart LR
+    V[RGB frame] --> HT[Vision hand tracker v1<br>skin pixels -> 3-D arm wall -> axis + height]
+    D[depth image] --> HT
+    HT -->|estimated g_t, gf_t| F[Motion model, hand-noise trained<br>pfvr_officialN.pt]
+    HT -->|estimated g_t, gf_t| HS[Hidden-state model, hand-noise trained<br>acc_A1offN.pt, resample 0.25 + gates]
+    V --> TR[TAPNext++] --> BP[back-projection + sceptical gate] --> U[EnKF update]
+    F --> U --> HS --> OUT[estimate + uncertainty]
+```
+
+Everything else is unchanged from §2: TAPNext++, sceptical gate, EnKF settings, hybrid physics, gates, β.
+
+### 12.2 Vision hand tracker v1 (`studies/hand_tracker.py`, function `detect`)
+It works from the RGB image and the same ideal depth image only, and never reads the true hand positions.
+
+1. **Skin pixels** (`skin_mask`). The renderer draws each arm as `SKIN · shade`, with SKIN = (0.87, 0.67, 0.55) and shade 0.35–1. A pixel is skin if its green and blue match the shade implied by its red within 1.6 8-bit levels.
+   - Hand frames have about 11,400 skin pixels; frames without hands have at most 17.
+   - A frame needs at least 150 skin pixels.
+2. **Back-projection:** each skin pixel becomes a 3-D point, `(u − c)·z / f`, `(v − c)·z / f`, `z`.
+3. **One cluster per hand:** connected components of the points in x–y with link distance 1.0 sp (at most 4,000 points; fewer only if memory runs out, added 10 Dec). Each cluster needs at least 50 points.
+4. **Grasp point per cluster:**
+   - x–y: a circle of known arm radius 1.2 sp fitted (`least_squares`) to the points within 1 sp of the deepest arm point;
+   - height: the deepest arm point + 0.5 sp, because the rendered arm ends 0.5 sp above the grasp;
+   - at most 2 hands, deepest first.
+5. **Hand identity over time:** each hand is matched to the nearest previous position of a slot. The grasp flag is "hand found this frame"; hands that were not found are parked at their last position (`perception/data/episode.park`).
+
+**Accuracy against the truth** (verified, `studies/results/hand_tracker.json` `accuracy`, official test, 95 videos):
+
+| Measure | Value |
+|---|---|
+| Hand count right | 95.3% of frames |
+| Position error, median | **0.18 cm** |
+| Position error, mean | 2.54 cm |
+| Position error, p90 | 8.28 cm |
+| Position error, p99 | 26.87 cm |
+
+**Known optimism:**
+- the renderer draws a hand **only while it grasps**, so grasp timing comes free;
+- the arms are idealised vertical cylinders.
+
+### 12.3 Tracker improvement attempts (tuned on `official_val20` only; the test was not re-opened)
+Source: `studies/hand_tracker_tune.py`, `studies/results/hand_tracker_tune.json`, `studies/hand_tracker_val_log.txt`.
+
+- **Diagnosis:** big errors (> 5 cm) on 20% of hand-frames. In the renderer a vertical arm near the image centre covers the other hand, and the cut-off fragment gives a nonsense height (about 5 sp instead of about 24).
+
+**Standalone variants:**
+
+| Variant | Count right | Mean error | Share > 5 cm |
+|---|---|---|---|
+| v1 | 93.6% | 3.02 cm | 20.5% |
+| cloth-ring height | 93.8% | 3.93 cm | 28.7% |
+| temporal median | 93.8% | 6.90 cm | 64.2% |
+| full-wall circle fit | 93.8% | 13.35 cm | 57.4% |
+| **height gate** | 82.5% | 2.50 cm | 11.9% |
+| gate + hold 1 frame | 83.9% | 2.62 cm | 18.0% |
+| gate + hold 3 frames | 77.2% | 3.30 cm | 22.1% |
+
+**End-to-end** (14 validation garments, current models, mean cm):
+
+| Tracker | Start | Mid |
+|---|---|---|
+| **v1** | **2.199** | **2.295** |
+| v2 (height gate, drops hands) | 2.638 | 3.059 |
+| v3 (reuse the last good position on implausible heights) | 2.209 | 2.301 |
+
+**Verdict:** v1 stays. A missed hand costs more than an occasionally wrong position.
+
+### 12.4 Hand-noise training: models that expect imperfect hands (`studies/hand_noise_train.py`)
+**Error library** (`lib`). Tracker v1 was run on the first 120 videos of `official_train` (never validation or test). For each true held hand-frame, the library stores the error vector (estimated − true, sp) or "missed", kept as **ordered sequences per hand** so that bad spells keep their length.
+
+| Library statistic (verified) | Value |
+|---|---|
+| Hand sequences | 240 |
+| Held hand-frames | 7,208 |
+| Missed | 6.9% |
+| Error median | 0.047 sp |
+| Error p90 | 2.06 sp |
+| Share > 1.2 sp | 17.0% |
+
+**Injection** (`noisy_hands`). For each hand of a training video, take a random contiguous stretch of a random library sequence and apply it frame by frame over that hand's held frames. A "missed" entry sets the grasp flag off. **Targets stay the true cloth positions.**
+
+**Hidden-state model** (`hidden` → `experiments/results/acc_A1offN.pt`):
+- same A1 recipe as §5.1 (30k steps, batch 64, AdamW 5e-4, OneCycle, half real-tracker replay samples, selection on `official_val20`);
+- each training video gets 4 fixed noisy hand realisations (seed 123);
+- every sample uses one of them with probability **0.8**, otherwise exact hands;
+- applied to both the standard and the replay samples;
+- best validation `err_top` **0.594 sp** (A1off: 0.588). Training time 24 min.
+
+**Motion model** (`motion` → `experiments/results/pfvr_officialN.pt`):
+- same PFS recipe as §5.2 (20 epochs, AdamW 1e-3, k = 5, input noise 0.05, 48,402 windows);
+- **80% of the training videos** have their hand inputs replaced by a library realisation (seed 456), stored in `experiments/vr/official_train_handnoise.npz`;
+- validation (5-step, exact hands) **0.264 sp** (pfvr_official: 0.257). Training time 42 min.
+
+### 12.5 Selection and the official test (rule written before the runs)
+**Rule:** pick on `official_val20` with v1 estimated hands, by the lowest mean of start and mid. The winner must beat the current models by at least 3%. Then **one** official-test run.
+
+**Validation** (verified, `studies/results/hand_noise.json`):
+
+| Arm | Start mean / A3 / A5 | Mid mean / A3 / A5 | Score |
+|---|---|---|---|
+| Current models (`acc_A1off` + `pfvr_official`) | 2.199 / 78.6% / 92.9% | 2.295 / 71.9% / 92.3% | 2.247 |
+| H (hidden-state model retrained only) | 2.167 / 78.9% / 93.8% | 2.346 / 70.3% / 90.0% | 2.256 |
+| **HM (both retrained)** | **2.089 / 81.0% / 95.3%** | **2.191 / 72.1% / 94.3%** | **2.140 (−4.7%) → GO** |
+
+**Official test, estimated hands, opened once** (verified):
+
+| Setting | Start: mean / A3 / A5 / wrong layer | Mid: mean / A3 / A5 |
+|---|---|---|
+| Current models, estimated hands | 2.525 / 71.0% / 90.2% / 33.3% | 2.632 / 67.9% / 88.4% |
+| **HM, estimated hands** | **2.348 / 73.5% / 91.3% / 31.7%** | **2.520 / 69.7% / 90.0%** |
+| Current models, **ground-truth** hands (for reference) | 2.211 / 76.0% / 92.7% / 29.6% | 2.355 / 72.2% / 91.6% |
+| EPFL 2024 (published; whole garment, 4 views, no hands) | 2.36 / 84.7% / 97.9% | – |
+| GarmentTracking (published) | 3.88 / 29.8% / 85.8% | – |
+
+**Effect of HM** against the current models with the same estimated hands (paired Wilcoxon, per-video means):
+- start **−7.7%, p = 9.1e-10**;
+- mid **−4.8%, p = 1.1e-4**.
+
+**Effect of the hidden-state model with estimated hands** (current models, §12.2 run):
+- start −22.3% (p = 1.8e-16);
+- mid −14.8% (p = 1.1e-14).
+
+### 12.6 What this establishes
+- **Ablation insight:** retraining the hidden-state model alone did nothing (2.256 vs 2.247). The gain needs the **motion model** retrained: it is the component a wrong hand position misleads most, because a jumping hand drags the cloth.
+- **Fair-claim statement** (replaces nothing above; adds the realistic setting): *On the official VR-Folding T-shirt test (start protocol), with a vision hand tracker instead of ground-truth hands and both models trained to tolerate its errors, our per-frame mean error on the start-visible points is 2.35 cm, a tie with EPFL 2024's 2.36 cm. EPFL leads on A3cm and A5cm.*
+- **Still favourable to us:**
+  - scoring only start-visible points (49%);
+  - the ideal depth camera;
+  - grasp timing given by the render;
+  - an exact template / start state (EPFL uses none).
+- **Still against us:** 1 view instead of 4.
+
+### 12.7 Reproduce (commits `6da78fc`, `c6eb8b9`)
+```sh
+python -u -I studies/hand_tracker.py estimate                  # v1 hands for official_test -> studies/results/hands_est/
+HAND_SPLIT=official_val20 python -u -I studies/hand_tracker.py estimate
+python -u -I studies/hand_noise_train.py lib                   # tracker v1 on 120 official-train videos + error library
+python -u -I studies/hand_noise_train.py hidden                # -> experiments/results/acc_A1offN.pt   (~24 min)
+python -u -I studies/hand_noise_train.py motion                # -> experiments/results/pfvr_officialN.pt (~42 min)
+python -u -I studies/hand_noise_train.py val                   # selection on official_val20 (rule above)
+python -u -I studies/hand_noise_train.py test                  # official test, once
+python -I studies/hand_tracker.py table                        # current models with estimated hands, for comparison
+```
+
+### 12.8 Updated final assessment
+- **Configurations to quote:**
+  - **robot setting:** v2 + gates with `acc_A1off.pt` + `pfvr_official.pt`, ground-truth grasps → **2.21 cm**;
+  - **realistic setting:** v2 + gates with `acc_A1offN.pt` + `pfvr_officialN.pt`, hand tracker v1 → **2.35 cm**.
+- **Strongest new evidence:** the hand-noise retraining is a pre-registered, validation-selected, single-opening improvement: −7.7% / −4.8%, p ≤ 1e-4.
+- **Still unproven:** real camera, real hands, whole-garment scoring, other garments. Plan: `reports/Real-world plan - test then fine-tune 2026-12-10.md`.
