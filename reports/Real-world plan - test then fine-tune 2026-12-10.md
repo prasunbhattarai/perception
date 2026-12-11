@@ -6,10 +6,13 @@
 | Hand input | Our error | EPFL 2024 (best published) |
 |---|---|---|
 | Exact grasp points (robot setting) | 2.21 cm | 2.36 cm |
-| Our vision hand tracker | 2.52 cm | 2.36 cm |
+| Our vision hand tracker, models as before | 2.52 cm | 2.36 cm |
+| **Our vision hand tracker + models retrained for hand errors (11 Dec)** | **2.35 cm** | 2.36 cm |
 
 - EPFL still leads on the share of frames under 3 cm and under 5 cm.
 - Sources: `reports/AUDIT official benchmark 2026-12-10.md`, `docs/WINNING_MODEL_TECHNICAL_DOCUMENTATION.md`.
+
+The hand-noise-trained models (`acc_A1offN.pt`, `pfvr_officialN.pt`; `docs/WINNING_MODEL_TECHNICAL_DOCUMENTATION.md` §12) are the starting point for the real-world tests, because real hand tracking will also be imperfect.
 
 **What we don't know:** whether the system works on a **real** shirt, with a real camera, real light and real hands. Every number so far comes from rendered simulation.
 
