@@ -1,0 +1,41 @@
+PASS T-shirt keypoints at rotation 0 deg: worst right_armpit 2.0 cm off (< 3.5 cm)
+PASS T-shirt keypoints at rotation 37 deg: worst right_armpit 3.0 cm off (< 3.5 cm)
+PASS T-shirt keypoints at rotation 145 deg: worst right_armpit 3.0 cm off (< 3.5 cm)
+PASS T-shirt keypoints at rotation 270 deg: worst right_armpit 2.0 cm off (< 3.5 cm)
+PASS T-shirt keypoints at rotation 61 deg + mirror: worst right_armpit 3.0 cm off (< 3.5 cm)
+PASS extreme_keypoints: 4 distinct OBB corners
+PASS deform_template reproduces a rigid motion exactly
+PASS deform_template: NaN particles skipped
+PASS half fold from 225 particles: vertex error median 0.00 cm, p95 0.68 cm
+PASS coverage of the flat template = 1.0
+PASS coverage of the half fold = 0.500 (0.5)
+PASS half fold layer map: max 2 layers, 2 layers over 95% of the area
+PASS flat sheet: 1 layer everywhere
+PASS half fold layer map (height-gap method): 2 layers
+PASS flat sheet: height sd 0
+PASS fold line recovered: x = -0.00 cm (0), angle to body axis 0.0 deg (0)
+PASS fold across the body axis: 90.0 deg (90)
+PASS flat sheet: no fold line
+PASS IoU after rigid alignment of a rotated + shifted copy: 0.941 (> 0.9)
+PASS IoU flat vs half-folded < 0.6
+PASS flat T-shirt: all predicates ~0 ({'left_sleeve_tucked_under': 0.0, 'left_sleeve_folded_in': 0.0, 'right_sleeve_tucked_under': 0.0, 'right_sleeve_folded_in': 0.0, 'folded_in_half_lateral': 0.0, 'folded_in_half_vertical': 0.0, 'folded_in_half': 0.0})
+PASS right sleeve folded in: P = 1.00, tucked 0.00
+PASS right sleeve tucked under: P = 1.00
+PASS ... with a 2 cm keypoint sd the probability is graded: 0.48
+PASS folded in half (left onto right): P = 1.00
+PASS flat sheet: 5 top-layer candidates, normal up
+PASS prefer='edge': candidates at the outline
+PASS half fold: no candidate under the flap
+PASS point_risk of a covered point: top_layer False, risky True
+PASS conformal threshold: n=19, alpha=0.1 -> 18th smallest
+PASS conformal threshold: too few runs for alpha -> inf
+PASS windowed mean
+PASS i.i.d. runs: empirical false-alarm rate 0.096 <= alpha 0.1 (expected 1-28/31 = 0.097)
+PASS alert once the 3-frame mean exceeds the threshold (2 cm) at frame 11: frame 11, region [0, 1, 2, 3, 4]
+PASS monitor save / load
+  placement: 12 T-shirt-like templates, 10 with two sleeves found; sleeves outside hem corners 100%; same keypoints under rotation/flip 88%
+PASS real templates: keypoints stable under rotation / flip (> 80%)
+  tracking (Tshirt_00074_000013, Tshirt_00305_000043): keypoint error median 1.41 cm, hidden 3.62 cm, 95% coverage 0.90 (hidden 0.84)
+PASS real data: keypoint median error < 5 cm and 95% coverage > 0.6
+
+ALL PASS

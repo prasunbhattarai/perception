@@ -84,6 +84,13 @@ def finish(r, tr, preset, pos, cov, flags, times, frames, out, tracker_name, who
                      honesty=S["honesty"], size=int(max(H, W)), width=int(W), height=int(H), fps=info["fps"])
         open(os.path.join(d, "viewer.html"), "w", encoding="utf-8").write(page_html(vinfo, frames))
     report = dict(info=info, scores=S)
+    try:                                                         # task outputs (perception/tasks, docs/TASK_OUTPUTS.md)
+        from perception.tasks import task_report
+        TR = task_report(d, r.path, every=5)
+        json.dump(TR, open(os.path.join(d, "tasks.json"), "w", encoding="utf-8"), indent=1, default=float)
+        report["tasks"] = {k: TR[k] for k in ("last", "keypoint_quality") if k in TR}
+    except Exception as e:                                       # noqa: BLE001 - tasks are extra; never lose a run
+        report["tasks"] = dict(error=f"{e.__class__.__name__}: {e}")
     open(os.path.join(d, "report.md"), "w", encoding="utf-8").write(report_md(report))
     json.dump(report, open(os.path.join(d, "report.json"), "w", encoding="utf-8"), indent=1)   # last = complete
     log(f"{r.name}: {T} frames, {info['ms_per_frame']} ms/frame -> {d}")
@@ -163,6 +170,25 @@ def report_md(R):
               f"| footprint ratio: estimate vs truth | {_f(o['footprint_ratio'], 2)} vs {_f(ot['footprint_ratio'], 2)} |",
               f"| end height: estimate vs truth | {_f(o['end']['height_cm'], 1, ' cm')} vs {_f(ot['end']['height_cm'], 1, ' cm')} |", "",
               f"Hidden = {t['hidden_from']}.", ""]
+    tk = R.get("tasks") or {}
+    if tk.get("last"):
+        t = tk["last"]; lay = t.get("layers") or {}; fl = t.get("flatness") or {}
+        L += ["## Task outputs at the last frame (`tasks.json`; definitions docs/TASK_OUTPUTS.md)", "",
+              "| measure | value |", "|---|---|",
+              f"| coverage (top-down area / flat area) | {_f(t.get('coverage'), 2)} |"]
+        for k, v in lay.items():
+            if isinstance(v, (int, float)):
+                L.append(f"| layers: {k} | {_f(v, 2)} |")
+        for k, v in fl.items():
+            if isinstance(v, (int, float)):
+                L.append(f"| flatness: {k} | {_f(v, 2)} |")
+        for k, v in (t.get("predicates") or {}).items():
+            pv = v.get("p") if isinstance(v, dict) else v
+            if isinstance(pv, (int, float)):
+                L.append(f"| P({k}) | {_f(pv, 2)} |")
+        L += ["", "Keypoints, grasp candidates and the per-frame series are in `tasks.json`.", ""]
+    elif tk.get("error"):
+        L += ["## Task outputs", "", f"not computed: {tk['error']}", ""]
     L += ["## Limits", "",
           "- Validated for T-shirts only (simulated hidden-part error ~2.5 cm; real-cloth hidden accuracy has no ground truth).",
           "- Points never seen are prior guesses; the honesty check can only test points that re-appear.",

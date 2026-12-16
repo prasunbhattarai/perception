@@ -1,0 +1,29 @@
+{
+ "sequence": "green_tshirt_fold_2025-07-28-18-21-20",
+ "strict": {
+  "frames": 48,
+  "same_tracked_particles": true,
+  "max_abs_diff_spacings": 1.7763568394002505e-15,
+  "tolerance": 1e-12,
+  "result": "PASS"
+ },
+ "native": {
+  "frames": 48,
+  "same_tracked_particles": true,
+  "max_abs_diff_spacings": 0.003938957791926434,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ "honesty_report_native": {
+  "reobservations": 148,
+  "coverage95_raw": 0.6554054054054054,
+  "coverage95_calibrated": 0.8986486486486487,
+  "calibration_scale": 11.382275099826119,
+  "calibrated": true,
+  "median_reobs_error_m": 0.03324557147491781,
+  "events": "claims",
+  "target": 0.88,
+  "note": "target 0.88 (prequential: each point scored before calibration learned from it)"
+ },
+ "result": "PASS"
+}

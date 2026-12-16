@@ -1,0 +1,25 @@
+PASS calib pose 0 PnP only: 0.41 mm, 0.034 deg (54 corners, rms 0.22 px)
+PASS calib pose 0 PnP + depth plane: 0.05 mm, 0.006 deg (plane rms 0.84 mm, angle 0.029 deg)
+PASS calib pose 1 PnP only: 0.26 mm, 0.019 deg (54 corners, rms 0.05 px)
+PASS calib pose 1 PnP + depth plane: 0.06 mm, 0.007 deg (plane rms 0.90 mm, angle 0.017 deg)
+PASS calib pose 2 PnP only: 0.12 mm, 0.011 deg (54 corners, rms 0.05 px)
+PASS calib pose 2 PnP + depth plane: 0.03 mm, 0.004 deg (plane rms 0.99 mm, angle 0.012 deg)
+PASS calib corner origin: 0.58 mm, 0.053 deg
+PASS calibration save / load
+PASS board image detectable (54/54 corners), physical width right
+PASS no board -> error
+PASS synthetic recording valid ([])
+PASS RecordingSource: 6 frames, size, grippers, FrameSource protocol
+PASS FolderSource round trip (rgb exact, depth within 0.5 mm as 16-bit mm PNG)
+PASS FolderSource .npy depth exact
+PASS open_source rejects unknown spec
+PASS record() from RecordingSource passes check (problems [])
+PASS record() flat template: 941 verts, area 604 cm^2 (true 600), check problems []
+PASS record() without calibration -> error
+PASS flat template of a 40x30 cm rectangle: area 1204 cm^2 (true 1200), 1397 verts, faces CCW
+PASS object_mask_from_depth vs true silhouette IoU 0.988
+PASS flat template from depth mask: area 1206 cm^2, z 2.5 mm
+PASS register_template (scale=False) recovers 35 deg + (5, -3) cm: mean err 0.2 mm, max 0.2 mm, IoU 0.997
+PASS register_template (scale=True) recovers 35 deg + (5, -3) cm: mean err 0.2 mm, max 0.4 mm, IoU 0.997
+
+ALL PASS

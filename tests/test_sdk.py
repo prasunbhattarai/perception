@@ -49,13 +49,13 @@ def research(seq):
 def sdk(seq, strict=False):
     import rgbench_io as io
     from build_rgbench import INIT
-    from perception.sdk import DeformableTracker, ReplayPointTracker
+    from perception.sdk import DeformableTracker, ReplayPointTracker, LEGACY_V1
     meta = json.load(open(os.path.join(OUT, f"{seq}_meta.json")))
     video = dict(np.load(os.path.join(OUT, f"{seq}_video.npz"))); ep = np.load(os.path.join(OUT, f"{seq}_episode.npz"))   # video loaded once: indexing a compressed npz re-decompresses on every access
     obs = np.load(os.path.join(OUT, f"tapnextpp__{seq}__real__start_obs.npz"))
     V, F = io.read_obj(io.mesh_path(meta["garment"]))
     tr = DeformableTracker(V + INIT, F, (meta["f"], meta["f"], meta["cu"], meta["cv"]), np.array(meta["W2C"]),
-                           preset="tshirt", point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq)
+                           point_tracker=ReplayPointTracker(obs["xy"], obs["vis"]), session=seq, **LEGACY_V1)
     gpos, gflag = ep["gpos"][0].astype(np.float64), ep["gflag"][0]
     if strict:                                         # use the research episode's stored float32 inputs verbatim
         tr.X0_all = ep["X"][0, 0].astype(np.float64); tr.geo = ep["geo"][0].astype(np.float64)

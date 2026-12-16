@@ -98,3 +98,91 @@ def top_surface_visible(frames, V_table, F, pidx, mask, tol=0.004, samples=6):
     vis = inside & pin & (Pc[:, 2] <= zb + tol)
     vis[inside] &= mask[ui[inside, 1], ui[inside, 0]]
     return vis, uv
+
+
+# ------------------------------------------------------------------ sewn meshes (ported from experiments/mesh_weld.py)
+WELD_M = 0.0005             # metres: merge only coincident vertices of DIFFERENT mesh pieces (garment seams)
+
+
+def weld_map(P, F, tol=WELD_M):
+    """Merge vertices of DIFFERENT mesh pieces closer than tol. Returns (keep, inv): reduced vertices P[keep], reduced
+    faces inv[F]; full = reduced[inv]. A single-piece mesh is returned unchanged (identical arithmetic to
+    experiments/mesh_weld.weld_map)."""
+    from scipy.sparse.csgraph import connected_components
+    n = len(P); e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    _, lab = connected_components(sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
+    parent = np.arange(n)
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    for i, j in cKDTree(P).query_pairs(tol):
+        if lab[i] != lab[j]:
+            a, b = root(i), root(j)
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+    r = np.array([root(i) for i in range(n)])
+    keep, inv = np.unique(r, return_inverse=True)
+    return keep, inv
+
+
+def welded_faces(F, inv):
+    Fr = inv[F]
+    return Fr[(Fr[:, 0] != Fr[:, 1]) & (Fr[:, 1] != Fr[:, 2]) & (Fr[:, 0] != Fr[:, 2])]
+
+
+def welded_graph(V, F, tol=WELD_M):
+    """Edge-length graph of the sewn mesh and the vertex map (full vertex i -> graph node inv[i])."""
+    keep, inv = weld_map(V, F, tol); Fw = welded_faces(F, inv); Vw = V[keep]
+    e = np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]); w = np.linalg.norm(Vw[e[:, 0]] - Vw[e[:, 1]], axis=1)
+    return sparse.coo_matrix((w, (e[:, 0], e[:, 1])), shape=(len(Vw), len(Vw))).tocsr(), inv
+
+
+def garment_geodesic(V, F, sources, tol=WELD_M):
+    """Geodesic distances (n, n) between vertices `sources` along the SEWN mesh (as experiments/vrf_convert.py
+    garment_geodesic). On an unsewn multi-piece garment mesh the plain edge graph leaves ~50% of pairs infinite."""
+    G, inv = welded_graph(V, F, tol)
+    return dijkstra(G, directed=False, indices=inv[sources])[:, inv[sources]]
+
+
+# ------------------------------------------------------------------ dense mesh completion (studies/e2_completion.py LBS)
+class Skinning:
+    """Every template vertex follows its 4 geodesically nearest particles, each with a local rotation (Kabsch over the
+    particle's 6 geodesic neighbours, first frame -> now); Gaussian weights, sigma = 1.5 spacings. Validated as the
+    completion method of the official whole-garment number (reports/Whole-garment tracking 2026-12-16.md; physics
+    completion was 15% worse, NEDO assessment E2). Inputs and outputs in the table frame (metres)."""
+    KNN, NB, SIGMA = 4, 6, 1.5
+
+    def __init__(self, V, F, pidx, sp, rows=None):
+        """V (Vn,3) template (first-frame shape), pidx (N,) particle vertex ids, sp particle spacing (m);
+        rows: which particles drive the skin (default all)."""
+        G, inv = welded_graph(V, F)
+        self.rows = np.arange(len(pidx)) if rows is None else np.asarray(rows)
+        tv = np.asarray(pidx)[self.rows]
+        D = dijkstra(G, directed=False, indices=inv[tv])[:, inv]                 # (Q, Vn) metres
+        D = np.where(np.isfinite(D), D, 1e3)
+        self.knn = np.argsort(D, 0)[:self.KNN].T                                   # (Vn, k) rows into self.rows
+        dk = np.take_along_axis(D.T, self.knn, 1)
+        w = np.exp(-(dk / (self.SIGMA * sp)) ** 2) + 1e-12; self.w = w / w.sum(1, keepdims=True)
+        self.nb = np.argsort(D[:, tv], 1)[:, :self.NB + 1]
+        self.U0 = np.asarray(V, np.float64); self.P0 = self.U0[tv]
+        self.dist = D.min(0)                                                       # (Vn,) m to the nearest driver
+
+    def __call__(self, P):
+        """P (N,3) current particle positions (table frame; NaN rows fall back to rigid motion of their neighbours).
+        Returns (Vn,3) template vertex positions."""
+        mu = np.asarray(P, np.float64)[self.rows].copy()
+        bad = ~np.isfinite(mu).all(1)
+        if bad.all():
+            return np.full_like(self.U0, np.nan)
+        if bad.any():                                                              # carry missing drivers rigidly
+            ok = np.flatnonzero(~bad); mu[bad] = self.P0[bad] + (mu[ok] - self.P0[ok]).mean(0)
+        A = self.P0[self.nb] - self.P0[self.nb].mean(1, keepdims=True)            # (Q, nb, 3)
+        B = mu[self.nb] - mu[self.nb].mean(1, keepdims=True)
+        U, _, Vt = np.linalg.svd(np.einsum("qni,qnj->qij", A, B))
+        d = np.sign(np.linalg.det(np.einsum("qji,qkj->qik", Vt, U)))
+        Dg = np.zeros((len(mu), 3, 3)); Dg[:, 0, 0] = Dg[:, 1, 1] = 1; Dg[:, 2, 2] = d
+        R = np.einsum("qji,qjk,qlk->qil", Vt, Dg, U)                               # Vt^T diag U^T
+        rel = self.U0[:, None] - self.P0[self.knn]                                 # (Vn, k, 3)
+        moved = np.einsum("vkab,vkb->vka", R[self.knn], rel) + mu[self.knn]
+        return (self.w[..., None] * moved).sum(1)

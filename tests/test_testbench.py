@@ -106,7 +106,15 @@ def test_end_to_end():
     if not (rec.is_recording(p) and os.path.exists(os.path.join(p, "tracks.npz"))):
         print("SKIP end to end (convert with: perception convert rgbench green_tshirt_fold_2025-07-28-18-21-20)"); return
     from perception.testbench.runner import run, load_report
-    d = tempfile.mkdtemp()
+    from perception.sdk import DeformableTracker, LEGACY_V1
+    d = tempfile.mkdtemp(); d0 = tempfile.mkdtemp()
+    out0 = run(p, d0, recorded_tracks=True, viewer=False, log=lambda *a: None)     # v2 defaults (hidden model, silhouette)
+    e0 = np.load(os.path.join(out0, "estimates.npz")); R0 = load_report(out0)
+    expect(np.isfinite(e0["positions"][e0["flags"] < 3]).all() and R0["scores"]["honesty"]["reobservations"] > 0,
+           "v2 defaults run end to end (finite estimates, honesty check)")
+    shutil.rmtree(d0, ignore_errors=True)
+    legacy_init = DeformableTracker.__init__                                         # numbers below: v1 pipeline
+    DeformableTracker.__init__ = lambda self, *a, **k: legacy_init(self, *a, **{**k, **LEGACY_V1})
     try:
         out = run(p, d, recorded_tracks=True, viewer=False, log=lambda *a: None)
         R = load_report(out); S = R["scores"]
@@ -136,6 +144,7 @@ def test_end_to_end():
         expect(R["info"]["validated"] and S["grasps"]["n"] >= 1, "validated T-shirt run with grasps")
         expect(os.path.exists(os.path.join(out, "report.md")), "report.md written")
     finally:
+        DeformableTracker.__init__ = legacy_init
         shutil.rmtree(d, ignore_errors=True)
 
 
@@ -170,11 +179,17 @@ def test_live():
     from perception.testbench.runner import run, load_report
     d1, d2 = tempfile.mkdtemp(), tempfile.mkdtemp()
     try:
-        a = run(p, d1, recorded_tracks=True, viewer=False, log=lambda *a: None)
-        b = live(p, fast=True, save=True, out=d2, headless=True, recorded_tracks=True, log=lambda *a: None)
+        import torch                                  # GPU run-to-run noise (~0.5 mm batch vs batch with the hidden-state
+        det = torch.are_deterministic_algorithms_enabled()   # model on) -> compare in deterministic mode: must be exact
+        torch.use_deterministic_algorithms(True)
+        try:
+            a = run(p, d1, recorded_tracks=True, viewer=False, log=lambda *a: None)
+            b = live(p, fast=True, save=True, out=d2, headless=True, recorded_tracks=True, log=lambda *a: None)
+        finally:
+            torch.use_deterministic_algorithms(det)
         ea, eb = np.load(os.path.join(a, "estimates.npz")), np.load(os.path.join(b, "estimates.npz"))
         dmax = float(np.nanmax(np.abs(ea["positions"] - eb["positions"])))
-        expect(dmax < 1e-3, f"live (headless) = batch runner (max diff {dmax * 1000:.3f} mm)")
+        expect(dmax < 1e-6, f"live (headless) = batch runner, deterministic mode (max diff {dmax * 1000:.4f} mm)")
         Ra, Rb = load_report(a), load_report(b)
         expect([e["frame"] for e in Ra["scores"]["grasps"]["events"]] == [e["frame"] for e in Rb["scores"]["grasps"]["events"]],
                "live and batch find the same grasps")

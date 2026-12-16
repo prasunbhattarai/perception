@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "perception-dom"
-version = "0.1.0"
-description = "Testing system for cloth manipulation: hidden-state estimation SDK + recording testbench (cloth first)"
+version = "0.2.0"
+description = "Hidden-state estimation for deformable objects with calibrated uncertainty: SDK, task outputs, cameras, exports, testbench (T-shirts validated)"
 readme = "perception/sdk/README.md"
 requires-python = ">=3.11"
 license = { text = "see LICENSE / repository" }
@@ -17,7 +17,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-viewer = ["opencv-python>=4.8"]   # viewer pages (perception run without --no-viewer, tools/sdk_viewer.py)
+viewer = ["opencv-python>=4.8"]   # viewer pages (perception run without --no-viewer, tools/sdk_viewer.py), calibration
+rerun = ["rerun-sdk>=0.23"]       # perception export --rerun, perception track --rerun (tested with 0.46.1)
+mcap = ["mcap>=1.1"]              # perception export --mcap (Foxglove)
+realsense = ["pyrealsense2>=2.55"]
+orbbec = ["pyorbbecsdk2"]
+config = ["pyyaml>=6"]
+all = ["opencv-python>=4.8", "rerun-sdk>=0.23", "mcap>=1.1", "pyyaml>=6"]
 # The live point tracker needs google-deepmind/tapnet (TAPNext++) and its checkpoint; not on PyPI.
 # Clone it and set PERCEPTION_TAPNET_DIR / PERCEPTION_TAPNEXT_CKPT (see perception/sdk/README.md).
 
@@ -29,3 +35,5 @@ include = ["perception*"]
 
 [tool.setuptools.package-data]
 "perception.sdk" = ["models/*.pt", "README.md"]
+"perception.export" = ["schemas/*.json", "schemas/*.md"]
+"perception.ros2" = ["launch/*.py"]

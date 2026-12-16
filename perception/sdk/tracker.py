@@ -19,9 +19,10 @@ import numpy as np
 from ..harness.runner import make_transition, episode_iter
 from ..harness.seeds import Streams
 from ..filters.pbd import geodesic_template
-from .geometry import Frames, fps, mesh_geodesic, top_surface_visible
+from .geometry import Frames, fps, garment_geodesic, top_surface_visible, Skinning
 from .live import LiveObservations, stream_episode
-from .presets import make_config, VALIDATED
+from .presets import make_config, VALIDATED, HIDDEN
+from .wholegarment import BirthRule, SilhouetteConstraint, ChainConstraint
 
 R_OBS0 = 0.1                 # spread of the initial ensemble around the template (as perception.data.real.R_OBS)
 # Online calibration of hidden points' covariance: s_t * tau^-beta (tau = frames hidden), log s += gamma * (miss - (1 - target))
@@ -32,6 +33,9 @@ R_OBS0 = 0.1                 # spread of the initial ensemble around the templat
 CAL = {"claims": dict(s0=14.0, gamma=0.075, target=0.88, beta=0.65),
        "accepted": dict(s0=1.517, gamma=0.1, target=0.95, beta=0.0)}
 CAL_S0, CAL_GAMMA = CAL["claims"]["s0"], CAL["claims"]["gamma"]
+# The 8 Dec 2026 behaviour (v1 models, hidden-state model off, no silhouette): the research pipeline that
+# tests/test_sdk.py proves equal and every result before 16 Dec 2026 used. DeformableTracker(..., **LEGACY_V1).
+LEGACY_V1 = dict(preset="tshirt_v1", hidden_model=None, silhouette=False)
 PARK_UP = 10.0               # an unattached gripper before its first grasp is parked this many units above the cloth
 
 
@@ -53,6 +57,23 @@ class PointTracker:
     def step(self, rgb): raise NotImplementedError
 
 
+def load_tapnextpp(path, device="cuda", input_resolution=256):
+    """TAPNextPP.from_checkpoint, but the 2.5 GB Lightning checkpoint (mostly optimiser state) is memory-mapped instead
+    of read into RAM: on a 15 GB Windows laptop the plain load failed with CUDA/commit out-of-memory errors when other
+    programs held memory. Same weights, same wrapper."""
+    import torch
+    from tapnet.tapnextpp.votsp2026.model import TAPNextPP
+    from tapnet.tapnext import tapnext_torch
+    device = torch.device(device)
+    inner = tapnext_torch.TAPNext(image_size=(TAPNextPP.MODEL_SIZE, TAPNextPP.MODEL_SIZE))
+    ck = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    sd = ck.get("state_dict", ck)
+    inner.load_state_dict({k.removeprefix("tapnext."): v for k, v in sd.items()})
+    del ck, sd
+    inner = inner.to(device).eval()
+    return TAPNextPP(inner, device, input_resolution=input_resolution)
+
+
 class TAPNextTracker(PointTracker):
     """TAPNext++ (Apache-2.0), online, one frame at a time. Needs third_party/tapnet and its checkpoint (see SDK_DESIGN)."""
     def __init__(self, checkpoint=None, device="cuda", input_resolution=256):
@@ -70,15 +91,55 @@ class TAPNextTracker(PointTracker):
                 or os.path.join(str(ROOT), "third_party", "checkpoints", "tapnextpp_ckpt.pt"))
         if not os.path.exists(ckpt):
             raise FileNotFoundError(f"TAPNext++ checkpoint not found: {ckpt} (pass checkpoint= or set PERCEPTION_TAPNEXT_CKPT)")
-        self.m = TAPNextPP.from_checkpoint(ckpt, device=device, input_resolution=input_resolution)
+        self.m = load_tapnextpp(ckpt, device, input_resolution)
         self.state = None
 
-    def start(self, rgb, queries_xy):
-        xy, v, self.state = self.m.track_frame(np.ascontiguousarray(rgb[..., ::-1]), queries_xy.astype(np.float32), None)
-        return xy, v
+    NEVER = 1.0e9                # query time of a reserve slot that has not been activated (mask token every frame)
+
+    def start(self, rgb, queries_xy, reserve=0):
+        """queries_xy (Q,2) display pixels, tracked from this frame; reserve: extra query slots (columns Q..Q+reserve-1
+        of every output) that stay inactive (TAPNext++'s mask token, like a query whose time has not come) until
+        activate() gives them a pixel. Inactive slots report visible = False."""
+        q = np.asarray(queries_xy, np.float32)
+        self.n0, self.active = len(q), np.r_[np.ones(len(q), bool), np.zeros(int(reserve), bool)]
+        if reserve:
+            q = np.r_[q, np.zeros((int(reserve), 2), np.float32)]
+        return self._frame(rgb, q)
+
+    def activate(self, slots, xy):
+        """Start tracking reserve slots (indices into the output columns) at the given display pixels from the NEXT
+        frame on (the research late queries, studies/wg_tracks.track_late, inserted at their query time)."""
+        import torch
+        from tapnet.tapnextpp.votsp2026 import utils
+        slots = np.asarray(slots, int)
+        if not len(slots):
+            return
+        mp = utils.display_to_model(np.asarray(xy, np.float32), self.hw[0], self.hw[1], self.m.MODEL_SIZE)
+        qp = self.state.query_points
+        val = torch.tensor(np.c_[np.full(len(slots), float(self.state.step)), mp[:, 1], mp[:, 0]], dtype=qp.dtype,
+                           device=qp.device)
+        qp[0, torch.as_tensor(slots, device=qp.device)] = val
+        self.active[slots] = True
 
     def step(self, rgb):
-        xy, v, self.state = self.m.track_frame(np.ascontiguousarray(rgb[..., ::-1]), None, self.state)
+        return self._frame(rgb, None)
+
+    def _frame(self, rgb, q):
+        import torch
+        from tapnet.tapnextpp.votsp2026 import utils
+        M = self.m; bgr = np.ascontiguousarray(rgb[..., ::-1]); h, w = bgr.shape[:2]; self.hw = (h, w)
+        frame_t = utils.preprocess_frame(bgr, M.device, M.input_resolution)
+        q_t = None
+        if q is not None:
+            mp = utils.display_to_model(q, h, w, M.MODEL_SIZE)
+            qq = np.zeros((len(mp), 3), np.float32); qq[:, 1] = mp[:, 1]; qq[:, 2] = mp[:, 0]
+            qq[~self.active, 0] = self.NEVER
+            q_t = torch.from_numpy(qq).to(M.device)[None]
+        with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.float16, enabled=str(M.device).startswith("cuda")):
+            tracks, _, vis_logits, self.state = M._model(video=frame_t, query_points=q_t, state=self.state if q is None else None)
+        p = tracks[0, 0].cpu().float().numpy()[:, ::-1].copy()
+        xy = utils.model_to_display(p, h, w, M.MODEL_SIZE)
+        v = (vis_logits[0, 0, :, 0] > 0).cpu().numpy() & self.active
         return xy, v
 
 
@@ -100,10 +161,20 @@ class DeformableTracker:
     def __init__(self, template_vertices, template_faces, K, W2C, preset="tshirt", n_particles=225,
                  point_tracker=None, capacity=3000, seed=None, session="sdk", whole_object=False, warn_unvalidated=True,
                  calibrate=True, cal_s0=None, cal_gamma=None, cal_events="claims", cal_beta=None, cal_target=None,
-                 obs_mask=None, obs_mask_spacings=1.0, hidden_model=None, hidden_pull=0.25, hidden_mode="resample",
-                 hidden_min_obs=10, hidden_gap=1.0,
+                 obs_mask=None, obs_mask_spacings=1.0, hidden_model="auto", hidden_pull=0.25, hidden_mode="resample",
+                 hidden_min_obs=10, hidden_gap=1.0, silhouette=True, late_tracks=None, birth_params=None,
                  **config_overrides):
-        """template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
+        """v2 defaults (16 Dec 2026): preset "tshirt" = models trained on the official VR-Folding train split with hand
+        noise; hidden_model="auto" = the preset's learned hidden-state model ON (validated WIN on three test sets);
+        silhouette=True = hidden particles may not sit over pixels that show no object (as every official number);
+        whole_object=True additionally starts point tracks on cloth that comes into view later (late_tracks, needs
+        TAPNext++) - the configuration of the official realistic whole-garment number (2.32 cm). See README.
+        late_tracks: None = on when whole_object and the point tracker supports activate(); birth_params: dict(own,
+        tau, persist) for BirthRule (default rule A: 1.0, 0.5, 2).
+        silhouette: the free-space silhouette constraint (perception/sdk/wholegarment.py); uses `mask` from step() or,
+        when none is given, pixels with valid depth.
+
+        template_vertices (V,3) metres, table frame, placed where the object lies at the first frame;
         template_faces (F,3) int; K = (fx, fy, cu, cv) pixels or a 3x3 matrix; W2C (4,4) table -> camera;
         capacity: maximum number of frames per session.
         whole_object: estimate ALL template particles, not only those visible at the first frame. Opt-in: on simulated
@@ -164,7 +235,7 @@ class DeformableTracker:
         self.pidx = fps(V, n_particles)
         self.frames = Frames(V[self.pidx], W2C, fx, fy, cu, cv)
         self.X0_all = self.frames.to_filter(V[self.pidx])                       # (N, 3) filter frame
-        self.geo = mesh_geodesic(V, F, self.pidx) / self.frames.sp
+        self.geo = garment_geodesic(V, F, self.pidx) / self.frames.sp                # sewn mesh (seams welded)
         self.tracker = point_tracker
         self.capacity = int(capacity)
         if obs_mask not in (None, "estimate"):
@@ -187,16 +258,25 @@ class DeformableTracker:
         self.cal_log_s = float(np.log(cal_s0)) if calibrate else 0.0
         self._cal_seen = 0; self._cal_hits = []; self._raw_hits = []
         self.hidden_net = None
+        if hidden_model == "auto":                                              # on for presets that ship a model
+            hidden_model = "tshirt" if (preset in HIDDEN and n_particles == 225) else None
         if hidden_model is not None:
             import os
             from ..models.hidden_state import load_net, QMAX
             if n_particles != QMAX:
                 raise ValueError(f"hidden_model needs n_particles={QMAX}")
-            if preset != "tshirt":
-                raise ValueError("hidden_model is trained on T-shirts; use preset='tshirt'")
-            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "hidden_tshirt_v2.pt") \
-                if hidden_model == "tshirt" else str(hidden_model)
+            if hidden_model == "tshirt":
+                if preset not in HIDDEN:
+                    raise ValueError(f"hidden_model='tshirt' is trained on T-shirts; use preset in {sorted(HIDDEN)}")
+                path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models",
+                                    HIDDEN[preset][1 if whole_object else 0])
+            else:
+                path = str(hidden_model)
             self.hidden_net, self.hidden_dev = load_net(path)
+            self.hidden_path = path
+        self.silhouette = bool(silhouette)
+        self.late_tracks = late_tracks; self.birth_params = dict(birth_params or {})
+        self._skin = None; self.births = None
         self.hidden_pull, self.hidden_mode = float(hidden_pull), hidden_mode
         self.hidden_min_obs, self.hidden_gap = hidden_min_obs, hidden_gap
 
@@ -235,7 +315,8 @@ class DeformableTracker:
             amb = np.full(N, np.nan)
             if self.k > 0:
                 amb[self.state] = np.where(used, np.nan, con.ambiguity * self.frames.sp)
-        return TrackerOutput(pos, C, obs, flags, self.k, amb)
+        self._last_out = TrackerOutput(pos, C, obs, flags, self.k, amb)
+        return self._last_out
 
     # ------------------------------------------------------------------ main API
     def start(self, rgb, depth, grippers, mask=None):
@@ -262,11 +343,18 @@ class DeformableTracker:
         self.ep.V[0] = self._tracked_in_state                                  # never-seen particles start unobserved
         self.ep.gf[0] = f0
         self.trans = make_transition(self.cfg)
-        if self.hidden_net is not None:                                        # learned hidden-state plug-in (opt-in)
+        cons = []
+        if self.silhouette:                                                    # free space: before the learned model
+            self._sil = SilhouetteConstraint(self.frames, self.ep.g, self.ep.gf); cons.append(self._sil)
+        else:
+            self._sil = None
+        if self.hidden_net is not None:                                        # learned hidden-state plug-in
             from ..models.hidden_state import HiddenStateConstraint
-            self.ep.meta["constrain"] = HiddenStateConstraint(
+            cons.append(HiddenStateConstraint(
                 self.hidden_net, self.hidden_dev, self.X0_all[self.state], self.ep.g, self.ep.gf, 0, self.ep.Z[0],
-                beta=self.hidden_pull, mode=self.hidden_mode, min_obs=self.hidden_min_obs, gap=self.hidden_gap)
+                beta=self.hidden_pull, mode=self.hidden_mode, min_obs=self.hidden_min_obs, gap=self.hidden_gap))
+        if cons:
+            self.ep.meta["constrain"] = cons[0] if len(cons) == 1 else ChainConstraint(*cons)
             self.ep.meta["constrain_obs"] = True
         T_ = self.ep.meta["template"]
         self.obs = LiveObservations(self.ep, self.cfg.obs_params, T_.surface_distance(np.asarray(T_.nodes)),
@@ -274,20 +362,52 @@ class DeformableTracker:
         self.rec, self.it, _ = episode_iter(self.cfg, self.ep, self.trans, f_rng, obs=self.obs)
         if self.tracker is None:
             self.tracker = TAPNextTracker()
-        self.tracker.start(rgb, uv[self.nodes])
+        late = self.late_tracks
+        if late is None:
+            late = self.whole_object and hasattr(self.tracker, "activate")
+        if late and not self.whole_object:
+            raise ValueError("late_tracks needs whole_object=True (late-tracked particles must be in the filter state)")
+        if late and not hasattr(self.tracker, "activate"):
+            raise ValueError("late_tracks needs a point tracker with activate() (TAPNextTracker)")
+        self.late_tracks = bool(late)
+        if self.late_tracks:
+            self._late_rows = np.flatnonzero(~self._tracked_in_state)          # reserve slot j -> state row
+            self.births = BirthRule(S, self._tracked_in_state, **self.birth_params)
+            self.tracker.start(rgb, uv[self.nodes], reserve=len(self._late_rows))
+            self._col_rows = np.r_[self._trk_rows, self._late_rows]           # tracker column -> state row
+        else:
+            self.tracker.start(rgb, uv[self.nodes])
+            self._col_rows = self._trk_rows
+        self._pending = None
         self.k = 0
         Z0 = self.ep.Z[0]
         return self._output(Z0, None, self._tracked_in_state.copy())
 
+    def advance(self, rgb):
+        """Feed a camera frame to the point tracker WITHOUT a filter update (e.g. a 30 fps camera with the filter at
+        6-10 Hz: call advance() on the frames in between and step() on the filter frames). The research pipeline ran
+        TAPNext++ on 5x the filter rate (studies/step2_render.py interp=5)."""
+        if self.k < 0:
+            raise RuntimeError("call step() on the first frame first")
+        self._track(rgb)
+
+    def _track(self, rgb):
+        if self._pending is not None:                                          # births of the last filter frame
+            ids, px = self._pending; self._pending = None
+            slots = len(self._trk_rows) + np.searchsorted(self._late_rows, ids)
+            self.tracker.activate(slots, px)
+        xy, v = self.tracker.step(rgb)
+        return np.asarray(xy, np.float64), np.asarray(v, bool)
+
     def step(self, rgb, depth, grippers, mask=None):
-        """Process one frame. The first call initialises (see start)."""
+        """Process one frame. The first call initialises (see start). mask: (H, W) bool pixels showing the object
+        (used by the silhouette constraint; default: pixels with valid depth)."""
         if self.k < 0:
             return self.start(rgb, depth, grippers, mask)
         self.k += 1
         if self.k >= self.capacity:
             raise RuntimeError("session capacity reached; create a new tracker or raise `capacity`")
-        xy, v = self.tracker.step(rgb)
-        xy = np.asarray(xy, np.float64); v = np.asarray(v, bool)
+        xy, v = self._track(rgb)
         off = np.zeros(len(v), bool)
         if self.obs_mask == "estimate" and self._last_pos is not None and np.isfinite(self._last_pos[:, 0]).sum() >= 3:
             from scipy.spatial import cKDTree
@@ -301,14 +421,33 @@ class DeformableTracker:
         P = self.frames.backproject(xy, depth)
         S = len(self.state)
         Ps = np.full((S, 3), np.nan); Vs = np.zeros(S, bool)
-        Ps[self._trk_rows] = P; Vs[self._trk_rows] = np.asarray(v, bool) & np.isfinite(P[:, 0])
+        Ps[self._col_rows] = P; Vs[self._col_rows] = np.asarray(v, bool) & np.isfinite(P[:, 0])
         self.obs.push(self.k, Ps, Vs)
         g, f = self._grippers(grippers)
         self.ep.g[self.k] = g; self.ep.gf[self.k] = f
+        if self._sil is not None:
+            self._sil.set_mask(mask if mask is not None else (np.isfinite(depth) & (depth > 0)))
         t, m, cov, _ = next(self.it)
         assert t == self.k
         self._calibrate_update()
-        return self._output(m, cov, self.obs.last_used)
+        out = self._output(m, cov, self.obs.last_used)
+        if self.late_tracks:                              # rule A births from this frame's estimate (causal)
+            n0 = len(self._trk_rows)
+            cl = P[:n0][np.asarray(self.last_track[1][:n0], bool) & np.isfinite(P[:n0, 0])]   # raw first-frame-set claims
+            ids, px = self.births(self.k, self.frames, out.positions[self.state], depth, cl)
+            if len(ids):
+                self._pending = (ids, px)
+                self._tracked_in_state[ids] = True
+        return out
+
+    def mesh(self, out=None):
+        """Dense template-vertex positions (V, 3), table frame, by skinning from the particle estimate (the completion
+        of the official whole-garment number; studies/e2_completion.py LBS). Best with whole_object=True; otherwise
+        never-estimated parts move rigidly with their nearest estimated particles."""
+        out = out if out is not None else self._last_out
+        if self._skin is None:
+            self._skin = Skinning(self.V, self.F, self.pidx, self.frames.sp, rows=self.state)
+        return self._skin(out.positions)
 
     def _calibrate_update(self):
         """Prequential online calibration from this frame's re-appearances: each event is first scored with the

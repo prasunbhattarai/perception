@@ -5,9 +5,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5410455261434298,
+  "worst_dist_m": 0.5178967051852841,
   "frames": 49,
-  "latency_p95_s": 0.04678741000016089,
+  "latency_p95_s": 0.05622357499960344,
   "ok": true
  },
  "none|tshirt": {
@@ -16,9 +16,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.05069865999994363,
+  "latency_p95_s": 0.05988561499998468,
   "ok": true
  },
  "depth_nan30|off": {
@@ -27,9 +27,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5372307610929152,
+  "worst_dist_m": 0.5171732202981245,
   "frames": 49,
-  "latency_p95_s": 0.0457673550005893,
+  "latency_p95_s": 0.05468561500010764,
   "ok": true
  },
  "depth_nan30|tshirt": {
@@ -38,9 +38,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5169987782365874,
+  "worst_dist_m": 0.524958699480285,
   "frames": 49,
-  "latency_p95_s": 0.04872395999964283,
+  "latency_p95_s": 0.05796600499925262,
   "ok": true
  },
  "depth_dropout|off": {
@@ -49,9 +49,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5420919297381722,
+  "worst_dist_m": 0.5163711366775844,
   "frames": 49,
-  "latency_p95_s": 0.04606326999983139,
+  "latency_p95_s": 0.0553619899998921,
   "ok": true
  },
  "depth_dropout|tshirt": {
@@ -60,9 +60,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5157997927324295,
+  "worst_dist_m": 0.5153482066208432,
   "frames": 49,
-  "latency_p95_s": 0.04969115500020962,
+  "latency_p95_s": 0.060242995000317025,
   "ok": true
  },
  "depth_zero|off": {
@@ -71,9 +71,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.539262659294214,
+  "worst_dist_m": 0.5178967051852841,
   "frames": 49,
-  "latency_p95_s": 0.04692880500033425,
+  "latency_p95_s": 0.055091024999637736,
   "ok": true
  },
  "depth_zero|tshirt": {
@@ -82,9 +82,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.0488551700001608,
+  "latency_p95_s": 0.05850914000002376,
   "ok": true
  },
  "track_nan|off": {
@@ -93,9 +93,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5336880637630822,
+  "worst_dist_m": 0.5178967051852841,
   "frames": 49,
-  "latency_p95_s": 0.04555417499973373,
+  "latency_p95_s": 0.057413190000806934,
   "ok": true
  },
  "track_nan|tshirt": {
@@ -104,9 +104,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.048722594999708234,
+  "latency_p95_s": 0.06101492500065433,
   "ok": true
  },
  "track_jumps|off": {
@@ -115,9 +115,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5377210730594546,
+  "worst_dist_m": 0.524223307097129,
   "frames": 49,
-  "latency_p95_s": 0.045054394999442596,
+  "latency_p95_s": 0.05524249000000054,
   "ok": true
  },
  "track_jumps|tshirt": {
@@ -126,9 +126,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5169661838136171,
+  "worst_dist_m": 0.5232858928724861,
   "frames": 49,
-  "latency_p95_s": 0.048157715000161264,
+  "latency_p95_s": 0.05835706999905597,
   "ok": true
  },
  "track_offimage|off": {
@@ -137,9 +137,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5418923194213917,
+  "worst_dist_m": 0.5178967051852841,
   "frames": 49,
-  "latency_p95_s": 0.04576754000008805,
+  "latency_p95_s": 0.05565356000097381,
   "ok": true
  },
  "track_offimage|tshirt": {
@@ -148,9 +148,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.0493326900003467,
+  "latency_p95_s": 0.06033067499975005,
   "ok": true
  },
  "grip_none|off": {
@@ -159,9 +159,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5212716157821426,
+  "worst_dist_m": 0.5182395515375382,
   "frames": 49,
-  "latency_p95_s": 0.04564480499998354,
+  "latency_p95_s": 0.05513853500051482,
   "ok": true
  },
  "grip_none|tshirt": {
@@ -170,9 +170,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.04949496499984889,
+  "latency_p95_s": 0.06017979999933232,
   "ok": true
  },
  "grip_nan|off": {
@@ -181,9 +181,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5212716157821426,
+  "worst_dist_m": 0.5182395515375382,
   "frames": 49,
-  "latency_p95_s": 0.04573785500047052,
+  "latency_p95_s": 0.056545694999840634,
   "ok": true
  },
  "grip_nan|tshirt": {
@@ -192,9 +192,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.04928541000003861,
+  "latency_p95_s": 0.0603562950007472,
   "ok": true
  },
  "grip_teleport|off": {
@@ -203,9 +203,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5379721004433702,
+  "worst_dist_m": 0.5178967051852841,
   "frames": 49,
-  "latency_p95_s": 0.04623789000002034,
+  "latency_p95_s": 0.05548928500093098,
   "ok": true
  },
  "grip_teleport|tshirt": {
@@ -214,9 +214,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5176067452931528,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.05005582000071627,
+  "latency_p95_s": 0.05977198999944448,
   "ok": true
  },
  "frozen|off": {
@@ -225,9 +225,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5322743137279091,
+  "worst_dist_m": 0.519262047379296,
   "frames": 49,
-  "latency_p95_s": 0.04603952499987827,
+  "latency_p95_s": 0.05670832999940103,
   "ok": true
  },
  "frozen|tshirt": {
@@ -236,9 +236,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5196873332361869,
+  "worst_dist_m": 0.5221430102454175,
   "frames": 49,
-  "latency_p95_s": 0.0493034549996537,
+  "latency_p95_s": 0.05884575499940183,
   "ok": true
  },
  "all_hidden|off": {
@@ -247,9 +247,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5350092066614683,
+  "worst_dist_m": 0.5126924475961088,
   "frames": 49,
-  "latency_p95_s": 0.04431510500035074,
+  "latency_p95_s": 0.05336390000002211,
   "ok": true
  },
  "all_hidden|tshirt": {
@@ -258,9 +258,9 @@
   "plausible": true,
   "psd": true,
   "error": null,
-  "worst_dist_m": 0.5319404853220844,
+  "worst_dist_m": 0.5145955775556367,
   "frames": 49,
-  "latency_p95_s": 0.04775968999979341,
+  "latency_p95_s": 0.055573544999606386,
   "ok": true
  },
  "capacity_error_documented": true

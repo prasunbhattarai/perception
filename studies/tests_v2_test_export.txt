@@ -1,0 +1,50 @@
+D:\Perception\perception\export\mcap_export.py:160: UserWarning: W2C has a reflection (det < 0: the table frame and the camera frame differ in handedness, e.g. a converted left-handed Unity scene); a FrameTransform cannot express it, so /tf is not written. Camera images still export; 3-D overlay on the image will be missing.
+  warnings.warn("W2C has a reflection (det < 0: the table frame and the camera frame differ in handedness, "
+PASS ellipsoid quaternions are unit
+PASS ellipsoid rotations are proper (det +1)
+PASS covariance -> (half_sizes, quaternion) -> covariance round trip (rel err 8.2e-16)
+PASS half sizes = sqrt(chi2_3(0.95) * eigenvalues)
+PASS chi2_3(0.95) constant matches scipy
+PASS matrix -> quaternion agrees with scipy (xyzw)
+PASS PointCloud2 sizes: point_step 52, data = N * point_step
+PASS PointField datatypes: FLOAT32=7, UINT8=2, UINT32=6
+PASS PointField offsets
+PASS PointCloud2 positions round trip (float32, NaN kept)
+PASS PointCloud2 covariance round trip (symmetric)
+PASS PointCloud2 flags round trip
+PASS PointCloud2 vertex ids round trip
+PASS PointCloud2 ambiguity round trip
+PASS raw bytes: x at offset 0, flag byte at offset 48
+PASS bgr8 with row padding -> rgb
+PASS 16UC1 millimetres -> metres (0 = none)
+PASS 32FC1 passes through
+PASS CameraInfo.k -> K
+PASS 4x4 <-> (translation, quaternion) round trip
+PASS markers: DELETEALL, mesh, one ellipsoid per predicted point (4)
+PASS TRIANGLE_LIST has 3 points per face
+PASS mesh follows a lifted particle set
+PASS status JSON
+PASS deformer: particles at rest -> template unchanged
+PASS deformer: rigid translation (some particles missing)
+PASS live RerunLogger: all inputs logged and read back
+PASS .rrd written (30.8 MB)
+PASS .rrd read back with RrdReader: expected entity paths present (missing set())
+PASS MCAP: every topic has one message per frame ({'/camera/calibration': 91, '/perception/state': 91, '/perception/scene': 91, '/camera/image': 91, '/perception/status': 91}, T=91; /tf omitted when W2C is a reflection: True)
+PASS MCAP schema names
+PASS MCAP messages validate against the official Foxglove JSON schemas
+PASS MCAP point cloud decodes to the saved estimates exactly (float32)
+PASS MCAP /tf written for a proper W2C (real RGBench run)
+PASS MCAP FrameTransform = camera pose in table frame
+PASS SceneUpdate: mesh with all template vertices, 52 uncertainty ellipsoids
+PASS npz features: shapes (T, 3N), (T, N), float32
+PASS npz features: no NaN
+PASS npz features match the estimates where estimated
+PASS object_visible = observed flag
+PASS keypoint subset gives fixed-size features
+npz: 91 frames -> D:\PythonTemp\tmprup1qgaw\cli.npz
+PASS CLI: perception export <run> --npz
+PASS CLI add_subparsers registers 'export'
+PASS streamed npz frames == np.load frames
+PASS perception_node imports without ROS (HAVE_ROS=False)
+
+ALL PASSED

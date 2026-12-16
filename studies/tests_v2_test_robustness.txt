@@ -1,0 +1,30 @@
+PASS  none            hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 56 ms
+PASS  none            hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  depth_nan30     hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  depth_nan30     hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 58 ms
+PASS  depth_dropout   hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  depth_dropout   hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  depth_zero      hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  depth_zero      hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 59 ms
+D:\Perception\perception\sdk\geometry.py:73: RuntimeWarning: invalid value encountered in cast
+  u = np.round(xy).astype(int)
+PASS  track_nan       hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 57 ms
+D:\Perception\perception\sdk\geometry.py:73: RuntimeWarning: invalid value encountered in cast
+  u = np.round(xy).astype(int)
+PASS  track_nan       hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 61 ms
+PASS  track_jumps     hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  track_jumps     hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 58 ms
+PASS  track_offimage  hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 56 ms
+PASS  track_offimage  hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  grip_none       hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  grip_none       hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  grip_nan        hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 57 ms
+PASS  grip_nan        hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  grip_teleport   hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 55 ms
+PASS  grip_teleport   hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 60 ms
+PASS  frozen          hidden=None   frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 57 ms
+PASS  frozen          hidden=tshirt frames  49  finite True  plausible True (worst 0.52 m)  psd True  p95 59 ms
+PASS  all_hidden      hidden=None   frames  49  finite True  plausible True (worst 0.51 m)  psd True  p95 53 ms
+PASS  all_hidden      hidden=tshirt frames  49  finite True  plausible True (worst 0.51 m)  psd True  p95 56 ms
+PASS  capacity end raises the documented RuntimeError
+ROBUSTNESS PASS

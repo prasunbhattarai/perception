@@ -1,0 +1,32 @@
+{
+ "equivalence_max_abs_diff": {
+  "resample_b0.5_minobs0_gapNone": 0.0,
+  "shift_b0.5_minobs0_gapNone": 0.0,
+  "pull_b0.5_minobs0_gapNone": 0.0,
+  "resample_b0.25_minobs10_gap1.0": 0.0
+ },
+ "sdk": {
+  "frames": 49,
+  "finite": true,
+  "max_hidden_change_m": 0.15432488762545205,
+  "max_observed_change_frame1_m": 0.0,
+  "honesty_report": {
+   "reobservations": 153,
+   "coverage95_raw": 0.6470588235294118,
+   "coverage95_calibrated": 0.8758169934640523,
+   "calibration_scale": 14.688389174542742,
+   "calibrated": true,
+   "median_reobs_error_m": 0.035327037643088186,
+   "events": "claims",
+   "target": 0.88,
+   "note": "target 0.88 (prequential: each point scored before calibration learned from it)"
+  },
+  "ambiguity": {
+   "ok": true,
+   "predicted_with_score": 0.44221698113207547,
+   "median_m": 0.004716178456831987
+  }
+ },
+ "misuse_rejected": true,
+ "result": "PASS"
+}

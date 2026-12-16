@@ -1,0 +1,32 @@
+PASS round trip save/load
+PASS good recording passes check (problems: [])
+PASS gripper list
+PASS check reports 'missing template' (['missing template.obj'])
+PASS check reports 'behind camera' (['part of the template is behind the camera: check W2C'])
+PASS check reports 'depth shape' (['depth shape (5, 10, 256) does not match rgb (5, 256, 256)'])
+PASS check reports 'bad K' (['camera.K must be [fx, fy, cu, cv]'])
+PASS footprint ratio 0.25 (0.25)
+PASS grasp onset found at the right point, hidden before
+PASS 1 cm sd grasp is not risky (threshold 3 cm)
+PASS hidden 1-sd radius 1.0 cm
+PASS pooled hidden sd weighs every hidden point (3.0 cm) vs per-frame median (2.0 cm): got 3.0000000000000004, 2.0
+PASS zero error, full coverage
+PASS hidden share 0.4
+PASS overconfident estimate detected against truth
+PASS depth 0 = no observation
+PASS closed gripper with position attaches; never-located one stays unattached
+PASS closed gripper, position lost: holds last position
+PASS NaN position counts as unknown (holds)
+PASS v2 defaults run end to end (finite estimates, honesty check)
+PASS estimates saved
+PASS duration-shaped calibration = offline replay (studies/sdk_calib_tau.py, s0 14, beta 0.65, gamma 0.075, target 0.88: 148, 0.899, 11.382; got 148, 0.8986486486486487, 11.382275099826119)
+PASS cal_events='accepted' reproduces the old honesty check (114, 0.947; got 114, 0.9473684210526315)
+PASS calibration rule does not change positions
+PASS validated T-shirt run with grasps
+PASS report.md written
+PASS live (headless) = batch runner, deterministic mode (max diff 0.0000 mm)
+PASS live and batch find the same grasps
+PASS drop-late at 20x: 3 processed, 52 dropped of 55
+PASS grasp frames refer to processed recording frames
+
+ALL PASS

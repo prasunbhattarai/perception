@@ -8,6 +8,10 @@
                                                            frame-by-frame at camera speed with a live window
     perception convert rgbench   <seq>... | --all  [--out DIR]   (needs this research repository)
     perception convert vrfolding <name>... | --dev N [--out DIR]
+    perception doctor                                     check GPU, models, point tracker, optional integrations
+    perception calib board|table, record, sources         cameras and calibration (perception/io, docs/CAMERAS_AND_CALIBRATION.md)
+    perception export <run_dir> --rerun|--mcap|--npz      export a run (perception/export, docs/EXPORT_AND_ROS2.md)
+    perception track --source realsense|<folder> ...      live tracking from a camera (perception/sdk/livecli.py)
 Options for run/batch: --preset tshirt|generic, --recorded-tracks, --whole-object, --no-viewer, --open
 Defaults: recordings in bench/recordings, results in bench/runs.
 """
@@ -43,7 +47,21 @@ def main(argv=None):
     v.add_argument("source", choices=["rgbench", "vrfolding"]); v.add_argument("names", nargs="*")
     v.add_argument("--all", action="store_true"); v.add_argument("--dev", type=int, default=None)
     v.add_argument("--out", default=os.path.join("bench", "recordings"))
+    sub.add_parser("doctor", help="check this machine (GPU, models, point tracker, optional integrations)")
+    for mod in ("perception.io.cli", "perception.export.cli", "perception.tasks.cli", "perception.sdk.livecli"):
+        try:                                                         # optional command groups
+            __import__(mod, fromlist=["add_subparsers"]).add_subparsers(sub)
+        except ModuleNotFoundError as e:
+            if not e.name or not e.name.startswith(mod.rsplit(".", 1)[0]):
+                print(f"note: command group {mod} unavailable ({e})", file=sys.stderr)
+        except Exception as e:                                       # noqa: BLE001 - never break the whole CLI
+            print(f"note: command group {mod} unavailable ({e.__class__.__name__}: {e})", file=sys.stderr)
     a = ap.parse_args(argv)
+    if a.cmd == "doctor":
+        from perception.sdk.doctor import main as doctor
+        return doctor()
+    if getattr(a, "func", None) is not None:
+        return a.func(a) or 0
 
     if a.cmd == "check":
         bad = 0

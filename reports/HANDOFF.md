@@ -1,6 +1,25 @@
 # HANDOFF: start here in a new session
 
-Last updated: 8 Dec 2026, ~06:30. Written so a fresh session (or the user) can continue without the chat history. When anything changes, update this file; the daily audits (`reports/AUDIT_<date>.md`) hold the day-by-day story.
+Last updated: 16 Dec 2026 (SDK v0.2 section below); body from 8 Dec 2026 onward. Written so a fresh session (or the user) can continue without the chat history. When anything changes, update this file; the daily audits (`reports/AUDIT_<date>.md`) hold the day-by-day story.
+
+## ★ 16 Dec 2026 (evening): SDK v0.2 — read this first
+**The SDK now ships the best realistic pipeline, streaming, and the product pieces around it.** Uncommitted (commit when asked; main only).
+- **Engine (`perception/sdk/`):**
+  - preset `tshirt` = official-train hand-noise models (`models/tshirt_v2_motion.pt` = pfvr_officialN; `hidden_tshirt_v3.pt` = acc_A1offN; `hidden_tshirt_v3_wg.pt` = acc_A1offN_wg);
+  - hidden model ON by default (`hidden_model="auto"`); silhouette free-space constraint (`wholegarment.SilhouetteConstraint`);
+  - `whole_object=True` = live late tracks: TAPNext++ reserve query slots activated by birth rule A (`wholegarment.BirthRule`, `TAPNextTracker.activate`);
+  - `tr.advance(rgb)` (tracker only, between filter frames); `tr.mesh(out)` (skinning = `geometry.Skinning`, equal to research LBS to 1e-16); welded geodesics;
+  - TAPNext checkpoint memory-mapped (`load_tapnextpp`; the plain load failed on the commit limit);
+  - `LEGACY_V1` restores the 8 Dec pipeline (tests/test_sdk equivalence uses it).
+- **Acceptance (`studies/sdk_v2_val.py`, pre-set ≤ +3% vs research, official_val20 14 videos):** whole garment SDK 2.01 vs research 2.06 cm (−2.5%), start 2.42 vs 2.50 (−3.3%): ACCEPTED. Official test NOT reopened.
+- **Speed (`studies/sdk_v2_timing.py`):** TAPNext++ ~60 ms/frame, filter step 105–130 ms → ~13–15 camera fps, filter ~3 Hz at 5:1. Not real time at 30 fps; the tracker is the bottleneck.
+- **New packages (built by sub-agents, each with tests):**
+  - `perception/io` (FrameSource: recording, image folder, RealSense, Orbbec; ChArUco table calibration; record; flat template / registration). tests/test_io 23/23. Cameras untested on hardware. Docs: docs/CAMERAS_AND_CALIBRATION.md.
+  - `perception/tasks` (T-shirt keypoints, layer map, coverage, flatness, fold line, predicates, grasp candidates, conformal handoff monitor, task_report). tests/test_tasks 37/37. Docs: docs/TASK_OUTPUTS.md. Keypoints median 1.8 cm (hidden 5.0); keypoint 95% coverage 0.85 (under-covers); monitor false alarms match alpha but it does not beat "time into the fold".
+  - `perception/export` (Rerun .rrd, MCAP/Foxglove, LeRobot features) + `perception/ros2` (Jazzy node, untested on a live graph). tests/test_export 46/46. Docs: docs/EXPORT_AND_ROS2.md.
+- **CLI:** `perception doctor | calib | record | sources | track | tasks | monitor | export` (+ the old run/batch/live/compare/convert). Run configs: `perception/sdk/runconfig.py` (YAML). Testbench runs now also write `tasks.json`.
+- **Docs:** `perception/sdk/README.md` rewritten (v0.2); old one in `docs/history/SDK_README_v1_2026-12-09.md`. Example: `examples/sdk_v2_quickstart.py`. pyproject 0.2.0 with extras.
+- **Known gaps / next:** vision hand tracker for REAL cameras (the research one works on renders only; no hands = 6.16 cm); real-camera depth noise; tracker speed; keypoint covariance inflation (needs held-out data); VR converter W2C has det −1 (Foxglove can't draw TF for simulated recordings).
 
 ## 0. What this project is
 - **Goal:** a **deformable-object manipulation (DOM) SDK.** It estimates where every point of a deformable object is, including parts hidden under folds, hands or other items, with **calibrated per-point uncertainty**. Inputs: one RGB-D camera, gripper/hand positions and a template mesh. The goal is a product, not papers.
