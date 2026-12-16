@@ -1,0 +1,44 @@
+dump official_val20: 14 videos to run
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+dump official_val20: saved 14
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 4050 Laptop GPU" (6 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\victus\AppData\Local\NVIDIA\warp\Cache\1.20.0
+Module warp._src.coloring b5f4c6a load on device 'cpu' took 1.52 ms  (cached)
+Module newton._src.utils.mesh 78ab044 load on device 'cpu' took 0.76 ms  (cached)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 6.28 ms  (cached)
+Module newton._src.geometry.kernels 7ff809b load on device 'cuda:0' took 2.06 ms  (cached)
+Module garment_sim 4da3617 load on device 'cuda:0' took 5.09 ms  (cached)
+Module newton._src.sim.collide f16cf00 load on device 'cuda:0' took 5.21 ms  (cached)
+Module narrow_phase_primitive_write_contact_False_False_False f9a8d5f load on device 'cuda:0' took 6.04 ms  (cached)
+Module newton._src.geometry.narrow_phase 91706bf load on device 'cuda:0' took 6.37 ms  (cached)
+Module newton._src.geometry.kernels 911fcc6 load on device 'cuda:0' took 5.77 ms  (cached)
+Module newton._src.geometry.kernels baca2d8 load on device 'cuda:0' took 5.09 ms  (cached)
+Module newton._src.solvers.vbd.rigid_vbd_kernels 4a5eef0 load on device 'cuda:0' took 5.94 ms  (cached)
+Module newton._src.solvers.vbd.particle_vbd_kernels fe02b2f load on device 'cuda:0' took 6.93 ms  (cached)
+Module make_solve_elasticity_tile__locals__solve_elasticity_tile_kernel_10196645 bd90165 load on device 'cuda:0' took 16.78 ms  (cached)
+1/14 Tshirt_01380_000182 LBS 1.39 PHYS 1.61 LBSR 1.67 cm (82s)
+2/14 Tshirt_01481_000201 LBS 1.21 PHYS 1.89 LBSR 1.93 cm (100s)
+3/14 Tshirt_02103_000269 LBS 2.22 PHYS 2.51 LBSR 2.57 cm (163s)
+4/14 Tshirt_02147_000275 LBS 1.09 PHYS 1.03 LBSR 1.18 cm (54s)
+5/14 Tshirt_04542_000575 LBS 4.62 PHYS 4.61 LBSR 4.87 cm (155s)
+6/14 Tshirt_04569_000582 LBS 2.84 PHYS 2.88 LBSR 3.11 cm (89s)
+7/14 Tshirt_04639_000595 LBS 2.86 PHYS 3.06 LBSR 3.38 cm (117s)
+8/14 Tshirt_04841_000622 LBS 2.28 PHYS 3.18 LBSR 2.88 cm (149s)
+9/14 Tshirt_05125_000661 LBS 1.30 PHYS 2.04 LBSR 2.14 cm (95s)
+10/14 Tshirt_05677_000738 LBS 1.29 PHYS 1.75 LBSR 1.90 cm (23s)
+11/14 Tshirt_05703_000743 LBS 2.17 PHYS 2.20 LBSR 2.21 cm (43s)
+12/14 Tshirt_06291_000810 LBS 2.29 PHYS 3.64 LBSR 3.02 cm (74s)
+13/14 Tshirt_07466_000969 LBS 2.30 PHYS 3.22 LBSR 3.06 cm (63s)
+14/14 Tshirt_07483_000973 LBS 2.04 PHYS 2.14 LBSR 2.49 cm (71s)
+LBS   whole-surface 2.50 cm  A3 73.4%  A5 91.4%  | near tracked 2.13  far 2.80
+LBSR  whole-surface 2.94 cm  A3 65.4%  A5 89.9%  | near tracked 2.46  far 3.32
+PHYS  whole-surface 2.91 cm  A3 65.1%  A5 91.5%  | near tracked 2.41  far 3.32
+PHYS vs LBS: +15.2% (p=0.025), frames >50% worse 29.7%
+LBSR vs LBS: +17.8% (p=0.00012), frames >50% worse 23.6%
+CHOSEN: LBS

@@ -1,0 +1,349 @@
+build official_train: 69 videos
+1/69 Tshirt_00009_000001: rows 12514, positives 1210 (16s)
+2/69 Tshirt_00017_000003: rows 7840, positives 536 (10s)
+3/69 Tshirt_00037_000005: rows 8132, positives 984 (10s)
+4/69 Tshirt_00046_000008: rows 8837, positives 400 (11s)
+5/69 Tshirt_00074_000013: rows 9489, positives 1304 (12s)
+6/69 Tshirt_00087_000014: rows 13179, positives 1546 (16s)
+7/69 Tshirt_00138_000017: rows 5101, positives 940 (9s)
+8/69 Tshirt_00150_000020: rows 4348, positives 672 (8s)
+9/69 Tshirt_00152_000021: rows 3635, positives 313 (8s)
+10/69 Tshirt_00157_000022: rows 10913, positives 1486 (15s)
+11/69 Tshirt_00162_000024: rows 4492, positives 384 (8s)
+12/69 Tshirt_00187_000026: rows 10204, positives 472 (15s)
+13/69 Tshirt_00238_000031: rows 7619, positives 725 (10s)
+14/69 Tshirt_00258_000033: rows 3591, positives 428 (6s)
+15/69 Tshirt_00273_000039: rows 2540, positives 408 (6s)
+16/69 Tshirt_00280_000040: rows 7245, positives 810 (9s)
+17/69 Tshirt_00312_000044: rows 13155, positives 1337 (13s)
+18/69 Tshirt_00320_000045: rows 6875, positives 648 (8s)
+19/69 Tshirt_00372_000050: rows 7988, positives 1216 (11s)
+20/69 Tshirt_00380_000051: rows 10264, positives 1332 (11s)
+21/69 Tshirt_00409_000054: rows 8523, positives 782 (10s)
+22/69 Tshirt_00421_000056: rows 4700, positives 619 (7s)
+23/69 Tshirt_00431_000059: rows 8165, positives 996 (10s)
+24/69 Tshirt_00448_000060: rows 9345, positives 1332 (10s)
+25/69 Tshirt_00454_000062: rows 10205, positives 1351 (12s)
+26/69 Tshirt_00468_000063: rows 3147, positives 348 (6s)
+27/69 Tshirt_00495_000065: rows 9383, positives 1132 (11s)
+28/69 Tshirt_00497_000066: rows 11185, positives 1805 (12s)
+29/69 Tshirt_00519_000068: rows 6169, positives 673 (8s)
+30/69 Tshirt_00521_000069: rows 7995, positives 706 (9s)
+31/69 Tshirt_00546_000073: rows 4048, positives 628 (6s)
+32/69 Tshirt_00564_000076: rows 5705, positives 420 (8s)
+33/69 Tshirt_00589_000079: rows 4432, positives 406 (7s)
+34/69 Tshirt_00623_000085: rows 8675, positives 576 (11s)
+35/69 Tshirt_00639_000088: rows 7817, positives 774 (10s)
+36/69 Tshirt_00659_000089: rows 5139, positives 516 (8s)
+37/69 Tshirt_00683_000090: rows 7928, positives 922 (11s)
+38/69 Tshirt_00689_000092: rows 4453, positives 439 (7s)
+39/69 Tshirt_00698_000093: rows 9319, positives 1111 (12s)
+40/69 Tshirt_00723_000096: rows 9382, positives 1172 (12s)
+41/69 Tshirt_00773_000102: rows 5524, positives 458 (8s)
+42/69 Tshirt_00775_000103: rows 8600, positives 946 (11s)
+43/69 Tshirt_00781_000104: rows 6555, positives 650 (8s)
+44/69 Tshirt_00784_000105: rows 6904, positives 1342 (9s)
+45/69 Tshirt_00793_000106: rows 7341, positives 737 (10s)
+46/69 Tshirt_00795_000107: rows 8222, positives 898 (11s)
+47/69 Tshirt_00806_000108: rows 2571, positives 374 (6s)
+48/69 Tshirt_00838_000111: rows 5873, positives 1187 (9s)
+49/69 Tshirt_00843_000112: rows 12474, positives 1212 (13s)
+50/69 Tshirt_00851_000114: rows 6519, positives 674 (9s)
+51/69 Tshirt_00874_000117: rows 7790, positives 767 (10s)
+52/69 Tshirt_00909_000121: rows 7864, positives 1052 (9s)
+53/69 Tshirt_00910_000122: rows 9422, positives 835 (12s)
+54/69 Tshirt_00920_000124: rows 3699, positives 549 (6s)
+55/69 Tshirt_00922_000125: rows 9523, positives 827 (11s)
+56/69 Tshirt_00938_000126: rows 5823, positives 1197 (9s)
+57/69 Tshirt_00957_000127: rows 9994, positives 1217 (11s)
+58/69 Tshirt_01028_000132: rows 9460, positives 898 (12s)
+59/69 Tshirt_01035_000134: rows 5853, positives 559 (8s)
+60/69 Tshirt_01038_000135: rows 9306, positives 1139 (11s)
+61/69 Tshirt_01049_000136: rows 9073, positives 1748 (10s)
+62/69 Tshirt_01051_000137: rows 10388, positives 852 (12s)
+63/69 Tshirt_01052_000138: rows 4912, positives 345 (7s)
+64/69 Tshirt_01063_000140: rows 6318, positives 569 (8s)
+65/69 Tshirt_01126_000144: rows 11441, positives 1253 (11s)
+66/69 Tshirt_01132_000145: rows 3785, positives 412 (6s)
+67/69 Tshirt_01162_000149: rows 7821, positives 756 (9s)
+68/69 Tshirt_01163_000150: rows 9084, positives 727 (10s)
+69/69 Tshirt_01172_000152: rows 6360, positives 582 (8s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\wg_birth.py", line 154, in <module>
+    {"build": cmd_build, "train": cmd_train}[sys.argv[1]](*sys.argv[2:])
+  File "D:\Perception\studies\wg_birth.py", line 112, in cmd_train
+    from sklearn.ensemble import HistGradientBoostingClassifier
+ModuleNotFoundError: No module named 'sklearn'
+build official_train: 69 videos
+train rows 522175 (positives 11.2%), val rows 89141 (positives 10.2%)
+  epoch 1: loss 0.2305, val AUC 0.871
+  epoch 2: loss 0.2067, val AUC 0.891
+  epoch 3: loss 0.2363, val AUC 0.897
+  epoch 4: loss 0.2062, val AUC 0.900
+  epoch 5: loss 0.2368, val AUC 0.901
+  epoch 6: loss 0.2110, val AUC 0.902
+  epoch 7: loss 0.2130, val AUC 0.903
+  epoch 8: loss 0.2096, val AUC 0.905
+  thr 0.3: flagged 13.8% of rows, precision 0.45, recall 0.61
+  thr 0.5: flagged 5.1% of rows, precision 0.56, recall 0.28
+  thr 0.7: flagged 0.7% of rows, precision 0.62, recall 0.04
+filter-placed tracks official_val20: 14 videos, rule L3 0.3
+1/14 Tshirt_01380_000182: late ever-visible 69, born 56 (of those ever visible 44) | good while visible: t0-set 0.90, late 0.87 | late reported visible but hidden 0.59 (26s)
+2/14 Tshirt_01481_000201: late ever-visible 73, born 64 (of those ever visible 62) | good while visible: t0-set 0.91, late 0.92 | late reported visible but hidden 0.29 (25s)
+3/14 Tshirt_02103_000269: late ever-visible 98, born 77 (of those ever visible 74) | good while visible: t0-set 0.97, late 0.72 | late reported visible but hidden 0.47 (36s)
+4/14 Tshirt_02147_000275: late ever-visible 63, born 48 (of those ever visible 41) | good while visible: t0-set 0.92, late 0.88 | late reported visible but hidden 0.47 (16s)
+5/14 Tshirt_04542_000575: late ever-visible 88, born 71 (of those ever visible 64) | good while visible: t0-set 0.94, late 0.52 | late reported visible but hidden 0.43 (37s)
+6/14 Tshirt_04569_000582: late ever-visible 55, born 30 (of those ever visible 19) | good while visible: t0-set 0.90, late 0.82 | late reported visible but hidden 0.56 (22s)
+7/14 Tshirt_04639_000595: late ever-visible 85, born 75 (of those ever visible 71) | good while visible: t0-set 0.90, late 0.78 | late reported visible but hidden 0.37 (28s)
+8/14 Tshirt_04841_000622: late ever-visible 88, born 76 (of those ever visible 76) | good while visible: t0-set 0.94, late 0.68 | late reported visible but hidden 0.48 (37s)
+9/14 Tshirt_05125_000661: late ever-visible 62, born 74 (of those ever visible 53) | good while visible: t0-set 0.94, late 0.79 | late reported visible but hidden 0.54 (25s)
+10/14 Tshirt_05677_000738: late ever-visible 40, born 33 (of those ever visible 18) | good while visible: t0-set 0.88, late 0.76 | late reported visible but hidden 0.75 (18s)
+11/14 Tshirt_05703_000743: late ever-visible 82, born 68 (of those ever visible 63) | good while visible: t0-set 0.93, late 0.83 | late reported visible but hidden 0.29 (25s)
+12/14 Tshirt_06291_000810: late ever-visible 98, born 79 (of those ever visible 78) | good while visible: t0-set 0.92, late 0.75 | late reported visible but hidden 0.40 (32s)
+13/14 Tshirt_07466_000969: late ever-visible 91, born 84 (of those ever visible 81) | good while visible: t0-set 0.91, late 0.60 | late reported visible but hidden 0.51 (39s)
+14/14 Tshirt_07483_000973: late ever-visible 78, born 62 (of those ever visible 54) | good while visible: t0-set 0.92, late 0.81 | late reported visible but hidden 0.57 (31s)
+filter-placed tracks official_val20: 14 videos, rule L5 0.5
+1/14 Tshirt_01380_000182: late ever-visible 69, born 23 (of those ever visible 19) | good while visible: t0-set 0.90, late 0.95 | late reported visible but hidden 0.48 (24s)
+2/14 Tshirt_01481_000201: late ever-visible 73, born 32 (of those ever visible 32) | good while visible: t0-set 0.90, late 0.96 | late reported visible but hidden 0.12 (25s)
+3/14 Tshirt_02103_000269: late ever-visible 98, born 32 (of those ever visible 30) | good while visible: t0-set 0.96, late 0.61 | late reported visible but hidden 0.39 (37s)
+4/14 Tshirt_02147_000275: late ever-visible 63, born 26 (of those ever visible 26) | good while visible: t0-set 0.92, late 0.95 | late reported visible but hidden 0.34 (17s)
+5/14 Tshirt_04542_000575: late ever-visible 88, born 25 (of those ever visible 24) | good while visible: t0-set 0.94, late 0.43 | late reported visible but hidden 0.40 (43s)
+6/14 Tshirt_04569_000582: late ever-visible 55, born 16 (of those ever visible 10) | good while visible: t0-set 0.91, late 0.66 | late reported visible but hidden 0.67 (26s)
+7/14 Tshirt_04639_000595: late ever-visible 85, born 46 (of those ever visible 44) | good while visible: t0-set 0.90, late 0.60 | late reported visible but hidden 0.32 (33s)
+8/14 Tshirt_04841_000622: late ever-visible 88, born 39 (of those ever visible 39) | good while visible: t0-set 0.93, late 0.69 | late reported visible but hidden 0.37 (42s)
+9/14 Tshirt_05125_000661: late ever-visible 62, born 33 (of those ever visible 31) | good while visible: t0-set 0.94, late 0.74 | late reported visible but hidden 0.38 (26s)
+10/14 Tshirt_05677_000738: late ever-visible 40, born 13 (of those ever visible 7) | good while visible: t0-set 0.87, late 1.00 | late reported visible but hidden 0.57 (19s)
+11/14 Tshirt_05703_000743: late ever-visible 82, born 27 (of those ever visible 27) | good while visible: t0-set 0.93, late 0.84 | late reported visible but hidden 0.24 (29s)
+12/14 Tshirt_06291_000810: late ever-visible 98, born 45 (of those ever visible 45) | good while visible: t0-set 0.91, late 0.78 | late reported visible but hidden 0.35 (34s)
+13/14 Tshirt_07466_000969: late ever-visible 91, born 40 (of those ever visible 38) | good while visible: t0-set 0.90, late 0.50 | late reported visible but hidden 0.48 (39s)
+14/14 Tshirt_07483_000973: late ever-visible 78, born 22 (of those ever visible 17) | good while visible: t0-set 0.92, late 0.69 | late reported visible but hidden 0.53 (31s)
+filter-placed tracks official_val20: 14 videos, rule L7 0.7
+1/14 Tshirt_01380_000182: late ever-visible 69, born 6 (of those ever visible 6) | good while visible: t0-set 0.90, late 1.00 | late reported visible but hidden 0.14 (23s)
+2/14 Tshirt_01481_000201: late ever-visible 73, born 9 (of those ever visible 9) | good while visible: t0-set 0.89, late 0.99 | late reported visible but hidden 0.12 (26s)
+3/14 Tshirt_02103_000269: late ever-visible 98, born 2 (of those ever visible 2) | good while visible: t0-set 0.96, late 0.98 | late reported visible but hidden 0.04 (38s)
+4/14 Tshirt_02147_000275: late ever-visible 63, born 1 (of those ever visible 1) | good while visible: t0-set 0.91, late 0.50 | late reported visible but hidden 0.00 (17s)
+5/14 Tshirt_04542_000575: late ever-visible 88, born 4 (of those ever visible 4) | good while visible: t0-set 0.94, late 0.44 | late reported visible but hidden 0.22 (38s)
+6/14 Tshirt_04569_000582: late ever-visible 55, born 2 (of those ever visible 2) | good while visible: t0-set 0.90, late 1.00 | late reported visible but hidden 0.72 (23s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\wg_fp.py", line 174, in <module>
+    {"calib": cmd_calib, "run": cmd_run}[sys.argv[1]](*sys.argv[2:])
+  File "D:\Perception\studies\wg_fp.py", line 155, in cmd_run
+    xy_v, v_v = WT.track_late(trk, gt["rgb"], uvb[ids], st[kb[ids]])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\wg_tracks.py", line 38, in track_late
+    tracks, _, vis_logits, st = M._model(video=frame_t, query_points=q_t, state=st)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_torch.py", line 320, in forward
+    x, ssm_cache_layer = blk(
+                         ^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_torch.py", line 69, in forward
+    x, ssm_cache = self.ssm_block(x, cache, use_linear_scan=use_linear_scan)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_lru_modules.py", line 534, in forward
+    x, cache = self.recurrent_block(inputs_normalized, cache, use_linear_scan)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_lru_modules.py", line 400, in forward
+    x, rg_lru_state = self.rg_lru(
+                      ^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_lru_modules.py", line 208, in forward
+    gate_x = torch.sigmoid(self.input_gate(x))
+                           ^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnext\tapnext_lru_modules.py", line 99, in forward
+    return einops.rearrange(y, "... h j -> ... (h j)", h=self.num_blocks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\einops\einops.py", line 616, in rearrange
+    return reduce(tensor, pattern, reduction="rearrange", **axes_lengths)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\einops\einops.py", line 540, in reduce
+    return _apply_recipe(
+           ^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\einops\einops.py", line 251, in _apply_recipe
+    tensor = backend.reshape(tensor, final_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\einops\_backends.py", line 96, in reshape
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+build official_train: 69 videos
+train rows 522175 (positives 11.2%), val rows 89141 (positives 10.2%)
+  epoch 1: loss 0.2305, val AUC 0.871
+  epoch 2: loss 0.2067, val AUC 0.891
+  epoch 3: loss 0.2363, val AUC 0.897
+  epoch 4: loss 0.2062, val AUC 0.900
+  epoch 5: loss 0.2368, val AUC 0.901
+  epoch 6: loss 0.2110, val AUC 0.902
+  epoch 7: loss 0.2130, val AUC 0.903
+  epoch 8: loss 0.2096, val AUC 0.905
+  thr 0.3: flagged 13.8% of rows, precision 0.45, recall 0.61
+  thr 0.5: flagged 5.1% of rows, precision 0.56, recall 0.28
+  thr 0.7: flagged 0.7% of rows, precision 0.62, recall 0.04
+filter-placed tracks official_val20: 14 videos, rule L3 0.3
+filter-placed tracks official_val20: 14 videos, rule L5 0.5
+filter-placed tracks official_val20: 14 videos, rule L7 0.7
+7/14 Tshirt_04639_000595: late ever-visible 85, born 12 (of those ever visible 12) | good while visible: t0-set 0.90, late 0.34 | late reported visible but hidden 0.23 (32s)
+Traceback (most recent call last):
+  File "D:\Perception\studies\wg_fp.py", line 174, in <module>
+    {"calib": cmd_calib, "run": cmd_run}[sys.argv[1]](*sys.argv[2:])
+  File "D:\Perception\studies\wg_fp.py", line 149, in cmd_run
+    gt = render_video(name, "pattern"); st = gt["stored"]; size = gt["rgb"].shape[1]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_render.py", line 223, in render_video
+    rgb = np.empty((len(Vi),) + a.shape, a.dtype); dep = np.empty((len(Vi),) + b.shape, np.float32)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 386. MiB for an array with shape (386, 512, 512) and data type float32
+build official_train: 69 videos
+train rows 522175 (positives 11.2%), val rows 89141 (positives 10.2%)
+  epoch 1: loss 0.2305, val AUC 0.871
+  epoch 2: loss 0.2067, val AUC 0.891
+  epoch 3: loss 0.2363, val AUC 0.897
+  epoch 4: loss 0.2062, val AUC 0.900
+  epoch 5: loss 0.2368, val AUC 0.901
+  epoch 6: loss 0.2110, val AUC 0.902
+  epoch 7: loss 0.2130, val AUC 0.903
+  epoch 8: loss 0.2096, val AUC 0.905
+  thr 0.3: flagged 13.8% of rows, precision 0.45, recall 0.61
+  thr 0.5: flagged 5.1% of rows, precision 0.56, recall 0.28
+  thr 0.7: flagged 0.7% of rows, precision 0.62, recall 0.04
+D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py:1374: UserWarning: nvmlInit_v2 failed; omitting per-process memory info from CUDA out-of-memory messages. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10\cuda\CUDACachingAllocator.cpp:1459.)
+  return t.to(
+Traceback (most recent call last):
+  File "D:\Perception\studies\wg_fp.py", line 174, in <module>
+    {"calib": cmd_calib, "run": cmd_run}[sys.argv[1]](*sys.argv[2:])
+  File "D:\Perception\studies\wg_fp.py", line 142, in cmd_run
+    trk = S2.TAPNextPP()
+          ^^^^^^^^^^^^^^
+  File "D:\Perception\studies\step2_trackers.py", line 54, in __init__
+    self.m = M.from_checkpoint(os.path.join(CKPT, "tapnextpp_ckpt.pt"), device="cuda", input_resolution=256)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\third_party\tapnet\tapnet\tapnextpp\votsp2026\model.py", line 104, in from_checkpoint
+    inner = inner.to(device)
+            ^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "D:\Perception\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 4.54 GiB is free. Of the allocated memory 393.12 MiB is allocated by PyTorch, and 36.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+build official_train: 69 videos
+filter-placed tracks official_val20: 14 videos, rule L3 0.3
+build official_train: 69 videos
+filter-placed tracks official_val20: rule L3 already done (14 videos)
+filter-placed tracks official_val20: rule L5 already done (14 videos)
+filter-placed tracks official_val20: 14 videos, rule L7 0.7
+8/14 Tshirt_04841_000622: late ever-visible 88, born 14 (of those ever visible 14) | good while visible: t0-set 0.94, late 0.81 | late reported visible but hidden 0.30 (31s)
+9/14 Tshirt_05125_000661: late ever-visible 62, born 2 (of those ever visible 2) | good while visible: t0-set 0.94, late 1.00 | late reported visible but hidden 0.40 (20s)
+10/14 Tshirt_05677_000738: late ever-visible 40, born 2 (of those ever visible 1) | good while visible: t0-set 0.87, late nan | late reported visible but hidden 1.00 (15s)
+11/14 Tshirt_05703_000743: late ever-visible 82, born 3 (of those ever visible 3) | good while visible: t0-set 0.93, late 0.82 | late reported visible but hidden 0.06 (22s)
+12/14 Tshirt_06291_000810: late ever-visible 98, born 10 (of those ever visible 10) | good while visible: t0-set 0.91, late 0.57 | late reported visible but hidden 0.40 (28s)
+13/14 Tshirt_07466_000969: late ever-visible 91, born 5 (of those ever visible 5) | good while visible: t0-set 0.90, late 0.54 | late reported visible but hidden 0.49 (32s)
+14/14 Tshirt_07483_000973: late ever-visible 78, born 0 (of those ever visible 0) | good while visible: t0-set 0.92, late nan | late reported visible but hidden 0.00 (26s)
+WGFPL3: 14 videos to run
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+WGFPL3: saved 14
+1/14 Tshirt_01380_000182 LBS 1.06 cm (4s)
+2/14 Tshirt_01481_000201 LBS 0.96 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.07 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.71 cm (0s)
+5/14 Tshirt_04542_000575 LBS 3.78 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.47 cm (1s)
+7/14 Tshirt_04639_000595 LBS 2.00 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.13 cm (1s)
+9/14 Tshirt_05125_000661 LBS 1.03 cm (1s)
+10/14 Tshirt_05677_000738 LBS 0.97 cm (0s)
+11/14 Tshirt_05703_000743 LBS 1.63 cm (1s)
+12/14 Tshirt_06291_000810 LBS 1.94 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.18 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.73 cm (1s)
+WGFPL5: 14 videos to run
+WGFPL5: saved 14
+1/14 Tshirt_01380_000182 LBS 1.10 cm (1s)
+2/14 Tshirt_01481_000201 LBS 0.93 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.13 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.71 cm (0s)
+5/14 Tshirt_04542_000575 LBS 4.19 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.47 cm (1s)
+7/14 Tshirt_04639_000595 LBS 2.17 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.08 cm (1s)
+9/14 Tshirt_05125_000661 LBS 1.05 cm (1s)
+10/14 Tshirt_05677_000738 LBS 0.92 cm (0s)
+11/14 Tshirt_05703_000743 LBS 1.75 cm (1s)
+12/14 Tshirt_06291_000810 LBS 2.01 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.10 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.81 cm (1s)
+WGFPL7: 14 videos to run
+WGFPL7: saved 14
+1/14 Tshirt_01380_000182 LBS 1.14 cm (1s)
+2/14 Tshirt_01481_000201 LBS 0.99 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.16 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.72 cm (0s)
+5/14 Tshirt_04542_000575 LBS 3.58 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.49 cm (0s)
+7/14 Tshirt_04639_000595 LBS 2.46 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.01 cm (1s)
+9/14 Tshirt_05125_000661 LBS 0.99 cm (1s)
+10/14 Tshirt_05677_000738 LBS 0.95 cm (0s)
+11/14 Tshirt_05703_000743 LBS 1.79 cm (1s)
+12/14 Tshirt_06291_000810 LBS 2.36 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.22 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.72 cm (1s)
+BASE    whole 2.50 cm  A3 73.4%  A5 91.4%  near 2.13 far 2.80  tracked 1.95
+WGOPT   whole 1.46 cm  A3 93.1%  A5 100.0%  near 1.43 far 1.63  tracked 1.51  vs BASE -40.3% (p=0.00012)
+WGBIRTH whole 1.77 cm  A3 86.5%  A5 98.1%  near 1.74 far 1.87  tracked 1.66  vs BASE -29.5% (p=0.00012)
+WGREAL  whole 1.73 cm  A3 87.5%  A5 100.0%  near 1.70 far 1.84  tracked 1.62  vs BASE -30.6% (p=0.00012)
+WGREALT whole 1.52 cm  A3 89.9%  A5 100.0%  near 1.50 far 1.63  tracked 1.48  vs BASE -38.6% (p=0.00012)
+WGFPA   whole 2.06 cm  A3 79.7%  A5 96.4%  near 2.05 far 2.13  tracked 1.78  vs BASE -18.3% (p=0.00012)
+WGFPB   whole 2.07 cm  A3 76.7%  A5 95.6%  near 2.06 far 2.14  tracked 1.82  vs BASE -18.4% (p=0.00012)
+WGFPC   whole 2.25 cm  A3 78.7%  A5 96.0%  near 2.24 far 2.30  tracked 1.81  vs BASE -10.9% (p=0.00024)
+WGFPL3  whole 2.09 cm  A3 79.7%  A5 95.2%  near 2.08 far 2.15  tracked 1.82  vs BASE -17.7% (p=0.00012)
+WGFPL5  whole 2.16 cm  A3 78.2%  A5 95.3%  near 2.15 far 2.22  tracked 1.90  vs BASE -15.2% (p=0.00012)
+WGFPL7  whole 2.16 cm  A3 78.7%  A5 92.5%  near 2.15 far 2.22  tracked 1.93  vs BASE -14.5% (p=0.00037)
+VERDICT (real tracker): GO
+retrained vs current (whole-garment): -11.5% (p=0.00012) -> chosen WGREALT
+filter-placed births: best rule WGFPA -> VERDICT GO
+learned birth detector: best WGFPL3 vs rule A +0.6% (p=0.76) -> NOT adopted (keep rule A)
+VERDICT: GO
+learned detector not adopted: official test NOT opened

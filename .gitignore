@@ -70,3 +70,9 @@ studies/results/sdk_calib_tau_sim_hm/
 studies/results/sdk_calib_tau_real_hm/
 studies/results/ldc_logs/
 studies/results/ldc_logs_smoke/
+
+# Whole-garment round (13-16 Dec 2026): regenerable per-run tracks, filter estimates, detector features
+studies/results/step2_wg/
+studies/results/step2_wgfp*/
+studies/results/e2_estimates/
+studies/results/wg_birth/official_*/

@@ -1,0 +1,11 @@
+1/70 Tshirt_00074_000013 windows 12 (release 4) 163s total 163s
+2/70 Tshirt_00305_000043 windows 5 (release 2) 49s total 212s
+3/70 Tshirt_00409_000054 windows 9 (release 5) 151s total 363s
+4/70 Tshirt_00564_000076 windows 8 (release 4) 130s total 493s
+5/70 Tshirt_00637_000087 windows 7 (release 3) 144s total 637s
+6/70 Tshirt_01035_000134 windows 5 (release 2) 93s total 730s
+7/70 Tshirt_01154_000147 windows 8 (release 5) 228s total 958s
+8/70 Tshirt_01253_000161 windows 9 (release 5) 323s total 1280s
+D:\Perception\.venv\Lib\site-packages\newton\_src\utils\mesh.py:416: NewtonWarning: Detected non-manifold edge
+  self.edge_indices, self.edge_tri_indices, self.tri_edge_indices = self._compute_edge_adjacency(tri_indices)
+9/70 Tshirt_01330_000175 windows 7 (release 4) 177s total 1458s

@@ -1,0 +1,102 @@
+{
+ "n_garments": 9,
+ "table": {
+  "release_h5": {
+   "PF": {
+    "err": 0.41334926806114336,
+    "wrong_layer": 0.19091457643235915
+   },
+   "VBD": {
+    "err": 1.7866921960686877,
+    "wrong_layer": 0.5865236887932368
+   },
+   "HOLD": {
+    "err": 0.6979351784895967,
+    "wrong_layer": 0.2544331051176808
+   },
+   "n_garments": 9,
+   "n_windows": 34,
+   "VBD_over_PF": 4.322475770791487,
+   "VBD_better_garments": 0.0,
+   "p_wilcoxon": 0.00390625
+  },
+  "release_h10": {
+   "PF": {
+    "err": 0.6345546133816242,
+    "wrong_layer": 0.3297991425141363
+   },
+   "VBD": {
+    "err": 3.27757392887548,
+    "wrong_layer": 0.6980023931826889
+   },
+   "HOLD": {
+    "err": 1.0613851706738826,
+    "wrong_layer": 0.4430192881973318
+   },
+   "n_garments": 9,
+   "n_windows": 34,
+   "VBD_over_PF": 5.1651565677048055,
+   "VBD_better_garments": 0.0,
+   "p_wilcoxon": 0.00390625
+  },
+  "release_h30": {
+   "PF": {
+    "err": 1.119933314976238,
+    "wrong_layer": 0.6188084902464995
+   },
+   "VBD": {
+    "err": 5.633150969033886,
+    "wrong_layer": 0.8560217889665616
+   },
+   "HOLD": {
+    "err": 3.4429646134376526,
+    "wrong_layer": 0.6883212875150778
+   },
+   "n_garments": 7,
+   "n_windows": 16,
+   "VBD_over_PF": 5.0298985606597535,
+   "VBD_better_garments": 0.0,
+   "p_wilcoxon": 0.015625
+  },
+  "other_h5": {
+   "PF": {
+    "err": 0.3353821802194472,
+    "wrong_layer": 0.1083185735486989
+   },
+   "VBD": {
+    "err": 1.4180119238828852,
+    "wrong_layer": 0.4487482526109114
+   },
+   "HOLD": {
+    "err": 1.4109510273017265,
+    "wrong_layer": 0.2961446005903581
+   },
+   "n_garments": 9,
+   "n_windows": 36,
+   "VBD_over_PF": 4.228047903305572,
+   "VBD_better_garments": 0.0,
+   "p_wilcoxon": 0.00390625
+  },
+  "other_h10": {
+   "PF": {
+    "err": 0.5481395938054279,
+    "wrong_layer": 0.2471544645255896
+   },
+   "VBD": {
+    "err": 2.100808280794634,
+    "wrong_layer": 0.5600048204061362
+   },
+   "HOLD": {
+    "err": 2.444603866173161,
+    "wrong_layer": 0.3991353222824545
+   },
+   "n_garments": 9,
+   "n_windows": 36,
+   "VBD_over_PF": 3.83261545879197,
+   "VBD_better_garments": 0.0,
+   "p_wilcoxon": 0.00390625
+  }
+ },
+ "verdict": "FAIL",
+ "note": "Stopped early on 13 Dec ~19:35 at the user's request: VBD worse than PF on every garment; pre-set rule needs 70 dev garments, verdict on the garments completed."
+}

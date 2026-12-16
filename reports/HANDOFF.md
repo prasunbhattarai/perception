@@ -250,6 +250,16 @@ The pre-set rule judged only the MEDIAN garment, so it missed this.
 
 All 970 folding T-shirt clips in VR-Folding are already in use; there is no more folding data.
 
+> **13 Dec:** NEDO assessed and tested (`reports/NEDO assessment 2026-12-13.md` §13).
+> - **E0 FAIL:** VBD physics is 5x worse than ParticleFormer as a forecast; VR-Folding/Obi layers sit ~2 cm apart. Stopped at 9/70 garments by the user.
+> - **E1:** NEDO runs (triton-windows in the scratchpad, not .venv) and is 4-5x faster than our VBD.
+> - **E2:** physics completion +15% worse than skinning; skinning adopted. **Official whole-garment number: 2.81 cm / A3 64.2% / A5 87.6%** (EPFL 2.36 cm).
+> - **Whole-garment go-check GO** (`studies/wg_check.py`, val20, simulated tracker for late particles): whole surface 2.50 -> 1.77 cm (−29.5%) in the pessimistic variant. Next: the real build (TAPNext++ queries for late particles).
+> - **Whole-garment build (true-pixel queries):** val20 real tracker 2.50 -> 1.73 cm (−30.6%). Chain finished 14 Dec 08:18. Retrained model `acc_A1offN_wg.pt` chosen on val (1.52 cm, −11.5% vs current model). **Official test, opened once: whole garment 1.78 cm / A3 87.1% / A5 98.0%; start-tracked points 1.73 cm** (was 2.81 / 2.35; EPFL 2.36). Upper bound: late queries use the true first-appearance pixel. The official test set is now used for this arm.
+> - **Realistic version (filter-placed late queries, no true pixels; `studies/wg_fp.py`, `studies/wgfp_chain.sh`, report §13.8):** val 2.50 -> 2.06 cm (−18%, GO, rule A). **Official test, opened once: 2.32 cm whole garment** (−19.5% vs 2.81); start-visible points mean 2.08 cm but A3 ~76% vs EPFL 84.7%: mixed vs EPFL, not a win. Lever: birth quality (19% good).
+> - **Learned birth detector (15 Dec, `studies/wg_birth.py`, report §13.9):** val AUC 0.905, cleaner births, but val whole 2.09 vs rule A 2.06 (+0.6%, p 0.76): NOT adopted, test not opened. Official realistic number stays 2.32 cm. Query snapping (§13.10): val 2.02 vs 2.06 (−1.7%, p 0.042), below the 3% bar: not adopted, test not opened. Oracle ablation DONE (16 Dec, report §13.11): true query PIXEL alone recovers 78% of the rule-A -> bound gap (val 2.06 -> 1.64 cm); timing 2%, which-particles 4%, both 7%. Then re-labelling (no gain, §13.12) and the surface-only update (val 2.08, not adopted, §13.13). ROUND CLOSED 16 Dec: official realistic number 2.32 cm whole garment / start-visible 2.18 / 77.0% / 94.6% (EPFL 2.36 / 84.7 / 97.9). Summary: `reports/Whole-garment tracking 2026-12-16.md`. Next lever needs garment-surface identity (pattern or markers) or a better whole-garment estimate.
+> - Scripts: `studies/e0_physics_forecast.py`, `studies/e2_completion.py`, `studies/wg_check.py`, `studies/wg_tracks.py`, `studies/wg_train.py`. Uncommitted.
+
 ## 5. Current plan (user-approved order, 8 Dec): improve accuracy and confidence
 
 > **10 Dec status (read first).**

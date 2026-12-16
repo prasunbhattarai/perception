@@ -1,0 +1,43 @@
+WGFPAN: 14 videos to run
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+WGFPAN: saved 14
+1/14 Tshirt_01380_000182 LBS 1.12 cm (4s)
+2/14 Tshirt_01481_000201 LBS 0.97 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.10 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.72 cm (0s)
+5/14 Tshirt_04542_000575 LBS 3.32 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.44 cm (1s)
+7/14 Tshirt_04639_000595 LBS 1.98 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.16 cm (1s)
+9/14 Tshirt_05125_000661 LBS 1.08 cm (1s)
+10/14 Tshirt_05677_000738 LBS 1.01 cm (0s)
+11/14 Tshirt_05703_000743 LBS 1.73 cm (1s)
+12/14 Tshirt_06291_000810 LBS 2.08 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.15 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.98 cm (1s)
+BASE    whole 2.50 cm  A3 73.4%  A5 91.4%  near 2.13 far 2.80  tracked 1.95
+WGOPT   whole 1.46 cm  A3 93.1%  A5 100.0%  near 1.43 far 1.63  tracked 1.51  vs BASE -40.3% (p=0.00012)
+WGBIRTH whole 1.77 cm  A3 86.5%  A5 98.1%  near 1.74 far 1.87  tracked 1.66  vs BASE -29.5% (p=0.00012)
+WGREAL  whole 1.73 cm  A3 87.5%  A5 100.0%  near 1.70 far 1.84  tracked 1.62  vs BASE -30.6% (p=0.00012)
+WGREALT whole 1.52 cm  A3 89.9%  A5 100.0%  near 1.50 far 1.63  tracked 1.48  vs BASE -38.6% (p=0.00012)
+WGFPA   whole 2.06 cm  A3 79.7%  A5 96.4%  near 2.05 far 2.13  tracked 1.78  vs BASE -18.3% (p=0.00012)
+WGFPB   whole 2.07 cm  A3 76.7%  A5 95.6%  near 2.06 far 2.14  tracked 1.82  vs BASE -18.4% (p=0.00012)
+WGFPC   whole 2.25 cm  A3 78.7%  A5 96.0%  near 2.24 far 2.30  tracked 1.81  vs BASE -10.9% (p=0.00024)
+WGFPL3  whole 2.09 cm  A3 79.7%  A5 95.2%  near 2.08 far 2.15  tracked 1.82  vs BASE -17.7% (p=0.00012)
+WGFPL5  whole 2.16 cm  A3 78.2%  A5 95.3%  near 2.15 far 2.22  tracked 1.90  vs BASE -15.2% (p=0.00012)
+WGFPL7  whole 2.16 cm  A3 78.7%  A5 92.5%  near 2.15 far 2.22  tracked 1.93  vs BASE -14.5% (p=0.00037)
+WGFPAS1 whole 2.02 cm  A3 79.8%  A5 97.2%  near 2.01 far 2.09  tracked 1.75  vs BASE -19.7% (p=0.00012)
+WGFPOT  whole 2.05 cm  A3 78.6%  A5 96.6%  near 2.03 far 2.12  tracked 1.78  vs BASE -18.7% (p=0.00024)
+WGFPOW  whole 1.64 cm  A3 88.6%  A5 100.0%  near 1.62 far 1.75  tracked 1.51  vs BASE -33.6% (p=0.00012)
+WGFPOP  whole 2.04 cm  A3 79.3%  A5 96.5%  near 2.02 far 2.12  tracked 1.78  vs BASE -19.0% (p=0.00012)
+WGFPOTP whole 2.02 cm  A3 77.8%  A5 96.5%  near 2.01 far 2.09  tracked 1.78  vs BASE -19.7% (p=0.00012)
+WGFPAN  whole 2.08 cm  A3 78.5%  A5 97.0%  near 2.07 far 2.16  tracked 1.79  vs BASE -17.5% (p=0.00012)
+VERDICT (real tracker): GO
+retrained vs current (whole-garment): -11.5% (p=0.00012) -> chosen WGREALT
+filter-placed births: best rule WGFPA -> VERDICT GO
+learned birth detector: best WGFPL3 vs rule A +0.6% (p=0.76) -> NOT adopted (keep rule A)
+query snapping S1 vs rule A: -1.7% (p=0.042) -> NOT adopted
+surface-only update vs rule A: +0.9% (p=0.17) -> NOT adopted
+VERDICT: GO
+surface-only update not adopted: official test NOT opened
