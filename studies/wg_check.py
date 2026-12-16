@@ -37,6 +37,17 @@ Arms
   WGFPAN    (added 16 Dec, before its run) rule A tracks; late observations keep only their surface-normal component
             (tangential part -> ensemble mean). Adopted over WGFPA only at <= 0.97 x val, p < 0.05; then opened ONCE
             on the official test (`test_fpn`).
+  WGFPAG2/WGFPAGI (added 16 Dec, before their runs) rule A with the hidden-model jump gate GATE_GAP 2.0 / off
+            (was 1.0, tuned on the old start-visible metric). Judged by studies/wg_official_score.py on the OFFICIAL
+            grip-interval frame rule: adopted over WGFPA only at <= 0.97 x val whole-garment, paired p < 0.05.
+            Result 16 Dec: both +0.0% / +0.1% -> not adopted.
+  WGFPAMED  (added 16 Dec, before its run) rule A; reported point estimate = per-particle geometric median of the
+            ensemble instead of the mean (filter unchanged). Same bar as WGFPAG2.
+  WGFPAST / WGFPAAC (added 16 Dec, before their runs) rule A with hidden-hypothesis persistence: members keep their
+            hypothesis with prob 0.9 (ST) / draw from evidence accumulated over frames with forgetting 0.9 (AC).
+            Same bar as WGFPAG2 (official rule, <= 0.97 x WGFPA val, p < 0.05). Result 16 Dec: +0.8% / +1.8%, not adopted.
+  WGFPAZ    (added 16 Dec, before its run) rule A births + owner check on the filter's estimated mesh (studies/wg_fp.py
+            owner_births): births on already-tracked cloth dropped, others relabelled to the top particle. Same bar.
 
 PRE-SET RULE (written before any run):
   GO (build the real whole-garment tracker) if WGBIRTH whole-surface mean <= 0.90 x BASE (per-video, paired Wilcoxon
@@ -57,7 +68,7 @@ from perception.filters.observe import Replay as _ORIG_REPLAY        # captured 
 SPLIT = os.environ.get("WG_SPLIT", "official_val20")
 HID_WG = os.path.join(ROOT, "experiments", "results", "acc_A1offN_wg.pt")
 OUT = os.path.join(ROOT, "studies", "results", "wg_check.json")
-ARMS = ("WGOPT", "WGBIRTH", "WGREAL", "WGREALT", "WGFPA", "WGFPB", "WGFPC", "WGFPL3", "WGFPL5", "WGFPL7", "WGFPAS1", "WGFPOT", "WGFPOW", "WGFPOP", "WGFPOTP", "WGFPAN")
+ARMS = ("WGOPT", "WGBIRTH", "WGREAL", "WGREALT", "WGFPA", "WGFPB", "WGFPC", "WGFPL3", "WGFPL5", "WGFPL7", "WGFPAS1", "WGFPOT", "WGFPOW", "WGFPOP", "WGFPOTP", "WGFPAN", "WGFPAG2", "WGFPAGI", "WGFPAMED", "WGFPAST", "WGFPAAC", "WGFPAZ")
 WG_DIR = os.path.join(ROOT, "studies", "results", "step2_wg")
 R_NORMAL = 1.5                                                          # spacings, WGFPAN surface-normal fit
 FP_ARMS = ("WGFPA", "WGFPB", "WGFPC")                                   # filter-placed births (studies/wg_fp.py)
@@ -66,7 +77,15 @@ FPL_ARMS = ("WGFPL3", "WGFPL5", "WGFPL7")                               # learne
 REAL_DIRS = {"WGREAL": WG_DIR, "WGREALT": WG_DIR,
              **{a: os.path.join(ROOT, "studies", "results", f"step2_wgfp{a[4:]}") for a in FP_ARMS + FPL_ARMS + EXTRA}}
 REAL_DIRS["WGFPAN"] = REAL_DIRS["WGFPA"]                             # same tracks as rule A; surface-only update
-RETRAINED = ("WGREALT",) + FP_ARMS + FPL_ARMS + EXTRA
+GAP_ARMS = {"WGFPAG2": 2.0, "WGFPAGI": 1e9}                            # rule A with the jump gate (GATE_GAP) changed
+for _a in GAP_ARMS:
+    REAL_DIRS[_a] = REAL_DIRS["WGFPA"]
+REAL_DIRS["WGFPAMED"] = REAL_DIRS["WGFPA"]                           # rule A, geometric-median point estimate
+HYP_ARMS = {"WGFPAST": dict(STICKY_P=0.9), "WGFPAAC": dict(ACCUM_A=0.9)}   # rule A, hypothesis persistence
+for _a in HYP_ARMS:
+    REAL_DIRS[_a] = REAL_DIRS["WGFPA"]
+REAL_DIRS["WGFPAZ"] = os.path.join(ROOT, "studies", "results", "step2_wgfpAZ")   # rule A + owner check
+RETRAINED = ("WGREALT",) + FP_ARMS + FPL_ARMS + EXTRA + tuple(GAP_ARMS) + ("WGFPAMED",) + tuple(HYP_ARMS) + ("WGFPAZ",)
 
 
 class WGReplay:
@@ -159,8 +178,12 @@ def dump(arm):
         ep.meta = E2.HookDict(ep.meta, rec["frames"])
         return ep
     vr.build = build; observe.Replay = WGReplay
+    E2.POINT_EST = "median" if arm == "WGFPAMED" else "mean"
+    H.STICKY_P, H.ACCUM_A = 0.0, 0.0
+    for _k, _v in HYP_ARMS.get(arm, {}).items():
+        setattr(H, _k, _v)
     try:
-        H.PLUG_MODE = "resample"; H.GATE_MIN_OBS, H.GATE_GAP = 10, 1.0
+        H.PLUG_MODE = "resample"; H.GATE_MIN_OBS, H.GATE_GAP = 10, GAP_ARMS.get(arm, 1.0)
         H.tracker_run("A1offN", 0.25, "vr_start", "TAPNext++ + sceptical", SPLIT, episodes=eps, name_extra=f"_wg_{arm}")
     finally:
         vr.build = orig_build; observe.Replay = orig_replay

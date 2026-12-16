@@ -40,6 +40,18 @@ Z_TABLE, MOVE_THR, SIMF = 30.0, 0.02, 5
 SIGMA, KNN, NB = 1.5, 4, 6
 
 
+POINT_EST = "mean"      # reported point estimate per particle: "mean" | "median" (geometric median of the members)
+
+
+def geo_median(ens, iters=20):
+    """Per-particle geometric median of an ensemble (N, Q, 3) by Weiszfeld iterations."""
+    m = ens.mean(0)
+    for _ in range(iters):
+        w = 1.0 / np.maximum(np.linalg.norm(ens - m, axis=-1), 1e-6)          # (N, Q)
+        m = (w[..., None] * ens).sum(0) / w.sum(0)[:, None]
+    return m
+
+
 class HookDict(dict):
     """ep.meta that wraps the 'inspect' hook tracker_run installs, to record the ensemble every frame."""
     def __init__(self, base, rec):
@@ -49,7 +61,8 @@ class HookDict(dict):
         if k == "inspect":
             f = v
             def v(t, ens, *a, _f=f):
-                self._rec.append((t, ens.mean(0).astype(np.float32), ens.var(0).sum(-1).astype(np.float32)))
+                est = geo_median(ens) if POINT_EST == "median" else ens.mean(0)
+                self._rec.append((t, est.astype(np.float32), ens.var(0).sum(-1).astype(np.float32)))
                 return _f(t, ens, *a)
         super().__setitem__(k, v)
 

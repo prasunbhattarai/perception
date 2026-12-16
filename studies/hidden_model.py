@@ -357,6 +357,11 @@ VETO_LOG = None
 C1_LOG = None
 MODEL_MIX = None       # 9 Dec: extra motion-model paths for the multi-model ensemble (config model_mix); None = off
 C1_EVERY = 2
+# 16 Dec (reports/Beat EPFL plan 2026-12-16.md, lever 1): hypothesis persistence for PLUG_MODE "resample".
+#   STICKY_P > 0: each member keeps its previous hypothesis index with this probability (else re-draws).
+#   ACCUM_A  > 0: members draw from accumulated weights log w_k <- ACCUM_A * log w_k + log p_k(t) (evidence over time).
+STICKY_P = 0.0
+ACCUM_A = 0.0
 
 
 def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta, truth=None, gid=-1):
@@ -364,7 +369,7 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta, truth=None, gid=-1):
     import torch
     from perception.models.particleformer import DEV
     tmpl = Xall[0, nodes]; st = dict(last=Z0.copy(), tlast=np.full(len(nodes), float(t0)),   # filter starts from Z[t0]
-                                     rng=np.random.default_rng(int(t0) + len(nodes)))
+                                     rng=np.random.default_rng(int(t0) + len(nodes)), kprev=None, logw=None)
 
     def hyps(t, Zt, lab):
         node, hand, c = features(tmpl, np.nan_to_num(Zt), lab, st["last"], t - st["tlast"], g[t], gf[t])
@@ -414,7 +419,14 @@ def make_constrain(net, Xall, nodes, g, gf, t0, Z0, beta, truth=None, gid=-1):
             out = ens_h + beta * (Hh[kb] - m)
         elif PLUG_MODE == "resample":                             # B: each member draws a hypothesis by the model's
             pr = torch.softmax(lg[0], 0).cpu().numpy().astype(np.float64); pr /= pr.sum()   # probabilities, keeps its deviation
+            if ACCUM_A > 0:                                       # evidence accumulated over frames
+                lw = np.log(np.maximum(pr, 1e-12)) + (ACCUM_A * st["logw"] if st["logw"] is not None else 0.0)
+                st["logw"] = lw; pr = np.exp(lw - lw.max()); pr /= pr.sum()
             k = st["rng"].choice(len(pr), size=len(ens_h), p=pr)
+            if STICKY_P > 0 and st["kprev"] is not None and len(st["kprev"]) == len(k):
+                keep = st["rng"].random(len(k)) < STICKY_P
+                k = np.where(keep, st["kprev"], k)
+            st["kprev"] = k
             out = (1 - beta) * ens_h + beta * (Hh[k] + dev)
         else:
             d = ((ens_h[:, None] - Hh[None]) ** 2).sum(-1).sum(-1)    # (Ne, K)

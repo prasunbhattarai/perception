@@ -98,6 +98,43 @@ def oracle_births(rule, est, t0_vis, depth, stored, size, obs, persist):
     return kb, uv
 
 
+GTMESH = {}     # set by cmd_run for rule AZ: name, split (to rebuild the estimated full mesh), Vc0, F, pidx
+
+
+def owner_births(est, t0_vis, depth, stored, size, obs, persist):
+    """AZ (16 Dec; reports/Beat EPFL plan 2026-12-16.md section 6): rule A births, then at each birth pixel render the
+    FILTER'S estimated whole-garment mesh (garment coordinates, z-buffer) and take the particle on top there (nearest
+    particle in the flat layout on that panel). If it is a t0-tracked particle, the 'new cloth' is cloth we already
+    track: no birth. Otherwise the birth is labelled with that top particle (once per particle). Causal: frame-k
+    estimate only. No truth used."""
+    import gcoord_data as GD, gcoord_render as G, step2_render as R
+    kb, uv = births(est, t0_vis, depth, stored, size, "A", obs, persist)
+    meshes = GD.est_meshes(GTMESH["name"], GTMESH["split"])
+    Vc0, F, pidx = GTMESH["Vc0"], GTMESH["F"], GTMESH["pidx"]
+    uvc, _ = R.uv_and_panels(Vc0, F); pg, _ = G.particle_gc(Vc0[None], F, pidx)
+    rend = G.GCRenderer(size); cache = {}
+    nkb = np.where(t0_vis, 0, -1); nuv = np.full_like(uv, np.nan)
+    order = np.argsort(np.where(kb > 0, kb, 10 ** 9))
+    for i in order:
+        if kb[i] <= 0 or t0_vis[i]:
+            continue
+        k = int(kb[i])
+        if k not in cache:
+            cache[k] = G.atlas_to_gc(rend.frame(meshes[k], F, uvc, [])[0])
+        u = np.round(uv[i]).astype(int)
+        if not ((u >= 0).all() and (u < size).all()):
+            continue
+        lab = cache[k][u[1], u[0]]
+        if not np.isfinite(lab).all():
+            continue
+        c = np.flatnonzero(pg[:, 2] == lab[2])
+        q = c[np.argmin(np.linalg.norm(pg[c, :2] - lab[:2], axis=1))]
+        if t0_vis[q] or nkb[q] >= 0:
+            continue
+        nkb[q] = k; nuv[q] = uv[i]
+    return nkb, nuv
+
+
 def births(est, t0_vis, depth, stored, size, rule, obs, persist=PERSIST):
     """est: dict k -> (225,3); depth: video depth frames; obs = (P, vis) of today's tracker (t0 set).
     Returns kb (225,) stored birth frame (-1 none), uv (225,2)."""
@@ -106,6 +143,8 @@ def births(est, t0_vis, depth, stored, size, rule, obs, persist=PERSIST):
     from scipy.spatial import cKDTree
     if rule in ORACLE:
         return oracle_births(rule, est, t0_vis, depth, stored, size, obs, persist)
+    if rule == "AZ":                                                 # rule A births, owner check on the estimated mesh
+        return owner_births(est, t0_vis, depth, stored, size, obs, persist)
     if rule == "AS1":                                                # rule A births, query snapped (studies/wg_snap.py)
         import wg_snap as SN
         kb, uvb = births(est, t0_vis, depth, stored, size, "A", obs, persist)
@@ -179,7 +218,7 @@ def cmd_run(rule, n=10 ** 6):
     if not todo:
         print(f"filter-placed tracks {split}: rule {rule} already done ({len(names)} videos)", flush=True); return
     trk = S2.TAPNextPP()
-    print(f"filter-placed tracks {split}: {len(names)} videos, rule {rule} {RULES.get(rule, LEARNED.get(rule, 'A + snap S1' if rule == 'AS1' else 'oracle diagnostic'))}", flush=True)
+    print(f"filter-placed tracks {split}: {len(names)} videos, rule {rule} {RULES.get(rule, LEARNED.get(rule, 'A + snap S1' if rule == 'AS1' else ('A + owner check' if rule == 'AZ' else 'oracle diagnostic')))}", flush=True)
     for k, name in enumerate(names):
         base = os.path.join(OUT_DIR, f"tapnextpp__{name}__pattern__start")
         if os.path.exists(base + "_obs.npz"):
@@ -188,6 +227,10 @@ def cmd_run(rule, n=10 ** 6):
         gt = render_video(name, "pattern"); st = gt["stored"]; size = gt["rgb"].shape[1]
         est, _ = lbs_track(name, split)
         GT.clear(); GT.update(vis=gt["vis"], uv=gt["uv"])               # used only by the ORACLE diagnostic rules
+        if rule == "AZ":
+            import step2_render as R_
+            _Vc, _F, _g, _pidx, _s = R_.load_mesh(name)
+            GTMESH.update(name=name, split=split, Vc0=_Vc[0], F=_F, pidx=_pidx)       # frame-0 template only
         t0v = gt["vis"][0]                                           # t0 queries: true pixels, as today
         kb, uvb = births(est, t0v, gt["depth"], st, size, rule, base_obs(name))
         uvb[t0v] = gt["uv"][0, t0v]

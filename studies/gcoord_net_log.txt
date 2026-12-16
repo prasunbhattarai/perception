@@ -1,0 +1,38 @@
+train: 69 videos, 4891 frames, 12 epochs, 7332 steps
+D:\Perception\studies\gcoord_net.py:77: RuntimeWarning: invalid value encountered in subtract
+  x[b, 7] = np.where(ok, np.clip(pd - d, -3, 3) / 3.0, 0.0)
+  epoch 1/12: loss 7.744 (2.3 min)
+  epoch 2/12: loss 6.850 (4.6 min)
+  epoch 3/12: loss 6.426 (7.1 min)
+  epoch 4/12: loss 6.028 (9.4 min)
+  epoch 5/12: loss 5.852 (11.7 min)
+  epoch 6/12: loss 5.691 (13.9 min)
+  epoch 7/12: loss 5.516 (16.2 min)
+  epoch 8/12: loss 5.409 (18.5 min)
+  epoch 9/12: loss 5.317 (20.8 min)
+  epoch 10/12: loss 5.202 (23.1 min)
+  epoch 11/12: loss 5.133 (25.4 min)
+  epoch 12/12: loss 5.071 (27.6 min)
+D:\Perception\studies\gcoord_net.py:77: RuntimeWarning: invalid value encountered in subtract
+  x[b, 7] = np.where(ok, np.clip(pd - d, -3, 3) / 3.0, 0.0)
+{
+ "n_births": 1099,
+ "A": {
+  "median": 0.25523782971931736,
+  "mean": 1.1369448850084594,
+  "panel": 0.5204731574158326
+ },
+ "NET": {
+  "median": 0.827809751033783,
+  "mean": 1.3921089172363281,
+  "panel": 0.9071883530482256
+ },
+ "PRIOR_AT_PIXEL": {
+  "median": 0.18162334710359573
+ },
+ "all_cloth": {
+  "prior_median": 0.08513644337654114,
+  "net_median": 0.7675974369049072
+ },
+ "GO": false
+}

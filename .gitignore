@@ -76,3 +76,5 @@ studies/results/step2_wg/
 studies/results/step2_wgfp*/
 studies/results/e2_estimates/
 studies/results/wg_birth/official_*/
+studies/results/gcoord/
+experiments/results/gcoord_net.pt

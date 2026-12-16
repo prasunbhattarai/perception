@@ -1,0 +1,38 @@
+WGFPAST: 14 videos to run
+D:\Perception\studies\hidden_model.py:179: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.0, batch_first=True, norm_first=True), layers)
+WGFPAST: saved 14
+1/14 Tshirt_01380_000182 LBS 1.14 cm (2s)
+2/14 Tshirt_01481_000201 LBS 0.98 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.04 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.73 cm (0s)
+5/14 Tshirt_04542_000575 LBS 3.53 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.44 cm (1s)
+7/14 Tshirt_04639_000595 LBS 1.95 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.18 cm (1s)
+9/14 Tshirt_05125_000661 LBS 1.08 cm (1s)
+10/14 Tshirt_05677_000738 LBS 0.98 cm (0s)
+11/14 Tshirt_05703_000743 LBS 1.71 cm (1s)
+12/14 Tshirt_06291_000810 LBS 2.04 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.08 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.90 cm (1s)
+WGFPAAC: 14 videos to run
+WGFPAAC: saved 14
+1/14 Tshirt_01380_000182 LBS 1.13 cm (1s)
+2/14 Tshirt_01481_000201 LBS 0.97 cm (1s)
+3/14 Tshirt_02103_000269 LBS 2.03 cm (1s)
+4/14 Tshirt_02147_000275 LBS 0.74 cm (0s)
+5/14 Tshirt_04542_000575 LBS 3.53 cm (1s)
+6/14 Tshirt_04569_000582 LBS 2.47 cm (1s)
+7/14 Tshirt_04639_000595 LBS 1.92 cm (1s)
+8/14 Tshirt_04841_000622 LBS 2.28 cm (2s)
+9/14 Tshirt_05125_000661 LBS 1.12 cm (1s)
+10/14 Tshirt_05677_000738 LBS 1.00 cm (1s)
+11/14 Tshirt_05703_000743 LBS 1.74 cm (1s)
+12/14 Tshirt_06291_000810 LBS 2.04 cm (1s)
+13/14 Tshirt_07466_000969 LBS 2.11 cm (1s)
+14/14 Tshirt_07483_000973 LBS 1.94 cm (1s)
+WGFPA       14 videos | official: 1.91 cm A3 84.3 A5 97.6 | moving: 2.06 cm A3 79.7 A5 96.4
+WGFPAMED    14 videos | official: 1.92 cm A3 83.8 A5 97.6 | moving: 2.07 cm A3 79.0 A5 96.4 | official vs WGFPA: +0.4% (p=0.00012)
+WGFPAST     14 videos | official: 1.93 cm A3 83.4 A5 96.9 | moving: 2.08 cm A3 78.6 A5 96.1 | official vs WGFPA: +0.8% (p=0.36)
+WGFPAAC     14 videos | official: 1.95 cm A3 83.4 A5 96.9 | moving: 2.10 cm A3 79.1 A5 95.7 | official vs WGFPA: +1.8% (p=0.0052)
